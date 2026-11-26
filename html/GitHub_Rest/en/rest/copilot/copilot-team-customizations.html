@@ -1,5 +1,49 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for Copilot team customizations</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Copilot</a> / </nav><h1 id="rest-api-endpoints-for-copilot-team-customizations">REST API endpoints for Copilot team customizations<a href="#rest-api-endpoints-for-copilot-team-customizations" aria-label="Link to heading 'REST API endpoints for Copilot team customizations'" data-heading-content="REST API endpoints for Copilot team customizations" class="anchor"></a></h1>
 <p>Use the REST API to manage Copilot customizations for a team.</p>
+<h2 id="about-copilot-team-customizations" title="About Copilot team customizations" data-entry-type="Section">About Copilot team customizations<a href="#about-copilot-team-customizations" aria-label="Link to heading 'About Copilot team customizations'" data-heading-content="About Copilot team customizations" class="anchor"></a></h2>
+<p>A Copilot customization document defines the plugins and plugin marketplaces available to members of an organization team. GitHub stores one document for each team. You can create and manage the document on the team's <strong>Customize Copilot</strong> tab, or with these endpoints.</p>
+<p>The customization document supports these top-level keys:</p>
+<ul>
+<li><code>pluginAssignments</code>: Plugins available to the team, keyed by <code>PLUGIN@MARKETPLACE</code>. Each plugin is enabled by default.</li>
+<li><code>extraKnownMarketplaces</code>: Additional plugin marketplaces available to the team, keyed by marketplace name.</li>
+</ul>
+<p>The request and response examples below show a plugin and its marketplace.</p>
+<h2 id="access-requirements" title="Access requirements" data-entry-type="Section">Access requirements<a href="#access-requirements" aria-label="Link to heading 'Access requirements'" data-heading-content="Access requirements" class="anchor"></a></h2>
+<p>The authenticated user must be an organization owner or a maintainer of the team. For an enterprise team assigned to the organization, including one synced with an identity provider group, the authenticated user must be an organization owner. The required scopes and permissions are in addition to these role requirements.</p>
+<table>
+<thead>
+<tr>
+<th>Token type</th>
+<th>Read customizations</th>
+<th>Replace or delete customizations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personal access token (classic) or OAuth app token</td>
+<td><code>read:org</code> or <code>admin:org</code> scope</td>
+<td><code>admin:org</code> scope</td>
+</tr>
+<tr>
+<td>Fine-grained personal access token or GitHub App user access token</td>
+<td>Organization "Copilot agent settings" permission with read access</td>
+<td>Organization "Copilot agent settings" permission with write access</td>
+</tr>
+</tbody>
+</table>
+<h2 id="creating-and-updating-customizations" title="Creating and updating customizations" data-entry-type="Section">Creating and updating customizations<a href="#creating-and-updating-customizations" aria-label="Link to heading 'Creating and updating customizations'" data-heading-content="Creating and updating customizations" class="anchor"></a></h2>
+<p>To create a team's customization document, send the complete document as the JSON request body to the <code>PUT</code> endpoint. Do not wrap it in another object. A successful request returns <code>200 OK</code> with the submitted document.</p>
+<p>The <code>PUT</code> endpoint replaces the entire document. It does not merge the request with existing customizations. Any plugin or marketplace omitted from the request is removed from the stored document.</p>
+<p>To edit an existing document:</p>
+<ol>
+<li>Get the team's current customization document using the <code>GET</code> endpoint.</li>
+<li>Edit the document, retaining every plugin and marketplace you want to keep.</li>
+<li>Send the complete document to the <code>PUT</code> endpoint.</li>
+</ol>
+<p>Reading a document before replacing it does not prevent another edit between requests.</p>
+<p>The <code>GET</code> endpoint returns <code>404 Not Found</code> when the team has no document. A <code>404</code> can also mean the team is not accessible to the authenticated user.</p>
+<p>To remove the team's customization document, use the <code>DELETE</code> endpoint. It returns <code>204 No Content</code> even if the document does not exist. This does not delete the team.</p>
+<p>Invalid documents return <code>422 Unprocessable Entity</code> with the reason. A concurrent edit can cause a write or delete to return <code>409 Conflict</code>.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
