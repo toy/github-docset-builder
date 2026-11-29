@@ -1,39 +1,22 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Giving security features access to private registries</title><link rel="stylesheet" href="../../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../../index.html">Security and code quality</a> / <a href="../../../index.html">How-tos</a> / <a href="../../index.html">Secure at scale</a> / <a href="../index.html">Configure organization security</a> / <a href="index.html">Manage usage and access</a> / </nav><h1 id="giving-security-features-access-to-private-registries">Giving security features access to private registries<a href="#giving-security-features-access-to-private-registries" aria-label="Link to heading 'Giving security features access to private registries'" data-heading-content="Giving security features access to private registries" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Giving security features access to private registries</title><link rel="stylesheet" href="../../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../../index.html">Security and code quality</a> / <a href="../../../index.html">How-tos</a> / <a href="../../index.html">Secure at scale</a> / <a href="../index.html">Configure organization security</a> / <a href="index.html">Manage usage and access</a> / </nav><h1>Giving security features access to private registries</h1>
 <p>If your organization uses private registries, you can improve the results of code scanning analysis and enable Dependabot to maintain more dependencies by setting up access to these registries.</p>
-<h2 id="about-the-importance-of-providing-access-to-private-registries" title="About the importance of providing access to private registries" data-entry-type="Section">About the importance of providing access to private registries<a href="#about-the-importance-of-providing-access-to-private-registries" aria-label="Link to heading 'About the importance of providing access to private registries'" data-heading-content="About the importance of providing access to private registries" class="anchor"></a></h2>
+<h2 title="About the importance of providing access to private registries" data-entry-type="Section">About the importance of providing access to private registries</h2>
 <p>When code in a repository has dependencies that are stored in a private registry, some security features need access to the registry to enable them to work effectively. Without access to all the dependencies of a repository, the effectiveness of Code Quality, code scanning default setup and Dependabot are limited.</p>
-<h2 id="code-scanning-default-setup-access-to-private-registries" title="Code scanning default setup access to private registries" data-entry-type="Section">Code scanning default setup access to private registries<a href="#code-scanning-default-setup-access-to-private-registries" aria-label="Link to heading 'Code scanning default setup access to private registries'" data-heading-content="Code scanning default setup access to private registries" class="anchor"></a></h2>
+<h2 title="Code scanning default setup access to private registries" data-entry-type="Section">Code scanning default setup access to private registries</h2>
 <p>If you do not define access to the private registries your organization uses, then code scanning will only gather necessary data from dependencies available in public registries. Most times, this is enough for surfacing most of the vulnerabilities. However, in some cases the lack of access can lead to false negative results. In other words, code scanning is unable to detect a vulnerability in the code because it does not have all the information it needs to analyze the code. For example, some of the data flow paths may not be detected because steps are defined in dependencies that are not accessible and code scanning does not know how to interpret them.</p>
 <p>When you configure access to the private registries used in your organization, code scanning has access to all the information it needs and is much less likely to miss a vulnerability.</p>
 <p>Code scanning default setup supports the following registry types:</p>
-<table>
-<thead>
-<tr>
-<th>Language</th>
-<th>Registry types</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>C#</td>
-<td>NuGet Feed</td>
-</tr>
-<tr>
-<td>Go</td>
-<td>GOPROXY server, Git Source</td>
-</tr>
-<tr>
-<td>Java</td>
-<td>Maven Repository</td>
-</tr>
-</tbody>
-</table>
+<p>| Language | Registry types             |
+| -------- | -------------------------- |
+| C#       | NuGet Feed                 |
+| Go       | GOPROXY server, Git Source |
+| Java     | Maven Repository           |</p>
 <p>Additionally, <em>Git Source</em> registries are supported for granting code scanning access to configuration files in internal or private repositories. For more information about customizing code scanning using custom configuration files, see <a href="../../../../reference/code-scanning/workflow-configuration-options.html#custom-configuration-files">Workflow configuration options for code scanning</a>.</p>
 <div class="markdown-alert markdown-alert-tip">
 <p class="markdown-alert-title">Tip</p>
 <p>You can define one of each type of registry for each organization. If the codebases in your organization use more than one registry of a given type, you should set up a unified access point or define access to the most important registry for the codebases in that organization.</p>
 </div>
-<h3 id="defining-registry-access-for-code-scanning-default-setup">Defining registry access for code scanning default setup<a href="#defining-registry-access-for-code-scanning-default-setup" aria-label="Link to heading 'Defining registry access for code scanning default setup'" data-heading-content="Defining registry access for code scanning default setup" class="anchor"></a></h3>
+<h3>Defining registry access for code scanning default setup</h3>
 <p>You need to be an <strong>organization owner</strong> to set up access to private registries in the user interface. You can also use the REST API with the organization owner or <code>{read,write}_org_private_registries</code> permissions.</p>
 <ol>
 <li>On the <strong>Settings</strong> tab for the organization, scroll down to the "Security" section and select <strong>Secrets and variables</strong>.</li>
@@ -68,16 +51,16 @@
 <p class="markdown-alert-title">Tip</p>
 <p>When you add a private registry to an organization using <strong>Token</strong> or <strong>Username and password</strong> authentication, the token or password is stored as an encrypted secret. Once the registry is created, the token or password cannot be viewed again.</p>
 </div>
-<h3 id="enabling-code-scanning-default-setup-to-use-a-registry-definition">Enabling code scanning default setup to use a registry definition<a href="#enabling-code-scanning-default-setup-to-use-a-registry-definition" aria-label="Link to heading 'Enabling code scanning default setup to use a registry definition'" data-heading-content="Enabling code scanning default setup to use a registry definition" class="anchor"></a></h3>
+<h3>Enabling code scanning default setup to use a registry definition</h3>
 <p>When you enable code scanning default setup for a repository or group of repositories, GitHub checks whether the repositories have access to any existing private registries. If any private registries are available to a repository, code scanning will use the relevant definitions during analysis.</p>
 <p>When configuring private registries for the first time, you need to disable and re-enable code scanning default setup for any repositories that you want to use the new definition. New or modified configurations will be automatically picked up on subsequent runs.</p>
 <p>For languages supporting private package registries, code scanning default setup will produce information on the tool status page. This shows you which private registry configurations were available to an analysis, but not whether code scanning default setup was able to successfully download private dependencies from them. For more information about the tool status page, see <a href="../../../find-and-fix-code-vulnerabilities/manage-your-configuration/use-the-tools-status-page-for-code-scanning.html">Use the tool status page for code scanning</a>.</p>
 <p>Alternatively, you can confirm whether private registries were used successfully by code scanning analysis by looking in the Actions log files, see <a href="../../../../reference/code-scanning/code-scanning-logs.html#diagnostic-information-for-private-package-registries">Code scanning logs</a>.</p>
-<h2 id="code-scanning-advanced-setup-access-to-private-registries" title="Code scanning advanced setup access to private registries" data-entry-type="Section">Code scanning advanced setup access to private registries<a href="#code-scanning-advanced-setup-access-to-private-registries" aria-label="Link to heading 'Code scanning advanced setup access to private registries'" data-heading-content="Code scanning advanced setup access to private registries" class="anchor"></a></h2>
+<h2 title="Code scanning advanced setup access to private registries" data-entry-type="Section">Code scanning advanced setup access to private registries</h2>
 <p>Code scanning advanced setup uses any private registries available to the workflow that runs the analysis using the <code>codeql-action</code>. It does not have access to the organization-level private registries used by default setup.</p>
 <p>For compiled languages, the <code>codeql-action</code> must observe a build of the code. You can either revise your existing build workflow to also run the <code>codeql-action</code> or create a new workflow that builds the production version of the code and also runs the <code>codeql-action</code>.</p>
 <p>Any private registries used by the build must also be accessible to the workflow that runs the <code>codeql-action</code>. For more information on advanced setup, see <a href="../../../find-and-fix-code-vulnerabilities/configure-code-scanning/configuring-advanced-setup-for-code-scanning.html#configuring-advanced-setup-for-code-scanning-with-codeql">Configuring advanced setup for code scanning</a>.</p>
-<h2 id="dependabot-updates-access-to-private-registries" title="Dependabot updates access to private registries" data-entry-type="Section">Dependabot updates access to private registries<a href="#dependabot-updates-access-to-private-registries" aria-label="Link to heading 'Dependabot updates access to private registries'" data-heading-content="Dependabot updates access to private registries" class="anchor"></a></h2>
+<h2 title="Dependabot updates access to private registries" data-entry-type="Section">Dependabot updates access to private registries</h2>
 <p>Dependabot can use any of the org-level private registries, as well as uses any private registries defined in the <code>dependabot.yml</code> file in the repo.</p>
 <p>For each update job, Dependabot supplies credentials only for organization-level private registry types that apply to the job's package ecosystem. Depending on the ecosystem, the applicable registry types can include Git source credentials in addition to credentials for the ecosystem's package registry.</p>
 <div class="markdown-alert markdown-alert-note">
@@ -87,12 +70,12 @@
 <p>For a multi-ecosystem group, Dependabot runs a separate update job for each ecosystem and combines the results into one pull request. Each ecosystem's update job has its own 100-registry limit, just as it would if the ecosystems were configured as separate updates.</p>
 <p>Dependabot cannot check for security or version updates for code stored in a private registry unless it can access the registry. If you do not configure access to the private registry, then Dependabot cannot raise pull requests to update any of the dependencies stored in the registry.</p>
 <p>When you configure access to one or more private registries, Dependabot can propose pull requests to upgrade a vulnerable dependency or to maintain a dependency, see <a href="../../../secure-your-supply-chain/manage-your-dependency-security/configure-access-to-private-registries.html">Configuring access to private registries for Dependabot</a> and <a href="../../../secure-your-supply-chain/manage-your-dependency-security/configure-private-registries.html">Guidance for the configuration of private registries for Dependabot</a>.</p>
-<h3 id="automatic-access-to-github-hosted-registries">Automatic access to GitHub-hosted registries<a href="#automatic-access-to-github-hosted-registries" aria-label="Link to heading 'Automatic access to GitHub-hosted registries'" data-heading-content="Automatic access to GitHub-hosted registries" class="anchor"></a></h3>
+<h3>Automatic access to GitHub-hosted registries</h3>
 <p>For packages stored in GitHub Packages and Container registry, Dependabot can authenticate automatically without personal access tokens or <code>dependabot.yml</code> registry configuration.</p>
 <p>Dependabot uses its <code>GITHUB_TOKEN</code> to request read access, reusing the same package access grants that GitHub Actions workflows use.</p>
 <p>To enable this, grant the repository <strong>Read</strong> access to each package in the package settings. Once access is granted, Dependabot can pull from those packages automatically, and you can remove any personal access token-based registry entries you previously configured for them.</p>
 <p>See <a href="../../../secure-your-supply-chain/manage-your-dependency-security/configure-access-to-private-registries.html#configuring-private-github-hosted-registries">Configuring access to private registries for Dependabot</a>.</p>
-<h3 id="configuring-oidc-authentication-for-a-private-registry">Configuring OIDC authentication for a private registry<a href="#configuring-oidc-authentication-for-a-private-registry" aria-label="Link to heading 'Configuring OIDC authentication for a private registry'" data-heading-content="Configuring OIDC authentication for a private registry" class="anchor"></a></h3>
+<h3>Configuring OIDC authentication for a private registry</h3>
 <p>OIDC (OpenID Connect) authentication allows Dependabot and code scanning default setup to use short-lived credentials from your cloud identity provider to access private registries. Each feature is limited to its supported registry types.</p>
 <p>With OIDC, credentials are generated dynamically for update or analysis jobs, eliminating the need to store long-lived secrets. You must configure a trust relationship between your cloud provider and GitHub before either feature can authenticate.</p>
 <p>When you select <strong>OIDC</strong> as the authentication method for a private registry, choose one of the supported providers and fill in the required fields:</p>
@@ -105,12 +88,12 @@
 </ul>
 <p>The authentication type of a private registry cannot be changed after creation. To switch from OIDC to another authentication method, or vice versa, delete the existing registry and create a new one.</p>
 <p>For more information about how OIDC works, see <a href="https://docs.github.com/en/actions/concepts/security/openid-connect" class="external">OpenID Connect</a>.</p>
-<h3 id="configuring-an-anonymous-private-registry">Configuring an anonymous private registry<a href="#configuring-an-anonymous-private-registry" aria-label="Link to heading 'Configuring an anonymous private registry'" data-heading-content="Configuring an anonymous private registry" class="anchor"></a></h3>
+<h3>Configuring an anonymous private registry</h3>
 <p>Some registries, such as internal mirrors, don't require authentication. You can add these registries at the organization level with the <strong>Anonymous</strong> authentication method so that Dependabot and code scanning default setup can use them without a token, password, or OIDC configuration.</p>
 <p>Dependabot update jobs can only connect to hosts on an egress allowlist. Adding an anonymous registry allows Dependabot to reach the registry's host for jobs in repositories that have access to the registry, without storing a secret or sending credentials. For more information, see <a href="../../../secure-your-supply-chain/manage-your-dependency-security/resolve-a-blocked-host.html">Resolving a blocked host in a Dependabot update job</a>.</p>
 <p>When you select <strong>Anonymous</strong>, the credential fields are removed from the form. You still define the registry's <strong>URL</strong> and <strong>Type</strong>. You also choose which repositories can access the registry.</p>
 <p>After you create an anonymous registry, you can only update its URL and whether it replaces the default registry for the ecosystem. You can't change the authentication method of an existing registry. To switch to or from <strong>Anonymous</strong>, delete the registry and create a new one.</p>
-<h2 id="code-quality-access-to-private-registries" title="Code Quality access to private registries" data-entry-type="Section">Code Quality access to private registries<a href="#code-quality-access-to-private-registries" aria-label="Link to heading 'Code Quality access to private registries'" data-heading-content="Code Quality access to private registries" class="anchor"></a></h2>
+<h2 title="Code Quality access to private registries" data-entry-type="Section">Code Quality access to private registries</h2>
 <p>GitHub Code Quality can use any of the organization-level private registries that are available when it is enabled for a repository.</p>
 <p>If you add new registries to the organization, then you need to disable and re-enable Code Quality to ensure that the analysis detects and uses the new registries.</p>
 <p>To set up private registry access for your organization, see <a href="#defining-registry-access-for-code-scanning-default-setup">Defining registry access for code scanning default setup</a>.</p>

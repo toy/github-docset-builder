@@ -1,60 +1,60 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Controlling which dependencies are updated by Dependabot</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">Security and code quality</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Secure your supply chain</a> / <a href="index.html">Manage your dependency security</a> / </nav><h1 id="controlling-which-dependencies-are-updated-by-dependabot">Controlling which dependencies are updated by Dependabot<a href="#controlling-which-dependencies-are-updated-by-dependabot" aria-label="Link to heading 'Controlling which dependencies are updated by Dependabot'" data-heading-content="Controlling which dependencies are updated by Dependabot" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Controlling which dependencies are updated by Dependabot</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">Security and code quality</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Secure your supply chain</a> / <a href="index.html">Manage your dependency security</a> / </nav><h1>Controlling which dependencies are updated by Dependabot</h1>
 <p>Learn how to configure your dependabot.yml file so that Dependabot automatically updates the packages you specify, in the way you define.</p>
 <p>You can customize your Dependabot configuration to suit your needs, by adding options to your <code>dependabot.yml</code> file. For example, you can make sure that Dependabot uses the correct package manifest files, and updates only the dependencies you want maintained.</p>
 <p>This article collates customization options you may find useful.</p>
-<h2 id="defining-multiple-locations-for-manifest-files" title="Defining multiple locations for manifest files" data-entry-type="Section">Defining multiple locations for manifest files<a href="#defining-multiple-locations-for-manifest-files" aria-label="Link to heading 'Defining multiple locations for manifest files'" data-heading-content="Defining multiple locations for manifest files" class="anchor"></a></h2>
+<h2 title="Defining multiple locations for manifest files" data-entry-type="Section">Defining multiple locations for manifest files</h2>
 <p>If you want to enable Dependabot version updates for manifest files stored in more than one location, you can use <code>directories</code> in place of <code>directory</code>. For example, this configuration sets two different update schedules for manifest files stored in different directories.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#65737e;"># Specify the locations of the manifest files to update for each package manager
-</span><span style="color:#65737e;"># using both `directories` and `directory`
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">bundler</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Update manifest files stored in these directories weekly
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directories</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - "</span><span style="color:#a3be8c;">/frontend</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">      - "</span><span style="color:#a3be8c;">/backend</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">      - "</span><span style="color:#a3be8c;">/admin</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">weekly</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">bundler</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Update manifest files stored in the root directory daily
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">daily</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-yaml"># Specify the locations of the manifest files to update for each package manager
+# using both `directories` and `directory`
+
+version: 2
+updates:
+  - package-ecosystem: "bundler"
+    # Update manifest files stored in these directories weekly
+    directories:
+      - "/frontend"
+      - "/backend"
+      - "/admin"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "bundler"
+    # Update manifest files stored in the root directory daily
+    directory: "/"
+    schedule:
+      interval: "daily"
+</code></pre>
 <ul>
 <li>
 <p>To specify a range of directories using a pattern</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#65737e;"># Specify the root directory and directories that start with "lib-",
-</span><span style="color:#65737e;"># using globbing, for locations of manifest files
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">composer</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directories</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">      - "</span><span style="color:#a3be8c;">/lib-*</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">weekly</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-yaml"># Specify the root directory and directories that start with "lib-",
+# using globbing, for locations of manifest files
+
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directories:
+      - "/"
+      - "/lib-*"
+    schedule:
+      interval: "weekly"
+</code></pre>
 </li>
 <li>
 <p>To specify manifests in the current directory and recursive subdirectories</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#65737e;"># Specify all directories from the current layer and below recursively,
-</span><span style="color:#65737e;"># using globstar, for locations of manifest files
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">composer</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directories</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - "</span><span style="color:#a3be8c;">**/*</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">weekly</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-yaml"># Specify all directories from the current layer and below recursively,
+# using globstar, for locations of manifest files
+
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directories:
+      - "**/*"
+    schedule:
+      interval: "weekly"
+</code></pre>
 </li>
 </ul>
-<h2 id="ignoring-specific-dependencies" title="Ignoring specific dependencies" data-entry-type="Section">Ignoring specific dependencies<a href="#ignoring-specific-dependencies" aria-label="Link to heading 'Ignoring specific dependencies'" data-heading-content="Ignoring specific dependencies" class="anchor"></a></h2>
+<h2 title="Ignoring specific dependencies" data-entry-type="Section">Ignoring specific dependencies</h2>
 <p>If you are not ready to adopt changes from certain dependencies in your project, you can configure Dependabot to ignore those dependencies when it opens pull requests for version updates and security updates. You can do this using one of the following methods.</p>
 <ul>
 <li>Configure the <code>ignore</code> option for the dependency in your <code>dependabot.yml</code> file.
@@ -74,23 +74,23 @@
 <ul>
 <li>
 <p>To ignore updates beyond a specific version</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">ignore</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">lodash:*</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Ignore versions of Lodash that are equal to or greater than 1.0.0
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">versions</span><span style="color:#c0c5ce;">: [ "</span><span style="color:#a3be8c;">&gt;=1.0.0</span><span style="color:#c0c5ce;">" ]
-</span></code></pre>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">ignore</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">sphinx</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">versions</span><span style="color:#c0c5ce;">: [ "</span><span style="color:#a3be8c;">[1.1,)</span><span style="color:#c0c5ce;">" ]
-</span></code></pre>
+<pre><code class="language-yaml">ignore:
+  - dependency-name: "lodash:*"
+    # Ignore versions of Lodash that are equal to or greater than 1.0.0
+    versions: [ "&gt;=1.0.0" ]
+</code></pre>
+<pre><code class="language-yaml">ignore:
+  - dependency-name: "sphinx"
+    versions: [ "[1.1,)" ]
+</code></pre>
 </li>
 <li>
 <p>To ignore patch updates</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">ignore</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">@types/node</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Ignore patch updates for Node
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">update-types</span><span style="color:#c0c5ce;">: ["</span><span style="color:#a3be8c;">version-update:semver-patch</span><span style="color:#c0c5ce;">"]
-</span></code></pre>
+<pre><code class="language-yaml">ignore:
+  - dependency-name: "@types/node"
+    # Ignore patch updates for Node
+    update-types: ["version-update:semver-patch"]
+</code></pre>
 </li>
 <li>
 <p>To ignore specific versions or version ranges, see <a href="#ignoring-specific-versions-or-ranges-of-versions">Ignoring specific versions or ranges of versions</a>.</p>
@@ -104,7 +104,7 @@
 <li>Un-ignore all ignore conditions for all dependencies in a Dependabot pull request</li>
 </ul>
 <p>For more information, see <a href="manage-dependabot-prs.html#managing-dependabot-pull-requests-with-comment-commands">Managing pull requests for dependency updates</a>.</p>
-<h2 id="allowing-specific-dependencies-to-be-updated" title="Allowing specific dependencies to be updated" data-entry-type="Section">Allowing specific dependencies to be updated<a href="#allowing-specific-dependencies-to-be-updated" aria-label="Link to heading 'Allowing specific dependencies to be updated'" data-heading-content="Allowing specific dependencies to be updated" class="anchor"></a></h2>
+<h2 title="Allowing specific dependencies to be updated" data-entry-type="Section">Allowing specific dependencies to be updated</h2>
 <p>You can use <code>allow</code> to tell Dependabot about the dependencies you want to maintain. <code>allow</code> is usually used in conjunction with <code>ignore</code>.</p>
 <p>For more information, see <code>allow</code> in <a href="../../../reference/supply-chain-security/dependabot-options-reference.html#allow--">Dependabot options reference</a>.</p>
 <p>By default, Dependabot creates version update pull requests only for the dependencies that are explicitly defined in a manifest (<code>direct</code> dependencies). This configuration uses <code>allow</code> to tell Dependabot that we want it to maintain <code>all</code> types of dependency. That is, both the <code>direct</code> dependencies and their dependencies (also known as indirect dependencies, sub-dependencies, or transient dependencies). In addition, the configuration tells Dependabot to ignore all dependencies with a name matching the pattern <code>org.xwiki.*</code> because we have a different process for maintaining them.</p>
@@ -112,37 +112,37 @@
 <p class="markdown-alert-title">Tip</p>
 <p>Dependabot checks for all <strong>allowed</strong> dependencies, then filters out any <strong>ignored</strong> dependencies. If a dependency is matched by an <strong>allow</strong> and an <strong>ignore</strong> statement, then it is ignored. You can also use <code>update-types</code> in <code>allow</code> rules to restrict updates to specific semantic versioning levels.</p>
 </div>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">registries</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#65737e;"># Helps find updates for non Maven Central dependencies
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">maven-xwiki-public</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">type</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">maven-repository
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">url</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">https://nexus.xwiki.org/nexus/content/groups/public/
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">username</span><span style="color:#c0c5ce;">: ""
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">password</span><span style="color:#c0c5ce;">: ""
-</span><span style="color:#c0c5ce;">  </span><span style="color:#65737e;"># Required to resolve xwiki-common SNAPSHOT parent pom
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">maven-xwiki-snapshots</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">type</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">maven-repository
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">url</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">https://maven.xwiki.org/snapshots
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">username</span><span style="color:#c0c5ce;">: ""
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">password</span><span style="color:#c0c5ce;">: ""
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">maven</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">registries</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#a3be8c;">maven-xwiki-public
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#a3be8c;">maven-xwiki-snapshots
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">weekly</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">allow</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># Allow both direct and indirect updates for all packages.
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-type</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">all</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">ignore</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># Ignore XWiki dependencies. We have a separate process for updating them
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">org.xwiki.*</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">open-pull-requests-limit</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">15
-</span></code></pre>
-<h2 id="allowing-specific-semantic-versioning-levels-for-updates" title="Allowing specific semantic versioning levels for updates" data-entry-type="Section">Allowing specific semantic versioning levels for updates<a href="#allowing-specific-semantic-versioning-levels-for-updates" aria-label="Link to heading 'Allowing specific semantic versioning levels for updates'" data-heading-content="Allowing specific semantic versioning levels for updates" class="anchor"></a></h2>
+<pre><code class="language-yaml">version: 2
+registries:
+  # Helps find updates for non Maven Central dependencies
+  maven-xwiki-public:
+    type: maven-repository
+    url: https://nexus.xwiki.org/nexus/content/groups/public/
+    username: ""
+    password: ""
+  # Required to resolve xwiki-common SNAPSHOT parent pom
+  maven-xwiki-snapshots:
+    type: maven-repository
+    url: https://maven.xwiki.org/snapshots
+    username: ""
+    password: ""
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    registries:
+      - maven-xwiki-public
+      - maven-xwiki-snapshots
+    schedule:
+      interval: "weekly"
+    allow:
+      # Allow both direct and indirect updates for all packages.
+      - dependency-type: "all"
+    ignore:
+      # Ignore XWiki dependencies. We have a separate process for updating them
+      - dependency-name: "org.xwiki.*"
+    open-pull-requests-limit: 15
+</code></pre>
+<h2 title="Allowing specific semantic versioning levels for updates" data-entry-type="Section">Allowing specific semantic versioning levels for updates</h2>
 <p>You can use <code>update-types</code> with <code>allow</code> to restrict updates to specific semantic versioning (SemVer) levels. This is useful when you want to be explicit about which types of updates Dependabot should create pull requests for.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
@@ -153,127 +153,127 @@
 <ul>
 <li>
 <p>To allow only minor and patch updates for a specific dependency, you can combine <code>update-types</code> with <code>dependency-name</code>.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">maven</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">weekly</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">allow</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">io.micrometer:micrometer-core</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">update-types</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          - "</span><span style="color:#a3be8c;">version-update:semver-minor</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">          - "</span><span style="color:#a3be8c;">version-update:semver-patch</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-yaml">version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    allow:
+      - dependency-name: "io.micrometer:micrometer-core"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
+</code></pre>
 </li>
 <li>
 <p>To apply different update policies for production and development dependencies, you can combine <code>update-types</code> with <code>dependency-type</code>.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">composer</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">monthly</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">allow</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-type</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">production</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">update-types</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          - "</span><span style="color:#a3be8c;">version-update:semver-patch</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-type</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">development</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">update-types</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          - "</span><span style="color:#a3be8c;">version-update:semver-minor</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">          - "</span><span style="color:#a3be8c;">version-update:semver-patch</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-yaml">version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    allow:
+      - dependency-type: "production"
+        update-types:
+          - "version-update:semver-patch"
+      - dependency-type: "development"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
+</code></pre>
 <p>In this example, production dependencies will only receive patch updates, while development dependencies will receive both minor and patch updates.</p>
 </li>
 </ul>
-<h2 id="ignoring-specific-versions-or-ranges-of-versions" title="Ignoring specific versions or ranges of versions" data-entry-type="Section">Ignoring specific versions or ranges of versions<a href="#ignoring-specific-versions-or-ranges-of-versions" aria-label="Link to heading 'Ignoring specific versions or ranges of versions'" data-heading-content="Ignoring specific versions or ranges of versions" class="anchor"></a></h2>
+<h2 title="Ignoring specific versions or ranges of versions" data-entry-type="Section">Ignoring specific versions or ranges of versions</h2>
 <p>You can use <code>versions</code> in conjunction with <code>ignore</code> to ignore specific versions or ranges of versions.</p>
 <p>For more information, see <code>versions</code> in <a href="../../../reference/supply-chain-security/dependabot-options-reference.html#versions-ignore">Dependabot options reference</a>.</p>
 <ul>
 <li>
 <p>To ignore a specific version</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">ignore</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">django*</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Ignore version 11
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">versions</span><span style="color:#c0c5ce;">: [ "</span><span style="color:#a3be8c;">11</span><span style="color:#c0c5ce;">" ]
-</span></code></pre>
+<pre><code class="language-yaml">ignore:
+  - dependency-name: "django*"
+    # Ignore version 11
+    versions: [ "11" ]
+</code></pre>
 </li>
 <li>
 <p>To ignore a range of versions</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">ignore</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">@types/node</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">versions</span><span style="color:#c0c5ce;">: ["</span><span style="color:#a3be8c;">15.x</span><span style="color:#c0c5ce;">", "</span><span style="color:#a3be8c;">14.x</span><span style="color:#c0c5ce;">", "</span><span style="color:#a3be8c;">13.x</span><span style="color:#c0c5ce;">"]
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">xdg-basedir</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#65737e;"># 5.0.0 has breaking changes as they switch to named exports
-</span><span style="color:#c0c5ce;">        </span><span style="color:#65737e;"># and convert the module to ESM
-</span><span style="color:#c0c5ce;">        </span><span style="color:#65737e;"># We can't use it until we switch to ESM across the project
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">versions</span><span style="color:#c0c5ce;">: ["</span><span style="color:#a3be8c;">5.x</span><span style="color:#c0c5ce;">"]
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">limiter</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#65737e;"># 2.0.0 has breaking changes
-</span><span style="color:#c0c5ce;">        </span><span style="color:#65737e;"># so we want to delay updating.
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">versions</span><span style="color:#c0c5ce;">: ["</span><span style="color:#a3be8c;">2.x</span><span style="color:#c0c5ce;">"]
-</span></code></pre>
+<pre><code class="language-yaml">    ignore:
+      - dependency-name: "@types/node"
+        versions: ["15.x", "14.x", "13.x"]
+      - dependency-name: "xdg-basedir"
+        # 5.0.0 has breaking changes as they switch to named exports
+        # and convert the module to ESM
+        # We can't use it until we switch to ESM across the project
+        versions: ["5.x"]
+      - dependency-name: "limiter"
+        # 2.0.0 has breaking changes
+        # so we want to delay updating.
+        versions: ["2.x"]
+</code></pre>
 </li>
 </ul>
-<h2 id="specifying-the-semantic-versioning-level-to-ignore" title="Specifying the semantic versioning level to ignore" data-entry-type="Section">Specifying the semantic versioning level to ignore<a href="#specifying-the-semantic-versioning-level-to-ignore" aria-label="Link to heading 'Specifying the semantic versioning level to ignore'" data-heading-content="Specifying the semantic versioning level to ignore" class="anchor"></a></h2>
+<h2 title="Specifying the semantic versioning level to ignore" data-entry-type="Section">Specifying the semantic versioning level to ignore</h2>
 <p>You can specify one or more semantic versioning (SemVer) levels to ignore using <code>update-types</code> with <code>ignore</code>. Alternatively, you can use <code>update-types</code> with <code>allow</code> to explicitly specify which update levels to allow, see <a href="#allowing-specific-semantic-versioning-levels-for-updates">Allowing specific semantic versioning levels for updates</a>.</p>
 <p>For more information, see <code>update-types</code> in <a href="../../../reference/supply-chain-security/dependabot-options-reference.html#update-types-ignore">Dependabot options reference</a>.</p>
 <p>In this example, Dependabot will ignore patch versions for Node.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">npm</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">daily</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">ignore</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">express</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#65737e;"># For Express, ignore all updates for version 4 and 5
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">versions</span><span style="color:#c0c5ce;">: ["</span><span style="color:#a3be8c;">4.x</span><span style="color:#c0c5ce;">", "</span><span style="color:#a3be8c;">5.x</span><span style="color:#c0c5ce;">"]
-</span><span style="color:#c0c5ce;">        </span><span style="color:#65737e;"># For Lodash, ignore all updates
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">lodash</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">@types/node</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#65737e;"># For Node types, ignore any patch versions
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">update-types</span><span style="color:#c0c5ce;">: ["</span><span style="color:#a3be8c;">version-update:semver-patch</span><span style="color:#c0c5ce;">"]
-</span></code></pre>
-<h2 id="defining-a-versioning-strategy" title="Defining a versioning strategy" data-entry-type="Section">Defining a versioning strategy<a href="#defining-a-versioning-strategy" aria-label="Link to heading 'Defining a versioning strategy'" data-heading-content="Defining a versioning strategy" class="anchor"></a></h2>
+<pre><code class="language-yaml">version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "express"
+        # For Express, ignore all updates for version 4 and 5
+        versions: ["4.x", "5.x"]
+        # For Lodash, ignore all updates
+      - dependency-name: "lodash"
+      - dependency-name: "@types/node"
+        # For Node types, ignore any patch versions
+        update-types: ["version-update:semver-patch"]
+</code></pre>
+<h2 title="Defining a versioning strategy" data-entry-type="Section">Defining a versioning strategy</h2>
 <p>By default, Dependabot tries to increase the minimum version requirement for dependencies it identifies as apps, and widens the allowed version requirements to include both the new and old versions for dependencies it identifies as libraries.</p>
 <p>You can change this default strategy. For more information, see <code>versioning-strategy</code> in <a href="../../../reference/supply-chain-security/dependabot-options-reference.html#versioning-strategy--">Dependabot options reference</a>.</p>
 <p>In this example, Dependabot will increase the minimum version requirement to match the new version for both apps and libraries.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">daily
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Increase the minimum version for all npm dependencies
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">versioning-strategy</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">increase
-</span></code></pre>
+<pre><code class="language-yaml">version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: daily
+    # Increase the minimum version for all npm dependencies
+    versioning-strategy: increase
+</code></pre>
 <p>In this example, Dependabot will <strong>only</strong> increase the minimum version requirement if the original constraint does not allow the new version.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">pip
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">daily
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">open-pull-requests-limit</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">20
-</span><span style="color:#c0c5ce;">  </span><span style="color:#65737e;"># Increase the version requirements for pip
-</span><span style="color:#c0c5ce;">  </span><span style="color:#65737e;"># only when required
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">versioning-strategy</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">increase-if-necessary
-</span></code></pre>
-<h2 id="updating-vendored-dependencies" title="Updating vendored dependencies" data-entry-type="Section">Updating vendored dependencies<a href="#updating-vendored-dependencies" aria-label="Link to heading 'Updating vendored dependencies'" data-heading-content="Updating vendored dependencies" class="anchor"></a></h2>
+<pre><code class="language-yaml">version: 2
+updates:
+- package-ecosystem: pip
+  directory: "/"
+  schedule:
+    interval: daily
+  open-pull-requests-limit: 20
+  # Increase the version requirements for pip
+  # only when required
+  versioning-strategy: increase-if-necessary
+</code></pre>
+<h2 title="Updating vendored dependencies" data-entry-type="Section">Updating vendored dependencies</h2>
 <p>You can instruct Dependabot to vendor specific dependencies when updating them.</p>
 <p>Dependabot automatically maintains vendored dependencies for Go modules, and you can configure Bundler to also update vendored dependencies.</p>
 <p>For more information, see <code>vendor</code> in <a href="../../../reference/supply-chain-security/dependabot-options-reference.html#vendor--">Dependabot options reference</a>.</p>
 <p>In this example, <code>vendor</code> is set to <code>true</code> for Bundler, which means that Dependabot will also maintain dependencies for Bundler that are stored in the <em>vendor/cache</em> directory in the repository.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bundler
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">  </span><span style="color:#65737e;"># Vendoring Bundler
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">vendor</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">true
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">weekly
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">day</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">saturday
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">open-pull-requests-limit</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">10
-</span></code></pre>
+<pre><code class="language-yaml">version: 2
+updates:
+- package-ecosystem: bundler
+  directory: "/"
+  # Vendoring Bundler
+  vendor: true
+  schedule:
+    interval: weekly
+    day: saturday
+  open-pull-requests-limit: 10
+</code></pre>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

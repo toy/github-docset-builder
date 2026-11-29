@@ -1,15 +1,15 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Creating a composite action</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Tutorials</a> / <a href="index.html">Create actions</a> / </nav><h1 id="creating-a-composite-action">Creating a composite action<a href="#creating-a-composite-action" aria-label="Link to heading 'Creating a composite action'" data-heading-content="Creating a composite action" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Creating a composite action</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Tutorials</a> / <a href="index.html">Create actions</a> / </nav><h1>Creating a composite action</h1>
 <p>In this tutorial, you'll learn how to build a composite action.</p>
-<h2 id="introduction" title="Introduction" data-entry-type="Section">Introduction<a href="#introduction" aria-label="Link to heading 'Introduction'" data-heading-content="Introduction" class="anchor"></a></h2>
-<p>In this guide, you'll learn about the basic components needed to create and use a packaged composite action. To focus this guide on the components needed to package the action, the functionality of the action's code is minimal. The action prints "Hello World" and then "Goodbye", or if you provide a custom name, it prints "Hello <span data-escaped-char="">[</span>who-to-greet]" and then "Goodbye". The action also maps a random number to the <code>random-number</code> output variable, and runs a script named <code>goodbye.sh</code>.</p>
+<h2 title="Introduction" data-entry-type="Section">Introduction</h2>
+<p>In this guide, you'll learn about the basic components needed to create and use a packaged composite action. To focus this guide on the components needed to package the action, the functionality of the action's code is minimal. The action prints "Hello World" and then "Goodbye", or if you provide a custom name, it prints "Hello [who-to-greet]" and then "Goodbye". The action also maps a random number to the <code>random-number</code> output variable, and runs a script named <code>goodbye.sh</code>.</p>
 <p>Once you complete this project, you should understand how to build your own composite action and test it in a workflow.</p>
 <div class="markdown-alert markdown-alert-warning">
 <p class="markdown-alert-title">Warning</p>
 <p>When creating workflows and actions, you should always consider whether your code might execute untrusted input from possible attackers. Certain contexts should be treated as untrusted input, as an attacker could insert their own malicious content. For more information, see <a href="../../reference/security/secure-use.html#good-practices-for-mitigating-script-injection-attacks">Secure use reference</a>.</p>
 </div>
-<h3 id="composite-actions-and-reusable-workflows">Composite actions and reusable workflows<a href="#composite-actions-and-reusable-workflows" aria-label="Link to heading 'Composite actions and reusable workflows'" data-heading-content="Composite actions and reusable workflows" class="anchor"></a></h3>
+<h3>Composite actions and reusable workflows</h3>
 <p>Composite actions allow you to collect a series of workflow job steps into a single action which you can then run as a single job step in multiple workflows. Reusable workflows provide another way of avoiding duplication, by allowing you to run a complete workflow from within other workflows. For more information, see <a href="../../concepts/workflows-and-actions/reusing-workflow-configurations.html">Reusing workflow configurations</a>.</p>
-<h2 id="prerequisites" title="Prerequisites" data-entry-type="Section">Prerequisites<a href="#prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h2>
+<h2 title="Prerequisites" data-entry-type="Section">Prerequisites</h2>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>This example explains how to create a composite action within a separate repository. However, it is possible to create a composite action within the same repository. For more information, see <a href="#creating-a-composite-action-within-the-same-repository">Creating a composite action</a>.</p>
@@ -24,166 +24,166 @@
 </li>
 <li>
 <p>From your terminal, change directories into your new repository.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">cd hello-world-composite-action
-</span></code></pre>
+<pre><code class="language-shell">cd hello-world-composite-action
+</code></pre>
 </li>
 <li>
 <p>In the <code>hello-world-composite-action</code> repository, create a new file called <code>goodbye.sh</code> with example code:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">echo "echo Goodbye" &gt; goodbye.sh
-</span></code></pre>
+<pre><code class="language-shell">echo "echo Goodbye" &gt; goodbye.sh
+</code></pre>
 </li>
 <li>
 <p>From your terminal, make <code>goodbye.sh</code> executable.</p>
 <div class="ghd-tool linux">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">chmod +x goodbye.sh
-</span></code></pre>
+<pre><code class="language-shell">chmod +x goodbye.sh
+</code></pre>
 </div>
 <div class="ghd-tool mac">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">chmod +x goodbye.sh
-</span></code></pre>
+<pre><code class="language-shell">chmod +x goodbye.sh
+</code></pre>
 </div>
 <div class="ghd-tool windows">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">git add --chmod=+x -- goodbye.sh
-</span></code></pre>
+<pre><code class="language-shell">git add --chmod=+x -- goodbye.sh
+</code></pre>
 </div>
 </li>
 <li>
 <p>From your terminal, check in your <code>goodbye.sh</code> file.</p>
 <div class="ghd-tool linux">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">git add goodbye.sh
-</span><span style="color:#c0c5ce;">git commit -m "Add goodbye script"
-</span><span style="color:#c0c5ce;">git push
-</span></code></pre>
+<pre><code class="language-shell">git add goodbye.sh
+git commit -m "Add goodbye script"
+git push
+</code></pre>
 </div>
 <div class="ghd-tool mac">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">git add goodbye.sh
-</span><span style="color:#c0c5ce;">git commit -m "Add goodbye script"
-</span><span style="color:#c0c5ce;">git push
-</span></code></pre>
+<pre><code class="language-shell">git add goodbye.sh
+git commit -m "Add goodbye script"
+git push
+</code></pre>
 </div>
 <div class="ghd-tool windows">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">git commit -m "Add goodbye script"
-</span><span style="color:#c0c5ce;">git push
-</span></code></pre>
+<pre><code class="language-shell">git commit -m "Add goodbye script"
+git push
+</code></pre>
 </div>
 </li>
 </ol>
-<h2 id="creating-an-action-metadata-file" title="Creating an action metadata file" data-entry-type="Section">Creating an action metadata file<a href="#creating-an-action-metadata-file" aria-label="Link to heading 'Creating an action metadata file'" data-heading-content="Creating an action metadata file" class="anchor"></a></h2>
+<h2 title="Creating an action metadata file" data-entry-type="Section">Creating an action metadata file</h2>
 <ol>
 <li>
 <p>In the <code>hello-world-composite-action</code> repository, create a new file called <code>action.yml</code> and add the following example code. For more information about this syntax, see <a href="../../reference/workflows-and-actions/metadata-syntax.html#runs-for-composite-actions">Metadata syntax reference</a>.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Hello World</span><span style="color:#c0c5ce;">'
-</span><span style="color:#bf616a;">description</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Greet someone</span><span style="color:#c0c5ce;">'
-</span><span style="color:#bf616a;">inputs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">who-to-greet</span><span style="color:#c0c5ce;">:  </span><span style="color:#65737e;"># id of input
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">description</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Who to greet</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">required</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">true
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">default</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">World</span><span style="color:#c0c5ce;">'
-</span><span style="color:#bf616a;">outputs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">random-number</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">description</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">Random number</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">value</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ steps.random-number-generator.outputs.random-number }}
-</span><span style="color:#bf616a;">runs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">using</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">composite</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Set Greeting
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "Hello $INPUT_WHO_TO_GREET."
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bash
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">INPUT_WHO_TO_GREET</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ inputs.who-to-greet }}
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Random Number Generator
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">random-number-generator
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "random-number=$(echo $RANDOM)" &gt;&gt; $GITHUB_OUTPUT
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bash
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Set GitHub Path
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "$GITHUB_ACTION_PATH" &gt;&gt; $GITHUB_PATH
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bash
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">GITHUB_ACTION_PATH</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ github.action_path }}
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Run goodbye.sh
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">goodbye.sh
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bash
-</span><span style="color:#c0c5ce;">
-</span></code></pre>
+<pre><code class="language-yaml">name: 'Hello World'
+description: 'Greet someone'
+inputs:
+  who-to-greet:  # id of input
+    description: 'Who to greet'
+    required: true
+    default: 'World'
+outputs:
+  random-number:
+    description: "Random number"
+    value: ${{ steps.random-number-generator.outputs.random-number }}
+runs:
+  using: "composite"
+  steps:
+    - name: Set Greeting
+      run: echo "Hello $INPUT_WHO_TO_GREET."
+      shell: bash
+      env:
+        INPUT_WHO_TO_GREET: ${{ inputs.who-to-greet }}
+
+    - name: Random Number Generator
+      id: random-number-generator
+      run: echo "random-number=$(echo $RANDOM)" &gt;&gt; $GITHUB_OUTPUT
+      shell: bash
+
+    - name: Set GitHub Path
+      run: echo "$GITHUB_ACTION_PATH" &gt;&gt; $GITHUB_PATH
+      shell: bash
+      env:
+        GITHUB_ACTION_PATH: ${{ github.action_path }}
+
+    - name: Run goodbye.sh
+      run: goodbye.sh
+      shell: bash
+
+</code></pre>
 <p>This file defines the <code>who-to-greet</code> input, maps the random generated number to the <code>random-number</code> output variable, adds the action's path to the runner system path (to locate the <code>goodbye.sh</code> script during execution), and runs the <code>goodbye.sh</code> script.</p>
 <p>For more information about managing outputs, see <a href="../../reference/workflows-and-actions/metadata-syntax.html#outputs-for-composite-actions">Metadata syntax reference</a>.</p>
 <p>For more information about how to use <code>github.action_path</code>, see <a href="../../reference/workflows-and-actions/contexts.html#github-context">Contexts reference</a>.</p>
 </li>
 <li>
 <p>From your terminal, check in your <code>action.yml</code> file.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">git add action.yml
-</span><span style="color:#c0c5ce;">git commit -m "Add action"
-</span><span style="color:#c0c5ce;">git push
-</span></code></pre>
+<pre><code class="language-shell">git add action.yml
+git commit -m "Add action"
+git push
+</code></pre>
 </li>
 <li>
 <p>From your terminal, add a tag. This example uses a tag called <code>v1</code>. For more information, see <a href="../../how-tos/create-and-publish-actions/manage-custom-actions.html#using-release-management-for-actions">Managing custom actions</a>.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">git tag -a -m "Description of this release" v1
-</span><span style="color:#c0c5ce;">git push --follow-tags
-</span></code></pre>
+<pre><code class="language-shell">git tag -a -m "Description of this release" v1
+git push --follow-tags
+</code></pre>
 </li>
 </ol>
-<h2 id="testing-out-your-action-in-a-workflow" title="Testing out your action in a workflow" data-entry-type="Section">Testing out your action in a workflow<a href="#testing-out-your-action-in-a-workflow" aria-label="Link to heading 'Testing out your action in a workflow'" data-heading-content="Testing out your action in a workflow" class="anchor"></a></h2>
+<h2 title="Testing out your action in a workflow" data-entry-type="Section">Testing out your action in a workflow</h2>
 <p>The following workflow code uses the completed hello world action that you made in <a href="#creating-an-action-metadata-file">Creating a composite action</a>.</p>
 <p>Copy the workflow code into a <code>.github/workflows/main.yml</code> file in another repository, replacing <code>OWNER</code> and <code>SHA</code> with the repository owner and the SHA of the commit you want to use, respectively. You can also replace the <code>who-to-greet</code> input with your name.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">hello_world_job</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">A job to say hello
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">foo
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">OWNER/hello-world-composite-action@SHA
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">who-to-greet</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Mona the Octocat</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo random-number "$RANDOM_NUMBER"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bash
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">RANDOM_NUMBER</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ steps.foo.outputs.random-number }}
-</span></code></pre>
+<pre><code class="language-yaml">on: [push]
+
+jobs:
+  hello_world_job:
+    runs-on: ubuntu-latest
+    name: A job to say hello
+    steps:
+      - uses: actions/checkout@v6
+      - id: foo
+        uses: OWNER/hello-world-composite-action@SHA
+        with:
+          who-to-greet: 'Mona the Octocat'
+      - run: echo random-number "$RANDOM_NUMBER"
+        shell: bash
+        env:
+          RANDOM_NUMBER: ${{ steps.foo.outputs.random-number }}
+</code></pre>
 <p>From your repository, click the <strong>Actions</strong> tab, and select the latest workflow run. The output should include: "Hello Mona the Octocat", the result of the "Goodbye" script, and a random number.</p>
-<h2 id="creating-a-composite-action-within-the-same-repository" title="Creating a composite action within the same repository" data-entry-type="Section">Creating a composite action within the same repository<a href="#creating-a-composite-action-within-the-same-repository" aria-label="Link to heading 'Creating a composite action within the same repository'" data-heading-content="Creating a composite action within the same repository" class="anchor"></a></h2>
+<h2 title="Creating a composite action within the same repository" data-entry-type="Section">Creating a composite action within the same repository</h2>
 <ol>
 <li>
 <p>Create a new subfolder called <code>hello-world-composite-action</code>, this can be placed in any subfolder within the repository. However, it is recommended that this be placed in the <code>.github/actions</code> subfolder to make organization easier.</p>
 </li>
 <li>
 <p>In the <code>hello-world-composite-action</code> folder, do the same steps to create the <code>goodbye.sh</code> script</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">echo "echo Goodbye" &gt; goodbye.sh
-</span></code></pre>
+<pre><code class="language-shell">echo "echo Goodbye" &gt; goodbye.sh
+</code></pre>
 <div class="ghd-tool linux">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">chmod +x goodbye.sh
-</span></code></pre>
+<pre><code class="language-shell">chmod +x goodbye.sh
+</code></pre>
 </div>
 <div class="ghd-tool mac">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">chmod +x goodbye.sh
-</span></code></pre>
+<pre><code class="language-shell">chmod +x goodbye.sh
+</code></pre>
 </div>
 <div class="ghd-tool windows">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">git add --chmod=+x -- goodbye.sh
-</span></code></pre>
+<pre><code class="language-shell">git add --chmod=+x -- goodbye.sh
+</code></pre>
 </div>
 <div class="ghd-tool linux">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">git add goodbye.sh
-</span><span style="color:#c0c5ce;">git commit -m "Add goodbye script"
-</span><span style="color:#c0c5ce;">git push
-</span></code></pre>
+<pre><code class="language-shell">git add goodbye.sh
+git commit -m "Add goodbye script"
+git push
+</code></pre>
 </div>
 <div class="ghd-tool mac">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">git add goodbye.sh
-</span><span style="color:#c0c5ce;">git commit -m "Add goodbye script"
-</span><span style="color:#c0c5ce;">git push
-</span></code></pre>
+<pre><code class="language-shell">git add goodbye.sh
+git commit -m "Add goodbye script"
+git push
+</code></pre>
 </div>
 <div class="ghd-tool windows">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">git commit -m "Add goodbye script"
-</span><span style="color:#c0c5ce;">git push
-</span></code></pre>
+<pre><code class="language-shell">git commit -m "Add goodbye script"
+git push
+</code></pre>
 </div>
 </li>
 <li>
@@ -193,21 +193,21 @@
 <p>When using the action, use the relative path to the folder where the composite action's <code>action.yml</code> file is located in the <code>uses</code> key. The below example assumes it is in the <code>.github/actions/hello-world-composite-action</code> folder.</p>
 </li>
 </ol>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">hello_world_job</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">A job to say hello
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">foo
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">./.github/actions/hello-world-composite-action
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">who-to-greet</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Mona the Octocat</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo random-number "$RANDOM_NUMBER"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bash
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">RANDOM_NUMBER</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ steps.foo.outputs.random-number }}
-</span></code></pre>
+<pre><code class="language-yaml">on: [push]
+
+jobs:
+  hello_world_job:
+    runs-on: ubuntu-latest
+    name: A job to say hello
+    steps:
+      - uses: actions/checkout@v6
+      - id: foo
+        uses: ./.github/actions/hello-world-composite-action
+        with:
+          who-to-greet: 'Mona the Octocat'
+      - run: echo random-number "$RANDOM_NUMBER"
+        shell: bash
+        env:
+          RANDOM_NUMBER: ${{ steps.foo.outputs.random-number }}
+</code></pre>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

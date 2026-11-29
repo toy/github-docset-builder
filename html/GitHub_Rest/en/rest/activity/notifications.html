@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for notifications</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Activity</a> / </nav><h1 id="rest-api-endpoints-for-notifications">REST API endpoints for notifications<a href="#rest-api-endpoints-for-notifications" aria-label="Link to heading 'REST API endpoints for notifications'" data-heading-content="REST API endpoints for notifications" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for notifications</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Activity</a> / </nav><h1>REST API endpoints for notifications</h1>
 <p>Use the REST API to manage GitHub notifications.</p>
-<h2 id="about-github-notifications" title="About GitHub notifications" data-entry-type="Section">About GitHub notifications<a href="#about-github-notifications" aria-label="Link to heading 'About GitHub notifications'" data-heading-content="About GitHub notifications" class="anchor"></a></h2>
+<h2 title="About GitHub notifications" data-entry-type="Section">About GitHub notifications</h2>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>These endpoints only support authentication using a personal access token (classic). For more information, see <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" class="external">Managing your personal access tokens</a>.</p>
@@ -9,155 +9,93 @@
 <p>All calls to these endpoints require the <code>notifications</code> or <code>repo</code> scopes. You will need the <code>repo</code> scope to access issues and commits from their respective endpoints.</p>
 <p>Notifications are returned as "threads". A thread contains information about the current discussion of an issue, pull request, or commit.</p>
 <p>Notifications are optimized for polling with the <code>Last-Modified</code> header. If there are no new notifications, you will see a <code>304 Not Modified</code> response, leaving your current rate limit untouched. There is an <code>X-Poll-Interval</code> header that specifies how often (in seconds) you are allowed to poll. In times of high server load, the time may increase. Please obey the header.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;"># Add authentication to your requests
-</span><span style="color:#c0c5ce;">$ curl -I https://api.github.com/notifications
-</span><span style="color:#c0c5ce;">HTTP/2 200
-</span><span style="color:#c0c5ce;">Last-Modified: Thu, 25 Oct 2012 15:16:27 GMT
-</span><span style="color:#c0c5ce;">X-Poll-Interval: 60
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"># Pass the Last-Modified header exactly
-</span><span style="color:#c0c5ce;">$ curl -I https://api.github.com/notifications
-</span><span style="color:#c0c5ce;">$    -H "If-Modified-Since: Thu, 25 Oct 2012 15:16:27 GMT"
-</span><span style="color:#c0c5ce;">&gt; HTTP/2 304
-</span><span style="color:#c0c5ce;">&gt; X-Poll-Interval: 60
-</span></code></pre>
-<h3 id="about-notification-reasons">About notification reasons<a href="#about-notification-reasons" aria-label="Link to heading 'About notification reasons'" data-heading-content="About notification reasons" class="anchor"></a></h3>
+<pre><code class="language-shell"># Add authentication to your requests
+$ curl -I https://api.github.com/notifications
+HTTP/2 200
+Last-Modified: Thu, 25 Oct 2012 15:16:27 GMT
+X-Poll-Interval: 60
+
+# Pass the Last-Modified header exactly
+$ curl -I https://api.github.com/notifications
+$    -H "If-Modified-Since: Thu, 25 Oct 2012 15:16:27 GMT"
+&gt; HTTP/2 304
+&gt; X-Poll-Interval: 60
+</code></pre>
+<h3>About notification reasons</h3>
 <p>These GET endpoints return a <code>reason</code> key. These <code>reason</code>s correspond to events that trigger a notification.</p>
 <p>There are a few potential <code>reason</code>s for receiving a notification.</p>
-<table>
-<thead>
-<tr>
-<th>Reason Name</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>agent_session_finished</code></td>
-<td>A Copilot cloud agent session finished.</td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>approval_requested</code></td>
-<td>You were requested to review and approve a deployment. For more information, see <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments" class="external">Reviewing deployments</a>.</td>
-</tr>
-<tr>
-<td><code>assign</code></td>
-<td>You were assigned to the issue.</td>
-</tr>
-<tr>
-<td><code>author</code></td>
-<td>You created the thread.</td>
-</tr>
-<tr>
-<td><code>ci_activity</code></td>
-<td>A GitHub Actions workflow run that you triggered was completed.</td>
-</tr>
-<tr>
-<td><code>comment</code></td>
-<td>You commented on the thread.</td>
-</tr>
-<tr>
-<td><code>invitation</code></td>
-<td>You accepted an invitation to contribute to the repository.</td>
-</tr>
-<tr>
-<td><code>manual</code></td>
-<td>You subscribed to the thread (via an issue or pull request).</td>
-</tr>
-<tr>
-<td><code>member_feature_requested</code></td>
-<td>Organization members have requested to enable a feature such as Copilot.</td>
-</tr>
-<tr>
-<td><code>mention</code></td>
-<td>You were specifically <strong>@mentioned</strong> in the content.</td>
-</tr>
-<tr>
-<td><code>review_requested</code></td>
-<td>You, or a team you're a member of, were requested to review a pull request.</td>
-</tr>
-<tr>
-<td><code>security_advisory_credit</code></td>
-<td>You were credited for contributing to a security advisory.</td>
-</tr>
-<tr>
-<td><code>security_alert</code></td>
-<td>GitHub discovered a <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts" class="external">security vulnerability</a> in your repository.</td>
-</tr>
-<tr>
-<td><code>state_change</code></td>
-<td>You changed the thread state (for example, closing an issue or merging a pull request).</td>
-</tr>
-<tr>
-<td><code>subscribed</code></td>
-<td>You're watching the repository.</td>
-</tr>
-<tr>
-<td><code>team_mention</code></td>
-<td>You were on a team that was mentioned.</td>
-</tr>
-</tbody>
-</table>
+<p>| Reason Name                | Description                                                                                                                                                                               |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                            |                                                                                                                                                                                           |
+| <code>agent_session_finished</code>   | A Copilot cloud agent session finished.                                                                                                                                                   |
+|                            |                                                                                                                                                                                           |
+| <code>approval_requested</code>       | You were requested to review and approve a deployment. For more information, see <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments" class="external">Reviewing deployments</a>. |
+| <code>assign</code>                   | You were assigned to the issue.                                                                                                                                                           |
+| <code>author</code>                   | You created the thread.                                                                                                                                                                   |
+| <code>ci_activity</code>              | A GitHub Actions workflow run that you triggered was completed.                                                                                                                           |
+| <code>comment</code>                  | You commented on the thread.                                                                                                                                                              |
+| <code>invitation</code>               | You accepted an invitation to contribute to the repository.                                                                                                                               |
+| <code>manual</code>                   | You subscribed to the thread (via an issue or pull request).                                                                                                                              |
+| <code>member_feature_requested</code> | Organization members have requested to enable a feature such as Copilot.                                                                                                                  |
+| <code>mention</code>                  | You were specifically <strong>@mentioned</strong> in the content.                                                                                                                                      |
+| <code>review_requested</code>         | You, or a team you're a member of, were requested to review a pull request.                                                                                                               |
+| <code>security_advisory_credit</code> | You were credited for contributing to a security advisory.                                                                                                                                |
+| <code>security_alert</code>           | GitHub discovered a <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts" class="external">security vulnerability</a> in your repository.                                                      |
+| <code>state_change</code>             | You changed the thread state (for example, closing an issue or merging a pull request).                                                                                                   |
+| <code>subscribed</code>               | You're watching the repository.                                                                                                                                                           |
+| <code>team_mention</code>             | You were on a team that was mentioned.                                                                                                                                                    |</p>
 <p>Note that the <code>reason</code> is modified on a per-thread basis, and can change, if the <code>reason</code> on a later notification is different.</p>
 <p>For example, if you are the author of an issue, subsequent notifications on that issue will have a <code>reason</code> of <code>author</code>. If you're then <strong>@mentioned</strong> on the same issue, the notifications you fetch thereafter will have a <code>reason</code> of <code>mention</code>. The <code>reason</code> remains as <code>mention</code>, regardless of whether you're ever mentioned again.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-notifications-for-the-authenticated-user" title="GET /notifications (List notifications for the authenticated user)" data-entry-type="Resource">List notifications for the authenticated user<a href="#list-notifications-for-the-authenticated-user" aria-label="Link to heading 'List notifications for the authenticated user'" data-heading-content="List notifications for the authenticated user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /notifications
-</span></code></pre>
+<h2 title="GET /notifications (List notifications for the authenticated user)" data-entry-type="Resource">List notifications for the authenticated user</h2>
+<pre><code>GET /notifications
+</code></pre>
 <p>List all notifications for the current user, sorted by most recently updated.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>all</code></strong> (boolean)<br>
-If true, show notifications marked as read.<br>
+<p><strong><code>all</code></strong> (boolean)
+If true, show notifications marked as read.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>is_done</code></strong> (boolean)<br>
-Whether to return only done notifications (true) or exclude them (false). When omitted, notifications are not filtered by done status. Use all=true<span data-escaped-char="">&amp;</span>is<span data-escaped-char="">_</span>done=true for done notifications or all=true<span data-escaped-char="">&amp;</span>is<span data-escaped-char="">_</span>done=false for both read and unread inbox notifications. If all is omitted or false, is<span data-escaped-char="">_</span>done=true returns no notifications.</p>
+<p><strong><code>is_done</code></strong> (boolean)
+Whether to return only done notifications (true) or exclude them (false). When omitted, notifications are not filtered by done status. Use all=true&amp;is_done=true for done notifications or all=true&amp;is_done=false for both read and unread inbox notifications. If all is omitted or false, is_done=true returns no notifications.</p>
 </li>
 <li>
-<p><strong><code>participating</code></strong> (boolean)<br>
-If true, only shows notifications in which the user is directly participating or mentioned.<br>
+<p><strong><code>participating</code></strong> (boolean)
+If true, only shows notifications in which the user is directly participating or mentioned.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>since</code></strong> (string)<br>
+<p><strong><code>since</code></strong> (string)
 Only show results that were last updated after the given time. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ.</p>
 </li>
 <li>
-<p><strong><code>before</code></strong> (string)<br>
+<p><strong><code>before</code></strong> (string)
 Only show notifications updated before the given time. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ.</p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 50). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 50). For more information, see "Using pagination in the REST API."
 Default: <code>50</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -175,13 +113,13 @@ Default: <code>50</code></p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/notifications
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/notifications
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Thread</code>:</p>
 <ul>
@@ -396,28 +334,28 @@ Default: <code>50</code></p>
 <li><code>url</code>: required, string</li>
 <li><code>subscription_url</code>: required, string</li>
 </ul>
-<h2 id="mark-notifications-as-read" title="PUT /notifications (Mark notifications as read)" data-entry-type="Resource">Mark notifications as read<a href="#mark-notifications-as-read" aria-label="Link to heading 'Mark notifications as read'" data-heading-content="Mark notifications as read" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /notifications
-</span></code></pre>
+<h2 title="PUT /notifications (Mark notifications as read)" data-entry-type="Resource">Mark notifications as read</h2>
+<pre><code>PUT /notifications
+</code></pre>
 <p>Marks all notifications as "read" for the current user. If the number of notifications is too large to complete in one request, you will receive a 202 Accepted status and GitHub will run an asynchronous process to mark notifications as "read." To check whether any "unread" notifications remain, you can use the List notifications for the authenticated user endpoint and pass the query parameter all=false.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>last_read_at</code></strong> (string)<br>
+<p><strong><code>last_read_at</code></strong> (string)
 Describes the last point that notifications were checked. Anything updated since this time will not be marked as read. If you omit this parameter, all notifications are marked as read. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ. Default: The current timestamp.</p>
 </li>
 <li>
-<p><strong><code>read</code></strong> (boolean)<br>
+<p><strong><code>read</code></strong> (boolean)
 Whether the notification has been read.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>202</strong> - Accepted</p>
@@ -435,37 +373,37 @@ Whether the notification has been read.</p>
 <p><strong>403</strong> - Forbidden</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/notifications \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "last_read_at": "2022-06-10T00:00:00Z",
-</span><span style="color:#c0c5ce;">  "read": true
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/notifications \
+  -d '{
+  "last_read_at": "2022-06-10T00:00:00Z",
+  "read": true
+}'
+</code></pre>
 <p><strong>Response schema (Status: 202):</strong></p>
 <ul>
 <li><code>message</code>: string</li>
 </ul>
-<h2 id="get-a-thread" title="GET /notifications/threads/{thread_id} (Get a thread)" data-entry-type="Resource">Get a thread<a href="#get-a-thread" aria-label="Link to heading 'Get a thread'" data-heading-content="Get a thread" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /notifications/threads/{thread_id}
-</span></code></pre>
+<h2 title="GET /notifications/threads/{thread_id} (Get a thread)" data-entry-type="Resource">Get a thread</h2>
+<pre><code>GET /notifications/threads/{thread_id}
+</code></pre>
 <p>Gets information about a notification thread.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>thread_id</code></strong> (integer) (required)<br>
+<li><strong><code>thread_id</code></strong> (integer) (required)
 The unique identifier of the notification thread. This corresponds to the value returned in the id field when you retrieve notifications (for example with the GET /notifications operation).</li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -480,13 +418,13 @@ The unique identifier of the notification thread. This corresponds to the value 
 <p><strong>403</strong> - Forbidden</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/notifications/threads/THREAD_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/notifications/threads/THREAD_ID
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>id</code>: required, string</li>
@@ -706,22 +644,22 @@ The unique identifier of the notification thread. This corresponds to the value 
 <li><code>url</code>: required, string</li>
 <li><code>subscription_url</code>: required, string</li>
 </ul>
-<h2 id="mark-a-thread-as-read" title="PATCH /notifications/threads/{thread_id} (Mark a thread as read)" data-entry-type="Resource">Mark a thread as read<a href="#mark-a-thread-as-read" aria-label="Link to heading 'Mark a thread as read'" data-heading-content="Mark a thread as read" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PATCH /notifications/threads/{thread_id}
-</span></code></pre>
+<h2 title="PATCH /notifications/threads/{thread_id} (Mark a thread as read)" data-entry-type="Resource">Mark a thread as read</h2>
+<pre><code>PATCH /notifications/threads/{thread_id}
+</code></pre>
 <p>Marks a thread as "read." Marking a thread as "read" is equivalent to clicking a notification in your notification inbox on GitHub: <a href="https://github.com/notifications" class="external">https://github.com/notifications</a>.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>thread_id</code></strong> (integer) (required)<br>
+<li><strong><code>thread_id</code></strong> (integer) (required)
 The unique identifier of the notification thread. This corresponds to the value returned in the id field when you retrieve notifications (for example with the GET /notifications operation).</li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>205</strong> - Reset Content</p>
@@ -733,58 +671,58 @@ The unique identifier of the notification thread. This corresponds to the value 
 <p><strong>403</strong> - Forbidden</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PATCH \
-</span><span style="color:#c0c5ce;">  https://api.github.com/notifications/threads/THREAD_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PATCH \
+  https://api.github.com/notifications/threads/THREAD_ID
+</code></pre>
 <p><strong>Response schema (Status: 205):</strong></p>
-<h2 id="mark-a-thread-as-done" title="DELETE /notifications/threads/{thread_id} (Mark a thread as done)" data-entry-type="Resource">Mark a thread as done<a href="#mark-a-thread-as-done" aria-label="Link to heading 'Mark a thread as done'" data-heading-content="Mark a thread as done" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /notifications/threads/{thread_id}
-</span></code></pre>
+<h2 title="DELETE /notifications/threads/{thread_id} (Mark a thread as done)" data-entry-type="Resource">Mark a thread as done</h2>
+<pre><code>DELETE /notifications/threads/{thread_id}
+</code></pre>
 <p>Marks a thread as "done." Marking a thread as "done" is equivalent to marking a notification in your notification inbox on GitHub as done: <a href="https://github.com/notifications" class="external">https://github.com/notifications</a>.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>thread_id</code></strong> (integer) (required)<br>
+<li><strong><code>thread_id</code></strong> (integer) (required)
 The unique identifier of the notification thread. This corresponds to the value returned in the id field when you retrieve notifications (for example with the GET /notifications operation).</li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>204</strong> - No content</li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-4">Example<a href="#example-4" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/notifications/threads/THREAD_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/notifications/threads/THREAD_ID
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="get-a-thread-subscription-for-the-authenticated-user" title="GET /notifications/threads/{thread_id}/subscription (Get a thread subscription for the authenticated user)" data-entry-type="Resource">Get a thread subscription for the authenticated user<a href="#get-a-thread-subscription-for-the-authenticated-user" aria-label="Link to heading 'Get a thread subscription for the authenticated user'" data-heading-content="Get a thread subscription for the authenticated user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /notifications/threads/{thread_id}/subscription
-</span></code></pre>
-<p>This checks to see if the current user is subscribed to a thread. You can also get a repository subscription.<br>
+<h2 title="GET /notifications/threads/{thread_id}/subscription (Get a thread subscription for the authenticated user)" data-entry-type="Resource">Get a thread subscription for the authenticated user</h2>
+<pre><code>GET /notifications/threads/{thread_id}/subscription
+</code></pre>
+<p>This checks to see if the current user is subscribed to a thread. You can also get a repository subscription.
 Note that subscriptions are only generated if a user is participating in a conversation--for example, they've replied to the thread, were @mentioned, or manually subscribe to a thread.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>thread_id</code></strong> (integer) (required)<br>
+<li><strong><code>thread_id</code></strong> (integer) (required)
 The unique identifier of the notification thread. This corresponds to the value returned in the id field when you retrieve notifications (for example with the GET /notifications operation).</li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -799,13 +737,13 @@ The unique identifier of the notification thread. This corresponds to the value 
 <p><strong>403</strong> - Forbidden</p>
 </li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-5">Example<a href="#example-5" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/notifications/threads/THREAD_ID/subscription
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/notifications/threads/THREAD_ID/subscription
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>subscribed</code>: required, boolean</li>
@@ -816,30 +754,30 @@ The unique identifier of the notification thread. This corresponds to the value 
 <li><code>thread_url</code>: string, format: uri</li>
 <li><code>repository_url</code>: string, format: uri</li>
 </ul>
-<h2 id="set-a-thread-subscription" title="PUT /notifications/threads/{thread_id}/subscription (Set a thread subscription)" data-entry-type="Resource">Set a thread subscription<a href="#set-a-thread-subscription" aria-label="Link to heading 'Set a thread subscription'" data-heading-content="Set a thread subscription" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /notifications/threads/{thread_id}/subscription
-</span></code></pre>
-<p>If you are watching a repository, you receive notifications for all threads by default. Use this endpoint to ignore future notifications for threads until you comment on the thread or get an @mention.<br>
-You can also use this endpoint to subscribe to threads that you are currently not receiving notifications for or to subscribed to threads that you have previously ignored.<br>
+<h2 title="PUT /notifications/threads/{thread_id}/subscription (Set a thread subscription)" data-entry-type="Resource">Set a thread subscription</h2>
+<pre><code>PUT /notifications/threads/{thread_id}/subscription
+</code></pre>
+<p>If you are watching a repository, you receive notifications for all threads by default. Use this endpoint to ignore future notifications for threads until you comment on the thread or get an @mention.
+You can also use this endpoint to subscribe to threads that you are currently not receiving notifications for or to subscribed to threads that you have previously ignored.
 Unsubscribing from a conversation in a repository that you are not watching is functionally equivalent to the Delete a thread subscription endpoint.</p>
-<h3 id="parameters-6">Parameters<a href="#parameters-6" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-6">Headers<a href="#headers-6" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>thread_id</code></strong> (integer) (required)<br>
+<li><strong><code>thread_id</code></strong> (integer) (required)
 The unique identifier of the notification thread. This corresponds to the value returned in the id field when you retrieve notifications (for example with the GET /notifications operation).</li>
 </ul>
-<h4 id="body-parameters-1">Body parameters<a href="#body-parameters-1" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>ignored</code></strong> (boolean)<br>
-Whether to block all notifications from a thread.<br>
+<li><strong><code>ignored</code></strong> (boolean)
+Whether to block all notifications from a thread.
 Default: <code>false</code></li>
 </ul>
-<h3 id="http-response-status-codes-6">HTTP response status codes<a href="#http-response-status-codes-6" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -854,34 +792,34 @@ Default: <code>false</code></li>
 <p><strong>403</strong> - Forbidden</p>
 </li>
 </ul>
-<h3 id="code-examples-6">Code examples<a href="#code-examples-6" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-6">Example<a href="#example-6" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/notifications/threads/THREAD_ID/subscription \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "ignored": false
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/notifications/threads/THREAD_ID/subscription \
+  -d '{
+  "ignored": false
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#get-a-thread-subscription-for-the-authenticated-user">Get a thread subscription for the authenticated user</a>.</p>
-<h2 id="delete-a-thread-subscription" title="DELETE /notifications/threads/{thread_id}/subscription (Delete a thread subscription)" data-entry-type="Resource">Delete a thread subscription<a href="#delete-a-thread-subscription" aria-label="Link to heading 'Delete a thread subscription'" data-heading-content="Delete a thread subscription" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /notifications/threads/{thread_id}/subscription
-</span></code></pre>
+<h2 title="DELETE /notifications/threads/{thread_id}/subscription (Delete a thread subscription)" data-entry-type="Resource">Delete a thread subscription</h2>
+<pre><code>DELETE /notifications/threads/{thread_id}/subscription
+</code></pre>
 <p>Mutes all future notifications for a conversation until you comment on the thread or get an @mention. If you are watching the repository of the thread, you will still receive notifications. To ignore future notifications for a repository you are watching, use the Set a thread subscription endpoint and set ignore to true.</p>
-<h3 id="parameters-7">Parameters<a href="#parameters-7" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-7">Headers<a href="#headers-7" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-6">Path and query parameters<a href="#path-and-query-parameters-6" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>thread_id</code></strong> (integer) (required)<br>
+<li><strong><code>thread_id</code></strong> (integer) (required)
 The unique identifier of the notification thread. This corresponds to the value returned in the id field when you retrieve notifications (for example with the GET /notifications operation).</li>
 </ul>
-<h3 id="http-response-status-codes-7">HTTP response status codes<a href="#http-response-status-codes-7" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content</p>
@@ -896,107 +834,107 @@ The unique identifier of the notification thread. This corresponds to the value 
 <p><strong>403</strong> - Forbidden</p>
 </li>
 </ul>
-<h3 id="code-examples-7">Code examples<a href="#code-examples-7" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-7">Example<a href="#example-7" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/notifications/threads/THREAD_ID/subscription
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/notifications/threads/THREAD_ID/subscription
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="list-repository-notifications-for-the-authenticated-user" title="GET /repos/{owner}/{repo}/notifications (List repository notifications for the authenticated user)" data-entry-type="Resource">List repository notifications for the authenticated user<a href="#list-repository-notifications-for-the-authenticated-user" aria-label="Link to heading 'List repository notifications for the authenticated user'" data-heading-content="List repository notifications for the authenticated user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/notifications
-</span></code></pre>
+<h2 title="GET /repos/{owner}/{repo}/notifications (List repository notifications for the authenticated user)" data-entry-type="Resource">List repository notifications for the authenticated user</h2>
+<pre><code>GET /repos/{owner}/{repo}/notifications
+</code></pre>
 <p>Lists all notifications for the current user in the specified repository.</p>
-<h3 id="parameters-8">Parameters<a href="#parameters-8" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-8">Headers<a href="#headers-8" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-7">Path and query parameters<a href="#path-and-query-parameters-7" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>all</code></strong> (boolean)<br>
-If true, show notifications marked as read.<br>
+<p><strong><code>all</code></strong> (boolean)
+If true, show notifications marked as read.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>is_done</code></strong> (boolean)<br>
-Whether to return only done notifications (true) or exclude them (false). When omitted, notifications are not filtered by done status. Use all=true<span data-escaped-char="">&amp;</span>is<span data-escaped-char="">_</span>done=true for done notifications or all=true<span data-escaped-char="">&amp;</span>is<span data-escaped-char="">_</span>done=false for both read and unread inbox notifications. If all is omitted or false, is<span data-escaped-char="">_</span>done=true returns no notifications.</p>
+<p><strong><code>is_done</code></strong> (boolean)
+Whether to return only done notifications (true) or exclude them (false). When omitted, notifications are not filtered by done status. Use all=true&amp;is_done=true for done notifications or all=true&amp;is_done=false for both read and unread inbox notifications. If all is omitted or false, is_done=true returns no notifications.</p>
 </li>
 <li>
-<p><strong><code>participating</code></strong> (boolean)<br>
-If true, only shows notifications in which the user is directly participating or mentioned.<br>
+<p><strong><code>participating</code></strong> (boolean)
+If true, only shows notifications in which the user is directly participating or mentioned.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>since</code></strong> (string)<br>
+<p><strong><code>since</code></strong> (string)
 Only show results that were last updated after the given time. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ.</p>
 </li>
 <li>
-<p><strong><code>before</code></strong> (string)<br>
+<p><strong><code>before</code></strong> (string)
 Only show notifications updated before the given time. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-8">HTTP response status codes<a href="#http-response-status-codes-8" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-8">Code examples<a href="#code-examples-8" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-8">Example<a href="#example-8" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/notifications
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/notifications
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-notifications-for-the-authenticated-user">List notifications for the authenticated user</a>.</p>
-<h2 id="mark-repository-notifications-as-read" title="PUT /repos/{owner}/{repo}/notifications (Mark repository notifications as read)" data-entry-type="Resource">Mark repository notifications as read<a href="#mark-repository-notifications-as-read" aria-label="Link to heading 'Mark repository notifications as read'" data-heading-content="Mark repository notifications as read" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /repos/{owner}/{repo}/notifications
-</span></code></pre>
+<h2 title="PUT /repos/{owner}/{repo}/notifications (Mark repository notifications as read)" data-entry-type="Resource">Mark repository notifications as read</h2>
+<pre><code>PUT /repos/{owner}/{repo}/notifications
+</code></pre>
 <p>Marks all notifications in a repository as "read" for the current user. If the number of notifications is too large to complete in one request, you will receive a 202 Accepted status and GitHub will run an asynchronous process to mark notifications as "read." To check whether any "unread" notifications remain, you can use the List repository notifications for the authenticated user endpoint and pass the query parameter all=false.</p>
-<h3 id="parameters-9">Parameters<a href="#parameters-9" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-9">Headers<a href="#headers-9" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-8">Path and query parameters<a href="#path-and-query-parameters-8" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 </ul>
-<h4 id="body-parameters-2">Body parameters<a href="#body-parameters-2" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>last_read_at</code></strong> (string)<br>
+<li><strong><code>last_read_at</code></strong> (string)
 Describes the last point that notifications were checked. Anything updated since this time will not be marked as read. If you omit this parameter, all notifications are marked as read. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ. Default: The current timestamp.</li>
 </ul>
-<h3 id="http-response-status-codes-9">HTTP response status codes<a href="#http-response-status-codes-9" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>202</strong> - Accepted</p>
@@ -1005,16 +943,16 @@ Describes the last point that notifications were checked. Anything updated since
 <p><strong>205</strong> - Reset Content</p>
 </li>
 </ul>
-<h3 id="code-examples-9">Code examples<a href="#code-examples-9" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-9">Example<a href="#example-9" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/notifications \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "last_read_at": "2019-01-01T00:00:00Z"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/repos/OWNER/REPO/notifications \
+  -d '{
+  "last_read_at": "2019-01-01T00:00:00Z"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 202):</strong></p>
 <ul>
 <li><code>message</code>: string</li>

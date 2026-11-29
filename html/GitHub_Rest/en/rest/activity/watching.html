@@ -1,61 +1,61 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for watching</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Activity</a> / </nav><h1 id="rest-api-endpoints-for-watching">REST API endpoints for watching<a href="#rest-api-endpoints-for-watching" aria-label="Link to heading 'REST API endpoints for watching'" data-heading-content="REST API endpoints for watching" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for watching</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Activity</a> / </nav><h1>REST API endpoints for watching</h1>
 <p>Use the REST API to subscribe to notifications for activity in a repository.</p>
-<h2 id="about-watching" title="About watching" data-entry-type="Section">About watching<a href="#about-watching" aria-label="Link to heading 'About watching'" data-heading-content="About watching" class="anchor"></a></h2>
+<h2 title="About watching" data-entry-type="Section">About watching</h2>
 <p>You can use the REST API to subscribe to notifications for activity in a repository. To bookmark a repository instead, see <a href="starring.html">REST API endpoints for starring</a>.</p>
-<h3 id="watching-versus-starring">Watching versus starring<a href="#watching-versus-starring" aria-label="Link to heading 'Watching versus starring'" data-heading-content="Watching versus starring" class="anchor"></a></h3>
-<p>In August 2012, we <a href="https://github.com/blog/1204-notifications-stars" class="external">changed the way watching<br>
-works</a> on GitHub. Some API<br>
-client applications may still be using the original "watcher" endpoints for accessing<br>
+<h3>Watching versus starring</h3>
+<p>In August 2012, we <a href="https://github.com/blog/1204-notifications-stars" class="external">changed the way watching
+works</a> on GitHub. Some API
+client applications may still be using the original "watcher" endpoints for accessing
 this data. You should now use the "star" endpoints instead. For more information, <a href="starring.html">REST API endpoints for starring</a> and the <a href="https://developer.github.com/changes/2012-09-05-watcher-api/" class="external">changelog post</a>.</p>
 <p>In responses from the REST API, <code>subscribers_count</code> corresponds to the number of watchers, whereas <code>watchers</code>, <code>watchers_count</code>, and <code>stargazers_count</code> correspond to the number of users that have starred a repository.</p>
-<h3 id="new-access-restrictions">New access restrictions<a href="#new-access-restrictions" aria-label="Link to heading 'New access restrictions'" data-heading-content="New access restrictions" class="anchor"></a></h3>
+<h3>New access restrictions</h3>
 <p>In July 2026, to ensure responsible use of this data and to protect users from misuse, we are introducing new access restrictions to several public API endpoints related to watching. Access to the subscribers and subscriptions listing endpoints will be limited to admins and collaborators, and the endpoint that lists repositories watched by a user is being deprecated. During the deprecation period, the endpoint will remain available but will return empty responses, and it will be fully removed in a later phase. For more information, see the <a href="https://github.blog/changelog/2026-06-30-upcoming-access-restrictions-to-public-api-endpoints-and-ui-views/" class="external">changelog post</a>.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-watchers" title="GET /repos/{owner}/{repo}/subscribers (List watchers)" data-entry-type="Resource">List watchers<a href="#list-watchers" aria-label="Link to heading 'List watchers'" data-heading-content="List watchers" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/subscribers
-</span></code></pre>
+<h2 title="GET /repos/{owner}/{repo}/subscribers (List watchers)" data-entry-type="Resource">List watchers</h2>
+<pre><code>GET /repos/{owner}/{repo}/subscribers
+</code></pre>
 <p>Lists the people watching the specified repository.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/subscribers
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/subscribers
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Simple User</code>:</p>
 <ul>
@@ -82,28 +82,28 @@ Default: <code>1</code></p>
 <li><code>starred_at</code>: string</li>
 <li><code>user_view_type</code>: string</li>
 </ul>
-<h2 id="get-a-repository-subscription" title="GET /repos/{owner}/{repo}/subscription (Get a repository subscription)" data-entry-type="Resource">Get a repository subscription<a href="#get-a-repository-subscription" aria-label="Link to heading 'Get a repository subscription'" data-heading-content="Get a repository subscription" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/subscription
-</span></code></pre>
+<h2 title="GET /repos/{owner}/{repo}/subscription (Get a repository subscription)" data-entry-type="Resource">Get a repository subscription</h2>
+<pre><code>GET /repos/{owner}/{repo}/subscription
+</code></pre>
 <p>Gets information about whether the authenticated user is subscribed to the repository.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - if you subscribe to the repository</p>
@@ -115,13 +115,13 @@ The name of the repository without the .git extension. The name is not case sens
 <p><strong>404</strong> - Not Found if you don't subscribe to the repository</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/subscription
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/subscription
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>subscribed</code>: required, boolean</li>
@@ -131,112 +131,112 @@ The name of the repository without the .git extension. The name is not case sens
 <li><code>url</code>: required, string, format: uri</li>
 <li><code>repository_url</code>: required, string, format: uri</li>
 </ul>
-<h2 id="set-a-repository-subscription" title="PUT /repos/{owner}/{repo}/subscription (Set a repository subscription)" data-entry-type="Resource">Set a repository subscription<a href="#set-a-repository-subscription" aria-label="Link to heading 'Set a repository subscription'" data-heading-content="Set a repository subscription" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /repos/{owner}/{repo}/subscription
-</span></code></pre>
+<h2 title="PUT /repos/{owner}/{repo}/subscription (Set a repository subscription)" data-entry-type="Resource">Set a repository subscription</h2>
+<pre><code>PUT /repos/{owner}/{repo}/subscription
+</code></pre>
 <p>If you would like to watch a repository, set subscribed to true. If you would like to ignore notifications made within a repository, set ignored to true. If you would like to stop watching a repository, delete the repository's subscription completely.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>subscribed</code></strong> (boolean)<br>
+<p><strong><code>subscribed</code></strong> (boolean)
 Determines if notifications should be received from this repository.</p>
 </li>
 <li>
-<p><strong><code>ignored</code></strong> (boolean)<br>
+<p><strong><code>ignored</code></strong> (boolean)
 Determines if all notifications should be blocked from this repository.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/subscription \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "subscribed": true,
-</span><span style="color:#c0c5ce;">  "ignored": false
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/repos/OWNER/REPO/subscription \
+  -d '{
+  "subscribed": true,
+  "ignored": false
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#get-a-repository-subscription">Get a repository subscription</a>.</p>
-<h2 id="delete-a-repository-subscription" title="DELETE /repos/{owner}/{repo}/subscription (Delete a repository subscription)" data-entry-type="Resource">Delete a repository subscription<a href="#delete-a-repository-subscription" aria-label="Link to heading 'Delete a repository subscription'" data-heading-content="Delete a repository subscription" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /repos/{owner}/{repo}/subscription
-</span></code></pre>
+<h2 title="DELETE /repos/{owner}/{repo}/subscription (Delete a repository subscription)" data-entry-type="Resource">Delete a repository subscription</h2>
+<pre><code>DELETE /repos/{owner}/{repo}/subscription
+</code></pre>
 <p>This endpoint should only be used to stop watching a repository. To control whether or not you wish to receive notifications from a repository, set the repository's subscription manually.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>204</strong> - No Content</li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/subscription
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/repos/OWNER/REPO/subscription
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="list-repositories-watched-by-the-authenticated-user" title="GET /user/subscriptions (List repositories watched by the authenticated user)" data-entry-type="Resource">List repositories watched by the authenticated user<a href="#list-repositories-watched-by-the-authenticated-user" aria-label="Link to heading 'List repositories watched by the authenticated user'" data-heading-content="List repositories watched by the authenticated user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /user/subscriptions
-</span></code></pre>
+<h2 title="GET /user/subscriptions (List repositories watched by the authenticated user)" data-entry-type="Resource">List repositories watched by the authenticated user</h2>
+<pre><code>GET /user/subscriptions
+</code></pre>
 <p>Lists repositories the authenticated user is watching.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -251,13 +251,13 @@ Default: <code>1</code></p>
 <p><strong>403</strong> - Forbidden</p>
 </li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-4">Example<a href="#example-4" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/user/subscriptions
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/user/subscriptions
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Minimal Repository</code>:</p>
 <ul>
@@ -459,44 +459,44 @@ Default: <code>1</code></p>
 </li>
 <li><code>custom_properties</code>: object, additional properties allowed</li>
 </ul>
-<h2 id="list-repositories-watched-by-a-user" title="GET /users/{username}/subscriptions (List repositories watched by a user)" data-entry-type="Resource">List repositories watched by a user<a href="#list-repositories-watched-by-a-user" aria-label="Link to heading 'List repositories watched by a user'" data-heading-content="List repositories watched by a user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /users/{username}/subscriptions
-</span></code></pre>
+<h2 title="GET /users/{username}/subscriptions (List repositories watched by a user)" data-entry-type="Resource">List repositories watched by a user</h2>
+<pre><code>GET /users/{username}/subscriptions
+</code></pre>
 <p>Lists repositories a user is watching.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>username</code></strong> (string) (required)<br>
+<p><strong><code>username</code></strong> (string) (required)
 The handle for the GitHub user account.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-5">Example<a href="#example-5" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/users/USERNAME/subscriptions
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/users/USERNAME/subscriptions
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-repositories-watched-by-the-authenticated-user">List repositories watched by the authenticated user</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

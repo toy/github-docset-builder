@@ -1,70 +1,70 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using pagination in the GraphQL API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">GraphQL API</a> / <a href="index.html">Guides</a> / </nav><h1 id="using-pagination-in-the-graphql-api">Using pagination in the GraphQL API<a href="#using-pagination-in-the-graphql-api" aria-label="Link to heading 'Using pagination in the GraphQL API'" data-heading-content="Using pagination in the GraphQL API" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using pagination in the GraphQL API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">GraphQL API</a> / <a href="index.html">Guides</a> / </nav><h1>Using pagination in the GraphQL API</h1>
 <p>Learn how to traverse data sets using cursor based pagination with the GraphQL API.</p>
-<h2 id="about-pagination" title="About pagination" data-entry-type="Section">About pagination<a href="#about-pagination" aria-label="Link to heading 'About pagination'" data-heading-content="About pagination" class="anchor"></a></h2>
+<h2 title="About pagination" data-entry-type="Section">About pagination</h2>
 <p>GitHub's GraphQL API limits the number of items that you can fetch in a single request in order to protect against excessive or abusive requests to GitHub's servers. When you use the GraphQL API, you must supply a <code>first</code> or <code>last</code> argument on any connection. The value of these arguments must be between 1 and 100. The GraphQL API will return the number of connections specified by the <code>first</code> or <code>last</code> argument.</p>
 <p>If the data that you are accessing has more connections than the number of items specified by the <code>first</code> or <code>last</code> argument, the response is divided into smaller "pages" of the specified size. These pages can be fetched one at a time until the entire data set has been retrieved. Each page contains the number of items specified by the <code>first</code> or <code>last</code> argument, unless it is the last page, which may contain a lower number of items.</p>
 <p>This guide demonstrates how to request additional pages of results for paginated responses, how to change the number of results returned on each page, and how to write a script to fetch multiple pages of results.</p>
-<h2 id="requesting-a-cursor-in-your-query" title="Requesting a cursor in your query" data-entry-type="Section">Requesting a <code>cursor</code> in your query<a href="#requesting-a-cursor-in-your-query" aria-label="Link to heading 'Requesting a cursor in your query'" data-heading-content="Requesting a cursor in your query" class="anchor"></a></h2>
+<h2 title="Requesting a cursor in your query" data-entry-type="Section">Requesting a <code>cursor</code> in your query</h2>
 <p>When using the GraphQL API, you use cursors to traverse through a paginated data set. The cursor represents a specific position in the data set. You can get the first and last cursor on a page by querying the <code>pageInfo</code> object. For example:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">query($owner: String!, $name: String!) {
-</span><span style="color:#c0c5ce;">  repository(owner: $owner, name: $name) {
-</span><span style="color:#c0c5ce;">    pullRequests(first: 100, after: null) {
-</span><span style="color:#c0c5ce;">      nodes {
-</span><span style="color:#c0c5ce;">        createdAt
-</span><span style="color:#c0c5ce;">        number
-</span><span style="color:#c0c5ce;">        title
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">      pageInfo {
-</span><span style="color:#c0c5ce;">        endCursor
-</span><span style="color:#c0c5ce;">        startCursor
-</span><span style="color:#c0c5ce;">        hasNextPage
-</span><span style="color:#c0c5ce;">        hasPreviousPage
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">query($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(first: 100, after: null) {
+      nodes {
+        createdAt
+        number
+        title
+      }
+      pageInfo {
+        endCursor
+        startCursor
+        hasNextPage
+        hasPreviousPage
+      }
+    }
+  }
+}
+</code></pre>
 <p>In this example, <code>pageInfo.startCursor</code> gives the cursor for the first item on the page. <code>pageInfo.endCursor</code> gives the cursor for the last item on the page. <code>pageInfo.hasNextPage</code> and <code>pageInfo.hasPreviousPage</code> indicate whether there is a page before and after the page that was returned.</p>
-<h2 id="changing-the-number-of-items-per-page" title="Changing the number of items per page" data-entry-type="Section">Changing the number of items per page<a href="#changing-the-number-of-items-per-page" aria-label="Link to heading 'Changing the number of items per page'" data-heading-content="Changing the number of items per page" class="anchor"></a></h2>
+<h2 title="Changing the number of items per page" data-entry-type="Section">Changing the number of items per page</h2>
 <p>The <code>first</code> and <code>last</code> arguments control how many items are returned. The maximum number of items you can fetch using the <code>first</code> or <code>last</code> argument is 100. You may need to request fewer than 100 items if your query touches a lot of data in order to avoid hitting a rate or node limit. For more information, see <a href="../overview/rate-limits-and-query-limits-for-the-graphql-api.html">Rate limits and query limits for the GraphQL API</a>.</p>
-<h2 id="traversing-the-data-set-using-pagination" title="Traversing the data set using pagination" data-entry-type="Section">Traversing the data set using pagination<a href="#traversing-the-data-set-using-pagination" aria-label="Link to heading 'Traversing the data set using pagination'" data-heading-content="Traversing the data set using pagination" class="anchor"></a></h2>
+<h2 title="Traversing the data set using pagination" data-entry-type="Section">Traversing the data set using pagination</h2>
 <p>Once you return a cursor from a query, you can use the cursor to request the next page of results. To do so, you will use the <code>after</code> or <code>before</code> argument and the cursor.</p>
 <p>For example, assuming the <code>pageInfo.endCursor</code> value from the previous example was <code>Y3Vyc29yOnYyOpHOUH8B7g==</code>, you can use this query to request the next page of results:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">query($owner: String!, $name: String!) {
-</span><span style="color:#c0c5ce;">  repository(owner: $owner, name: $name) {
-</span><span style="color:#c0c5ce;">    pullRequests(first: 1, after: "Y3Vyc29yOnYyOpHOUH8B7g==") {
-</span><span style="color:#c0c5ce;">      nodes {
-</span><span style="color:#c0c5ce;">        createdAt
-</span><span style="color:#c0c5ce;">        number
-</span><span style="color:#c0c5ce;">        title
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">      pageInfo {
-</span><span style="color:#c0c5ce;">        endCursor
-</span><span style="color:#c0c5ce;">        hasNextPage
-</span><span style="color:#c0c5ce;">        hasPreviousPage
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">query($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(first: 1, after: "Y3Vyc29yOnYyOpHOUH8B7g==") {
+      nodes {
+        createdAt
+        number
+        title
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
+        hasPreviousPage
+      }
+    }
+  }
+}
+</code></pre>
 <p>You can continue to send queries with the new <code>pageInfo.endCursor</code> value returned in the response until there are no pages left to traverse, indicated by <code>pageInfo.hasNextPage</code> returning <code>false</code>.</p>
 <p>If you specified the <code>last</code> instead of the <code>first</code> argument, the last page of results will be returned first. In this case, you will use the <code>pageInfo.startCursor</code> value and the <code>before</code> argument to get the previous page of results. Once <code>pageInfo.hasPreviousPage</code> returns <code>false</code>, you have reached the last page. For example:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">query($owner: String!, $name: String!) {
-</span><span style="color:#c0c5ce;">  repository(owner: $owner, name: $name) {
-</span><span style="color:#c0c5ce;">    pullRequests(last: 1, before: "R3Vyc29yOnYyOpHOHcfoOg==") {
-</span><span style="color:#c0c5ce;">      nodes {
-</span><span style="color:#c0c5ce;">        createdAt
-</span><span style="color:#c0c5ce;">        number
-</span><span style="color:#c0c5ce;">        title
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">      pageInfo {
-</span><span style="color:#c0c5ce;">        startCursor
-</span><span style="color:#c0c5ce;">        hasPreviousPage
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<h2 id="next-steps" title="Next steps" data-entry-type="Section">Next steps<a href="#next-steps" aria-label="Link to heading 'Next steps'" data-heading-content="Next steps" class="anchor"></a></h2>
+<pre><code class="language-graphql">query($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(last: 1, before: "R3Vyc29yOnYyOpHOHcfoOg==") {
+      nodes {
+        createdAt
+        number
+        title
+      }
+      pageInfo {
+        startCursor
+        hasPreviousPage
+      }
+    }
+  }
+}
+</code></pre>
+<h2 title="Next steps" data-entry-type="Section">Next steps</h2>
 <p>You can use GitHub's Octokit SDK and the <code>octokit/plugin-paginate-graphql</code> plugin to support pagination in your scripts. For more information, see <a href="https://github.com/octokit/plugin-paginate-graphql.js" class="external">plugin-paginate-graphql.js</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

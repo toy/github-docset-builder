@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using WireGuard to create a network overlay</title><link rel="stylesheet" href="../../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../../index.html">GitHub Actions</a> / <a href="../../../index.html">How-tos</a> / <a href="../../index.html">Manage runners</a> / <a href="../index.html">GitHub-hosted runners</a> / <a href="index.html">Connect to a private network</a> / </nav><h1 id="using-wireguard-to-create-a-network-overlay">Using WireGuard to create a network overlay<a href="#using-wireguard-to-create-a-network-overlay" aria-label="Link to heading 'Using WireGuard to create a network overlay'" data-heading-content="Using WireGuard to create a network overlay" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using WireGuard to create a network overlay</title><link rel="stylesheet" href="../../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../../index.html">GitHub Actions</a> / <a href="../../../index.html">How-tos</a> / <a href="../../index.html">Manage runners</a> / <a href="../index.html">GitHub-hosted runners</a> / <a href="index.html">Connect to a private network</a> / </nav><h1>Using WireGuard to create a network overlay</h1>
 <p>You can create an overlay network between your runner and a service in your private network.</p>
-<h2 id="using-wireguard-to-create-a-network-overlay-1" title="Using WireGuard to create a network overlay" data-entry-type="Section">Using WireGuard to create a network overlay<a href="#using-wireguard-to-create-a-network-overlay-1" aria-label="Link to heading 'Using WireGuard to create a network overlay'" data-heading-content="Using WireGuard to create a network overlay" class="anchor"></a></h2>
+<h2 title="Using WireGuard to create a network overlay" data-entry-type="Section">Using WireGuard to create a network overlay</h2>
 <p>If you don't want to maintain separate infrastructure for an API Gateway, you can create an overlay network between your runner and a service in your private network, by running WireGuard in both places.</p>
 <p>There are various disadvantages to this approach:</p>
 <ul>
@@ -10,7 +10,7 @@
 <li>You'll need to generate and securely store keys for both the runner and your private service. WireGuard uses UDP, so your network must support UDP traffic.</li>
 </ul>
 <p>There are some advantages too, as you can run WireGuard on an existing server so you don't have to maintain separate infrastructure, and it's well supported on GitHub-hosted runners.</p>
-<h2 id="example-configuring-wireguard" title="Example: Configuring WireGuard" data-entry-type="Section">Example: Configuring WireGuard<a href="#example-configuring-wireguard" aria-label="Link to heading 'Example: Configuring WireGuard'" data-heading-content="Example: Configuring WireGuard" class="anchor"></a></h2>
+<h2 title="Example: Configuring WireGuard" data-entry-type="Section">Example: Configuring WireGuard</h2>
 <p>This example workflow configures WireGuard to connect to a private service.</p>
 <p>For this example, the WireGuard instance running in the private network has this configuration:</p>
 <ul>
@@ -23,31 +23,31 @@
 <li>Overlay network IP address of <code>192.168.1.2</code></li>
 <li>Private key stores as an GitHub Actions secret under <code>WIREGUARD_PRIVATE_KEY</code></li>
 </ul>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">WireGuard example
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">workflow_dispatch</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">wireguard_example</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">sudo apt install wireguard
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "${{ secrets.WIREGUARD_PRIVATE_KEY }}" &gt; privatekey
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">sudo ip link add dev wg0 type wireguard
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">sudo ip address add dev wg0 192.168.1.2 peer 192.168.1.1
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">sudo wg set wg0 listen-port 48123 private-key privatekey peer examplepubkey1234... allowed-ips 0.0.0.0/0 endpoint 1.2.3.4:56789
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">sudo ip link set up dev wg0
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">curl -vvv http://192.168.1.1
-</span></code></pre>
+<pre><code class="language-yaml">name: WireGuard example
+
+on:
+  workflow_dispatch:
+
+jobs:
+  wireguard_example:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt install wireguard
+
+      - run: echo "${{ secrets.WIREGUARD_PRIVATE_KEY }}" &gt; privatekey
+
+      - run: sudo ip link add dev wg0 type wireguard
+
+      - run: sudo ip address add dev wg0 192.168.1.2 peer 192.168.1.1
+
+      - run: sudo wg set wg0 listen-port 48123 private-key privatekey peer examplepubkey1234... allowed-ips 0.0.0.0/0 endpoint 1.2.3.4:56789
+
+      - run: sudo ip link set up dev wg0
+
+      - run: curl -vvv http://192.168.1.1
+</code></pre>
 <p>For more information, see <a href="https://www.wireguard.com/quickstart/" class="external">WireGuard's Quick Start</a>, as well as <a href="../../../write-workflows/choose-what-workflows-do/use-secrets.html">Using secrets in GitHub Actions</a> for how to securely store keys.</p>
-<h3 id="using-tailscale-to-create-a-network-overlay">Using Tailscale to create a network overlay<a href="#using-tailscale-to-create-a-network-overlay" aria-label="Link to heading 'Using Tailscale to create a network overlay'" data-heading-content="Using Tailscale to create a network overlay" class="anchor"></a></h3>
+<h3>Using Tailscale to create a network overlay</h3>
 <p>Tailscale is a commercial product built on top of WireGuard. This option is very similar to WireGuard, except Tailscale is more of a complete product experience instead of an open source component.</p>
 <p>Its disadvantages are similar to WireGuard: The connection is one-to-one, so you might need to do additional work for high availability or high throughput. You still need to generate and securely store keys. The protocol is still UDP, so your network must support UDP traffic.</p>
 <p>However, there are some advantages over WireGuard: NAT traversal is built-in, so you don't need to expose a port to the public internet. It is by far the quickest of these options to get up and running, since Tailscale provides an GitHub Actions workflow with a single step to connect to the overlay network.</p>

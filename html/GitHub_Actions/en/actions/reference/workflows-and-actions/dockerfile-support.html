@@ -1,8 +1,8 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dockerfile support for GitHub Actions</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Reference</a> / <a href="index.html">Workflows and actions</a> / </nav><h1 id="dockerfile-support-for-github-actions">Dockerfile support for GitHub Actions<a href="#dockerfile-support-for-github-actions" aria-label="Link to heading 'Dockerfile support for GitHub Actions'" data-heading-content="Dockerfile support for GitHub Actions" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dockerfile support for GitHub Actions</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Reference</a> / <a href="index.html">Workflows and actions</a> / </nav><h1>Dockerfile support for GitHub Actions</h1>
 <p>When creating a Dockerfile for a Docker container action, you should be aware of how some Docker instructions interact with GitHub Actions and an action's metadata file.</p>
-<h3 id="user">USER<a href="#user" aria-label="Link to heading 'USER'" data-heading-content="USER" class="anchor"></a></h3>
+<h3>USER</h3>
 <p>Docker actions must be run by the default Docker user (root). Do not use the <code>USER</code> instruction in your <code>Dockerfile</code>, because you won't be able to access the <code>GITHUB_WORKSPACE</code> directory. For more information, see <a href="variables.html#default-environment-variables">Variables reference</a> and <a href="https://docs.docker.com/engine/reference/builder/#user" class="external">USER reference</a> in the Docker documentation.</p>
-<h3 id="from">FROM<a href="#from" aria-label="Link to heading 'FROM'" data-heading-content="FROM" class="anchor"></a></h3>
+<h3>FROM</h3>
 <p>The first instruction in the <code>Dockerfile</code> must be <code>FROM</code>, which selects a Docker base image. For more information, see the <a href="https://docs.docker.com/engine/reference/builder/#from" class="external">FROM reference</a> in the Docker documentation.</p>
 <p>These are some best practices when setting the <code>FROM</code> argument:</p>
 <ul>
@@ -10,45 +10,45 @@
 <li>Use a version tag if it exists, preferably with a major version. For example, use <code>node:10</code> instead of <code>node:latest</code>.</li>
 <li>It's recommended to use Docker images based on the <a href="https://www.debian.org/" class="external">Debian</a> operating system.</li>
 </ul>
-<h3 id="workdir">WORKDIR<a href="#workdir" aria-label="Link to heading 'WORKDIR'" data-heading-content="WORKDIR" class="anchor"></a></h3>
+<h3>WORKDIR</h3>
 <p>GitHub sets the working directory path in the <code>GITHUB_WORKSPACE</code> environment variable. It's recommended to not use the <code>WORKDIR</code> instruction in your <code>Dockerfile</code>. Before the action executes, GitHub will mount the <code>GITHUB_WORKSPACE</code> directory on top of anything that was at that location in the Docker image and set <code>GITHUB_WORKSPACE</code> as the working directory. For more information, see <a href="variables.html#default-environment-variables">Variables reference</a> and the <a href="https://docs.docker.com/engine/reference/builder/#workdir" class="external">WORKDIR reference</a> in the Docker documentation.</p>
-<h3 id="entrypoint">ENTRYPOINT<a href="#entrypoint" aria-label="Link to heading 'ENTRYPOINT'" data-heading-content="ENTRYPOINT" class="anchor"></a></h3>
+<h3>ENTRYPOINT</h3>
 <p>If you define <code>entrypoint</code> in an action's metadata file, it will override the <code>ENTRYPOINT</code> defined in the <code>Dockerfile</code>. For more information, see <a href="metadata-syntax.html#runsentrypoint">Metadata syntax reference</a>.</p>
 <p>The Docker <code>ENTRYPOINT</code> instruction has a <em>shell</em> form and <em>exec</em> form. The Docker <code>ENTRYPOINT</code> documentation recommends using the <em>exec</em> form of the <code>ENTRYPOINT</code> instruction. For more information about <em>exec</em> and <em>shell</em> form, see the <a href="https://docs.docker.com/engine/reference/builder/#entrypoint" class="external">ENTRYPOINT reference</a> in the Docker documentation.</p>
 <p>You should not use <code>WORKDIR</code> to specify your entrypoint in your Dockerfile. Instead, you should use an absolute path. For more information, see <a href="#workdir">WORKDIR</a>.</p>
 <p>If you configure your container to use the <em>exec</em> form of the <code>ENTRYPOINT</code> instruction, the <code>args</code> configured in the action's metadata file won't run in a command shell. If the action's <code>args</code> contain an environment variable, the variable will not be substituted. For example, using the following <em>exec</em> format will not print the value stored in <code>$GITHUB_SHA</code>, but will instead print <code>"$GITHUB_SHA"</code>.</p>
-<pre lang="dockerfile" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">ENTRYPOINT ["echo $GITHUB_SHA"]
-</span></code></pre>
+<pre><code class="language-dockerfile">ENTRYPOINT ["echo $GITHUB_SHA"]
+</code></pre>
 <p>If you want variable substitution, then either use the <em>shell</em> form or execute a shell directly. For example, using the following <em>exec</em> format, you can execute a shell to print the value stored in the <code>GITHUB_SHA</code> environment variable.</p>
-<pre lang="dockerfile" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">ENTRYPOINT ["sh", "-c", "echo $GITHUB_SHA"]
-</span></code></pre>
+<pre><code class="language-dockerfile">ENTRYPOINT ["sh", "-c", "echo $GITHUB_SHA"]
+</code></pre>
 <p>To supply <code>args</code> defined in the action's metadata file to a Docker container that uses the <em>exec</em> form in the <code>ENTRYPOINT</code>, we recommend creating a shell script called <code>entrypoint.sh</code> that you call from the <code>ENTRYPOINT</code> instruction:</p>
-<h4 id="example-dockerfile">Example <em>Dockerfile</em><a href="#example-dockerfile" aria-label="Link to heading 'Example Dockerfile'" data-heading-content="Example Dockerfile" class="anchor"></a></h4>
-<pre lang="dockerfile" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;"># Container image that runs your code
-</span><span style="color:#c0c5ce;">FROM debian:9.5-slim
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"># Copies your code file from your action repository to the filesystem path `/` of the container
-</span><span style="color:#c0c5ce;">COPY entrypoint.sh /entrypoint.sh
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"># Executes `entrypoint.sh` when the Docker container starts up
-</span><span style="color:#c0c5ce;">ENTRYPOINT ["/entrypoint.sh"]
-</span></code></pre>
-<h4 id="example-entrypointsh-file">Example <em>entrypoint.sh</em> file<a href="#example-entrypointsh-file" aria-label="Link to heading 'Example entrypoint.sh file'" data-heading-content="Example entrypoint.sh file" class="anchor"></a></h4>
+<h4>Example <em>Dockerfile</em></h4>
+<pre><code class="language-dockerfile"># Container image that runs your code
+FROM debian:9.5-slim
+
+# Copies your code file from your action repository to the filesystem path `/` of the container
+COPY entrypoint.sh /entrypoint.sh
+
+# Executes `entrypoint.sh` when the Docker container starts up
+ENTRYPOINT ["/entrypoint.sh"]
+</code></pre>
+<h4>Example <em>entrypoint.sh</em> file</h4>
 <p>Using the example Dockerfile above, GitHub will send the <code>args</code> configured in the action's metadata file as arguments to <code>entrypoint.sh</code>. Add the <code>#!/bin/sh</code> <a href="https://en.wikipedia.org/wiki/Shebang_(Unix)" class="external">shebang</a> at the top of the <code>entrypoint.sh</code> file to explicitly use the system's <a href="https://en.wikipedia.org/wiki/POSIX" class="external">POSIX</a>-compliant shell.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#65737e;">#!/bin/sh
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#65737e;"># `$#` expands to the number of arguments and `$@` expands to the supplied `args`
-</span><span style="color:#96b5b4;">printf </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">%d args:</span><span style="color:#c0c5ce;">' "$</span><span style="color:#bf616a;">#</span><span style="color:#c0c5ce;">"
-</span><span style="color:#96b5b4;">printf </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;"> '%s'</span><span style="color:#c0c5ce;">" "$</span><span style="color:#bf616a;">@</span><span style="color:#c0c5ce;">"
-</span><span style="color:#96b5b4;">printf </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">\n</span><span style="color:#c0c5ce;">'
-</span></code></pre>
+<pre><code class="language-shell">#!/bin/sh
+
+# `$#` expands to the number of arguments and `$@` expands to the supplied `args`
+printf '%d args:' "$#"
+printf " '%s'" "$@"
+printf '\n'
+</code></pre>
 <p>Your code must be executable. Make sure the <code>entrypoint.sh</code> file has <code>execute</code> permissions before using it in a workflow. You can modify the permission from your terminal using this command:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">chmod +x entrypoint.sh
-</span></code></pre>
+<pre><code class="language-shell">chmod +x entrypoint.sh
+</code></pre>
 <p>When an <code>ENTRYPOINT</code> shell script is not executable, you'll receive an error similar to this:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">Error response from daemon: OCI runtime create failed: container_linux.go:348: starting container process caused "exec: \"/entrypoint.sh\": permission denied": unknown
-</span></code></pre>
-<h3 id="cmd">CMD<a href="#cmd" aria-label="Link to heading 'CMD'" data-heading-content="CMD" class="anchor"></a></h3>
+<pre><code class="language-shell">Error response from daemon: OCI runtime create failed: container_linux.go:348: starting container process caused "exec: \"/entrypoint.sh\": permission denied": unknown
+</code></pre>
+<h3>CMD</h3>
 <p>If you define <code>args</code> in the action's metadata file, <code>args</code> will override the <code>CMD</code> instruction specified in the <code>Dockerfile</code>. For more information, see <a href="metadata-syntax.html#runsargs">Metadata syntax reference</a>.</p>
 <p>If you use <code>CMD</code> in your <code>Dockerfile</code>, follow these guidelines:</p>
 <ol>
@@ -56,6 +56,6 @@
 <li>Use defaults that allow using the action without specifying any <code>args</code>.</li>
 <li>If the action exposes a <code>--help</code> flag, or something similar, use that to make your action self-documenting.</li>
 </ol>
-<h2 id="supported-linux-capabilities" title="Supported Linux capabilities" data-entry-type="Section">Supported Linux capabilities<a href="#supported-linux-capabilities" aria-label="Link to heading 'Supported Linux capabilities'" data-heading-content="Supported Linux capabilities" class="anchor"></a></h2>
+<h2 title="Supported Linux capabilities" data-entry-type="Section">Supported Linux capabilities</h2>
 <p>GitHub Actions supports the default Linux capabilities that Docker supports. Capabilities can't be added or removed. For more information about the default Linux capabilities that Docker supports, see <a href="https://docs.docker.com/engine/security/#linux-kernel-capabilities" class="external">Linux kernel capabilities</a> in the Docker documentation. To learn more about Linux capabilities, see <a href="http://man7.org/linux/man-pages/man7/capabilities.7.html" class="external">Overview of Linux capabilities</a> in the Linux man-pages.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

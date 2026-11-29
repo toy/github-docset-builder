@@ -1,47 +1,47 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for review requests</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Pull requests</a> / </nav><h1 id="rest-api-endpoints-for-review-requests">REST API endpoints for review requests<a href="#rest-api-endpoints-for-review-requests" aria-label="Link to heading 'REST API endpoints for review requests'" data-heading-content="REST API endpoints for review requests" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for review requests</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Pull requests</a> / </nav><h1>REST API endpoints for review requests</h1>
 <p>Use the REST API to interact with review requests.</p>
-<h2 id="about-review-requests" title="About review requests" data-entry-type="Section">About review requests<a href="#about-review-requests" aria-label="Link to heading 'About review requests'" data-heading-content="About review requests" class="anchor"></a></h2>
+<h2 title="About review requests" data-entry-type="Section">About review requests</h2>
 <p>Pull request authors and repository owners and collaborators can request a pull request review from anyone with write access to the repository. Each requested reviewer will receive a notification asking them to review the pull request.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="get-all-requested-reviewers-for-a-pull-request" title="GET /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers (Get all requested reviewers for a pull request)" data-entry-type="Resource">Get all requested reviewers for a pull request<a href="#get-all-requested-reviewers-for-a-pull-request" aria-label="Link to heading 'Get all requested reviewers for a pull request'" data-heading-content="Get all requested reviewers for a pull request" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
-</span></code></pre>
+<h2 title="GET /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers (Get all requested reviewers for a pull request)" data-entry-type="Resource">Get all requested reviewers for a pull request</h2>
+<pre><code>GET /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
+</code></pre>
 <p>Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a review, they are no longer considered a requested reviewer. Their review will instead be returned by the List reviews for a pull request operation.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>pull_number</code></strong> (integer) (required)<br>
+<p><strong><code>pull_number</code></strong> (integer) (required)
 The number that identifies the pull request.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/pulls/PULL_NUMBER/requested_reviewers
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/pulls/PULL_NUMBER/requested_reviewers
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>users</code>: required, array of <code>Simple User</code>:
@@ -125,44 +125,44 @@ The number that identifies the pull request.</p>
 </ul>
 </li>
 </ul>
-<h2 id="request-reviewers-for-a-pull-request" title="POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers (Request reviewers for a pull request)" data-entry-type="Resource">Request reviewers for a pull request<a href="#request-reviewers-for-a-pull-request" aria-label="Link to heading 'Request reviewers for a pull request'" data-heading-content="Request reviewers for a pull request" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
-</span></code></pre>
-<p>Requests reviews for a pull request from a given set of users and/or teams.<br>
+<h2 title="POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers (Request reviewers for a pull request)" data-entry-type="Resource">Request reviewers for a pull request</h2>
+<pre><code>POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
+</code></pre>
+<p>Requests reviews for a pull request from a given set of users and/or teams.
 This endpoint triggers notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best practices for using the REST API."</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>pull_number</code></strong> (integer) (required)<br>
+<p><strong><code>pull_number</code></strong> (integer) (required)
 The number that identifies the pull request.</p>
 </li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>reviewers</code></strong> (array of strings)<br>
+<p><strong><code>reviewers</code></strong> (array of strings)
 An array of user logins that will be requested.</p>
 </li>
 <li>
-<p><strong><code>team_reviewers</code></strong> (array of strings)<br>
+<p><strong><code>team_reviewers</code></strong> (array of strings)
 An array of team slugs that will be requested.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - Created</p>
@@ -177,23 +177,23 @@ An array of team slugs that will be requested.</p>
 <p><strong>503</strong> - Service unavailable</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/pulls/PULL_NUMBER/requested_reviewers \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "reviewers": [
-</span><span style="color:#c0c5ce;">    "octocat",
-</span><span style="color:#c0c5ce;">    "hubot",
-</span><span style="color:#c0c5ce;">    "other_user"
-</span><span style="color:#c0c5ce;">  ],
-</span><span style="color:#c0c5ce;">  "team_reviewers": [
-</span><span style="color:#c0c5ce;">    "justice-league"
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/repos/OWNER/REPO/pulls/PULL_NUMBER/requested_reviewers \
+  -d '{
+  "reviewers": [
+    "octocat",
+    "hubot",
+    "other_user"
+  ],
+  "team_reviewers": [
+    "justice-league"
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <ul>
 <li><code>url</code>: required, string, format: uri</li>
@@ -545,43 +545,43 @@ An array of team slugs that will be requested.</p>
 </li>
 <li><code>draft</code>: boolean</li>
 </ul>
-<h2 id="remove-requested-reviewers-from-a-pull-request" title="DELETE /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers (Remove requested reviewers from a pull request)" data-entry-type="Resource">Remove requested reviewers from a pull request<a href="#remove-requested-reviewers-from-a-pull-request" aria-label="Link to heading 'Remove requested reviewers from a pull request'" data-heading-content="Remove requested reviewers from a pull request" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
-</span></code></pre>
+<h2 title="DELETE /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers (Remove requested reviewers from a pull request)" data-entry-type="Resource">Remove requested reviewers from a pull request</h2>
+<pre><code>DELETE /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
+</code></pre>
 <p>Removes review requests from a pull request for a given set of users and/or teams.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>pull_number</code></strong> (integer) (required)<br>
+<p><strong><code>pull_number</code></strong> (integer) (required)
 The number that identifies the pull request.</p>
 </li>
 </ul>
-<h4 id="body-parameters-1">Body parameters<a href="#body-parameters-1" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>reviewers</code></strong> (array of strings) (required)<br>
+<p><strong><code>reviewers</code></strong> (array of strings) (required)
 An array of user logins that will be removed.</p>
 </li>
 <li>
-<p><strong><code>team_reviewers</code></strong> (array of strings)<br>
+<p><strong><code>team_reviewers</code></strong> (array of strings)
 An array of team slugs that will be removed.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -590,63 +590,63 @@ An array of team slugs that will be removed.</p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/pulls/PULL_NUMBER/requested_reviewers \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "reviewers": [
-</span><span style="color:#c0c5ce;">    "octocat",
-</span><span style="color:#c0c5ce;">    "hubot",
-</span><span style="color:#c0c5ce;">    "other_user"
-</span><span style="color:#c0c5ce;">  ],
-</span><span style="color:#c0c5ce;">  "team_reviewers": [
-</span><span style="color:#c0c5ce;">    "justice-league"
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/repos/OWNER/REPO/pulls/PULL_NUMBER/requested_reviewers \
+  -d '{
+  "reviewers": [
+    "octocat",
+    "hubot",
+    "other_user"
+  ],
+  "team_reviewers": [
+    "justice-league"
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#request-reviewers-for-a-pull-request">Request reviewers for a pull request</a>.</p>
-<h2 id="rerequest-reviewers-for-a-pull-request" title="POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest (Rerequest reviewers for a pull request)" data-entry-type="Resource">Rerequest reviewers for a pull request<a href="#rerequest-reviewers-for-a-pull-request" aria-label="Link to heading 'Rerequest reviewers for a pull request'" data-heading-content="Rerequest reviewers for a pull request" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest
-</span></code></pre>
-<p>Rerequests reviews for a pull request from a given set of users and/or teams.<br>
+<h2 title="POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest (Rerequest reviewers for a pull request)" data-entry-type="Resource">Rerequest reviewers for a pull request</h2>
+<pre><code>POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest
+</code></pre>
+<p>Rerequests reviews for a pull request from a given set of users and/or teams.
 This endpoint triggers notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best practices for using the REST API."</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>pull_number</code></strong> (integer) (required)<br>
+<p><strong><code>pull_number</code></strong> (integer) (required)
 The number that identifies the pull request.</p>
 </li>
 </ul>
-<h4 id="body-parameters-2">Body parameters<a href="#body-parameters-2" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>reviewers</code></strong> (array of strings)<br>
+<p><strong><code>reviewers</code></strong> (array of strings)
 An array of user logins whose reviews will be rerequested.</p>
 </li>
 <li>
-<p><strong><code>team_reviewers</code></strong> (array of strings)<br>
+<p><strong><code>team_reviewers</code></strong> (array of strings)
 An array of team slugs whose reviews will be rerequested.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - Created</p>
@@ -658,23 +658,23 @@ An array of team slugs whose reviews will be rerequested.</p>
 <p><strong>422</strong> - Unprocessable Entity if user is not a collaborator</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/pulls/PULL_NUMBER/requested_reviewers/rerequest \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "reviewers": [
-</span><span style="color:#c0c5ce;">    "octocat",
-</span><span style="color:#c0c5ce;">    "hubot",
-</span><span style="color:#c0c5ce;">    "other_user"
-</span><span style="color:#c0c5ce;">  ],
-</span><span style="color:#c0c5ce;">  "team_reviewers": [
-</span><span style="color:#c0c5ce;">    "justice-league"
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/repos/OWNER/REPO/pulls/PULL_NUMBER/requested_reviewers/rerequest \
+  -d '{
+  "reviewers": [
+    "octocat",
+    "hubot",
+    "other_user"
+  ],
+  "team_reviewers": [
+    "justice-league"
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <p>Same response schema as <a href="#request-reviewers-for-a-pull-request">Request reviewers for a pull request</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

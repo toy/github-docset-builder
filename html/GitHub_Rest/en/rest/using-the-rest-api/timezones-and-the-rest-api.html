@@ -1,8 +1,8 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Timezones and the REST API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Using the REST API</a> / </nav><h1 id="timezones-and-the-rest-api">Timezones and the REST API<a href="#timezones-and-the-rest-api" aria-label="Link to heading 'Timezones and the REST API'" data-heading-content="Timezones and the REST API" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Timezones and the REST API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Using the REST API</a> / </nav><h1>Timezones and the REST API</h1>
 <p>Some REST API endpoints allow you to specify timezone information with your request.</p>
 <p>Some requests that create new data, such as creating a new commit, allow you to provide timezone information when specifying or generating timestamps.</p>
 <p>Note that these rules apply only to data passed to the API, not to data returned by the API. Timestamps returned by the API are in UTC time, ISO 8601 format.</p>
-<h2 id="determining-the-timezone-for-a-request" title="Determining the timezone for a request" data-entry-type="Section">Determining the timezone for a request<a href="#determining-the-timezone-for-a-request" aria-label="Link to heading 'Determining the timezone for a request'" data-heading-content="Determining the timezone for a request" class="anchor"></a></h2>
+<h2 title="Determining the timezone for a request" data-entry-type="Section">Determining the timezone for a request</h2>
 <p>To determine timezone information for applicable API calls, we apply these rules in order of priority:</p>
 <ol>
 <li><a href="#explicitly-providing-an-iso-8601-timestamp-with-timezone-information">Explicitly providing an ISO 8601 timestamp with timezone information</a></li>
@@ -10,17 +10,17 @@
 <li><a href="#using-the-last-known-timezone-for-the-user">Using the last known timezone for the user</a></li>
 <li><a href="#defaulting-to-utc-without-other-timezone-information">Defaulting to UTC without other timezone information</a></li>
 </ol>
-<h3 id="explicitly-providing-an-iso-8601-timestamp-with-timezone-information">Explicitly providing an ISO 8601 timestamp with timezone information<a href="#explicitly-providing-an-iso-8601-timestamp-with-timezone-information" aria-label="Link to heading 'Explicitly providing an ISO 8601 timestamp with timezone information'" data-heading-content="Explicitly providing an ISO 8601 timestamp with timezone information" class="anchor"></a></h3>
+<h3>Explicitly providing an ISO 8601 timestamp with timezone information</h3>
 <p>For API calls that allow for a timestamp to be specified, we use that exact timestamp. These timestamps look something like <code>2014-02-27T15:05:06+01:00</code>.</p>
 <p>An example of this is the API to manage commits. For more information, see <a href="../git/commits.html#create-a-commit">REST API endpoints for Git commits</a>.</p>
-<h3 id="using-the-time-zone-header">Using the <code>Time-Zone</code> header<a href="#using-the-time-zone-header" aria-label="Link to heading 'Using the Time-Zone header'" data-heading-content="Using the Time-Zone header" class="anchor"></a></h3>
+<h3>Using the <code>Time-Zone</code> header</h3>
 <p>It is possible to supply a <code>Time-Zone</code> header, which defines a timezone according to the <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones" class="external">list of names from the Olson database</a>.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -H "Time-Zone: Europe/Amsterdam" -X POST https://api.github.com/repos/github-linguist/linguist/contents/new_file.md
-</span></code></pre>
+<pre><code class="language-shell">curl -H "Time-Zone: Europe/Amsterdam" -X POST https://api.github.com/repos/github-linguist/linguist/contents/new_file.md
+</code></pre>
 <p>This means that we generate a timestamp for the moment your API call is made, in the timezone this header defines.</p>
 <p>For example, the API to manage contents generates a git commit for each addition or change, and it uses the current time as the timestamp. For more information, see <a href="../repos/contents.html">REST API endpoints for repository contents</a>. The <code>Time-Zone</code> header will determine the timezone used for generating that current timestamp.</p>
-<h3 id="using-the-last-known-timezone-for-the-user">Using the last known timezone for the user<a href="#using-the-last-known-timezone-for-the-user" aria-label="Link to heading 'Using the last known timezone for the user'" data-heading-content="Using the last known timezone for the user" class="anchor"></a></h3>
+<h3>Using the last known timezone for the user</h3>
 <p>If no <code>Time-Zone</code> header is specified and you make an authenticated call to the API, we use the last known timezone for the authenticated user. The last known timezone is updated whenever you browse the GitHub website.</p>
-<h3 id="defaulting-to-utc-without-other-timezone-information">Defaulting to UTC without other timezone information<a href="#defaulting-to-utc-without-other-timezone-information" aria-label="Link to heading 'Defaulting to UTC without other timezone information'" data-heading-content="Defaulting to UTC without other timezone information" class="anchor"></a></h3>
+<h3>Defaulting to UTC without other timezone information</h3>
 <p>If the steps above don't result in any information, we use UTC as the timezone.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

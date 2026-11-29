@@ -1,47 +1,47 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Authenticating to the REST API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Authentication</a> / </nav><h1 id="authenticating-to-the-rest-api">Authenticating to the REST API<a href="#authenticating-to-the-rest-api" aria-label="Link to heading 'Authenticating to the REST API'" data-heading-content="Authenticating to the REST API" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Authenticating to the REST API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Authentication</a> / </nav><h1>Authenticating to the REST API</h1>
 <p>You can authenticate to the REST API to access more endpoints and have a higher rate limit.</p>
-<h2 id="about-authentication" title="About authentication" data-entry-type="Section">About authentication<a href="#about-authentication" aria-label="Link to heading 'About authentication'" data-heading-content="About authentication" class="anchor"></a></h2>
+<h2 title="About authentication" data-entry-type="Section">About authentication</h2>
 <p>Many REST API endpoints require authentication or return additional information if you are authenticated. Additionally, you can make more requests per hour when you are authenticated.</p>
 <p>To authenticate your request, you will need to provide an authentication token with the required scopes or permissions. There are a few different ways to get a token: You can create a personal access token, generate a token with a GitHub App, or use the built-in <code>GITHUB_TOKEN</code> in a GitHub Actions workflow.</p>
 <p>After creating a token, you can authenticate your request by sending the token in the <code>Authorization</code> header of your request. For example, in the following request, replace <code>YOUR-TOKEN</code> with a reference to your token:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl --request GET \
-</span><span style="color:#c0c5ce;">--url "https://api.github.com/octocat" \
-</span><span style="color:#c0c5ce;">--header "Authorization: Bearer YOUR-TOKEN" \
-</span><span style="color:#c0c5ce;">--header "X-GitHub-Api-Version: 2026-03-10"
-</span></code></pre>
+<pre><code class="language-shell">curl --request GET \
+--url "https://api.github.com/octocat" \
+--header "Authorization: Bearer YOUR-TOKEN" \
+--header "X-GitHub-Api-Version: 2026-03-10"
+</code></pre>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>In most cases, you can use <code>Authorization: Bearer</code> or <code>Authorization: token</code> to pass a token. However, if you are passing a JSON web token (JWT), you must use <code>Authorization: Bearer</code>.</p>
 </div>
-<h3 id="failed-login-limit">Failed login limit<a href="#failed-login-limit" aria-label="Link to heading 'Failed login limit'" data-heading-content="Failed login limit" class="anchor"></a></h3>
+<h3>Failed login limit</h3>
 <p>If you try to use a REST API endpoint without a token or with a token that has insufficient permissions, you will receive a <code>404 Not Found</code> or <code>403 Forbidden</code> response. Authenticating with invalid credentials will initially return a <code>401 Unauthorized</code> response.</p>
 <p>After detecting several requests with invalid credentials within a short period, the API will temporarily reject all authentication attempts for that user (including ones with valid credentials) with a <code>403 Forbidden</code> response. For more information, see <a href="../using-the-rest-api/rate-limits-for-the-rest-api.html">Rate limits for the REST API</a>.</p>
-<h2 id="authenticating-with-a-personal-access-token" title="Authenticating with a personal access token" data-entry-type="Section">Authenticating with a personal access token<a href="#authenticating-with-a-personal-access-token" aria-label="Link to heading 'Authenticating with a personal access token'" data-heading-content="Authenticating with a personal access token" class="anchor"></a></h2>
+<h2 title="Authenticating with a personal access token" data-entry-type="Section">Authenticating with a personal access token</h2>
 <p>If you want to use the GitHub REST API for personal use, you can create a personal access token. If possible, GitHub recommends that you use a fine-grained personal access token instead of a personal access token (classic). For more information about creating a personal access token, see <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" class="external">Managing your personal access tokens</a>.</p>
 <p>If you are using a fine-grained personal access token, your fine-grained personal access token requires specific permissions in order to access each REST API endpoint. The REST API reference document for each endpoint states whether the endpoint works with fine-grained personal access tokens and states what permissions are required in order for the token to use the endpoint. Some endpoints may require multiple permissions, and some endpoints may require one of multiple permissions. For an overview of which REST API endpoints a fine-grained personal access token can access with each permission, see <a href="permissions-required-for-fine-grained-personal-access-tokens.html">Permissions required for fine-grained personal access tokens</a>.</p>
 <p>If you are using a personal access token (classic), it requires specific scopes in order to access each REST API endpoint. For general guidance about what scopes to choose, see <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes" class="external">Scopes for OAuth apps</a>.</p>
 <p>Personal access tokens act as your identity (limited by the scopes or permissions you selected) when you make requests to the REST API. As such, it is important to keep your personal access tokens secure. For more information about keeping your personal access tokens secure, see <a href="/en/rest/authentication/keeping-your-api-credentials-secure?apiVersion=2022-11-28">Keeping your API credentials secure</a>.</p>
-<h3 id="personal-access-tokens-and-saml-sso">Personal access tokens and SAML SSO<a href="#personal-access-tokens-and-saml-sso" aria-label="Link to heading 'Personal access tokens and SAML SSO'" data-heading-content="Personal access tokens and SAML SSO" class="anchor"></a></h3>
+<h3>Personal access tokens and SAML SSO</h3>
 <p>If you use a personal access token (classic) to access an organization that enforces SAML single sign-on (SSO) for authentication, you will need to authorize your token after creation. Fine-grained personal access tokens are authorized during token creation, before access to the organization is granted. For more information, see <a href="https://docs.github.com/en/authentication/authenticating-with-single-sign-on/authorizing-a-personal-access-token-for-use-with-single-sign-on" class="external">Authorizing a personal access token for use with single sign-on</a>.</p>
 <p>If you do not authorize your personal access token (classic) for SAML SSO before you try to use it to access a single organization that enforces SAML SSO, you may receive a <code>404 Not Found</code> or a <code>403 Forbidden</code> error. If you receive a <code>403 Forbidden</code> error, the <code>X-GitHub-SSO</code> header will include a URL that you can follow to authorize your token. The URL expires after one hour.</p>
 <p>If you do not authorize your personal access token (classic) for SAML SSO before you try to use it to access multiple organizations, the API will not return results from the organizations that require SAML SSO and the <code>X-GitHub-SSO</code> header will indicate the ID of the organizations that require SAML SSO authorization of your personal access token (classic). For example: <code>X-GitHub-SSO: partial-results; organizations=21955855,20582480</code>.</p>
-<h2 id="authenticating-with-a-token-generated-by-an-app" title="Authenticating with a token generated by an app" data-entry-type="Section">Authenticating with a token generated by an app<a href="#authenticating-with-a-token-generated-by-an-app" aria-label="Link to heading 'Authenticating with a token generated by an app'" data-heading-content="Authenticating with a token generated by an app" class="anchor"></a></h2>
+<h2 title="Authenticating with a token generated by an app" data-entry-type="Section">Authenticating with a token generated by an app</h2>
 <p>If you want to use the API for an organization or on behalf of another user, GitHub recommends that you use a GitHub App. For more information, see <a href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/about-authentication-with-a-github-app" class="external">About authentication with a GitHub App</a>.</p>
 <p>The REST API reference documentation for each endpoint states whether the endpoint works with GitHub Apps and states what permissions are required in order for the app to use the endpoint. Some endpoints may require multiple permissions, and some endpoints may require one of multiple permissions. For an overview of which REST API endpoints a GitHub App can access with each permission, see <a href="permissions-required-for-github-apps.html">Permissions required for GitHub Apps</a>.</p>
 <p>You can also create an OAuth token with an OAuth app to access the REST API. However, GitHub recommends that you use a GitHub App instead. GitHub Apps allow more control over the access and permission that the app has.</p>
 <p>Access tokens created by apps are automatically authorized for SAML SSO.</p>
-<h3 id="using-basic-authentication">Using basic authentication<a href="#using-basic-authentication" aria-label="Link to heading 'Using basic authentication'" data-heading-content="Using basic authentication" class="anchor"></a></h3>
+<h3>Using basic authentication</h3>
 <p>Some REST API endpoints for GitHub Apps and OAuth apps require you to use basic authentication to access the endpoint. You will use the app's client ID as the username and the app's client secret as the password.</p>
 <p>For example:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl --request POST \
-</span><span style="color:#c0c5ce;">--url "https://api.github.com/applications/YOUR_CLIENT_ID/token" \
-</span><span style="color:#c0c5ce;">--user "YOUR_CLIENT_ID:YOUR_CLIENT_SECRET" \
-</span><span style="color:#c0c5ce;">--header "Accept: application/vnd.github+json" \
-</span><span style="color:#c0c5ce;">--header "X-GitHub-Api-Version: 2026-03-10" \
-</span><span style="color:#c0c5ce;">--data '{
-</span><span style="color:#c0c5ce;">  "access_token": "ACCESS_TOKEN_TO_CHECK"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-shell">curl --request POST \
+--url "https://api.github.com/applications/YOUR_CLIENT_ID/token" \
+--user "YOUR_CLIENT_ID:YOUR_CLIENT_SECRET" \
+--header "Accept: application/vnd.github+json" \
+--header "X-GitHub-Api-Version: 2026-03-10" \
+--data '{
+  "access_token": "ACCESS_TOKEN_TO_CHECK"
+}'
+</code></pre>
 <p>The client ID and client secret are associated with the app, not with the owner of the app or a user who authorized the app. They are used to perform operations on behalf of the app, such as creating access tokens.</p>
 <p>If you are the owner of a GitHub App or OAuth app, or if you are an app manager for a GitHub App, you can find the client ID and generate a client secret on the settings page for your app. To navigate to your app's settings page:</p>
 <ol>
@@ -63,42 +63,42 @@
 <li>Next to <strong>Client ID</strong>, you will see the client ID for your app.</li>
 <li>Next to <strong>Client secrets</strong>, click <strong>Generate a new client secret</strong> to generate a client secret for your app.</li>
 </ol>
-<h2 id="authenticating-in-a-github-actions-workflow" title="Authenticating in a GitHub Actions workflow" data-entry-type="Section">Authenticating in a GitHub Actions workflow<a href="#authenticating-in-a-github-actions-workflow" aria-label="Link to heading 'Authenticating in a GitHub Actions workflow'" data-heading-content="Authenticating in a GitHub Actions workflow" class="anchor"></a></h2>
-<p>If you want to use the API in a GitHub Actions workflow, GitHub recommends that you authenticate with the built-in <code>GITHUB_TOKEN</code> instead of creating a token. You can grant permissions to the <code>GITHUB_TOKEN</code> with the <code>permissions</code> key. For more information, see <a href="https://docs.github.com/en/actions/tutorials/authenticate-with-github_token#modifying-the-permissions-for-the-github_token" class="external">Use GITHUB<span data-escaped-char="">_</span>TOKEN for authentication in workflows</a>.</p>
+<h2 title="Authenticating in a GitHub Actions workflow" data-entry-type="Section">Authenticating in a GitHub Actions workflow</h2>
+<p>If you want to use the API in a GitHub Actions workflow, GitHub recommends that you authenticate with the built-in <code>GITHUB_TOKEN</code> instead of creating a token. You can grant permissions to the <code>GITHUB_TOKEN</code> with the <code>permissions</code> key. For more information, see <a href="https://docs.github.com/en/actions/tutorials/authenticate-with-github_token#modifying-the-permissions-for-the-github_token" class="external">Use GITHUB_TOKEN for authentication in workflows</a>.</p>
 <p>If this is not possible, you can store your token as a secret and use the name of your secret in your GitHub Actions workflow. For more information about secrets, see <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets" class="external">Using secrets in GitHub Actions</a>.</p>
-<h3 id="authenticating-in-a-github-actions-workflow-using-github-cli">Authenticating in a GitHub Actions workflow using GitHub CLI<a href="#authenticating-in-a-github-actions-workflow-using-github-cli" aria-label="Link to heading 'Authenticating in a GitHub Actions workflow using GitHub CLI'" data-heading-content="Authenticating in a GitHub Actions workflow using GitHub CLI" class="anchor"></a></h3>
+<h3>Authenticating in a GitHub Actions workflow using GitHub CLI</h3>
 <p>To make an authenticated request to the API in a GitHub Actions workflow using GitHub CLI, you can store the value of <code>GITHUB_TOKEN</code> as an environment variable, and use the <code>run</code> keyword to execute the GitHub CLI <code>api</code> subcommand. For more information about the <code>run</code> keyword, see <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsrun" class="external">Workflow syntax for GitHub Actions</a>.</p>
 <p>In the following example workflow, replace <code>PATH</code> with the path of the endpoint. For more information about the path, see <a href="/en/rest/using-the-rest-api/getting-started-with-the-rest-api?tool=cli#path">Getting started with the REST API</a>.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">use_api</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">permissions</span><span style="color:#c0c5ce;">: {}
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">GH_TOKEN</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.GITHUB_TOKEN }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          gh api /PATH
-</span></code></pre>
-<h3 id="authenticating-in-a-github-actions-workflow-using-curl">Authenticating in a GitHub Actions workflow using <code>curl</code><a href="#authenticating-in-a-github-actions-workflow-using-curl" aria-label="Link to heading 'Authenticating in a GitHub Actions workflow using curl'" data-heading-content="Authenticating in a GitHub Actions workflow using curl" class="anchor"></a></h3>
+<pre><code class="language-yaml">jobs:
+  use_api:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api /PATH
+</code></pre>
+<h3>Authenticating in a GitHub Actions workflow using <code>curl</code></h3>
 <p>To make an authenticated request to the API in a GitHub Actions workflow using <code>curl</code>, you can store the value of <code>GITHUB_TOKEN</code> as an environment variable, and use the <code>run</code> keyword to execute a <code>curl</code> request to the API. For more information about the <code>run</code> keyword, see <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsrun" class="external">Workflow syntax for GitHub Actions</a>.</p>
 <p>In the following example workflow, replace <code>PATH</code> with the path of the endpoint. For more information about the path, see <a href="/en/rest/using-the-rest-api/getting-started-with-the-rest-api?tool=cli#path">Getting started with the REST API</a>.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">use_api</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">permissions</span><span style="color:#c0c5ce;">: {}
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">GH_TOKEN</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.GITHUB_TOKEN }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          curl --request GET \
-</span><span style="color:#a3be8c;">          --url "https://api.github.com/PATH" \
-</span><span style="color:#a3be8c;">          --header "Authorization: Bearer $GH_TOKEN"
-</span></code></pre>
-<h3 id="authenticating-in-a-github-actions-workflow-using-javascript">Authenticating in a GitHub Actions workflow using JavaScript<a href="#authenticating-in-a-github-actions-workflow-using-javascript" aria-label="Link to heading 'Authenticating in a GitHub Actions workflow using JavaScript'" data-heading-content="Authenticating in a GitHub Actions workflow using JavaScript" class="anchor"></a></h3>
+<pre><code class="language-yaml">jobs:
+  use_api:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl --request GET \
+          --url "https://api.github.com/PATH" \
+          --header "Authorization: Bearer $GH_TOKEN"
+</code></pre>
+<h3>Authenticating in a GitHub Actions workflow using JavaScript</h3>
 <p>For an example of how to authenticate in a GitHub Actions workflow using JavaScript, see <a href="../guides/scripting-with-the-rest-api-and-javascript.html#authenticating-in-github-actions">Scripting with the REST API and JavaScript</a>.</p>
-<h2 id="authenticating-with-username-and-password" title="Authenticating with username and password" data-entry-type="Section">Authenticating with username and password<a href="#authenticating-with-username-and-password" aria-label="Link to heading 'Authenticating with username and password'" data-heading-content="Authenticating with username and password" class="anchor"></a></h2>
+<h2 title="Authenticating with username and password" data-entry-type="Section">Authenticating with username and password</h2>
 <p>Authentication with username and password is not supported. If you try to authenticate with user name and password, you will receive a 4xx error.</p>
-<h2 id="further-reading" title="Further reading" data-entry-type="Section">Further reading<a href="#further-reading" aria-label="Link to heading 'Further reading'" data-heading-content="Further reading" class="anchor"></a></h2>
+<h2 title="Further reading" data-entry-type="Section">Further reading</h2>
 <ul>
 <li><a href="keeping-your-api-credentials-secure.html">Keeping your API credentials secure</a></li>
 <li><a href="../using-the-rest-api/getting-started-with-the-rest-api.html#authentication">Getting started with the REST API</a></li>

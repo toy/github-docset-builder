@@ -1,12 +1,12 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Building and testing Go</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Tutorials</a> / <a href="index.html">Build and test code</a> / </nav><h1 id="building-and-testing-go">Building and testing Go<a href="#building-and-testing-go" aria-label="Link to heading 'Building and testing Go'" data-heading-content="Building and testing Go" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Building and testing Go</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Tutorials</a> / <a href="index.html">Build and test code</a> / </nav><h1>Building and testing Go</h1>
 <p>Learn how to create a continuous integration (CI) workflow to build and test your Go project.</p>
-<h2 id="introduction" title="Introduction" data-entry-type="Section">Introduction<a href="#introduction" aria-label="Link to heading 'Introduction'" data-heading-content="Introduction" class="anchor"></a></h2>
+<h2 title="Introduction" data-entry-type="Section">Introduction</h2>
 <p>This guide shows you how to build, test, and publish a Go package.</p>
 <p>GitHub-hosted runners have a tools cache with preinstalled software, which includes the dependencies for Go. For a full list of up-to-date software and the preinstalled versions of Go, see <a href="../../concepts/runners/github-hosted-runners.html#preinstalled-software-for-github-owned-images">GitHub-hosted runners</a>.</p>
-<h2 id="prerequisites" title="Prerequisites" data-entry-type="Section">Prerequisites<a href="#prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h2>
+<h2 title="Prerequisites" data-entry-type="Section">Prerequisites</h2>
 <p>You should already be familiar with YAML syntax and how it's used with GitHub Actions. For more information, see <a href="../../reference/workflows-and-actions/workflow-syntax.html">Workflow syntax for GitHub Actions</a>.</p>
 <p>We recommend that you have a basic understanding of the Go language. For more information, see <a href="https://golang.org/doc/tutorial/getting-started" class="external">Getting started with Go</a>.</p>
-<h2 id="using-a-go-workflow-template" title="Using a Go workflow template" data-entry-type="Section">Using a Go workflow template<a href="#using-a-go-workflow-template" aria-label="Link to heading 'Using a Go workflow template'" data-heading-content="Using a Go workflow template" class="anchor"></a></h2>
+<h2 title="Using a Go workflow template" data-entry-type="Section">Using a Go workflow template</h2>
 <p>To get started quickly, add a workflow template to the <code>.github/workflows</code> directory of your repository.</p>
 <p>GitHub provides a Go workflow template that should work for most Go projects. The subsequent sections of this guide give examples of how you can customize this workflow template.</p>
 <ol>
@@ -38,117 +38,117 @@
 <p>The <code>go.yml</code> workflow file is added to the <code>.github/workflows</code> directory of your repository.</p>
 </li>
 </ol>
-<h2 id="specifying-a-go-version" title="Specifying a Go version" data-entry-type="Section">Specifying a Go version<a href="#specifying-a-go-version" aria-label="Link to heading 'Specifying a Go version'" data-heading-content="Specifying a Go version" class="anchor"></a></h2>
+<h2 title="Specifying a Go version" data-entry-type="Section">Specifying a Go version</h2>
 <p>The easiest way to specify a Go version is by using the <code>setup-go</code> action provided by GitHub. For more information see, the <a href="https://github.com/actions/setup-go/" class="external"><code>setup-go</code> action</a>.</p>
 <p>To use a preinstalled version of Go on a GitHub-hosted runner, pass the relevant version to the <code>go-version</code> property of the <code>setup-go</code> action. This action finds a specific version of Go from the tools cache on each runner, and adds the necessary binaries to <code>PATH</code>. These changes will persist for the remainder of the job.</p>
 <p>The <code>setup-go</code> action is the recommended way of using Go with GitHub Actions, because it helps ensure consistent behavior across different runners and different versions of Go. If you are using a self-hosted runner, you must install Go and add it to <code>PATH</code>.</p>
-<h3 id="using-multiple-versions-of-go">Using multiple versions of Go<a href="#using-multiple-versions-of-go" aria-label="Link to heading 'Using multiple versions of Go'" data-heading-content="Using multiple versions of Go" class="anchor"></a></h3>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Go
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">build</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">strategy</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">matrix</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">go-version</span><span style="color:#c0c5ce;">: [ '</span><span style="color:#a3be8c;">1.19</span><span style="color:#c0c5ce;">', '</span><span style="color:#a3be8c;">1.20</span><span style="color:#c0c5ce;">', '</span><span style="color:#a3be8c;">1.21.x</span><span style="color:#c0c5ce;">' ]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Setup Go ${{ matrix.go-version }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-go@v5
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">go-version</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ matrix.go-version }}
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># You can test your matrix by printing the current Go version
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Display Go version
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">go version
-</span></code></pre>
-<h3 id="using-a-specific-go-version">Using a specific Go version<a href="#using-a-specific-go-version" aria-label="Link to heading 'Using a specific Go version'" data-heading-content="Using a specific Go version" class="anchor"></a></h3>
+<h3>Using multiple versions of Go</h3>
+<pre><code class="language-yaml">name: Go
+
+on: [push]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go-version: [ '1.19', '1.20', '1.21.x' ]
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup Go ${{ matrix.go-version }}
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+      # You can test your matrix by printing the current Go version
+      - name: Display Go version
+        run: go version
+</code></pre>
+<h3>Using a specific Go version</h3>
 <p>You can configure your job to use a specific version of Go, such as <code>1.20.8</code>. Alternatively, you can use semantic version syntax to get the latest minor release. This example uses the latest patch release of Go 1.21:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Setup Go 1.21.x
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-go@v5
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#65737e;"># Semantic version range syntax or exact version of Go
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">go-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">1.21.x</span><span style="color:#c0c5ce;">'
-</span></code></pre>
-<h2 id="installing-dependencies" title="Installing dependencies" data-entry-type="Section">Installing dependencies<a href="#installing-dependencies" aria-label="Link to heading 'Installing dependencies'" data-heading-content="Installing dependencies" class="anchor"></a></h2>
+<pre><code class="language-yaml">      - name: Setup Go 1.21.x
+        uses: actions/setup-go@v5
+        with:
+          # Semantic version range syntax or exact version of Go
+          go-version: '1.21.x'
+</code></pre>
+<h2 title="Installing dependencies" data-entry-type="Section">Installing dependencies</h2>
 <p>You can use <code>go get</code> to install dependencies:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Setup Go
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-go@v5
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">go-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">1.21.x</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Install dependencies
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          go get .
-</span><span style="color:#a3be8c;">          go get example.com/octo-examplemodule
-</span><span style="color:#a3be8c;">          go get example.com/octo-examplemodule@v1.3.4
-</span></code></pre>
-<h3 id="caching-dependencies">Caching dependencies<a href="#caching-dependencies" aria-label="Link to heading 'Caching dependencies'" data-heading-content="Caching dependencies" class="anchor"></a></h3>
+<pre><code class="language-yaml">    steps:
+      - uses: actions/checkout@v6
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21.x'
+      - name: Install dependencies
+        run: |
+          go get .
+          go get example.com/octo-examplemodule
+          go get example.com/octo-examplemodule@v1.3.4
+</code></pre>
+<h3>Caching dependencies</h3>
 <p>You can cache and restore dependencies using the <a href="https://github.com/actions/setup-go" class="external"><code>setup-go</code> action</a>. By default, caching is enabled when using the <code>setup-go</code> action.</p>
 <p>The <code>setup-go</code> action searches for the dependency file, <code>go.sum</code>, in the repository root and uses the hash of the dependency file as a part of the cache key.</p>
 <p>You can use the <code>cache-dependency-path</code> parameter for cases when multiple dependency files are used, or when they are located in different subdirectories.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Setup Go
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-go@v5
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">go-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">1.17</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">cache-dependency-path</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">subdir/go.sum
-</span></code></pre>
+<pre><code class="language-yaml">      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.17'
+          cache-dependency-path: subdir/go.sum
+</code></pre>
 <p>If you have a custom requirement or need finer controls for caching, you can use the <a href="https://github.com/marketplace/actions/cache" class="external"><code>cache</code> action</a>. For more information, see <a href="../../reference/workflows-and-actions/dependency-caching.html">Dependency caching reference</a>.</p>
-<h2 id="building-and-testing-your-code" title="Building and testing your code" data-entry-type="Section">Building and testing your code<a href="#building-and-testing-your-code" aria-label="Link to heading 'Building and testing your code'" data-heading-content="Building and testing your code" class="anchor"></a></h2>
+<h2 title="Building and testing your code" data-entry-type="Section">Building and testing your code</h2>
 <p>You can use the same commands that you use locally to build and test your code. This example workflow demonstrates how to use <code>go build</code> and <code>go test</code> in a job:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Go
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">build</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Setup Go
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-go@v5
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">go-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">1.21.x</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Install dependencies
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">go get .
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Build
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">go build -v ./...
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Test with the Go CLI
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">go test
-</span></code></pre>
-<h2 id="packaging-workflow-data-as-artifacts" title="Packaging workflow data as artifacts" data-entry-type="Section">Packaging workflow data as artifacts<a href="#packaging-workflow-data-as-artifacts" aria-label="Link to heading 'Packaging workflow data as artifacts'" data-heading-content="Packaging workflow data as artifacts" class="anchor"></a></h2>
+<pre><code class="language-yaml">name: Go
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21.x'
+      - name: Install dependencies
+        run: go get .
+      - name: Build
+        run: go build -v ./...
+      - name: Test with the Go CLI
+        run: go test
+</code></pre>
+<h2 title="Packaging workflow data as artifacts" data-entry-type="Section">Packaging workflow data as artifacts</h2>
 <p>After a workflow completes, you can upload the resulting artifacts for analysis. For example, you may need to save log files, core dumps, test results, or screenshots. The following example demonstrates how you can use the <code>upload-artifact</code> action to upload test results.</p>
 <p>For more information, see <a href="../store-and-share-data.html">Store and share data with workflow artifacts</a>.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Upload Go test results
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">build</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">strategy</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">matrix</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">go-version</span><span style="color:#c0c5ce;">: [ '</span><span style="color:#a3be8c;">1.19</span><span style="color:#c0c5ce;">', '</span><span style="color:#a3be8c;">1.20</span><span style="color:#c0c5ce;">', '</span><span style="color:#a3be8c;">1.21.x</span><span style="color:#c0c5ce;">' ]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Setup Go
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-go@v5
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">go-version</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ matrix.go-version }}
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Install dependencies
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">go get .
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Test with Go
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">go test -json &gt; TestResults-${{ matrix.go-version }}.json
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Upload Go test results
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/upload-artifact@v4
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Go-results-${{ matrix.go-version }}
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">path</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">TestResults-${{ matrix.go-version }}.json
-</span></code></pre>
+<pre><code class="language-yaml">name: Upload Go test results
+
+on: [push]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go-version: [ '1.19', '1.20', '1.21.x' ]
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+      - name: Install dependencies
+        run: go get .
+      - name: Test with Go
+        run: go test -json &gt; TestResults-${{ matrix.go-version }}.json
+      - name: Upload Go test results
+        uses: actions/upload-artifact@v4
+        with:
+          name: Go-results-${{ matrix.go-version }}
+          path: TestResults-${{ matrix.go-version }}.json
+</code></pre>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

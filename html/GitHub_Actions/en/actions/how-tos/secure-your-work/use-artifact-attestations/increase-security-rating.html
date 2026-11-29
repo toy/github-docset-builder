@@ -1,26 +1,26 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using artifact attestations and reusable workflows to achieve SLSA v1 Build Level 3</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Secure your work</a> / <a href="index.html">Use artifact attestations</a> / </nav><h1 id="using-artifact-attestations-and-reusable-workflows-to-achieve-slsa-v1-build-level-3">Using artifact attestations and reusable workflows to achieve SLSA v1 Build Level 3<a href="#using-artifact-attestations-and-reusable-workflows-to-achieve-slsa-v1-build-level-3" aria-label="Link to heading 'Using artifact attestations and reusable workflows to achieve SLSA v1 Build Level 3'" data-heading-content="Using artifact attestations and reusable workflows to achieve SLSA v1 Build Level 3" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using artifact attestations and reusable workflows to achieve SLSA v1 Build Level 3</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Secure your work</a> / <a href="index.html">Use artifact attestations</a> / </nav><h1>Using artifact attestations and reusable workflows to achieve SLSA v1 Build Level 3</h1>
 <p>Building software with reusable workflows and artifact attestations can streamline your supply chain security and help you achieve SLSA v1.0 Build Level 3.</p>
-<h2 id="prerequisites" title="Prerequisites" data-entry-type="Section">Prerequisites<a href="#prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h2>
+<h2 title="Prerequisites" data-entry-type="Section">Prerequisites</h2>
 <p>Before starting this guide, you should be familiar with:</p>
 <ul>
 <li>The usage and security benefits of artifact attestations. See <a href="../../../concepts/security/artifact-attestations.html">Artifact attestations</a>.</li>
 <li>Generating artifact attestations. See <a href="use-artifact-attestations.html">Using artifact attestations to establish provenance for builds</a>.</li>
 <li>Writing and using reusable workflows. See <a href="../../reuse-automations/reuse-workflows.html">Reuse workflows</a>.</li>
 </ul>
-<h2 id="step-1-configuring-your-builds" title="Step 1: Configuring your builds" data-entry-type="Section">Step 1: Configuring your builds<a href="#step-1-configuring-your-builds" aria-label="Link to heading 'Step 1: Configuring your builds'" data-heading-content="Step 1: Configuring your builds" class="anchor"></a></h2>
+<h2 title="Step 1: Configuring your builds" data-entry-type="Section">Step 1: Configuring your builds</h2>
 <p>First, we need to build with both artifact attestations and a reusable workflow.</p>
-<h3 id="building-with-a-reusable-workflow">Building with a reusable workflow<a href="#building-with-a-reusable-workflow" aria-label="Link to heading 'Building with a reusable workflow'" data-heading-content="Building with a reusable workflow" class="anchor"></a></h3>
+<h3>Building with a reusable workflow</h3>
 <p>If you aren't already using reusable workflows to build your software, you'll need to take your build steps and move them into a reusable workflow.</p>
-<h3 id="building-with-artifact-attestations">Building with artifact attestations<a href="#building-with-artifact-attestations" aria-label="Link to heading 'Building with artifact attestations'" data-heading-content="Building with artifact attestations" class="anchor"></a></h3>
+<h3>Building with artifact attestations</h3>
 <p>The reusable workflow you use to build your software must also generate artifact attestations to establish build provenance.</p>
 <p>When you use a reusable workflow to generate artifact attestations, both the calling workflow and the reusable workflow need to have the following permissions.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">permissions</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">attestations</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">write
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">contents</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">read
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">id-token</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">write
-</span></code></pre>
+<pre><code class="language-yaml">permissions:
+  attestations: write
+  contents: read
+  id-token: write
+</code></pre>
 <p>If you are building container images, you will also need to include the <code>packages: write</code> permission.</p>
-<h2 id="step-2-verifying-artifact-attestations-built-with-a-reusable-workflow" title="Step 2: Verifying artifact attestations built with a reusable workflow" data-entry-type="Section">Step 2: Verifying artifact attestations built with a reusable workflow<a href="#step-2-verifying-artifact-attestations-built-with-a-reusable-workflow" aria-label="Link to heading 'Step 2: Verifying artifact attestations built with a reusable workflow'" data-heading-content="Step 2: Verifying artifact attestations built with a reusable workflow" class="anchor"></a></h2>
+<h2 title="Step 2: Verifying artifact attestations built with a reusable workflow" data-entry-type="Section">Step 2: Verifying artifact attestations built with a reusable workflow</h2>
 <p>To verify the artifact attestations generated with your builds, you can use <a href="https://cli.github.com/manual/gh_attestation_verify" class="external"><code>gh attestation verify</code></a> from the GitHub CLI.</p>
 <p>The <code>gh attestation verify</code> command requires either <code>--owner</code> or <code>--repo</code> flags to be used with it. These flags do two things.</p>
 <ul>
@@ -33,9 +33,9 @@
 <li>If you would like to require an artifact attestation to be signed with a specific workflow, use the <code>--signer-workflow</code> flag to indicate the workflow file that should be used.</li>
 </ul>
 <p>For example, if your calling workflow is <code>ORGANIZATION_NAME/REPOSITORY_NAME/.github/workflows/calling.yml</code> and it uses <code>REUSABLE_ORGANIZATION_NAME/REUSABLE_REPOSITORY_NAME/.github/workflows/reusable.yml</code> you could do:</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">gh</span><span style="color:#c0c5ce;"> attestation verify</span><span style="color:#bf616a;"> -o</span><span style="color:#c0c5ce;"> ORGANIZATION_NAME</span><span style="color:#bf616a;"> --signer-repo</span><span style="color:#c0c5ce;"> REUSABLE_ORGANIZATION_NAME/REUSABLE_REPOSITORY_NAME PATH/TO/YOUR/BUILD/ARTIFACT-BINARY
-</span></code></pre>
+<pre><code class="language-bash">gh attestation verify -o ORGANIZATION_NAME --signer-repo REUSABLE_ORGANIZATION_NAME/REUSABLE_REPOSITORY_NAME PATH/TO/YOUR/BUILD/ARTIFACT-BINARY
+</code></pre>
 <p>Or if you want to specify the exact workflow:</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">gh</span><span style="color:#c0c5ce;"> attestation verify</span><span style="color:#bf616a;"> -o</span><span style="color:#c0c5ce;"> ORGANIZATION_NAME</span><span style="color:#bf616a;"> --signer-workflow</span><span style="color:#c0c5ce;"> REUSABLE_ORGANIZATION_NAME/REUSABLE_REPOSITORY_NAME/.github/workflows/reusable.yml PATH/TO/YOUR/BUILD/ARTIFACT-BINARY
-</span></code></pre>
+<pre><code class="language-bash">gh attestation verify -o ORGANIZATION_NAME --signer-workflow REUSABLE_ORGANIZATION_NAME/REUSABLE_REPOSITORY_NAME/.github/workflows/reusable.yml PATH/TO/YOUR/BUILD/ARTIFACT-BINARY
+</code></pre>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

@@ -1,14 +1,14 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Secure use reference</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Reference</a> / <a href="index.html">Security</a> / </nav><h1 id="secure-use-reference">Secure use reference<a href="#secure-use-reference" aria-label="Link to heading 'Secure use reference'" data-heading-content="Secure use reference" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Secure use reference</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Reference</a> / <a href="index.html">Security</a> / </nav><h1>Secure use reference</h1>
 <p>Security practices for writing workflows and using GitHub Actions features.</p>
 <p>Find information about security best practices when you are writing workflows and using GitHub Actions security features.</p>
-<h2 id="writing-workflows" title="Writing workflows" data-entry-type="Section">Writing workflows<a href="#writing-workflows" aria-label="Link to heading 'Writing workflows'" data-heading-content="Writing workflows" class="anchor"></a></h2>
-<h3 id="use-secrets-for-sensitive-information">Use secrets for sensitive information<a href="#use-secrets-for-sensitive-information" aria-label="Link to heading 'Use secrets for sensitive information'" data-heading-content="Use secrets for sensitive information" class="anchor"></a></h3>
+<h2 title="Writing workflows" data-entry-type="Section">Writing workflows</h2>
+<h3>Use secrets for sensitive information</h3>
 <p>Because there are multiple ways a secret value can be transformed, automatic redaction is not guaranteed. Adhere to the following best practices to limit risks associated with secrets.</p>
 <ul>
 <li><strong>Principle of least privilege</strong>
 <ul>
 <li>Any user with write access to your repository has read access to all secrets configured in your repository. Therefore, you should ensure that the credentials being used within workflows have the least privileges required.</li>
-<li>Actions can use the <code>GITHUB_TOKEN</code> by accessing it from the <code>github.token</code> context. For more information, see <a href="../workflows-and-actions/contexts.html#github-context">Contexts reference</a>. You should therefore make sure that the <code>GITHUB_TOKEN</code> is granted the minimum required permissions. It's good security practice to set the default permission for the <code>GITHUB_TOKEN</code> to read access only for repository contents. The permissions can then be increased, as required, for individual jobs within the workflow file. For more information, see <a href="../../tutorials/authenticate-with-github_token.html#modifying-the-permissions-for-the-github_token">Use GITHUB<span data-escaped-char="">_</span>TOKEN for authentication in workflows</a>.</li>
+<li>Actions can use the <code>GITHUB_TOKEN</code> by accessing it from the <code>github.token</code> context. For more information, see <a href="../workflows-and-actions/contexts.html#github-context">Contexts reference</a>. You should therefore make sure that the <code>GITHUB_TOKEN</code> is granted the minimum required permissions. It's good security practice to set the default permission for the <code>GITHUB_TOKEN</code> to read access only for repository contents. The permissions can then be increased, as required, for individual jobs within the workflow file. For more information, see <a href="../../tutorials/authenticate-with-github_token.html#modifying-the-permissions-for-the-github_token">Use GITHUB_TOKEN for authentication in workflows</a>.</li>
 </ul>
 </li>
 <li><strong>Mask sensitive data</strong>
@@ -50,45 +50,45 @@
 </ul>
 </li>
 </ul>
-<h3 id="good-practices-for-mitigating-script-injection-attacks">Good practices for mitigating script injection attacks<a href="#good-practices-for-mitigating-script-injection-attacks" aria-label="Link to heading 'Good practices for mitigating script injection attacks'" data-heading-content="Good practices for mitigating script injection attacks" class="anchor"></a></h3>
+<h3>Good practices for mitigating script injection attacks</h3>
 <p>Recommended approaches for mitigating the risk of script injection in your workflows:</p>
-<h4 id="use-an-action-instead-of-an-inline-script">Use an action instead of an inline script<a href="#use-an-action-instead-of-an-inline-script" aria-label="Link to heading 'Use an action instead of an inline script'" data-heading-content="Use an action instead of an inline script" class="anchor"></a></h4>
+<h4>Use an action instead of an inline script</h4>
 <p>The recommended approach is to create a JavaScript action that processes the context value as an argument. This approach is not vulnerable to the injection attack, since the context value is not used to generate a shell script, but is instead passed to the action as an argument:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">fakeaction/checktitle@v3
-</span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">title</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ github.event.pull_request.title }}
-</span></code></pre>
-<h4 id="use-an-intermediate-environment-variable">Use an intermediate environment variable<a href="#use-an-intermediate-environment-variable" aria-label="Link to heading 'Use an intermediate environment variable'" data-heading-content="Use an intermediate environment variable" class="anchor"></a></h4>
+<pre><code class="language-yaml">uses: fakeaction/checktitle@v3
+with:
+  title: ${{ github.event.pull_request.title }}
+</code></pre>
+<h4>Use an intermediate environment variable</h4>
 <p>For inline scripts, the preferred approach to handling untrusted input is to set the value of the expression to an intermediate environment variable. The following example uses Bash to process the <code>github.event.pull_request.title</code> value as an environment variable:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Check PR title
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">TITLE</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ github.event.pull_request.title }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          if [[ "$TITLE" =~ ^octocat ]]; then
-</span><span style="color:#a3be8c;">          echo "PR title starts with 'octocat'"
-</span><span style="color:#a3be8c;">          exit 0
-</span><span style="color:#a3be8c;">          else
-</span><span style="color:#a3be8c;">          echo "PR title did not start with 'octocat'"
-</span><span style="color:#a3be8c;">          exit 1
-</span><span style="color:#a3be8c;">          fi
-</span></code></pre>
+<pre><code class="language-yaml">      - name: Check PR title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ "$TITLE" =~ ^octocat ]]; then
+          echo "PR title starts with 'octocat'"
+          exit 0
+          else
+          echo "PR title did not start with 'octocat'"
+          exit 1
+          fi
+</code></pre>
 <p>In this example, the attempted script injection is unsuccessful, which is reflected by the following lines in the log:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">   env:
-</span><span style="color:#c0c5ce;">     TITLE: a"; ls $GITHUB_WORKSPACE"
-</span><span style="color:#c0c5ce;">PR title did not start with 'octocat'
-</span></code></pre>
+<pre><code class="language-shell">   env:
+     TITLE: a"; ls $GITHUB_WORKSPACE"
+PR title did not start with 'octocat'
+</code></pre>
 <p>With this approach, the value of the <code>${{ github.event.pull_request.title }}</code> expression is stored in memory and used as a variable, and doesn't interact with the script generation process. In addition, consider using double quote shell variables to avoid <a href="https://github.com/koalaman/shellcheck/wiki/SC2086" class="external">word splitting</a>, but this is <a href="https://mywiki.wooledge.org/BashPitfalls" class="external">one of many</a> general recommendations for writing shell scripts, and is not specific to GitHub Actions.</p>
-<h4 id="using-workflow-templates-for-code-scanning">Using workflow templates for code scanning<a href="#using-workflow-templates-for-code-scanning" aria-label="Link to heading 'Using workflow templates for code scanning'" data-heading-content="Using workflow templates for code scanning" class="anchor"></a></h4>
+<h4>Using workflow templates for code scanning</h4>
 <p>Code scanning allows you to find security vulnerabilities before they reach production. GitHub provides workflow templates for code scanning. You can use these suggested workflows to construct your code scanning workflows, instead of starting from scratch. GitHub's workflow, the CodeQL analysis workflow, is powered by CodeQL. There are also third-party workflow templates available.</p>
 <p>For more information, see <a href="https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning" class="external">Code scanning</a> and <a href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configuring-advanced-setup-for-code-scanning#configuring-code-scanning-using-third-party-actions" class="external">Configuring advanced setup for code scanning</a>.</p>
-<h4 id="restricting-permissions-for-tokens">Restricting permissions for tokens<a href="#restricting-permissions-for-tokens" aria-label="Link to heading 'Restricting permissions for tokens'" data-heading-content="Restricting permissions for tokens" class="anchor"></a></h4>
-<p>To help mitigate the risk of an exposed token, consider restricting the assigned permissions. For more information, see <a href="../../tutorials/authenticate-with-github_token.html#modifying-the-permissions-for-the-github_token">Use GITHUB<span data-escaped-char="">_</span>TOKEN for authentication in workflows</a>.</p>
-<h2 id="mitigating-the-risks-of-untrusted-code-checkout" title="Mitigating the risks of untrusted code checkout" data-entry-type="Section">Mitigating the risks of untrusted code checkout<a href="#mitigating-the-risks-of-untrusted-code-checkout" aria-label="Link to heading 'Mitigating the risks of untrusted code checkout'" data-heading-content="Mitigating the risks of untrusted code checkout" class="anchor"></a></h2>
+<h4>Restricting permissions for tokens</h4>
+<p>To help mitigate the risk of an exposed token, consider restricting the assigned permissions. For more information, see <a href="../../tutorials/authenticate-with-github_token.html#modifying-the-permissions-for-the-github_token">Use GITHUB_TOKEN for authentication in workflows</a>.</p>
+<h2 title="Mitigating the risks of untrusted code checkout" data-entry-type="Section">Mitigating the risks of untrusted code checkout</h2>
 <p>Similar to script injection attacks, untrusted pull request content that automatically triggers actions processing can also pose a security risk. The <code>pull_request_target</code> and <code>workflow_run</code> workflow triggers, when used with the checkout of an untrusted pull request, expose the repository to security compromises. These workflows are privileged, which means they share the same cache of the main branch with other privileged workflow triggers, and may have repository write access and access to referenced secrets. These vulnerabilities can be exploited to take over a repository.</p>
 <p>For more information on these triggers, how to use them, and the associated risks, see <a href="../workflows-and-actions/events-that-trigger-workflows.html#pull_request_target">Events that trigger workflows</a> and <a href="../workflows-and-actions/events-that-trigger-workflows.html#workflow_run">Events that trigger workflows</a>.</p>
 <p>For additional examples and guidance on the risks of untrusted code checkout, see <a href="https://securitylab.github.com/research/github-actions-preventing-pwn-requests/" class="external">Preventing pwn requests</a> from GitHub Security Lab and the <a href="https://github.com/ossf/scorecard/blob/main/docs/checks.md#dangerous-workflow" class="external">Dangerous-Workflow</a> documentation from OpenSSF Scorecard.</p>
-<p>For detailed guidance on deciding whether to use <code>pull_request_target</code>, hardening these workflows, and opting out of the <code>actions/checkout</code> protection, see <a href="securely-using-pull_request_target.html">Securely using pull<span data-escaped-char="">_</span>request<span data-escaped-char="">_</span>target</a>.</p>
-<h3 id="good-practices">Good practices<a href="#good-practices" aria-label="Link to heading 'Good practices'" data-heading-content="Good practices" class="anchor"></a></h3>
+<p>For detailed guidance on deciding whether to use <code>pull_request_target</code>, hardening these workflows, and opting out of the <code>actions/checkout</code> protection, see <a href="securely-using-pull_request_target.html">Securely using pull_request_target</a>.</p>
+<h3>Good practices</h3>
 <ul>
 <li>
 <p>Avoid using the <code>pull_request_target</code> workflow trigger if it's not necessary. For privilege separation between workflows, <code>workflow_run</code> is a better trigger. Only use these workflow triggers when the workflow actually needs the privileged context.</p>
@@ -103,7 +103,7 @@
 <p>OpenSSF Scorecards can help you identify potentially vulnerable workflows, along with other security risks when using GitHub Actions. See <a href="#using-openssf-scorecards-to-secure-workflow-dependencies">Using OpenSSF Scorecards to secure workflow dependencies</a> later in this article.</p>
 </li>
 </ul>
-<h2 id="using-third-party-actions" title="Using third-party actions" data-entry-type="Section">Using third-party actions<a href="#using-third-party-actions" aria-label="Link to heading 'Using third-party actions'" data-heading-content="Using third-party actions" class="anchor"></a></h2>
+<h2 title="Using third-party actions" data-entry-type="Section">Using third-party actions</h2>
 <p>The individual jobs in a workflow can interact with (and compromise) other jobs. For example, a job querying the environment variables used by a later job, writing files to a shared directory that a later job processes, or even more directly by interacting with the Docker socket and inspecting other running containers and executing commands in them.</p>
 <p>This means that a compromise of a single action within a workflow can be very significant, as that compromised action would have access to all secrets configured on your repository, and may be able to use the <code>GITHUB_TOKEN</code> to write to the repository. Consequently, there is significant risk in sourcing actions from third-party repositories on GitHub.</p>
 <p>The best measure is to <strong>lock your workflow dependencies</strong> with a lockfile. This records the exact commit for every action your workflows depend on, including transitive dependencies, and verifies the identity of each source repository at run time. This is the strongest protection available, and supersedes SHA pinning for repositories that adopt it. For more information, see <a href="../../concepts/security/workflow-dependency-lockfiles.html">Workflow dependency lockfiles</a>.</p>
@@ -120,37 +120,37 @@
 </li>
 </ul>
 <p>Regardless of your measures, always <strong>audit the source code of the action</strong>. Ensure that the action is handling the content of your repository and secrets as expected. For example, check that secrets are not sent to unintended hosts, or are not inadvertently logged.</p>
-<h3 id="reusing-third-party-workflows">Reusing third-party workflows<a href="#reusing-third-party-workflows" aria-label="Link to heading 'Reusing third-party workflows'" data-heading-content="Reusing third-party workflows" class="anchor"></a></h3>
+<h3>Reusing third-party workflows</h3>
 <p>The same principles described above for using third-party actions also apply to using third-party workflows. You can help mitigate the risks associated with reusing workflows by following the same good practices outlined above. For more information, see <a href="../../how-tos/reuse-automations/reuse-workflows.html">Reuse workflows</a>.</p>
-<h2 id="githubs-security-features" title="GitHub's security features" data-entry-type="Section">GitHub's security features<a href="#githubs-security-features" aria-label="Link to heading 'GitHub's security features'" data-heading-content="GitHub's security features" class="anchor"></a></h2>
+<h2 title="GitHub's security features" data-entry-type="Section">GitHub's security features</h2>
 <p>GitHub provides many features to make your code more secure. You can use GitHub's built-in features to understand the actions your workflows depend on, ensure you are notified about vulnerabilities in the actions you consume, or automate the process of keeping the actions in your workflows up to date. If you publish and maintain actions, you can use GitHub to communicate with your community about vulnerabilities and how to fix them. For more information about security features that GitHub offers, see <a href="https://docs.github.com/en/code-security/getting-started/github-security-features#about-githubs-security-features" class="external">GitHub security features</a>.</p>
-<h3 id="using-codeowners-to-monitor-changes">Using <code>CODEOWNERS</code> to monitor changes<a href="#using-codeowners-to-monitor-changes" aria-label="Link to heading 'Using CODEOWNERS to monitor changes'" data-heading-content="Using CODEOWNERS to monitor changes" class="anchor"></a></h3>
+<h3>Using <code>CODEOWNERS</code> to monitor changes</h3>
 <p>You can use the <code>CODEOWNERS</code> feature to control how changes are made to your workflow files. For example, if all your workflow files are stored  <code>.github/workflows</code>, you can add this directory to the code owners list, so that any proposed changes to these files will first require approval from a designated reviewer.</p>
 <p>For more information, see <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners" class="external">About code owners</a>.</p>
-<h3 id="using-openid-connect-to-access-cloud-resources">Using OpenID Connect to access cloud resources<a href="#using-openid-connect-to-access-cloud-resources" aria-label="Link to heading 'Using OpenID Connect to access cloud resources'" data-heading-content="Using OpenID Connect to access cloud resources" class="anchor"></a></h3>
+<h3>Using OpenID Connect to access cloud resources</h3>
 <p>If your GitHub Actions workflows need to access resources from a cloud provider that supports OpenID Connect (OIDC), you can configure your workflows to authenticate directly to the cloud provider. This will let you stop storing these credentials as long-lived secrets and provide other security benefits. For more information, see <a href="../../concepts/security/openid-connect.html">OpenID Connect</a>.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Support for custom claims for OIDC is unavailable in AWS.</p>
 </div>
-<h3 id="using-dependabot-version-updates-to-keep-actions-up-to-date">Using Dependabot version updates to keep actions up to date<a href="#using-dependabot-version-updates-to-keep-actions-up-to-date" aria-label="Link to heading 'Using Dependabot version updates to keep actions up to date'" data-heading-content="Using Dependabot version updates to keep actions up to date" class="anchor"></a></h3>
+<h3>Using Dependabot version updates to keep actions up to date</h3>
 <p>You can use Dependabot to ensure that references to actions and reusable workflows used in your repository are kept up to date. Actions are often updated with bug fixes and new features to make automated processes faster, safer, and more reliable. Dependabot takes the effort out of maintaining your dependencies as it does this automatically for you. For more information, see <a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/auto-update-actions" class="external">Keeping your actions up to date with Dependabot</a> and <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates" class="external">Dependabot security updates</a>.</p>
-<h3 id="preventing-github-actions-from-creating-or-approving-pull-requests">Preventing GitHub Actions from creating or approving pull requests<a href="#preventing-github-actions-from-creating-or-approving-pull-requests" aria-label="Link to heading 'Preventing GitHub Actions from creating or approving pull requests'" data-heading-content="Preventing GitHub Actions from creating or approving pull requests" class="anchor"></a></h3>
+<h3>Preventing GitHub Actions from creating or approving pull requests</h3>
 <p>You can choose to allow or prevent GitHub Actions workflows from creating or approving pull requests. Allowing workflows, or any other automation, to create or approve pull requests could be a security risk if the pull request is merged without proper oversight.</p>
 <p>For more information on how to configure this setting, see  <a href="https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#preventing-github-actions-from-creating-or-approving-pull-requests" class="external">Disabling or limiting GitHub Actions for your organization</a>, and <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests" class="external">Managing GitHub Actions settings for a repository</a>.</p>
-<h3 id="using-code-scanning-to-secure-workflows">Using code scanning to secure workflows<a href="#using-code-scanning-to-secure-workflows" aria-label="Link to heading 'Using code scanning to secure workflows'" data-heading-content="Using code scanning to secure workflows" class="anchor"></a></h3>
-<p>Code scanning can automatically detect and suggest improvements for common vulnerable patterns used in GitHub Actions workflows.<br>
+<h3>Using code scanning to secure workflows</h3>
+<p>Code scanning can automatically detect and suggest improvements for common vulnerable patterns used in GitHub Actions workflows.
 For more information on how to enable code scanning, see <a href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning" class="external">Configuring default setup for code scanning</a>.</p>
-<h3 id="using-openssf-scorecards-to-secure-workflow-dependencies">Using OpenSSF Scorecards to secure workflow dependencies<a href="#using-openssf-scorecards-to-secure-workflow-dependencies" aria-label="Link to heading 'Using OpenSSF Scorecards to secure workflow dependencies'" data-heading-content="Using OpenSSF Scorecards to secure workflow dependencies" class="anchor"></a></h3>
+<h3>Using OpenSSF Scorecards to secure workflow dependencies</h3>
 <p><a href="https://github.com/ossf/scorecard" class="external">Scorecards</a> is an automated security tool that flags risky supply chain practices. You can use the <a href="https://github.com/marketplace/actions/ossf-scorecard-action" class="external">Scorecards action</a> and <a href="https://github.com/actions/starter-workflows" class="external">workflow template</a> to follow best security practices. Once configured, the Scorecards action runs automatically on repository changes, and alerts developers about risky supply chain practices using the built-in code scanning experience. The Scorecards project runs a number of checks, including script injection attacks, token permissions, and pinned actions.</p>
-<h3 id="hardening-for-github-hosted-runners">Hardening for GitHub-hosted runners<a href="#hardening-for-github-hosted-runners" aria-label="Link to heading 'Hardening for GitHub-hosted runners'" data-heading-content="Hardening for GitHub-hosted runners" class="anchor"></a></h3>
+<h3>Hardening for GitHub-hosted runners</h3>
 <p>GitHub-hosted runners take measures to help you mitigate security risks.</p>
-<h4 id="reviewing-the-supply-chain-for-github-hosted-runners">Reviewing the supply chain for GitHub-hosted runners<a href="#reviewing-the-supply-chain-for-github-hosted-runners" aria-label="Link to heading 'Reviewing the supply chain for GitHub-hosted runners'" data-heading-content="Reviewing the supply chain for GitHub-hosted runners" class="anchor"></a></h4>
+<h4>Reviewing the supply chain for GitHub-hosted runners</h4>
 <p>For GitHub-hosted runners created from images maintained by GitHub, you can view a software bill of materials (SBOM) to see what software was pre-installed on the runner. You can provide your users with the SBOM which they can run through a vulnerability scanner to validate if there are any vulnerabilities in the product. If you are building artifacts, you can include this SBOM in your bill of materials for a comprehensive list of everything that went into creating your software.</p>
 <p>SBOMs are available for Ubuntu, Windows, and macOS runner images maintained by GitHub, including ARM-powered runners. You can locate the SBOM for your build in the release assets at <a href="https://github.com/actions/runner-images/releases" class="external">https://github.com/actions/runner-images/releases</a>. An SBOM with a filename in the format of <code>sbom.IMAGE-NAME.json.zip</code> can be found in the attachments of each release.</p>
-<h4 id="denying-access-to-hosts">Denying access to hosts<a href="#denying-access-to-hosts" aria-label="Link to heading 'Denying access to hosts'" data-heading-content="Denying access to hosts" class="anchor"></a></h4>
+<h4>Denying access to hosts</h4>
 <p>GitHub-hosted runners are provisioned with an <code>/etc/hosts</code> file that blocks network access to various cryptocurrency mining pools and malicious sites. Hosts such as MiningMadness.com and cpu-pool.com are rerouted to localhost so that they do not present a significant security risk. For more information, see <a href="../../concepts/runners/github-hosted-runners.html">GitHub-hosted runners</a>.</p>
-<h3 id="hardening-for-self-hosted-runners">Hardening for self-hosted runners<a href="#hardening-for-self-hosted-runners" aria-label="Link to heading 'Hardening for self-hosted runners'" data-heading-content="Hardening for self-hosted runners" class="anchor"></a></h3>
+<h3>Hardening for self-hosted runners</h3>
 <p><strong>GitHub-hosted</strong> runners execute code within ephemeral and clean isolated virtual machines, meaning there is no way to persistently compromise this environment, or otherwise gain access to more information than was placed in this environment during the bootstrap process.</p>
 <p><strong>Self-hosted</strong> runners for GitHub do not have guarantees around running in ephemeral clean virtual machines, and can be persistently compromised by untrusted code in a workflow.</p>
 <p>As a result, self-hosted runners should almost <a href="">never be used for public repositories</a> on GitHub, because any user can open pull requests against the repository and compromise the environment. Similarly, be cautious when using self-hosted runners on private or internal repositories, as anyone who can fork the repository and open a pull request (generally those with read access to the repository) are able to compromise the self-hosted runner environment, including gaining access to secrets and the <code>GITHUB_TOKEN</code> which, depending on its settings, can grant write access to the repository. Although workflows can control access to environment secrets by using environments and required reviews, these workflows are not run in an isolated environment and are still susceptible to the same risks when run on a self-hosted runner.</p>
@@ -163,16 +163,16 @@ For more information on how to enable code scanning, see <a href="https://docs.g
 <li>Does the machine have network access to sensitive services? For example, Azure or AWS metadata services. The amount of sensitive information in this environment should be kept to a minimum, and you should always be mindful that any user capable of invoking workflows has access to this environment.</li>
 </ul>
 <p>Some customers might attempt to partially mitigate these risks by implementing systems that automatically destroy the self-hosted runner after each job execution. However, this approach might not be as effective as intended, as there is no way to guarantee that a self-hosted runner only runs one job. Some jobs will use secrets as command-line arguments which can be seen by another job running on the same runner, such as <code>ps x -w</code>. This can lead to secret leaks.</p>
-<h4 id="using-just-in-time-runners">Using just-in-time runners<a href="#using-just-in-time-runners" aria-label="Link to heading 'Using just-in-time runners'" data-heading-content="Using just-in-time runners" class="anchor"></a></h4>
+<h4>Using just-in-time runners</h4>
 <p>To improve runner registration security, you can use the REST API to create ephemeral, just-in-time (JIT) runners. These self-hosted runners perform at most one job before being automatically removed from the repository, organization, or enterprise. For more information about configuring JIT runners, see <a href="https://docs.github.com/en/rest/actions/self-hosted-runners#create-configuration-for-a-just-in-time-runner-for-an-organization" class="external">REST API endpoints for self-hosted runners</a>.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Re-using hardware to host JIT runners can risk exposing information from the environment. Use automation to ensure the JIT runner uses a clean environment. For more information, see <a href="../runners/self-hosted-runners.html#ephemeral-runners-for-autoscaling">Self-hosted runners reference</a>.</p>
 </div>
 <p>Once you have the config file from the REST API response, you can pass it to the runner at startup.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">./run.sh --jitconfig ${encoded_jit_config}
-</span></code></pre>
-<h4 id="planning-your-management-strategy-for-self-hosted-runners">Planning your management strategy for self-hosted runners<a href="#planning-your-management-strategy-for-self-hosted-runners" aria-label="Link to heading 'Planning your management strategy for self-hosted runners'" data-heading-content="Planning your management strategy for self-hosted runners" class="anchor"></a></h4>
+<pre><code class="language-shell">./run.sh --jitconfig ${encoded_jit_config}
+</code></pre>
+<h4>Planning your management strategy for self-hosted runners</h4>
 <p>A self-hosted runner can be added to various levels in your GitHub hierarchy: the enterprise, organization, or repository level. This placement determines who will be able to manage the runner:</p>
 <p><strong>Centralized management:</strong></p>
 <ul>
@@ -184,9 +184,9 @@ For more information on how to enable code scanning, see <a href="https://docs.g
 <li>If each team will manage their own self-hosted runners, then the recommendation is to add the runners at the highest level of team ownership. For example, if each team owns their own organization, then it will be simplest if the runners are added at the organization level too.</li>
 <li>You could also add runners at the repository level, but this will add management overhead and also increases the numbers of runners you need, since you cannot share runners between repositories.</li>
 </ul>
-<h4 id="authenticating-to-your-cloud-provider">Authenticating to your cloud provider<a href="#authenticating-to-your-cloud-provider" aria-label="Link to heading 'Authenticating to your cloud provider'" data-heading-content="Authenticating to your cloud provider" class="anchor"></a></h4>
+<h4>Authenticating to your cloud provider</h4>
 <p>If you are using GitHub Actions to deploy to a cloud provider, or intend to use HashiCorp Vault for secret management, then it's recommended that you consider using OpenID Connect to create short-lived, well-scoped access tokens for your workflow runs. For more information, see <a href="../../concepts/security/openid-connect.html">OpenID Connect</a>.</p>
-<h3 id="auditing-github-actions-events">Auditing GitHub Actions events<a href="#auditing-github-actions-events" aria-label="Link to heading 'Auditing GitHub Actions events'" data-heading-content="Auditing GitHub Actions events" class="anchor"></a></h3>
+<h3>Auditing GitHub Actions events</h3>
 <p>You can use the security log to monitor activity for your user account and the audit log to monitor activity in your organization. The security and audit log records the type of action, when it was run, and which personal account performed the action.</p>
 <p>For example, you can use the audit log to track the <code>org.update_actions_secret</code> event, which tracks changes to organization secrets.</p>
 <p><img src="../../../..//assets/images/help/repository/audit-log-entries.png" alt="Screenshot showing a search for &quot;action:org.update_actions_secret&quot; in the audit log for an organization. Two results are shown."></p>
@@ -195,7 +195,7 @@ For more information on how to enable code scanning, see <a href="https://docs.g
 <li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/security-log-events" class="external">Security log events</a></li>
 <li><a href="https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization" class="external">Audit log events for your organization</a></li>
 </ul>
-<h3 id="understanding-dependencies-in-your-workflows">Understanding dependencies in your workflows<a href="#understanding-dependencies-in-your-workflows" aria-label="Link to heading 'Understanding dependencies in your workflows'" data-heading-content="Understanding dependencies in your workflows" class="anchor"></a></h3>
+<h3>Understanding dependencies in your workflows</h3>
 <p>You can use the dependency graph to explore the actions that the workflows in your repository use. The dependency graph is a summary of the manifest and lock files stored in a repository. It also recognizes files in <code>./github/workflows/</code> as manifests, which means that any actions or workflows referenced using the syntax <code>jobs[*].steps[*].uses</code> or <code>jobs.&lt;job_id&gt;.uses</code> will be parsed as dependencies.</p>
 <p>The dependency graph shows the following information about actions used in workflows:</p>
 <ul>
@@ -205,14 +205,14 @@ For more information on how to enable code scanning, see <a href="https://docs.g
 </ul>
 <p>In the dependency graph, dependencies are automatically sorted by vulnerability severity. If any of the actions you use have security advisories, they will display at the top of the list. You can navigate to the advisory from the dependency graph and access instructions for resolving the vulnerability.</p>
 <p>The dependency graph is enabled for public repositories, and you can choose to enable it on private repositories. For more information about using the dependency graph, see <a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/explore-dependencies" class="external">Exploring the dependencies of a repository</a>.</p>
-<h3 id="being-aware-of-security-vulnerabilities-in-actions-you-use">Being aware of security vulnerabilities in actions you use<a href="#being-aware-of-security-vulnerabilities-in-actions-you-use" aria-label="Link to heading 'Being aware of security vulnerabilities in actions you use'" data-heading-content="Being aware of security vulnerabilities in actions you use" class="anchor"></a></h3>
+<h3>Being aware of security vulnerabilities in actions you use</h3>
 <p>For actions available on the marketplace, GitHub reviews related security advisories and then adds those advisories to the GitHub Advisory Database. You can search the database for actions that you use to find information about existing vulnerabilities and instructions for how to fix them. To streamline your search, use the GitHub Actions filter in the <a href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Aactions" class="external">GitHub Advisory Database</a>.</p>
 <p>You can set up your repositories so that you:</p>
 <ul>
 <li>Receive alerts when actions used in your workflows receive a vulnerability report. For more information, see <a href="#monitoring-the-actions-in-your-workflows">Monitoring the actions in your workflows</a>.</li>
 <li>Are warned about existing advisories when you add or update an action in a workflow. For more information, see <a href="#screening-actions-for-vulnerabilities-in-new-or-updated-workflows">Screening actions for vulnerabilities in new or updated workflows</a>.</li>
 </ul>
-<h4 id="monitoring-the-actions-in-your-workflows">Monitoring the actions in your workflows<a href="#monitoring-the-actions-in-your-workflows" aria-label="Link to heading 'Monitoring the actions in your workflows'" data-heading-content="Monitoring the actions in your workflows" class="anchor"></a></h4>
+<h4>Monitoring the actions in your workflows</h4>
 <p>You can use Dependabot to monitor the actions in your workflows and enable Dependabot alerts to notify you when an action you use has a reported vulnerability. Dependabot performs a scan of the default branch of the repositories where it is enabled to detect insecure dependencies. Dependabot generates Dependabot alerts when a new advisory is added to the GitHub Advisory Database or when an action you use is updated.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
@@ -220,7 +220,7 @@ For more information on how to enable code scanning, see <a href="https://docs.g
 </div>
 <p>You can enable Dependabot alerts for your personal account, for a repository, or for an organization. For more information, see <a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts" class="external">Configuring Dependabot alerts</a>.</p>
 <p>You can view all open and closed Dependabot alerts and corresponding Dependabot security updates in your repository's Dependabot tab. For more information, see <a href="https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-dependabot-alerts/view-dependabot-alerts" class="external">Viewing and updating Dependabot alerts</a>.</p>
-<h4 id="screening-actions-for-vulnerabilities-in-new-or-updated-workflows">Screening actions for vulnerabilities in new or updated workflows<a href="#screening-actions-for-vulnerabilities-in-new-or-updated-workflows" aria-label="Link to heading 'Screening actions for vulnerabilities in new or updated workflows'" data-heading-content="Screening actions for vulnerabilities in new or updated workflows" class="anchor"></a></h4>
+<h4>Screening actions for vulnerabilities in new or updated workflows</h4>
 <p>When you open pull requests to update your workflows, it is good practice to use dependency review to understand the security impact of changes you've made to the actions you use. Dependency review helps you understand dependency changes and the security impact of these changes at every pull request. It provides an easily understandable visualization of dependency changes with a rich diff on the "Files Changed" tab of a pull request. Dependency review informs you of:</p>
 <ul>
 <li>Which dependencies were added, removed, or updated, along with the release dates</li>
@@ -230,7 +230,7 @@ For more information on how to enable code scanning, see <a href="https://docs.g
 <p>If any of the changes you made to your workflows are flagged as vulnerable, you can avoid adding them to your project or update them to a secure version.</p>
 <p>For more information about dependency review, see <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review" class="external">Dependency review</a>.</p>
 <p>The "dependency review action" refers to the specific action that can report on differences in a pull request within the GitHub Actions context. See <a href="https://github.com/actions/dependency-review-action" class="external"><code>dependency-review-action</code></a>. You can use the dependency review action in your repository to enforce dependency reviews on your pull requests. The action scans for vulnerable versions of dependencies introduced by package version changes in pull requests, and warns you about the associated security vulnerabilities. This gives you better visibility of what's changing in a pull request, and helps prevent vulnerabilities being added to your repository. For more information, see <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review#about-the-dependency-review-action" class="external">Dependency review</a>.</p>
-<h3 id="keeping-the-actions-in-your-workflows-secure-and-up-to-date">Keeping the actions in your workflows secure and up to date<a href="#keeping-the-actions-in-your-workflows-secure-and-up-to-date" aria-label="Link to heading 'Keeping the actions in your workflows secure and up to date'" data-heading-content="Keeping the actions in your workflows secure and up to date" class="anchor"></a></h3>
+<h3>Keeping the actions in your workflows secure and up to date</h3>
 <p>You can use Dependabot to ensure that references to actions and reusable workflows used in your repository are kept up to date. Actions are often updated with bug fixes and new features to make automated processes faster, safer, and more reliable. Dependabot takes the effort out of maintaining your dependencies as it does this automatically for you. For more information, see <a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/auto-update-actions" class="external">Keeping your actions up to date with Dependabot</a> and <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates" class="external">Dependabot security updates</a>.</p>
 <p>The following features can automatically update the actions in your workflows.</p>
 <ul>
@@ -249,7 +249,7 @@ For more information on how to enable code scanning, see <a href="https://docs.g
 </div>
 <p>For information on how to configure Dependabot version updates, see <a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-version-updates" class="external">Configuring Dependabot version updates</a>.</p>
 <p>For information on how to configure Dependabot security updates, see <a href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-security-updates" class="external">Configuring Dependabot security updates</a>.</p>
-<h3 id="protecting-actions-youve-created">Protecting actions you've created<a href="#protecting-actions-youve-created" aria-label="Link to heading 'Protecting actions you've created'" data-heading-content="Protecting actions you've created" class="anchor"></a></h3>
+<h3>Protecting actions you've created</h3>
 <p>GitHub enables collaboration between people who publish and maintain actions and vulnerability reporters in order to promote secure coding. Repository security advisories allow maintainers of public repositories to privately discuss and fix a security vulnerability in a project. After collaborating on a fix, repository maintainers can publish the security advisory to publicly disclose the security vulnerability to the project's community. By publishing security advisories, repository maintainers make it easier for their community to update package dependencies and research the impact of the security vulnerabilities.</p>
 <p>If you are someone who maintains an action that is used in other projects, you can use the following GitHub features to enhance the security of the actions you've published.</p>
 <ul>

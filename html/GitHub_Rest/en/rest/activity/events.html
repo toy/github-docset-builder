@@ -1,50 +1,50 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for events</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Activity</a> / </nav><h1 id="rest-api-endpoints-for-events">REST API endpoints for events<a href="#rest-api-endpoints-for-events" aria-label="Link to heading 'REST API endpoints for events'" data-heading-content="REST API endpoints for events" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for events</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Activity</a> / </nav><h1>REST API endpoints for events</h1>
 <p>Use the REST API to interact with GitHub events.</p>
-<h2 id="about-github-events" title="About GitHub events" data-entry-type="Section">About GitHub events<a href="#about-github-events" aria-label="Link to heading 'About GitHub events'" data-heading-content="About GitHub events" class="anchor"></a></h2>
+<h2 title="About GitHub events" data-entry-type="Section">About GitHub events</h2>
 <p>GitHub events power the various activity streams on the site.</p>
 <p>You can use the REST API to return different types of events triggered by activity on GitHub. For more information about the specific events that you can receive, see <a href="../using-the-rest-api/github-event-types.html">GitHub event types</a>. Endpoints for repository issues are also available. For more information, see <a href="../issues/events.html">REST API endpoints for issue events</a>.</p>
 <p>Events are optimized for polling with the "ETag" header. If no new events have been triggered, you will see a "304 Not Modified" response, and your current rate limit will be untouched. There is also an "X-Poll-Interval" header that specifies how often (in seconds) you are allowed to poll. In times of high server load, the time may increase. Please obey the header.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">$ curl -I https://api.github.com/users/tater/events
-</span><span style="color:#c0c5ce;">&gt; HTTP/2 200
-</span><span style="color:#c0c5ce;">&gt; X-Poll-Interval: 60
-</span><span style="color:#c0c5ce;">&gt; ETag: "a18c3bded88eb5dbb5c849a489412bf3"
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"># The quotes around the ETag value are important
-</span><span style="color:#c0c5ce;">$ curl -I https://api.github.com/users/tater/events \
-</span><span style="color:#c0c5ce;">$    -H 'If-None-Match: "a18c3bded88eb5dbb5c849a489412bf3"'
-</span><span style="color:#c0c5ce;">&gt; HTTP/2 304
-</span><span style="color:#c0c5ce;">&gt; X-Poll-Interval: 60
-</span></code></pre>
+<pre><code class="language-shell">$ curl -I https://api.github.com/users/tater/events
+&gt; HTTP/2 200
+&gt; X-Poll-Interval: 60
+&gt; ETag: "a18c3bded88eb5dbb5c849a489412bf3"
+
+# The quotes around the ETag value are important
+$ curl -I https://api.github.com/users/tater/events \
+$    -H 'If-None-Match: "a18c3bded88eb5dbb5c849a489412bf3"'
+&gt; HTTP/2 304
+&gt; X-Poll-Interval: 60
+</code></pre>
 <p>The timeline will include up to 300 events. Only events created within the past 30 days will be included. Events older than 30 days will not be included (even if the total number of events in the timeline is less than 300).</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-public-events" title="GET /events (List public events)" data-entry-type="Resource">List public events<a href="#list-public-events" aria-label="Link to heading 'List public events'" data-heading-content="List public events" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /events
-</span></code></pre>
+<h2 title="GET /events (List public events)" data-entry-type="Resource">List public events</h2>
+<pre><code>GET /events
+</code></pre>
 <p>Note</p>
 <p>This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>15</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -59,13 +59,13 @@ Default: <code>1</code></p>
 <p><strong>503</strong> - Service unavailable</p>
 </li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/events
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/events
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Event</code>:</p>
 <ul>
@@ -971,39 +971,39 @@ Default: <code>1</code></p>
 <li><code>public</code>: required, boolean</li>
 <li><code>created_at</code>: required, string or null, format: date-time</li>
 </ul>
-<h2 id="list-public-events-for-a-network-of-repositories" title="GET /networks/{owner}/{repo}/events (List public events for a network of repositories)" data-entry-type="Resource">List public events for a network of repositories<a href="#list-public-events-for-a-network-of-repositories" aria-label="Link to heading 'List public events for a network of repositories'" data-heading-content="List public events for a network of repositories" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /networks/{owner}/{repo}/events
-</span></code></pre>
+<h2 title="GET /networks/{owner}/{repo}/events (List public events for a network of repositories)" data-entry-type="Resource">List public events for a network of repositories</h2>
+<pre><code>GET /networks/{owner}/{repo}/events
+</code></pre>
 <p>Note</p>
 <p>This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -1021,312 +1021,312 @@ Default: <code>1</code></p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/networks/OWNER/REPO/events
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/networks/OWNER/REPO/events
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-public-events">List public events</a>.</p>
-<h2 id="list-public-organization-events" title="GET /orgs/{org}/events (List public organization events)" data-entry-type="Resource">List public organization events<a href="#list-public-organization-events" aria-label="Link to heading 'List public organization events'" data-heading-content="List public organization events" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/events
-</span></code></pre>
+<h2 title="GET /orgs/{org}/events (List public organization events)" data-entry-type="Resource">List public organization events</h2>
+<pre><code>GET /orgs/{org}/events
+</code></pre>
 <p>Note</p>
 <p>This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/events
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/events
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-public-events">List public events</a>.</p>
-<h2 id="list-repository-events" title="GET /repos/{owner}/{repo}/events (List repository events)" data-entry-type="Resource">List repository events<a href="#list-repository-events" aria-label="Link to heading 'List repository events'" data-heading-content="List repository events" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/events
-</span></code></pre>
+<h2 title="GET /repos/{owner}/{repo}/events (List repository events)" data-entry-type="Resource">List repository events</h2>
+<pre><code>GET /repos/{owner}/{repo}/events
+</code></pre>
 <p>Note</p>
 <p>This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/events
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/events
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-public-events">List public events</a>.</p>
-<h2 id="list-events-for-the-authenticated-user" title="GET /users/{username}/events (List events for the authenticated user)" data-entry-type="Resource">List events for the authenticated user<a href="#list-events-for-the-authenticated-user" aria-label="Link to heading 'List events for the authenticated user'" data-heading-content="List events for the authenticated user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /users/{username}/events
-</span></code></pre>
-<p>If you are authenticated as the given user, you will see your private events. Otherwise, you'll only see public events. Optional: use the fine-grained token with following permission set to view private events: "Events" user permissions (read).<br>
+<h2 title="GET /users/{username}/events (List events for the authenticated user)" data-entry-type="Resource">List events for the authenticated user</h2>
+<pre><code>GET /users/{username}/events
+</code></pre>
+<p>If you are authenticated as the given user, you will see your private events. Otherwise, you'll only see public events. Optional: use the fine-grained token with following permission set to view private events: "Events" user permissions (read).
 Note</p>
 <p>This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>username</code></strong> (string) (required)<br>
+<p><strong><code>username</code></strong> (string) (required)
 The handle for the GitHub user account.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-4">Example<a href="#example-4" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/users/USERNAME/events
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/users/USERNAME/events
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-public-events">List public events</a>.</p>
-<h2 id="list-organization-events-for-the-authenticated-user" title="GET /users/{username}/events/orgs/{org} (List organization events for the authenticated user)" data-entry-type="Resource">List organization events for the authenticated user<a href="#list-organization-events-for-the-authenticated-user" aria-label="Link to heading 'List organization events for the authenticated user'" data-heading-content="List organization events for the authenticated user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /users/{username}/events/orgs/{org}
-</span></code></pre>
-<p>This is the user's organization dashboard. You must be authenticated as the user to view this.<br>
+<h2 title="GET /users/{username}/events/orgs/{org} (List organization events for the authenticated user)" data-entry-type="Resource">List organization events for the authenticated user</h2>
+<pre><code>GET /users/{username}/events/orgs/{org}
+</code></pre>
+<p>This is the user's organization dashboard. You must be authenticated as the user to view this.
 Note</p>
 <p>This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>username</code></strong> (string) (required)<br>
+<p><strong><code>username</code></strong> (string) (required)
 The handle for the GitHub user account.</p>
 </li>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-5">Example<a href="#example-5" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/users/USERNAME/events/orgs/ORG
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/users/USERNAME/events/orgs/ORG
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-public-events">List public events</a>.</p>
-<h2 id="list-public-events-for-a-user" title="GET /users/{username}/events/public (List public events for a user)" data-entry-type="Resource">List public events for a user<a href="#list-public-events-for-a-user" aria-label="Link to heading 'List public events for a user'" data-heading-content="List public events for a user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /users/{username}/events/public
-</span></code></pre>
+<h2 title="GET /users/{username}/events/public (List public events for a user)" data-entry-type="Resource">List public events for a user</h2>
+<pre><code>GET /users/{username}/events/public
+</code></pre>
 <p>Note</p>
 <p>This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.</p>
-<h3 id="parameters-6">Parameters<a href="#parameters-6" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-6">Headers<a href="#headers-6" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-6">Path and query parameters<a href="#path-and-query-parameters-6" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>username</code></strong> (string) (required)<br>
+<p><strong><code>username</code></strong> (string) (required)
 The handle for the GitHub user account.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-6">HTTP response status codes<a href="#http-response-status-codes-6" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-6">Code examples<a href="#code-examples-6" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-6">Example<a href="#example-6" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/users/USERNAME/events/public
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/users/USERNAME/events/public
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-public-events">List public events</a>.</p>
-<h2 id="list-events-received-by-the-authenticated-user" title="GET /users/{username}/received_events (List events received by the authenticated user)" data-entry-type="Resource">List events received by the authenticated user<a href="#list-events-received-by-the-authenticated-user" aria-label="Link to heading 'List events received by the authenticated user'" data-heading-content="List events received by the authenticated user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /users/{username}/received_events
-</span></code></pre>
-<p>These are events that you've received by watching repositories and following users. If you are authenticated as the<br>
-given user, you will see private events. Otherwise, you'll only see public events.<br>
+<h2 title="GET /users/{username}/received_events (List events received by the authenticated user)" data-entry-type="Resource">List events received by the authenticated user</h2>
+<pre><code>GET /users/{username}/received_events
+</code></pre>
+<p>These are events that you've received by watching repositories and following users. If you are authenticated as the
+given user, you will see private events. Otherwise, you'll only see public events.
 Note</p>
 <p>This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.</p>
-<h3 id="parameters-7">Parameters<a href="#parameters-7" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-7">Headers<a href="#headers-7" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-7">Path and query parameters<a href="#path-and-query-parameters-7" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>username</code></strong> (string) (required)<br>
+<p><strong><code>username</code></strong> (string) (required)
 The handle for the GitHub user account.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-7">HTTP response status codes<a href="#http-response-status-codes-7" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-7">Code examples<a href="#code-examples-7" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-7">Example<a href="#example-7" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/users/USERNAME/received_events
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/users/USERNAME/received_events
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-public-events">List public events</a>.</p>
-<h2 id="list-public-events-received-by-a-user" title="GET /users/{username}/received_events/public (List public events received by a user)" data-entry-type="Resource">List public events received by a user<a href="#list-public-events-received-by-a-user" aria-label="Link to heading 'List public events received by a user'" data-heading-content="List public events received by a user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /users/{username}/received_events/public
-</span></code></pre>
+<h2 title="GET /users/{username}/received_events/public (List public events received by a user)" data-entry-type="Resource">List public events received by a user</h2>
+<pre><code>GET /users/{username}/received_events/public
+</code></pre>
 <p>Note</p>
 <p>This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.</p>
-<h3 id="parameters-8">Parameters<a href="#parameters-8" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-8">Headers<a href="#headers-8" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-8">Path and query parameters<a href="#path-and-query-parameters-8" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>username</code></strong> (string) (required)<br>
+<p><strong><code>username</code></strong> (string) (required)
 The handle for the GitHub user account.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-8">HTTP response status codes<a href="#http-response-status-codes-8" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-8">Code examples<a href="#code-examples-8" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-8">Example<a href="#example-8" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/users/USERNAME/received_events/public
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/users/USERNAME/received_events/public
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-public-events">List public events</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

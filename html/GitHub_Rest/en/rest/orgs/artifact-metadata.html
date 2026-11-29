@@ -1,98 +1,98 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for artifact metadata</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Organizations</a> / </nav><h1 id="rest-api-endpoints-for-artifact-metadata">REST API endpoints for artifact metadata<a href="#rest-api-endpoints-for-artifact-metadata" aria-label="Link to heading 'REST API endpoints for artifact metadata'" data-heading-content="REST API endpoints for artifact metadata" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for artifact metadata</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Organizations</a> / </nav><h1>REST API endpoints for artifact metadata</h1>
 <p>Use these endpoints to retrieve and manage metadata for artifacts in your organization. Artifact metadata provides information about build artifacts, their provenance, and related details.</p>
 <p>You can use these endpoints to upload storage and deployment records for software that your organization builds with GitHub Actions. The records are displayed on the organization's linked artifacts page. See <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/linked-artifacts" class="external">About linked artifacts</a>.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="create-an-artifact-deployment-record" title="POST /orgs/{org}/artifacts/metadata/deployment-record (Create an artifact deployment record)" data-entry-type="Resource">Create an artifact deployment record<a href="#create-an-artifact-deployment-record" aria-label="Link to heading 'Create an artifact deployment record'" data-heading-content="Create an artifact deployment record" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /orgs/{org}/artifacts/metadata/deployment-record
-</span></code></pre>
-<p>Create or update deployment records for an artifact associated<br>
-with an organization.<br>
-This endpoint allows you to record information about a specific<br>
-artifact, such as its name, digest, environments, cluster, and<br>
-deployment.<br>
-The deployment name has to be unique within a cluster (i.e a<br>
-combination of logical, physical environment and cluster) as it<br>
-identifies unique deployment.<br>
-Multiple requests for the same combination of logical, physical<br>
-environment, cluster and deployment name will only create one<br>
-record, successive request will update the existing record.<br>
-This allows for a stable tracking of a deployment where the actual<br>
+<h2 title="POST /orgs/{org}/artifacts/metadata/deployment-record (Create an artifact deployment record)" data-entry-type="Resource">Create an artifact deployment record</h2>
+<pre><code>POST /orgs/{org}/artifacts/metadata/deployment-record
+</code></pre>
+<p>Create or update deployment records for an artifact associated
+with an organization.
+This endpoint allows you to record information about a specific
+artifact, such as its name, digest, environments, cluster, and
+deployment.
+The deployment name has to be unique within a cluster (i.e a
+combination of logical, physical environment and cluster) as it
+identifies unique deployment.
+Multiple requests for the same combination of logical, physical
+environment, cluster and deployment name will only create one
+record, successive request will update the existing record.
+This allows for a stable tracking of a deployment where the actual
 deployed artifact can change over time.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>name</code></strong> (string) (required)<br>
+<p><strong><code>name</code></strong> (string) (required)
 The name of the artifact.</p>
 </li>
 <li>
-<p><strong><code>digest</code></strong> (string) (required)<br>
+<p><strong><code>digest</code></strong> (string) (required)
 The hex encoded digest of the artifact.</p>
 </li>
 <li>
-<p><strong><code>version</code></strong> (string)<br>
+<p><strong><code>version</code></strong> (string)
 The artifact version.</p>
 </li>
 <li>
-<p><strong><code>status</code></strong> (string) (required)<br>
-The status of the artifact. Can be either deployed or decommissioned.<br>
+<p><strong><code>status</code></strong> (string) (required)
+The status of the artifact. Can be either deployed or decommissioned.
 Can be one of: <code>deployed</code>, <code>decommissioned</code></p>
 </li>
 <li>
-<p><strong><code>logical_environment</code></strong> (string) (required)<br>
+<p><strong><code>logical_environment</code></strong> (string) (required)
 The stage of the deployment.</p>
 </li>
 <li>
-<p><strong><code>physical_environment</code></strong> (string)<br>
+<p><strong><code>physical_environment</code></strong> (string)
 The physical region of the deployment.</p>
 </li>
 <li>
-<p><strong><code>cluster</code></strong> (string)<br>
+<p><strong><code>cluster</code></strong> (string)
 The deployment cluster.</p>
 </li>
 <li>
-<p><strong><code>deployment_name</code></strong> (string) (required)<br>
-The unique identifier for the deployment represented by the new record. To accommodate differing<br>
-containers and namespaces within a cluster, the following format is recommended:<br>
+<p><strong><code>deployment_name</code></strong> (string) (required)
+The unique identifier for the deployment represented by the new record. To accommodate differing
+containers and namespaces within a cluster, the following format is recommended:
 {namespaceName}-{deploymentName}-{containerName}.</p>
 </li>
 <li>
-<p><strong><code>tags</code></strong> (object)<br>
+<p><strong><code>tags</code></strong> (object)
 The tags associated with the deployment.</p>
 </li>
 <li>
-<p><strong><code>runtime_risks</code></strong> (array of strings)<br>
-A list of runtime risks associated with the deployment.<br>
+<p><strong><code>runtime_risks</code></strong> (array of strings)
+A list of runtime risks associated with the deployment.
 Supported values are: critical-resource, internet-exposed, lateral-movement, sensitive-data</p>
 </li>
 <li>
-<p><strong><code>github_repository</code></strong> (string)<br>
-The name of the GitHub repository associated with the artifact. This should be used<br>
-when there are no provenance attestations available for the artifact. The repository<br>
-must belong to the organization specified in the path parameter.<br>
-If a provenance attestation is available for the artifact, the API will use<br>
+<p><strong><code>github_repository</code></strong> (string)
+The name of the GitHub repository associated with the artifact. This should be used
+when there are no provenance attestations available for the artifact. The repository
+must belong to the organization specified in the path parameter.
+If a provenance attestation is available for the artifact, the API will use
 the repository information from the attestation instead of this parameter.</p>
 </li>
 <li>
-<p><strong><code>return_records</code></strong> (boolean)<br>
-If true, the endpoint will return the created or updated record in the response body.<br>
+<p><strong><code>return_records</code></strong> (boolean)
+If true, the endpoint will return the created or updated record in the response body.
 Default: <code>true</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - Artifact deployment record stored successfully.</p>
@@ -104,25 +104,25 @@ Default: <code>true</code></p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/artifacts/metadata/deployment-record \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "name": "awesome-image",
-</span><span style="color:#c0c5ce;">  "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
-</span><span style="color:#c0c5ce;">  "status": "deployed",
-</span><span style="color:#c0c5ce;">  "logical_environment": "prod",
-</span><span style="color:#c0c5ce;">  "physical_environment": "pacific-east",
-</span><span style="color:#c0c5ce;">  "cluster": "moda-1",
-</span><span style="color:#c0c5ce;">  "deployment_name": "deployment-pod",
-</span><span style="color:#c0c5ce;">  "tags": {
-</span><span style="color:#c0c5ce;">    "data-access": "sensitive"
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/artifacts/metadata/deployment-record \
+  -d '{
+  "name": "awesome-image",
+  "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
+  "status": "deployed",
+  "logical_environment": "prod",
+  "physical_environment": "pacific-east",
+  "cluster": "moda-1",
+  "deployment_name": "deployment-pod",
+  "tags": {
+    "data-access": "sensitive"
+  }
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -142,99 +142,99 @@ Default: <code>true</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="set-cluster-deployment-records" title="POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster} (Set cluster deployment records)" data-entry-type="Resource">Set cluster deployment records<a href="#set-cluster-deployment-records" aria-label="Link to heading 'Set cluster deployment records'" data-heading-content="Set cluster deployment records" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}
-</span></code></pre>
-<p>Set deployment records for a given cluster.<br>
-If proposed records in the 'deployments' field have identical 'cluster', 'logical<span data-escaped-char="">_</span>environment',<br>
-'physical<span data-escaped-char="">_</span>environment', and 'deployment<span data-escaped-char="">_</span>name' values as existing records, the existing records will be updated.<br>
-If no existing records match, new records will be created.<br>
-Note: Artifacts are uniquely identified by the combination of their repository and digest fields. If two entries in the deployments<br>
-array resolve to the same repository and have identical digest fields but differing name and version fields, the endpoint will use<br>
-the artifact name and version from the record processed first, since a single artifact (identified by repository and digest) can<br>
+<h2 title="POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster} (Set cluster deployment records)" data-entry-type="Resource">Set cluster deployment records</h2>
+<pre><code>POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}
+</code></pre>
+<p>Set deployment records for a given cluster.
+If proposed records in the 'deployments' field have identical 'cluster', 'logical_environment',
+'physical_environment', and 'deployment_name' values as existing records, the existing records will be updated.
+If no existing records match, new records will be created.
+Note: Artifacts are uniquely identified by the combination of their repository and digest fields. If two entries in the deployments
+array resolve to the same repository and have identical digest fields but differing name and version fields, the endpoint will use
+the artifact name and version from the record processed first, since a single artifact (identified by repository and digest) can
 only have one name and version.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>cluster</code></strong> (string) (required)<br>
+<p><strong><code>cluster</code></strong> (string) (required)
 The cluster name.</p>
 </li>
 </ul>
-<h4 id="body-parameters-1">Body parameters<a href="#body-parameters-1" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>logical_environment</code></strong> (string) (required)<br>
+<p><strong><code>logical_environment</code></strong> (string) (required)
 The stage of the deployment.</p>
 </li>
 <li>
-<p><strong><code>physical_environment</code></strong> (string)<br>
+<p><strong><code>physical_environment</code></strong> (string)
 The physical region of the deployment.</p>
 </li>
 <li>
-<p><strong><code>deployments</code></strong> (array of objects) (required)<br>
+<p><strong><code>deployments</code></strong> (array of objects) (required)
 The list of deployments to record.</p>
 <ul>
-<li><strong><code>name</code></strong> (string) (required)<br>
+<li><strong><code>name</code></strong> (string) (required)
 The name of the artifact.</li>
-<li><strong><code>digest</code></strong> (string) (required)<br>
+<li><strong><code>digest</code></strong> (string) (required)
 The hex encoded digest of the artifact.</li>
-<li><strong><code>version</code></strong> (string)<br>
+<li><strong><code>version</code></strong> (string)
 The artifact version.</li>
-<li><strong><code>status</code></strong> (string)<br>
-The deployment status of the artifact.<br>
-Default: <code>deployed</code><br>
+<li><strong><code>status</code></strong> (string)
+The deployment status of the artifact.
+Default: <code>deployed</code>
 Can be one of: <code>deployed</code>, <code>decommissioned</code></li>
-<li><strong><code>deployment_name</code></strong> (string) (required)<br>
-The unique identifier for the deployment represented by the new record. To accommodate differing<br>
-containers and namespaces within a record set, the following format is recommended:<br>
-{namespaceName}-{deploymentName}-{containerName}.<br>
-The deployment<span data-escaped-char="">_</span>name must be unique across all entries in the deployments array.</li>
-<li><strong><code>github_repository</code></strong> (string)<br>
-The name of the GitHub repository associated with the artifact. This should be used<br>
-when there are no provenance attestations available for the artifact. The repository<br>
-must belong to the organization specified in the path parameter.<br>
-If a provenance attestation is available for the artifact, the API will use<br>
+<li><strong><code>deployment_name</code></strong> (string) (required)
+The unique identifier for the deployment represented by the new record. To accommodate differing
+containers and namespaces within a record set, the following format is recommended:
+{namespaceName}-{deploymentName}-{containerName}.
+The deployment_name must be unique across all entries in the deployments array.</li>
+<li><strong><code>github_repository</code></strong> (string)
+The name of the GitHub repository associated with the artifact. This should be used
+when there are no provenance attestations available for the artifact. The repository
+must belong to the organization specified in the path parameter.
+If a provenance attestation is available for the artifact, the API will use
 the repository information from the attestation instead of this parameter.</li>
-<li><strong><code>tags</code></strong> (object)<br>
+<li><strong><code>tags</code></strong> (object)
 Key-value pairs to tag the deployment record.</li>
-<li><strong><code>runtime_risks</code></strong> (array of strings)<br>
-A list of runtime risks associated with the deployment.<br>
+<li><strong><code>runtime_risks</code></strong> (array of strings)
+A list of runtime risks associated with the deployment.
 Supported values are: critical-resource, internet-exposed, lateral-movement, sensitive-data</li>
 </ul>
 </li>
 <li>
-<p><strong><code>partial_success</code></strong> (boolean)<br>
-When enabled, deployments associated with repositories the actor can write to are processed<br>
-while deployments associated with repositories that cannot be resolved or written to by the actor<br>
-are skipped and reported in the errors array. When false (the default), the endpoint returns<br>
-an error if any targeted repository cannot be resolved, the actor lacks write access, or no matching attestation can be found.<br>
+<p><strong><code>partial_success</code></strong> (boolean)
+When enabled, deployments associated with repositories the actor can write to are processed
+while deployments associated with repositories that cannot be resolved or written to by the actor
+are skipped and reported in the errors array. When false (the default), the endpoint returns
+an error if any targeted repository cannot be resolved, the actor lacks write access, or no matching attestation can be found.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>return_records</code></strong> (boolean)<br>
-If true, the endpoint will return the set records in the response body<br>
+<p><strong><code>return_records</code></strong> (boolean)
+If true, the endpoint will return the set records in the response body
 Default: <code>true</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - Deployment records created or updated successfully.</p>
 </li>
 <li>
-<p><strong>207</strong> - This response format is only returned when partial<span data-escaped-char="">_</span>success is set to true in the request body.<br>
-Successfully processed deployments are included in the deployment<span data-escaped-char="">_</span>records field. Records that could<br>
-not be processed and were skipped because of unresolvable repositories, missing actor permissions, or lack of a matching attestation are<br>
+<p><strong>207</strong> - This response format is only returned when partial_success is set to true in the request body.
+Successfully processed deployments are included in the deployment_records field. Records that could
+not be processed and were skipped because of unresolvable repositories, missing actor permissions, or lack of a matching attestation are
 included in the errors field.</p>
 </li>
 <li>
@@ -244,59 +244,59 @@ included in the errors field.</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1-status-code-200">Example 1: Status Code 200<a href="#example-1-status-code-200" aria-label="Link to heading 'Example 1: Status Code 200'" data-heading-content="Example 1: Status Code 200" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example 1: Status Code 200</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/artifacts/metadata/deployment-record/cluster/CLUSTER \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "logical_environment": "prod",
-</span><span style="color:#c0c5ce;">  "physical_environment": "pacific-east",
-</span><span style="color:#c0c5ce;">  "deployments": [
-</span><span style="color:#c0c5ce;">    {
-</span><span style="color:#c0c5ce;">      "name": "awesome-image",
-</span><span style="color:#c0c5ce;">      "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
-</span><span style="color:#c0c5ce;">      "version": "2.1.0",
-</span><span style="color:#c0c5ce;">      "status": "deployed",
-</span><span style="color:#c0c5ce;">      "deployment_name": "deployment-pod",
-</span><span style="color:#c0c5ce;">      "tags": {
-</span><span style="color:#c0c5ce;">        "owning-team": "platform"
-</span><span style="color:#c0c5ce;">      },
-</span><span style="color:#c0c5ce;">      "runtime_risks": [
-</span><span style="color:#c0c5ce;">        "sensitive-data"
-</span><span style="color:#c0c5ce;">      ]
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/artifacts/metadata/deployment-record/cluster/CLUSTER \
+  -d '{
+  "logical_environment": "prod",
+  "physical_environment": "pacific-east",
+  "deployments": [
+    {
+      "name": "awesome-image",
+      "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
+      "version": "2.1.0",
+      "status": "deployed",
+      "deployment_name": "deployment-pod",
+      "tags": {
+        "owning-team": "platform"
+      },
+      "runtime_risks": [
+        "sensitive-data"
+      ]
+    }
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#create-an-artifact-deployment-record">Create an artifact deployment record</a>.</p>
-<h4 id="example-2-status-code-207">Example 2: Status Code 207<a href="#example-2-status-code-207" aria-label="Link to heading 'Example 2: Status Code 207'" data-heading-content="Example 2: Status Code 207" class="anchor"></a></h4>
+<h4>Example 2: Status Code 207</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/artifacts/metadata/deployment-record/cluster/CLUSTER \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "logical_environment": "prod",
-</span><span style="color:#c0c5ce;">  "physical_environment": "pacific-east",
-</span><span style="color:#c0c5ce;">  "deployments": [
-</span><span style="color:#c0c5ce;">    {
-</span><span style="color:#c0c5ce;">      "name": "awesome-image",
-</span><span style="color:#c0c5ce;">      "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
-</span><span style="color:#c0c5ce;">      "version": "2.1.0",
-</span><span style="color:#c0c5ce;">      "status": "deployed",
-</span><span style="color:#c0c5ce;">      "deployment_name": "deployment-pod",
-</span><span style="color:#c0c5ce;">      "tags": {
-</span><span style="color:#c0c5ce;">        "owning-team": "platform"
-</span><span style="color:#c0c5ce;">      },
-</span><span style="color:#c0c5ce;">      "runtime_risks": [
-</span><span style="color:#c0c5ce;">        "sensitive-data"
-</span><span style="color:#c0c5ce;">      ]
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/artifacts/metadata/deployment-record/cluster/CLUSTER \
+  -d '{
+  "logical_environment": "prod",
+  "physical_environment": "pacific-east",
+  "deployments": [
+    {
+      "name": "awesome-image",
+      "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
+      "version": "2.1.0",
+      "status": "deployed",
+      "deployment_name": "deployment-pod",
+      "tags": {
+        "owning-team": "platform"
+      },
+      "runtime_risks": [
+        "sensitive-data"
+      ]
+    }
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 207):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -333,67 +333,67 @@ included in the errors field.</p>
 </ul>
 </li>
 </ul>
-<h2 id="create-a-cluster-deployment-records-job" title="POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs (Create a cluster deployment records job)" data-entry-type="Resource">Create a cluster deployment records job<a href="#create-a-cluster-deployment-records-job" aria-label="Link to heading 'Create a cluster deployment records job'" data-heading-content="Create a cluster deployment records job" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs
-</span></code></pre>
-<p>Create a background job to set deployment records for a given cluster.<br>
-Performs validation and permission checks synchronously, returning rejected<br>
-deployments immediately, then enqueues a background job for the actual<br>
+<h2 title="POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs (Create a cluster deployment records job)" data-entry-type="Resource">Create a cluster deployment records job</h2>
+<pre><code>POST /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs
+</code></pre>
+<p>Create a background job to set deployment records for a given cluster.
+Performs validation and permission checks synchronously, returning rejected
+deployments immediately, then enqueues a background job for the actual
 deployment updates. Use the companion GET endpoint to poll for job status.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>cluster</code></strong> (string) (required)<br>
+<p><strong><code>cluster</code></strong> (string) (required)
 The cluster name.</p>
 </li>
 </ul>
-<h4 id="body-parameters-2">Body parameters<a href="#body-parameters-2" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>logical_environment</code></strong> (string) (required)<br>
+<p><strong><code>logical_environment</code></strong> (string) (required)
 The stage of the deployment.</p>
 </li>
 <li>
-<p><strong><code>physical_environment</code></strong> (string)<br>
+<p><strong><code>physical_environment</code></strong> (string)
 The physical region of the deployment.</p>
 </li>
 <li>
-<p><strong><code>deployments</code></strong> (array of objects) (required)<br>
+<p><strong><code>deployments</code></strong> (array of objects) (required)
 The list of deployments to record.</p>
 <ul>
-<li><strong><code>name</code></strong> (string) (required)<br>
+<li><strong><code>name</code></strong> (string) (required)
 The name of the artifact.</li>
-<li><strong><code>digest</code></strong> (string) (required)<br>
+<li><strong><code>digest</code></strong> (string) (required)
 The hex encoded digest of the artifact.</li>
-<li><strong><code>version</code></strong> (string)<br>
+<li><strong><code>version</code></strong> (string)
 The artifact version.</li>
-<li><strong><code>status</code></strong> (string)<br>
-The deployment status of the artifact.<br>
-Default: <code>deployed</code><br>
+<li><strong><code>status</code></strong> (string)
+The deployment status of the artifact.
+Default: <code>deployed</code>
 Can be one of: <code>deployed</code>, <code>decommissioned</code></li>
-<li><strong><code>deployment_name</code></strong> (string) (required)<br>
+<li><strong><code>deployment_name</code></strong> (string) (required)
 The unique identifier for the deployment represented by the new record.</li>
-<li><strong><code>github_repository</code></strong> (string)<br>
+<li><strong><code>github_repository</code></strong> (string)
 The name of the GitHub repository associated with the artifact.</li>
-<li><strong><code>tags</code></strong> (object)<br>
+<li><strong><code>tags</code></strong> (object)
 Key-value pairs to tag the deployment record.</li>
-<li><strong><code>runtime_risks</code></strong> (array of strings)<br>
-A list of runtime risks associated with the deployment.<br>
+<li><strong><code>runtime_risks</code></strong> (array of strings)
+A list of runtime risks associated with the deployment.
 Supported values are: critical-resource, internet-exposed, lateral-movement, sensitive-data</li>
 </ul>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>202</strong> - Job created successfully. Authorized deployments will be processed in the background.</p>
@@ -411,63 +411,63 @@ Supported values are: critical-resource, internet-exposed, lateral-movement, sen
 <p><strong>409</strong> - A job is already in progress for this cluster.</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/artifacts/metadata/deployment-record/cluster/CLUSTER/jobs \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "logical_environment": "prod",
-</span><span style="color:#c0c5ce;">  "physical_environment": "pacific-east",
-</span><span style="color:#c0c5ce;">  "deployments": [
-</span><span style="color:#c0c5ce;">    {
-</span><span style="color:#c0c5ce;">      "name": "awesome-image",
-</span><span style="color:#c0c5ce;">      "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
-</span><span style="color:#c0c5ce;">      "version": "2.1.0",
-</span><span style="color:#c0c5ce;">      "status": "deployed",
-</span><span style="color:#c0c5ce;">      "deployment_name": "deployment-pod",
-</span><span style="color:#c0c5ce;">      "tags": {
-</span><span style="color:#c0c5ce;">        "owning-team": "platform"
-</span><span style="color:#c0c5ce;">      },
-</span><span style="color:#c0c5ce;">      "runtime_risks": [
-</span><span style="color:#c0c5ce;">        "sensitive-data"
-</span><span style="color:#c0c5ce;">      ]
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/artifacts/metadata/deployment-record/cluster/CLUSTER/jobs \
+  -d '{
+  "logical_environment": "prod",
+  "physical_environment": "pacific-east",
+  "deployments": [
+    {
+      "name": "awesome-image",
+      "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
+      "version": "2.1.0",
+      "status": "deployed",
+      "deployment_name": "deployment-pod",
+      "tags": {
+        "owning-team": "platform"
+      },
+      "runtime_risks": [
+        "sensitive-data"
+      ]
+    }
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 202):</strong></p>
 <ul>
 <li><code>job_id</code>: required, integer</li>
 <li><code>errors</code>: array of object</li>
 </ul>
-<h2 id="get-cluster-deployment-records-job-status" title="GET /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs/{job_id} (Get cluster deployment records job status)" data-entry-type="Resource">Get cluster deployment records job status<a href="#get-cluster-deployment-records-job-status" aria-label="Link to heading 'Get cluster deployment records job status'" data-heading-content="Get cluster deployment records job status" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs/{job_id}
-</span></code></pre>
+<h2 title="GET /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs/{job_id} (Get cluster deployment records job status)" data-entry-type="Resource">Get cluster deployment records job status</h2>
+<pre><code>GET /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs/{job_id}
+</code></pre>
 <p>Get the status and results of a previously created cluster deployment records job.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>cluster</code></strong> (string) (required)<br>
+<p><strong><code>cluster</code></strong> (string) (required)
 The cluster name.</p>
 </li>
 <li>
-<p><strong><code>job_id</code></strong> (integer) (required)<br>
+<p><strong><code>job_id</code></strong> (integer) (required)
 The ID of the job.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - Job status retrieved successfully.</p>
@@ -476,13 +476,13 @@ The ID of the job.</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/artifacts/metadata/deployment-record/cluster/CLUSTER/jobs/JOB_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/artifacts/metadata/deployment-record/cluster/CLUSTER/jobs/JOB_ID
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>job_id</code>: required, integer</li>
@@ -491,74 +491,74 @@ The ID of the job.</p>
 <li><code>total_count</code>: integer</li>
 <li><code>errors</code>: array of object</li>
 </ul>
-<h2 id="create-artifact-metadata-storage-record" title="POST /orgs/{org}/artifacts/metadata/storage-record (Create artifact metadata storage record)" data-entry-type="Resource">Create artifact metadata storage record<a href="#create-artifact-metadata-storage-record" aria-label="Link to heading 'Create artifact metadata storage record'" data-heading-content="Create artifact metadata storage record" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /orgs/{org}/artifacts/metadata/storage-record
-</span></code></pre>
-<p>Create metadata storage records for artifacts associated with an organization.<br>
-This endpoint will create a new artifact storage record on behalf of any artifact matching the provided digest and<br>
+<h2 title="POST /orgs/{org}/artifacts/metadata/storage-record (Create artifact metadata storage record)" data-entry-type="Resource">Create artifact metadata storage record</h2>
+<pre><code>POST /orgs/{org}/artifacts/metadata/storage-record
+</code></pre>
+<p>Create metadata storage records for artifacts associated with an organization.
+This endpoint will create a new artifact storage record on behalf of any artifact matching the provided digest and
 associated with a repository owned by the organization.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h4 id="body-parameters-3">Body parameters<a href="#body-parameters-3" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>name</code></strong> (string) (required)<br>
+<p><strong><code>name</code></strong> (string) (required)
 The name of the artifact.</p>
 </li>
 <li>
-<p><strong><code>digest</code></strong> (string) (required)<br>
+<p><strong><code>digest</code></strong> (string) (required)
 The digest of the artifact (algorithm:hex-encoded-digest).</p>
 </li>
 <li>
-<p><strong><code>version</code></strong> (string)<br>
+<p><strong><code>version</code></strong> (string)
 The artifact version.</p>
 </li>
 <li>
-<p><strong><code>artifact_url</code></strong> (string)<br>
+<p><strong><code>artifact_url</code></strong> (string)
 The URL where the artifact is stored.</p>
 </li>
 <li>
-<p><strong><code>path</code></strong> (string)<br>
+<p><strong><code>path</code></strong> (string)
 The path of the artifact.</p>
 </li>
 <li>
-<p><strong><code>registry_url</code></strong> (string) (required)<br>
+<p><strong><code>registry_url</code></strong> (string) (required)
 The base URL of the artifact registry.</p>
 </li>
 <li>
-<p><strong><code>repository</code></strong> (string)<br>
+<p><strong><code>repository</code></strong> (string)
 The repository name within the registry.</p>
 </li>
 <li>
-<p><strong><code>status</code></strong> (string)<br>
-The status of the artifact (e.g., active, inactive).<br>
-Default: <code>active</code><br>
+<p><strong><code>status</code></strong> (string)
+The status of the artifact (e.g., active, inactive).
+Default: <code>active</code>
 Can be one of: <code>active</code>, <code>eol</code>, <code>deleted</code></p>
 </li>
 <li>
-<p><strong><code>github_repository</code></strong> (string)<br>
-The name of the GitHub repository associated with the artifact. This should be used<br>
-when there are no provenance attestations available for the artifact. The repository<br>
-must belong to the organization specified in the path parameter.<br>
-If a provenance attestation is available for the artifact, the API will use<br>
+<p><strong><code>github_repository</code></strong> (string)
+The name of the GitHub repository associated with the artifact. This should be used
+when there are no provenance attestations available for the artifact. The repository
+must belong to the organization specified in the path parameter.
+If a provenance attestation is available for the artifact, the API will use
 the repository information from the attestation instead of this parameter.</p>
 </li>
 <li>
-<p><strong><code>return_records</code></strong> (boolean)<br>
-If true, the endpoint will return the created record in the response body.<br>
+<p><strong><code>return_records</code></strong> (boolean)
+If true, the endpoint will return the created record in the response body.
 Default: <code>true</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - Artifact metadata storage record stored successfully.</p>
@@ -570,22 +570,22 @@ Default: <code>true</code></p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/artifacts/metadata/storage-record \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "name": "libfoo",
-</span><span style="color:#c0c5ce;">  "version": "1.2.3",
-</span><span style="color:#c0c5ce;">  "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
-</span><span style="color:#c0c5ce;">  "artifact_url": "https://reg.example.com/artifactory/bar/libfoo-1.2.3",
-</span><span style="color:#c0c5ce;">  "registry_url": "https://reg.example.com/artifactory/",
-</span><span style="color:#c0c5ce;">  "repository": "bar",
-</span><span style="color:#c0c5ce;">  "status": "active"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/artifacts/metadata/storage-record \
+  -d '{
+  "name": "libfoo",
+  "version": "1.2.3",
+  "digest": "sha256:1bb1e949e55dcefc6353e7b36c8897d2a107d8e8dca49d4e3c0ea8493fc0bc72",
+  "artifact_url": "https://reg.example.com/artifactory/bar/libfoo-1.2.3",
+  "registry_url": "https://reg.example.com/artifactory/",
+  "repository": "bar",
+  "status": "active"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -603,38 +603,38 @@ Default: <code>true</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="list-artifact-deployment-records" title="GET /orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records (List artifact deployment records)" data-entry-type="Resource">List artifact deployment records<a href="#list-artifact-deployment-records" aria-label="Link to heading 'List artifact deployment records'" data-heading-content="List artifact deployment records" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records
-</span></code></pre>
+<h2 title="GET /orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records (List artifact deployment records)" data-entry-type="Resource">List artifact deployment records</h2>
+<pre><code>GET /orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records
+</code></pre>
 <p>List deployment records for an artifact metadata associated with an organization.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>subject_digest</code></strong> (string) (required)<br>
-The SHA256 digest of the artifact, in the form sha256:HEX<span data-escaped-char="">_</span>DIGEST.</p>
+<p><strong><code>subject_digest</code></strong> (string) (required)
+The SHA256 digest of the artifact, in the form sha256:HEX_DIGEST.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - Successful response</li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-4">Example<a href="#example-4" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/artifacts/SUBJECT_DIGEST/metadata/deployment-records
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/artifacts/SUBJECT_DIGEST/metadata/deployment-records
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: integer</li>
@@ -654,39 +654,39 @@ The SHA256 digest of the artifact, in the form sha256:HEX<span data-escaped-char
 </ul>
 </li>
 </ul>
-<h2 id="list-artifact-storage-records" title="GET /orgs/{org}/artifacts/{subject_digest}/metadata/storage-records (List artifact storage records)" data-entry-type="Resource">List artifact storage records<a href="#list-artifact-storage-records" aria-label="Link to heading 'List artifact storage records'" data-heading-content="List artifact storage records" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/artifacts/{subject_digest}/metadata/storage-records
-</span></code></pre>
-<p>List artifact storage records with a given subject digest for repositories owned by an organization.<br>
+<h2 title="GET /orgs/{org}/artifacts/{subject_digest}/metadata/storage-records (List artifact storage records)" data-entry-type="Resource">List artifact storage records</h2>
+<pre><code>GET /orgs/{org}/artifacts/{subject_digest}/metadata/storage-records
+</code></pre>
+<p>List artifact storage records with a given subject digest for repositories owned by an organization.
 Results are filtered by the authenticated user's permissions; records for repositories the user cannot read are omitted. Fine-grained access tokens require the artifact-metadata:read permission.</p>
-<h3 id="parameters-6">Parameters<a href="#parameters-6" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-6">Headers<a href="#headers-6" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-6">Path and query parameters<a href="#path-and-query-parameters-6" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>subject_digest</code></strong> (string) (required)<br>
-The parameter should be set to the attestation's subject's SHA256 digest, in the form sha256:HEX<span data-escaped-char="">_</span>DIGEST.</p>
+<p><strong><code>subject_digest</code></strong> (string) (required)
+The parameter should be set to the attestation's subject's SHA256 digest, in the form sha256:HEX_DIGEST.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-6">HTTP response status codes<a href="#http-response-status-codes-6" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-6">Code examples<a href="#code-examples-6" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-5">Example<a href="#example-5" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/artifacts/SUBJECT_DIGEST/metadata/storage-records
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/artifacts/SUBJECT_DIGEST/metadata/storage-records
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: integer</li>

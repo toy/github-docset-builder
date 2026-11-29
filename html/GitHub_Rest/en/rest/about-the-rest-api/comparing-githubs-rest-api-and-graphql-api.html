@@ -1,50 +1,50 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Comparing GitHub's REST API and GraphQL API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">About the REST API</a> / </nav><h1 id="comparing-githubs-rest-api-and-graphql-api">Comparing GitHub's REST API and GraphQL API<a href="#comparing-githubs-rest-api-and-graphql-api" aria-label="Link to heading 'Comparing GitHub's REST API and GraphQL API'" data-heading-content="Comparing GitHub's REST API and GraphQL API" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Comparing GitHub's REST API and GraphQL API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">About the REST API</a> / </nav><h1>Comparing GitHub's REST API and GraphQL API</h1>
 <p>Learn about GitHub's APIs to extend and customize your GitHub experience.</p>
-<h2 id="about-githubs-apis" title="About GitHub's APIs" data-entry-type="Section">About GitHub's APIs<a href="#about-githubs-apis" aria-label="Link to heading 'About GitHub's APIs'" data-heading-content="About GitHub's APIs" class="anchor"></a></h2>
+<h2 title="About GitHub's APIs" data-entry-type="Section">About GitHub's APIs</h2>
 <p>GitHub provides two APIs: a REST API and a GraphQL API. You can interact with both APIs using GitHub CLI, curl, the official Octokit libraries, and third party libraries. Occasionally, a feature may be supported on one API but not the other.</p>
 <p>You should use the API that best aligns with your needs and that you are most comfortable using. You don't need to exclusively use one API over the other. Node IDs let you move between the REST API and GraphQL API. For more information, see <a href="https://docs.github.com/en/graphql/guides/using-global-node-ids" class="external">Using global node IDs</a>.</p>
 <p>This article discusses the benefits of each API. For more information about the GraphQL API, see <a href="https://docs.github.com/en/graphql/overview/about-the-graphql-api" class="external">About the GraphQL API</a>. For more information about the REST API, see <a href="about-the-rest-api.html">About the REST API</a>.</p>
-<h2 id="choosing-the-graphql-api" title="Choosing the GraphQL API" data-entry-type="Section">Choosing the GraphQL API<a href="#choosing-the-graphql-api" aria-label="Link to heading 'Choosing the GraphQL API'" data-heading-content="Choosing the GraphQL API" class="anchor"></a></h2>
+<h2 title="Choosing the GraphQL API" data-entry-type="Section">Choosing the GraphQL API</h2>
 <p>The GraphQL API returns exactly the data that you request. GraphQL also returns the data in a pre-known structure based on your request. In contrast, the REST API returns more data than you requested and returns it in a pre-determined structure. You can also accomplish the equivalent of multiple REST API request in a single GraphQL request. The ability to make fewer requests and fetch less data makes GraphQL appealing to developers of mobile applications.</p>
 <p>For example, to get the GitHub login of ten of your followers, and the login of ten followers of each of your followers, you can send a single request like:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">{
-</span><span style="color:#c0c5ce;">  viewer {
-</span><span style="color:#c0c5ce;">    followers(first: 10) {
-</span><span style="color:#c0c5ce;">      nodes {
-</span><span style="color:#c0c5ce;">        login
-</span><span style="color:#c0c5ce;">        followers(first: 10) {
-</span><span style="color:#c0c5ce;">          nodes {
-</span><span style="color:#c0c5ce;">            login
-</span><span style="color:#c0c5ce;">          }
-</span><span style="color:#c0c5ce;">        }
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">{
+  viewer {
+    followers(first: 10) {
+      nodes {
+        login
+        followers(first: 10) {
+          nodes {
+            login
+          }
+        }
+      }
+    }
+  }
+}
+</code></pre>
 <p>The response will be a JSON object that follows the structure of your request.</p>
 <p>In contrast, to get this same information from the REST API, you would need to first make a request to <code>GET /user/followers</code>. The API would return the login of each follower, along with other data about the followers that you don't need. Then, for each follower, you would need to make a request to <code>GET /users/{username}/followers</code>. In total, you would need to make 11 requests to get the same information that you could get from a single GraphQL request, and you would receive excess data.</p>
-<h2 id="choosing-the-rest-api" title="Choosing the REST API" data-entry-type="Section">Choosing the REST API<a href="#choosing-the-rest-api" aria-label="Link to heading 'Choosing the REST API'" data-heading-content="Choosing the REST API" class="anchor"></a></h2>
+<h2 title="Choosing the REST API" data-entry-type="Section">Choosing the REST API</h2>
 <p>Because REST APIs have been around for longer than GraphQL APIs, some developers are more comfortable with the REST API. Since REST APIs use standard HTTP verbs and concepts, many developers are already familiar with the basic concepts to use the REST API.</p>
 <p>For example, to create an issue in the <code>octocat/Spoon-Knife</code> repository, you would need to send a request to <code>POST /repos/octocat/Spoon-Knife/issues</code> with a JSON request body:</p>
-<pre lang="json" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">{
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">title</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">Bug with feature X</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">body</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">If you do A, then B happens</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-json">{
+  "title": "Bug with feature X",
+  "body": "If you do A, then B happens"
+}
+</code></pre>
 <p>In contrast, to make an issue using the GraphQL API, you would need to get the node ID of the <code>octocat/Spoon-Knife</code> repository and then send a request like:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">mutation {
-</span><span style="color:#c0c5ce;">  createIssue(
-</span><span style="color:#c0c5ce;">    input: {
-</span><span style="color:#c0c5ce;">      repositoryId: "MDEwOlJlcG9zaXRvcnkxMzAwMTky"
-</span><span style="color:#c0c5ce;">      title: "Bug with feature X"
-</span><span style="color:#c0c5ce;">      body: "If you do A, then B happens"}
-</span><span style="color:#c0c5ce;">  ) {
-</span><span style="color:#c0c5ce;">    issue {
-</span><span style="color:#c0c5ce;">      number
-</span><span style="color:#c0c5ce;">      url
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">mutation {
+  createIssue(
+    input: {
+      repositoryId: "MDEwOlJlcG9zaXRvcnkxMzAwMTky"
+      title: "Bug with feature X"
+      body: "If you do A, then B happens"}
+  ) {
+    issue {
+      number
+      url
+    }
+  }
+}
+</code></pre>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

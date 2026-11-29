@@ -1,28 +1,28 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for GitHub Actions OIDC</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Actions</a> / </nav><h1 id="rest-api-endpoints-for-github-actions-oidc">REST API endpoints for GitHub Actions OIDC<a href="#rest-api-endpoints-for-github-actions-oidc" aria-label="Link to heading 'REST API endpoints for GitHub Actions OIDC'" data-heading-content="REST API endpoints for GitHub Actions OIDC" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for GitHub Actions OIDC</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Actions</a> / </nav><h1>REST API endpoints for GitHub Actions OIDC</h1>
 <p>Use the REST API to interact with JWTs for OIDC subject claims in GitHub Actions.</p>
-<h2 id="about-github-actions-oidc" title="About GitHub Actions OIDC" data-entry-type="Section">About GitHub Actions OIDC<a href="#about-github-actions-oidc" aria-label="Link to heading 'About GitHub Actions OIDC'" data-heading-content="About GitHub Actions OIDC" class="anchor"></a></h2>
+<h2 title="About GitHub Actions OIDC" data-entry-type="Section">About GitHub Actions OIDC</h2>
 <p>You can use the REST API to query and manage a customization template for an OpenID Connect (OIDC) subject claim. For more information, see <a href="https://docs.github.com/en/actions/concepts/security/openid-connect" class="external">OpenID Connect</a>.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-oidc-custom-property-inclusions-for-an-enterprise" title="GET /enterprises/{enterprise}/actions/oidc/customization/properties/repo (List OIDC custom property inclusions for an enterprise)" data-entry-type="Resource">List OIDC custom property inclusions for an enterprise<a href="#list-oidc-custom-property-inclusions-for-an-enterprise" aria-label="Link to heading 'List OIDC custom property inclusions for an enterprise'" data-heading-content="List OIDC custom property inclusions for an enterprise" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /enterprises/{enterprise}/actions/oidc/customization/properties/repo
-</span></code></pre>
-<p>Lists the repository custom properties that are included in the OIDC token for repository actions in an enterprise.<br>
+<h2 title="GET /enterprises/{enterprise}/actions/oidc/customization/properties/repo (List OIDC custom property inclusions for an enterprise)" data-entry-type="Resource">List OIDC custom property inclusions for an enterprise</h2>
+<pre><code>GET /enterprises/{enterprise}/actions/oidc/customization/properties/repo
+</code></pre>
+<p>Lists the repository custom properties that are included in the OIDC token for repository actions in an enterprise.
 OAuth app tokens and personal access tokens (classic) need the admin:enterprise scope to use this endpoint.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>enterprise</code></strong> (string) (required)<br>
+<li><strong><code>enterprise</code></strong> (string) (required)
 The slug version of the enterprise name.</li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - A JSON array of OIDC custom property inclusions</p>
@@ -34,41 +34,41 @@ The slug version of the enterprise name.</li>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/enterprises/ENTERPRISE/actions/oidc/customization/properties/repo
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/enterprises/ENTERPRISE/actions/oidc/customization/properties/repo
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Actions OIDC Custom Property Inclusion</code>:</p>
 <ul>
 <li><code>custom_property_name</code>: required, string</li>
 <li><code>inclusion_source</code>: required, string, enum: <code>organization</code>, <code>enterprise</code></li>
 </ul>
-<h2 id="create-an-oidc-custom-property-inclusion-for-an-enterprise" title="POST /enterprises/{enterprise}/actions/oidc/customization/properties/repo (Create an OIDC custom property inclusion for an enterprise)" data-entry-type="Resource">Create an OIDC custom property inclusion for an enterprise<a href="#create-an-oidc-custom-property-inclusion-for-an-enterprise" aria-label="Link to heading 'Create an OIDC custom property inclusion for an enterprise'" data-heading-content="Create an OIDC custom property inclusion for an enterprise" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /enterprises/{enterprise}/actions/oidc/customization/properties/repo
-</span></code></pre>
-<p>Adds a repository custom property to be included in the OIDC token for repository actions in an enterprise.<br>
+<h2 title="POST /enterprises/{enterprise}/actions/oidc/customization/properties/repo (Create an OIDC custom property inclusion for an enterprise)" data-entry-type="Resource">Create an OIDC custom property inclusion for an enterprise</h2>
+<pre><code>POST /enterprises/{enterprise}/actions/oidc/customization/properties/repo
+</code></pre>
+<p>Adds a repository custom property to be included in the OIDC token for repository actions in an enterprise.
 OAuth app tokens and personal access tokens (classic) need the admin:enterprise scope to use this endpoint.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>enterprise</code></strong> (string) (required)<br>
+<li><strong><code>enterprise</code></strong> (string) (required)
 The slug version of the enterprise name.</li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>custom_property_name</code></strong> (string) (required)<br>
+<li><strong><code>custom_property_name</code></strong> (string) (required)
 The name of the custom property to include in the OIDC token</li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - OIDC custom property inclusion created</p>
@@ -83,44 +83,44 @@ The name of the custom property to include in the OIDC token</li>
 <p><strong>422</strong> - Property inclusion already exists</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/enterprises/ENTERPRISE/actions/oidc/customization/properties/repo \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "custom_property_name": "environment"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/enterprises/ENTERPRISE/actions/oidc/customization/properties/repo \
+  -d '{
+  "custom_property_name": "environment"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <ul>
 <li><code>custom_property_name</code>: required, string</li>
 <li><code>inclusion_source</code>: required, string, enum: <code>organization</code>, <code>enterprise</code></li>
 </ul>
-<h2 id="delete-an-oidc-custom-property-inclusion-for-an-enterprise" title="DELETE /enterprises/{enterprise}/actions/oidc/customization/properties/repo/{custom_property_name} (Delete an OIDC custom property inclusion for an enterprise)" data-entry-type="Resource">Delete an OIDC custom property inclusion for an enterprise<a href="#delete-an-oidc-custom-property-inclusion-for-an-enterprise" aria-label="Link to heading 'Delete an OIDC custom property inclusion for an enterprise'" data-heading-content="Delete an OIDC custom property inclusion for an enterprise" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /enterprises/{enterprise}/actions/oidc/customization/properties/repo/{custom_property_name}
-</span></code></pre>
-<p>Removes a repository custom property from being included in the OIDC token for repository actions in an enterprise.<br>
+<h2 title="DELETE /enterprises/{enterprise}/actions/oidc/customization/properties/repo/{custom_property_name} (Delete an OIDC custom property inclusion for an enterprise)" data-entry-type="Resource">Delete an OIDC custom property inclusion for an enterprise</h2>
+<pre><code>DELETE /enterprises/{enterprise}/actions/oidc/customization/properties/repo/{custom_property_name}
+</code></pre>
+<p>Removes a repository custom property from being included in the OIDC token for repository actions in an enterprise.
 OAuth app tokens and personal access tokens (classic) need the admin:enterprise scope to use this endpoint.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>enterprise</code></strong> (string) (required)<br>
+<p><strong><code>enterprise</code></strong> (string) (required)
 The slug version of the enterprise name.</p>
 </li>
 <li>
-<p><strong><code>custom_property_name</code></strong> (string) (required)<br>
+<p><strong><code>custom_property_name</code></strong> (string) (required)
 The name of the custom property to remove from OIDC token inclusion</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - OIDC custom property inclusion deleted</p>
@@ -135,31 +135,31 @@ The name of the custom property to remove from OIDC token inclusion</p>
 <p><strong>404</strong> - Property inclusion not found</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/enterprises/ENTERPRISE/actions/oidc/customization/properties/repo/CUSTOM_PROPERTY_NAME
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/enterprises/ENTERPRISE/actions/oidc/customization/properties/repo/CUSTOM_PROPERTY_NAME
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="list-oidc-custom-property-inclusions-for-an-organization" title="GET /orgs/{org}/actions/oidc/customization/properties/repo (List OIDC custom property inclusions for an organization)" data-entry-type="Resource">List OIDC custom property inclusions for an organization<a href="#list-oidc-custom-property-inclusions-for-an-organization" aria-label="Link to heading 'List OIDC custom property inclusions for an organization'" data-heading-content="List OIDC custom property inclusions for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/actions/oidc/customization/properties/repo
-</span></code></pre>
-<p>Lists the repository custom properties that are included in the OIDC token for repository actions in an organization.<br>
+<h2 title="GET /orgs/{org}/actions/oidc/customization/properties/repo (List OIDC custom property inclusions for an organization)" data-entry-type="Resource">List OIDC custom property inclusions for an organization</h2>
+<pre><code>GET /orgs/{org}/actions/oidc/customization/properties/repo
+</code></pre>
+<p>Lists the repository custom properties that are included in the OIDC token for repository actions in an organization.
 OAuth app tokens and personal access tokens (classic) need the read:org scope to use this endpoint.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - A JSON array of OIDC custom property inclusions</p>
@@ -171,37 +171,37 @@ The organization name. The name is not case sensitive.</li>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/oidc/customization/properties/repo
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/actions/oidc/customization/properties/repo
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-oidc-custom-property-inclusions-for-an-enterprise">List OIDC custom property inclusions for an enterprise</a>.</p>
-<h2 id="create-an-oidc-custom-property-inclusion-for-an-organization" title="POST /orgs/{org}/actions/oidc/customization/properties/repo (Create an OIDC custom property inclusion for an organization)" data-entry-type="Resource">Create an OIDC custom property inclusion for an organization<a href="#create-an-oidc-custom-property-inclusion-for-an-organization" aria-label="Link to heading 'Create an OIDC custom property inclusion for an organization'" data-heading-content="Create an OIDC custom property inclusion for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /orgs/{org}/actions/oidc/customization/properties/repo
-</span></code></pre>
-<p>Adds a repository custom property to be included in the OIDC token for repository actions in an organization.<br>
+<h2 title="POST /orgs/{org}/actions/oidc/customization/properties/repo (Create an OIDC custom property inclusion for an organization)" data-entry-type="Resource">Create an OIDC custom property inclusion for an organization</h2>
+<pre><code>POST /orgs/{org}/actions/oidc/customization/properties/repo
+</code></pre>
+<p>Adds a repository custom property to be included in the OIDC token for repository actions in an organization.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h4 id="body-parameters-1">Body parameters<a href="#body-parameters-1" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>custom_property_name</code></strong> (string) (required)<br>
+<li><strong><code>custom_property_name</code></strong> (string) (required)
 The name of the custom property to include in the OIDC token</li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - OIDC custom property inclusion created</p>
@@ -216,41 +216,41 @@ The name of the custom property to include in the OIDC token</li>
 <p><strong>422</strong> - Property inclusion already exists</p>
 </li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-4">Example<a href="#example-4" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/oidc/customization/properties/repo \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "custom_property_name": "environment"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/actions/oidc/customization/properties/repo \
+  -d '{
+  "custom_property_name": "environment"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <p>Same response schema as <a href="#create-an-oidc-custom-property-inclusion-for-an-enterprise">Create an OIDC custom property inclusion for an enterprise</a>.</p>
-<h2 id="delete-an-oidc-custom-property-inclusion-for-an-organization" title="DELETE /orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name} (Delete an OIDC custom property inclusion for an organization)" data-entry-type="Resource">Delete an OIDC custom property inclusion for an organization<a href="#delete-an-oidc-custom-property-inclusion-for-an-organization" aria-label="Link to heading 'Delete an OIDC custom property inclusion for an organization'" data-heading-content="Delete an OIDC custom property inclusion for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name}
-</span></code></pre>
-<p>Removes a repository custom property from being included in the OIDC token for repository actions in an organization.<br>
+<h2 title="DELETE /orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name} (Delete an OIDC custom property inclusion for an organization)" data-entry-type="Resource">Delete an OIDC custom property inclusion for an organization</h2>
+<pre><code>DELETE /orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name}
+</code></pre>
+<p>Removes a repository custom property from being included in the OIDC token for repository actions in an organization.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>custom_property_name</code></strong> (string) (required)<br>
+<p><strong><code>custom_property_name</code></strong> (string) (required)
 The name of the custom property to remove from OIDC token inclusion</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - OIDC custom property inclusion deleted</p>
@@ -265,74 +265,74 @@ The name of the custom property to remove from OIDC token inclusion</p>
 <p><strong>404</strong> - Property inclusion not found</p>
 </li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-5">Example<a href="#example-5" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/oidc/customization/properties/repo/CUSTOM_PROPERTY_NAME
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/actions/oidc/customization/properties/repo/CUSTOM_PROPERTY_NAME
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="get-the-customization-template-for-an-oidc-subject-claim-for-an-organization" title="GET /orgs/{org}/actions/oidc/customization/sub (Get the customization template for an OIDC subject claim for an organization)" data-entry-type="Resource">Get the customization template for an OIDC subject claim for an organization<a href="#get-the-customization-template-for-an-oidc-subject-claim-for-an-organization" aria-label="Link to heading 'Get the customization template for an OIDC subject claim for an organization'" data-heading-content="Get the customization template for an OIDC subject claim for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/actions/oidc/customization/sub
-</span></code></pre>
-<p>Gets the customization template for an OpenID Connect (OIDC) subject claim.<br>
+<h2 title="GET /orgs/{org}/actions/oidc/customization/sub (Get the customization template for an OIDC subject claim for an organization)" data-entry-type="Resource">Get the customization template for an OIDC subject claim for an organization</h2>
+<pre><code>GET /orgs/{org}/actions/oidc/customization/sub
+</code></pre>
+<p>Gets the customization template for an OpenID Connect (OIDC) subject claim.
 OAuth app tokens and personal access tokens (classic) need the read:org scope to use this endpoint.</p>
-<h3 id="parameters-6">Parameters<a href="#parameters-6" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-6">Headers<a href="#headers-6" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-6">Path and query parameters<a href="#path-and-query-parameters-6" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h3 id="http-response-status-codes-6">HTTP response status codes<a href="#http-response-status-codes-6" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - A JSON serialized template for OIDC subject claim customization</li>
 </ul>
-<h3 id="code-examples-6">Code examples<a href="#code-examples-6" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-6">Example<a href="#example-6" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/oidc/customization/sub
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/actions/oidc/customization/sub
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>include_claim_keys</code>: required, array of string</li>
 <li><code>use_immutable_subject</code>: boolean</li>
 </ul>
-<h2 id="set-the-customization-template-for-an-oidc-subject-claim-for-an-organization" title="PUT /orgs/{org}/actions/oidc/customization/sub (Set the customization template for an OIDC subject claim for an organization)" data-entry-type="Resource">Set the customization template for an OIDC subject claim for an organization<a href="#set-the-customization-template-for-an-oidc-subject-claim-for-an-organization" aria-label="Link to heading 'Set the customization template for an OIDC subject claim for an organization'" data-heading-content="Set the customization template for an OIDC subject claim for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /orgs/{org}/actions/oidc/customization/sub
-</span></code></pre>
-<p>Creates or updates the customization template for an OpenID Connect (OIDC) subject claim.<br>
+<h2 title="PUT /orgs/{org}/actions/oidc/customization/sub (Set the customization template for an OIDC subject claim for an organization)" data-entry-type="Resource">Set the customization template for an OIDC subject claim for an organization</h2>
+<pre><code>PUT /orgs/{org}/actions/oidc/customization/sub
+</code></pre>
+<p>Creates or updates the customization template for an OpenID Connect (OIDC) subject claim.
 OAuth app tokens and personal access tokens (classic) need the write:org scope to use this endpoint.</p>
-<h3 id="parameters-7">Parameters<a href="#parameters-7" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-7">Headers<a href="#headers-7" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-7">Path and query parameters<a href="#path-and-query-parameters-7" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h4 id="body-parameters-2">Body parameters<a href="#body-parameters-2" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>include_claim_keys</code></strong> (array of strings)<br>
+<p><strong><code>include_claim_keys</code></strong> (array of strings)
 Array of unique strings. Each claim key can only contain alphanumeric characters and underscores.</p>
 </li>
 <li>
-<p><strong><code>use_immutable_subject</code></strong> (boolean)<br>
+<p><strong><code>use_immutable_subject</code></strong> (boolean)
 Whether to opt in to the immutable OIDC subject claim format for the organization. When true, new OIDC tokens will use a stable, repository-ID-based sub claim instead of the name-based format.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-7">HTTP response status codes<a href="#http-response-status-codes-7" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - Empty response</p>
@@ -344,43 +344,43 @@ Whether to opt in to the immutable OIDC subject claim format for the organizatio
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-7">Code examples<a href="#code-examples-7" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-7">Example<a href="#example-7" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/oidc/customization/sub \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "include_claim_keys": [
-</span><span style="color:#c0c5ce;">    "repo",
-</span><span style="color:#c0c5ce;">    "context"
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/orgs/ORG/actions/oidc/customization/sub \
+  -d '{
+  "include_claim_keys": [
+    "repo",
+    "context"
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
-<h2 id="get-the-customization-template-for-an-oidc-subject-claim-for-a-repository" title="GET /repos/{owner}/{repo}/actions/oidc/customization/sub (Get the customization template for an OIDC subject claim for a repository)" data-entry-type="Resource">Get the customization template for an OIDC subject claim for a repository<a href="#get-the-customization-template-for-an-oidc-subject-claim-for-a-repository" aria-label="Link to heading 'Get the customization template for an OIDC subject claim for a repository'" data-heading-content="Get the customization template for an OIDC subject claim for a repository" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/actions/oidc/customization/sub
-</span></code></pre>
-<p>Gets the customization template for an OpenID Connect (OIDC) subject claim.<br>
+<h2 title="GET /repos/{owner}/{repo}/actions/oidc/customization/sub (Get the customization template for an OIDC subject claim for a repository)" data-entry-type="Resource">Get the customization template for an OIDC subject claim for a repository</h2>
+<pre><code>GET /repos/{owner}/{repo}/actions/oidc/customization/sub
+</code></pre>
+<p>Gets the customization template for an OpenID Connect (OIDC) subject claim.
 OAuth tokens and personal access tokens (classic) need the repo scope to use this endpoint.</p>
-<h3 id="parameters-8">Parameters<a href="#parameters-8" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-8">Headers<a href="#headers-8" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-8">Path and query parameters<a href="#path-and-query-parameters-8" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-8">HTTP response status codes<a href="#http-response-status-codes-8" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - Status response</p>
@@ -392,13 +392,13 @@ The name of the repository without the .git extension. The name is not case sens
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-8">Code examples<a href="#code-examples-8" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-8">Example<a href="#example-8" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/actions/oidc/customization/sub
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/actions/oidc/customization/sub
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>use_default</code>: required, boolean</li>
@@ -406,44 +406,44 @@ The name of the repository without the .git extension. The name is not case sens
 <li><code>use_immutable_subject</code>: boolean</li>
 <li><code>sub_claim_prefix</code>: string</li>
 </ul>
-<h2 id="set-the-customization-template-for-an-oidc-subject-claim-for-a-repository" title="PUT /repos/{owner}/{repo}/actions/oidc/customization/sub (Set the customization template for an OIDC subject claim for a repository)" data-entry-type="Resource">Set the customization template for an OIDC subject claim for a repository<a href="#set-the-customization-template-for-an-oidc-subject-claim-for-a-repository" aria-label="Link to heading 'Set the customization template for an OIDC subject claim for a repository'" data-heading-content="Set the customization template for an OIDC subject claim for a repository" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /repos/{owner}/{repo}/actions/oidc/customization/sub
-</span></code></pre>
-<p>Sets the customization template and opt-in or opt-out flag for an OpenID Connect (OIDC) subject claim for a repository.<br>
+<h2 title="PUT /repos/{owner}/{repo}/actions/oidc/customization/sub (Set the customization template for an OIDC subject claim for a repository)" data-entry-type="Resource">Set the customization template for an OIDC subject claim for a repository</h2>
+<pre><code>PUT /repos/{owner}/{repo}/actions/oidc/customization/sub
+</code></pre>
+<p>Sets the customization template and opt-in or opt-out flag for an OpenID Connect (OIDC) subject claim for a repository.
 OAuth app tokens and personal access tokens (classic) need the repo scope to use this endpoint.</p>
-<h3 id="parameters-9">Parameters<a href="#parameters-9" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-9">Headers<a href="#headers-9" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-9">Path and query parameters<a href="#path-and-query-parameters-9" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 </ul>
-<h4 id="body-parameters-3">Body parameters<a href="#body-parameters-3" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>use_default</code></strong> (boolean) (required)<br>
-Whether to use the default template or not. If true, the include<span data-escaped-char="">_</span>claim<span data-escaped-char="">_</span>keys field is ignored.</p>
+<p><strong><code>use_default</code></strong> (boolean) (required)
+Whether to use the default template or not. If true, the include_claim_keys field is ignored.</p>
 </li>
 <li>
-<p><strong><code>include_claim_keys</code></strong> (array of strings)<br>
+<p><strong><code>include_claim_keys</code></strong> (array of strings)
 Array of unique strings. Each claim key can only contain alphanumeric characters and underscores.</p>
 </li>
 <li>
-<p><strong><code>use_immutable_subject</code></strong> (boolean)<br>
+<p><strong><code>use_immutable_subject</code></strong> (boolean)
 Whether to opt in to the immutable OIDC subject claim format for this repository. When true, OIDC tokens will use a stable, repository-ID-based sub claim.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-9">HTTP response status codes<a href="#http-response-status-codes-9" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - Empty response</p>
@@ -458,19 +458,19 @@ Whether to opt in to the immutable OIDC subject claim format for this repository
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-9">Code examples<a href="#code-examples-9" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-9">Example<a href="#example-9" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/actions/oidc/customization/sub \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "use_default": false,
-</span><span style="color:#c0c5ce;">  "include_claim_keys": [
-</span><span style="color:#c0c5ce;">    "repo",
-</span><span style="color:#c0c5ce;">    "context"
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/repos/OWNER/REPO/actions/oidc/customization/sub \
+  -d '{
+  "use_default": false,
+  "include_claim_keys": [
+    "repo",
+    "context"
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Best practices for using the REST API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Using the REST API</a> / </nav><h1 id="best-practices-for-using-the-rest-api">Best practices for using the REST API<a href="#best-practices-for-using-the-rest-api" aria-label="Link to heading 'Best practices for using the REST API'" data-heading-content="Best practices for using the REST API" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Best practices for using the REST API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Using the REST API</a> / </nav><h1>Best practices for using the REST API</h1>
 <p>Follow these best practices when using GitHub's API.</p>
-<h2 id="avoid-polling" title="Avoid polling" data-entry-type="Section">Avoid polling<a href="#avoid-polling" aria-label="Link to heading 'Avoid polling'" data-heading-content="Avoid polling" class="anchor"></a></h2>
+<h2 title="Avoid polling" data-entry-type="Section">Avoid polling</h2>
 <p>You should subscribe to webhook events instead of polling the API for data. This will help your integration stay within the API rate limit. For more information, see <a href="https://docs.github.com/en/webhooks" class="external">Webhooks documentation</a>.</p>
 <p>If you cannot use webhooks and you must poll the API, poll as efficiently as possible to avoid exceeding the rate limit:</p>
 <ul>
@@ -8,13 +8,13 @@
 <li>Make authenticated conditional requests, so that unchanged data does not count against your primary rate limit. For more information, see <a href="#use-conditional-requests">Use conditional requests</a>.</li>
 <li>Request only the data that you need, and keep responses stable, so that more of your polls return <code>304 Not Modified</code>. For more information, see <a href="#make-requests-that-can-be-cached">Make requests that can be cached</a>.</li>
 </ul>
-<h2 id="make-authenticated-requests" title="Make authenticated requests" data-entry-type="Section">Make authenticated requests<a href="#make-authenticated-requests" aria-label="Link to heading 'Make authenticated requests'" data-heading-content="Make authenticated requests" class="anchor"></a></h2>
+<h2 title="Make authenticated requests" data-entry-type="Section">Make authenticated requests</h2>
 <p>Authenticated requests have a higher primary rate limit than unauthenticated requests. To avoid exceeding the rate limit, you should make authenticated requests. For more information, see <a href="rate-limits-for-the-rest-api.html">Rate limits for the REST API</a>.</p>
-<h2 id="avoid-concurrent-requests" title="Avoid concurrent requests" data-entry-type="Section">Avoid concurrent requests<a href="#avoid-concurrent-requests" aria-label="Link to heading 'Avoid concurrent requests'" data-heading-content="Avoid concurrent requests" class="anchor"></a></h2>
+<h2 title="Avoid concurrent requests" data-entry-type="Section">Avoid concurrent requests</h2>
 <p>To avoid exceeding secondary rate limits, you should make requests serially instead of concurrently. To achieve this, you can implement a queue system for requests.</p>
-<h2 id="pause-between-mutative-requests" title="Pause between mutative requests" data-entry-type="Section">Pause between mutative requests<a href="#pause-between-mutative-requests" aria-label="Link to heading 'Pause between mutative requests'" data-heading-content="Pause between mutative requests" class="anchor"></a></h2>
+<h2 title="Pause between mutative requests" data-entry-type="Section">Pause between mutative requests</h2>
 <p>If you are making a large number of <code>POST</code>, <code>PATCH</code>, <code>PUT</code>, or <code>DELETE</code> requests, wait at least one second between each request. This will help you avoid secondary rate limits.</p>
-<h2 id="handle-rate-limit-errors-appropriately" title="Handle rate limit errors appropriately" data-entry-type="Section">Handle rate limit errors appropriately<a href="#handle-rate-limit-errors-appropriately" aria-label="Link to heading 'Handle rate limit errors appropriately'" data-heading-content="Handle rate limit errors appropriately" class="anchor"></a></h2>
+<h2 title="Handle rate limit errors appropriately" data-entry-type="Section">Handle rate limit errors appropriately</h2>
 <p>If you receive a rate limit error, you should stop making requests temporarily according to these guidelines:</p>
 <ul>
 <li>If the <code>retry-after</code> response header is present, you should not retry your request until after that many seconds has elapsed.</li>
@@ -22,54 +22,54 @@
 <li>Otherwise, wait for at least one minute before retrying. If your request continues to fail due to a secondary rate limit, wait for an exponentially increasing amount of time between retries, and throw an error after a specific number of retries.</li>
 </ul>
 <p>Continuing to make requests while you are rate limited may result in the banning of your integration.</p>
-<h2 id="follow-redirects" title="Follow redirects" data-entry-type="Section">Follow redirects<a href="#follow-redirects" aria-label="Link to heading 'Follow redirects'" data-heading-content="Follow redirects" class="anchor"></a></h2>
-<p>The GitHub REST API uses HTTP redirection where appropriate. You should assume that any<br>
+<h2 title="Follow redirects" data-entry-type="Section">Follow redirects</h2>
+<p>The GitHub REST API uses HTTP redirection where appropriate. You should assume that any
 request may result in a redirection. Receiving an HTTP redirection is not an error, and you should follow the redirect.</p>
 <p>A <code>301</code> status code indicates permanent redirection. You should repeat your request to the URL specified by the <code>location</code> header. Additionally, you should update your code to use this URL for future requests.</p>
 <p>A <code>302</code> or <code>307</code> status code indicates temporary redirection. You should repeat your request to the URL specified by the <code>location</code> header. However, you should not update your code to use this URL for future requests.</p>
 <p>Other redirection status codes may be used in accordance with HTTP specifications.</p>
-<h2 id="do-not-manually-parse-urls" title="Do not manually parse URLs" data-entry-type="Section">Do not manually parse URLs<a href="#do-not-manually-parse-urls" aria-label="Link to heading 'Do not manually parse URLs'" data-heading-content="Do not manually parse URLs" class="anchor"></a></h2>
+<h2 title="Do not manually parse URLs" data-entry-type="Section">Do not manually parse URLs</h2>
 <p>Many API endpoints return URL values for fields in the response body. You should not try to parse these URLs or to predict the structure of future URLs. This can cause your integration to break if GitHub changes the structure of the URL in the future. Instead, you should look for a field that contains the information that you need. For example, the endpoint to create an issue returns an <code>html_url</code> field with a value like <code>https://github.com/octocat/Hello-World/issues/1347</code> and a <code>number</code> field with a value like <code>1347</code>. If you need to know the number of the issue, use the <code>number</code> field instead of parsing the <code>html_url</code> field.</p>
 <p>Similarly, you should not try to manually construct pagination queries. Instead, you should use the link headers to determine what pages of results you can request. For more information, see <a href="using-pagination-in-the-rest-api.html">Using pagination in the REST API</a>.</p>
-<h2 id="use-conditional-requests" title="Use conditional requests" data-entry-type="Section">Use conditional requests<a href="#use-conditional-requests" aria-label="Link to heading 'Use conditional requests'" data-heading-content="Use conditional requests" class="anchor"></a></h2>
+<h2 title="Use conditional requests" data-entry-type="Section">Use conditional requests</h2>
 <p>Most endpoints return an <code>etag</code> header, and many endpoints return a <code>last-modified</code> header. You can use the values of these headers to make conditional <code>GET</code> requests. If the response has not changed, you will receive a <code>304 Not Modified</code> response. Making a conditional request does not count against your primary rate limit if a <code>304</code> response is returned and the request was made while correctly authorized with an <code>Authorization</code> header. This makes conditional requests especially useful when you poll an endpoint, because each <code>304 Not Modified</code> response is fast and does not use your rate limit.</p>
 <p>In the following examples, replace <code>YOUR-TOKEN</code> with your access token.</p>
 <p>To make a conditional request with an <code>etag</code>:</p>
 <ol>
 <li>
 <p>Make a request and save the value of the <code>etag</code> header from the response.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl --include --header "Authorization: Bearer YOUR-TOKEN" https://api.github.com/repos/octocat/Spoon-Knife/pulls
-</span></code></pre>
+<pre><code class="language-shell">curl --include --header "Authorization: Bearer YOUR-TOKEN" https://api.github.com/repos/octocat/Spoon-Knife/pulls
+</code></pre>
 <p>The response includes an <code>etag</code> header:</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">HTTP/2 200
-</span><span style="color:#c0c5ce;">etag: "644b5b0155e6404a9cc4bd9d8b1ae730"
-</span></code></pre>
+<pre><code class="language-text">HTTP/2 200
+etag: "644b5b0155e6404a9cc4bd9d8b1ae730"
+</code></pre>
 </li>
 <li>
 <p>On your next request to the same URL, send the saved value in the <code>if-none-match</code> header.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl --include --header "Authorization: Bearer YOUR-TOKEN" --header 'if-none-match: "644b5b0155e6404a9cc4bd9d8b1ae730"' https://api.github.com/repos/octocat/Spoon-Knife/pulls
-</span></code></pre>
+<pre><code class="language-shell">curl --include --header "Authorization: Bearer YOUR-TOKEN" --header 'if-none-match: "644b5b0155e6404a9cc4bd9d8b1ae730"' https://api.github.com/repos/octocat/Spoon-Knife/pulls
+</code></pre>
 <p>If the data has not changed, you will receive a <code>304 Not Modified</code> response, which does not count against your primary rate limit:</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">HTTP/2 304
-</span></code></pre>
+<pre><code class="language-text">HTTP/2 304
+</code></pre>
 </li>
 </ol>
 <p>You can also use the <code>last-modified</code> header. For example, if a previous request returned a <code>last-modified</code> header value of <code>Wed, 25 Oct 2023 19:17:59 GMT</code>, you can use the <code>if-modified-since</code> header in a future request:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl --include --header "Authorization: Bearer YOUR-TOKEN" --header 'if-modified-since: Wed, 25 Oct 2023 19:17:59 GMT' https://api.github.com/repos/octocat/Spoon-Knife
-</span></code></pre>
+<pre><code class="language-shell">curl --include --header "Authorization: Bearer YOUR-TOKEN" --header 'if-modified-since: Wed, 25 Oct 2023 19:17:59 GMT' https://api.github.com/repos/octocat/Spoon-Knife
+</code></pre>
 <p>Conditional requests for unsafe methods, such as <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, and <code>DELETE</code> are not supported unless otherwise noted in the documentation for a specific endpoint.</p>
-<h2 id="make-requests-that-can-be-cached" title="Make requests that can be cached" data-entry-type="Section">Make requests that can be cached<a href="#make-requests-that-can-be-cached" aria-label="Link to heading 'Make requests that can be cached'" data-heading-content="Make requests that can be cached" class="anchor"></a></h2>
+<h2 title="Make requests that can be cached" data-entry-type="Section">Make requests that can be cached</h2>
 <p>A conditional request only saves you time and rate limit if the endpoint returns <code>304 Not Modified</code>. The endpoint returns <code>304</code> when the representation that you requested has not changed since you saved its <code>etag</code> or <code>last-modified</code> value; unrelated response headers, such as the date, can still differ. To make <code>304</code> responses more likely when you poll, keep your requests stable and specific.</p>
 <p>Request only the data that you need. A smaller, more specific response changes less often, so it returns <code>304 Not Modified</code> more often. For example, to check the pull requests for one branch, filter the list by that branch instead of listing every pull request and searching the results yourself. Replace <code>HEAD-OWNER</code> with the account that owns the head branch; for a pull request from a fork, this is the account that owns the fork. Replace <code>BRANCH-NAME</code> with the name of the branch, and URL-encode it if it contains special characters such as <code>#</code> or <code>&amp;</code>:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl --include --header "Authorization: Bearer YOUR-TOKEN" "https://api.github.com/repos/octocat/Spoon-Knife/pulls?head=HEAD-OWNER:BRANCH-NAME"
-</span></code></pre>
+<pre><code class="language-shell">curl --include --header "Authorization: Bearer YOUR-TOKEN" "https://api.github.com/repos/octocat/Spoon-Knife/pulls?head=HEAD-OWNER:BRANCH-NAME"
+</code></pre>
 <p>If you page through a list, use a stable sort order. Some parameters, such as <code>sort=updated</code>, reorder the list whenever an item changes. When an item moves to a new position, the items between its old and new positions shift onto different pages, so pages that you already fetched can return new data instead of <code>304 Not Modified</code>. A stable order, such as the default, stops updates to existing items from reordering the list, although adding or removing items can still shift entries onto other pages.</p>
 <p>Use the same parameters every time you poll the same data. A different page size, page number, or filter produces a different response with a different <code>etag</code>.</p>
-<h2 id="do-not-ignore-errors" title="Do not ignore errors" data-entry-type="Section">Do not ignore errors<a href="#do-not-ignore-errors" aria-label="Link to heading 'Do not ignore errors'" data-heading-content="Do not ignore errors" class="anchor"></a></h2>
+<h2 title="Do not ignore errors" data-entry-type="Section">Do not ignore errors</h2>
 <p>You should not ignore repeated <code>4xx</code> and <code>5xx</code> error codes. Instead, you should ensure that you are correctly interacting with the API. For example, if an endpoint requests a string and you are passing it a numeric value, you will receive a validation error. Similarly, attempting to access an unauthorized or nonexistent endpoint will result in a <code>4xx</code> error.</p>
 <p>If you are polling and a resource repeatedly returns a <code>404 Not Found</code> response, do not keep requesting it on every poll. First, make sure that the <code>404</code> is not caused by authentication or authorization. GitHub returns a <code>404 Not Found</code> response instead of a <code>403 Forbidden</code> response for some private resources when your credentials do not grant access, so a <code>404</code> does not always mean that the resource is absent. For more information, see <a href="troubleshooting-the-rest-api.html#404-not-found-for-an-existing-resource">Troubleshooting the REST API</a>. Once you have confirmed that your credentials are correct, wait much longer before you check again, or check again only when you have a reason to believe that the resource now exists. Repeatedly requesting a missing resource wastes your rate limit and can trigger a secondary rate limit.</p>
 <p>Intentionally ignoring repeated validation errors may result in the suspension of your app for abuse.</p>
-<h2 id="further-reading" title="Further reading" data-entry-type="Section">Further reading<a href="#further-reading" aria-label="Link to heading 'Further reading'" data-heading-content="Further reading" class="anchor"></a></h2>
+<h2 title="Further reading" data-entry-type="Section">Further reading</h2>
 <ul>
 <li><a href="https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks" class="external">Best practices for using webhooks</a></li>
 <li><a href="https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/best-practices-for-creating-a-github-app" class="external">Best practices for creating a GitHub App</a></li>

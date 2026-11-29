@@ -1,57 +1,57 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for collaborators</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Collaborators</a> / </nav><h1 id="rest-api-endpoints-for-collaborators">REST API endpoints for collaborators<a href="#rest-api-endpoints-for-collaborators" aria-label="Link to heading 'REST API endpoints for collaborators'" data-heading-content="REST API endpoints for collaborators" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for collaborators</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Collaborators</a> / </nav><h1>REST API endpoints for collaborators</h1>
 <p>Use the REST API to manage collaborators for a repository.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-repository-collaborators" title="GET /repos/{owner}/{repo}/collaborators (List repository collaborators)" data-entry-type="Resource">List repository collaborators<a href="#list-repository-collaborators" aria-label="Link to heading 'List repository collaborators'" data-heading-content="List repository collaborators" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/collaborators
-</span></code></pre>
-<p>For organization-owned repositories, the list of collaborators includes outside collaborators, organization members that are direct collaborators, organization members with access through team memberships, organization members with access through default organization permissions, and organization owners.<br>
-The permissions hash returned in the response contains the base role permissions of the collaborator. The role_name is the highest role assigned to the collaborator after considering all sources of grants, including: repo, teams, organization, and enterprise.<br>
-There is presently not a way to differentiate between an organization level grant and a repository level grant from this endpoint response.<br>
-Team members will include the members of child teams.<br>
-The authenticated user must have write, maintain, or admin privileges on the repository to use this endpoint. For organization-owned repositories, the authenticated user needs to be a member of the organization.<br>
+<h2 title="GET /repos/{owner}/{repo}/collaborators (List repository collaborators)" data-entry-type="Resource">List repository collaborators</h2>
+<pre><code>GET /repos/{owner}/{repo}/collaborators
+</code></pre>
+<p>For organization-owned repositories, the list of collaborators includes outside collaborators, organization members that are direct collaborators, organization members with access through team memberships, organization members with access through default organization permissions, and organization owners.
+The permissions hash returned in the response contains the base role permissions of the collaborator. The role_name is the highest role assigned to the collaborator after considering all sources of grants, including: repo, teams, organization, and enterprise.
+There is presently not a way to differentiate between an organization level grant and a repository level grant from this endpoint response.
+Team members will include the members of child teams.
+The authenticated user must have write, maintain, or admin privileges on the repository to use this endpoint. For organization-owned repositories, the authenticated user needs to be a member of the organization.
 OAuth app tokens and personal access tokens (classic) need the read:org and repo scopes to use this endpoint.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>affiliation</code></strong> (string)<br>
-Filter collaborators returned by their affiliation. outside means all outside collaborators of an organization-owned repository. direct means all collaborators with permissions to an organization-owned repository, regardless of organization membership status. all means all collaborators the authenticated user can see.<br>
-Default: <code>all</code><br>
+<p><strong><code>affiliation</code></strong> (string)
+Filter collaborators returned by their affiliation. outside means all outside collaborators of an organization-owned repository. direct means all collaborators with permissions to an organization-owned repository, regardless of organization membership status. all means all collaborators the authenticated user can see.
+Default: <code>all</code>
 Can be one of: <code>outside</code>, <code>direct</code>, <code>all</code></p>
 </li>
 <li>
-<p><strong><code>permission</code></strong> (string)<br>
-Filter collaborators by the permissions they have on the repository. If not specified, all collaborators will be returned.<br>
+<p><strong><code>permission</code></strong> (string)
+Filter collaborators by the permissions they have on the repository. If not specified, all collaborators will be returned.
 Can be one of: <code>pull</code>, <code>triage</code>, <code>moderate</code>, <code>push</code>, <code>maintain</code>, <code>admin</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -60,13 +60,13 @@ Default: <code>1</code></p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/collaborators
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/collaborators
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Collaborator</code>:</p>
 <ul>
@@ -102,35 +102,35 @@ Default: <code>1</code></p>
 <li><code>role_name</code>: required, string</li>
 <li><code>user_view_type</code>: string</li>
 </ul>
-<h2 id="check-if-a-user-is-a-repository-collaborator" title="GET /repos/{owner}/{repo}/collaborators/{username} (Check if a user is a repository collaborator)" data-entry-type="Resource">Check if a user is a repository collaborator<a href="#check-if-a-user-is-a-repository-collaborator" aria-label="Link to heading 'Check if a user is a repository collaborator'" data-heading-content="Check if a user is a repository collaborator" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/collaborators/{username}
-</span></code></pre>
-<p>For organization-owned repositories, the list of collaborators includes outside collaborators, organization members that are direct collaborators, organization members with access through team memberships, organization members with access through default organization permissions, and organization owners.<br>
-Team members will include the members of child teams.<br>
-The authenticated user must have push access to the repository to use this endpoint.<br>
+<h2 title="GET /repos/{owner}/{repo}/collaborators/{username} (Check if a user is a repository collaborator)" data-entry-type="Resource">Check if a user is a repository collaborator</h2>
+<pre><code>GET /repos/{owner}/{repo}/collaborators/{username}
+</code></pre>
+<p>For organization-owned repositories, the list of collaborators includes outside collaborators, organization members that are direct collaborators, organization members with access through team memberships, organization members with access through default organization permissions, and organization owners.
+Team members will include the members of child teams.
+The authenticated user must have push access to the repository to use this endpoint.
 OAuth app tokens and personal access tokens (classic) need the read:org and repo scopes to use this endpoint.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>username</code></strong> (string) (required)<br>
+<p><strong><code>username</code></strong> (string) (required)
 The handle for the GitHub user account.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - Response if user is a collaborator</p>
@@ -139,57 +139,57 @@ The handle for the GitHub user account.</p>
 <p><strong>404</strong> - Not Found if user is not a collaborator</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/collaborators/USERNAME
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/collaborators/USERNAME
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="add-a-repository-collaborator" title="PUT /repos/{owner}/{repo}/collaborators/{username} (Add a repository collaborator)" data-entry-type="Resource">Add a repository collaborator<a href="#add-a-repository-collaborator" aria-label="Link to heading 'Add a repository collaborator'" data-heading-content="Add a repository collaborator" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /repos/{owner}/{repo}/collaborators/{username}
-</span></code></pre>
-<p>Add a user to a repository with a specified level of access. If the repository is owned by an organization, this API does not add the user to the organization - a user that has repository access without being an organization member is called an "outside collaborator" (if they are not an Enterprise Managed User) or a "repository collaborator" if they are an Enterprise Managed User. These users are exempt from some organization policies - see "Adding outside collaborators to repositories" to learn more about these collaborator types.<br>
-This endpoint triggers notifications.<br>
-Adding an outside collaborator may be restricted by enterprise and organization administrators. For more information, see "Enforcing repository management policies in your enterprise" and "Setting permissions for adding outside collaborators" for organization settings.<br>
-For more information on permission levels, see "Repository permission levels for an organization". There are restrictions on which permissions can be granted to organization members when an organization base role is in place. In this case, the role being given must be equal to or higher than the org base permission. Otherwise, the request will fail with:<br>
+<h2 title="PUT /repos/{owner}/{repo}/collaborators/{username} (Add a repository collaborator)" data-entry-type="Resource">Add a repository collaborator</h2>
+<pre><code>PUT /repos/{owner}/{repo}/collaborators/{username}
+</code></pre>
+<p>Add a user to a repository with a specified level of access. If the repository is owned by an organization, this API does not add the user to the organization - a user that has repository access without being an organization member is called an "outside collaborator" (if they are not an Enterprise Managed User) or a "repository collaborator" if they are an Enterprise Managed User. These users are exempt from some organization policies - see "Adding outside collaborators to repositories" to learn more about these collaborator types.
+This endpoint triggers notifications.
+Adding an outside collaborator may be restricted by enterprise and organization administrators. For more information, see "Enforcing repository management policies in your enterprise" and "Setting permissions for adding outside collaborators" for organization settings.
+For more information on permission levels, see "Repository permission levels for an organization". There are restrictions on which permissions can be granted to organization members when an organization base role is in place. In this case, the role being given must be equal to or higher than the org base permission. Otherwise, the request will fail with:
 Cannot assign {member} permission of {role name}</p>
-<p>Note that, if you choose not to pass any parameters, you'll need to set Content-Length to zero when calling out to this endpoint. For more information, see "HTTP method."<br>
-The invitee will receive a notification that they have been invited to the repository, which they must accept or decline. They may do this via the notifications page, the email they receive, or by using the API.<br>
-For Enterprise Managed Users, this endpoint does not send invitations - these users are automatically added to organizations and repositories. Enterprise Managed Users can only be added to organizations and repositories within their enterprise.<br>
-Updating an existing collaborator's permission level<br>
-The endpoint can also be used to change the permissions of an existing collaborator without first removing and re-adding the collaborator. To change the permissions, use the same endpoint and pass a different permission parameter. The response will be a 204, with no other indication that the permission level changed.<br>
-Rate limits<br>
+<p>Note that, if you choose not to pass any parameters, you'll need to set Content-Length to zero when calling out to this endpoint. For more information, see "HTTP method."
+The invitee will receive a notification that they have been invited to the repository, which they must accept or decline. They may do this via the notifications page, the email they receive, or by using the API.
+For Enterprise Managed Users, this endpoint does not send invitations - these users are automatically added to organizations and repositories. Enterprise Managed Users can only be added to organizations and repositories within their enterprise.
+Updating an existing collaborator's permission level
+The endpoint can also be used to change the permissions of an existing collaborator without first removing and re-adding the collaborator. To change the permissions, use the same endpoint and pass a different permission parameter. The response will be a 204, with no other indication that the permission level changed.
+Rate limits
 You are limited to sending 50 invitations to a repository per 24 hour period. Note there is no limit if you are inviting organization members to an organization repository.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>username</code></strong> (string) (required)<br>
+<p><strong><code>username</code></strong> (string) (required)
 The handle for the GitHub user account.</p>
 </li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>permission</code></strong> (string)<br>
-The permission to grant the collaborator. Only valid on organization-owned repositories. We accept the following permissions to be set: pull, triage, moderate, push, maintain, admin and you can also specify a custom repository role name, if the owning organization has defined any.<br>
+<li><strong><code>permission</code></strong> (string)
+The permission to grant the collaborator. Only valid on organization-owned repositories. We accept the following permissions to be set: pull, triage, moderate, push, maintain, admin and you can also specify a custom repository role name, if the owning organization has defined any.
 Default: <code>push</code></li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - Response when a new invitation is created</p>
@@ -198,8 +198,8 @@ Default: <code>push</code></li>
 <p><strong>204</strong> - Response when:</p>
 </li>
 </ul>
-<p>an existing collaborator is added as a collaborator<br>
-an organization member is added as an individual collaborator<br>
+<p>an existing collaborator is added as a collaborator
+an organization member is added as an individual collaborator
 an existing team member (whose team is also a repository collaborator) is added as an individual collaborator</p>
 <ul>
 <li>
@@ -209,18 +209,18 @@ an existing team member (whose team is also a repository collaborator) is added 
 <p><strong>422</strong> - Response when:</p>
 </li>
 </ul>
-<p>validation failed, or the endpoint has been spammed<br>
+<p>validation failed, or the endpoint has been spammed
 an Enterprise Managed User (EMU) account was invited to a repository in an enterprise with personal user accounts</p>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="add-a-collaborator-with-triage-permissions">Add a collaborator with triage permissions<a href="#add-a-collaborator-with-triage-permissions" aria-label="Link to heading 'Add a collaborator with triage permissions'" data-heading-content="Add a collaborator with triage permissions" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Add a collaborator with triage permissions</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/collaborators/USERNAME \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "permission": "triage"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/repos/OWNER/REPO/collaborators/USERNAME \
+  -d '{
+  "permission": "triage"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <ul>
 <li><code>id</code>: required, integer, format: int64</li>
@@ -444,47 +444,47 @@ an Enterprise Managed User (EMU) account was invited to a repository in an enter
 <li><code>html_url</code>: required, string</li>
 <li><code>node_id</code>: required, string</li>
 </ul>
-<h2 id="remove-a-repository-collaborator" title="DELETE /repos/{owner}/{repo}/collaborators/{username} (Remove a repository collaborator)" data-entry-type="Resource">Remove a repository collaborator<a href="#remove-a-repository-collaborator" aria-label="Link to heading 'Remove a repository collaborator'" data-heading-content="Remove a repository collaborator" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /repos/{owner}/{repo}/collaborators/{username}
-</span></code></pre>
-<p>Removes a collaborator from a repository.<br>
-To use this endpoint, the authenticated user must either be an administrator of the repository or target themselves for removal.<br>
+<h2 title="DELETE /repos/{owner}/{repo}/collaborators/{username} (Remove a repository collaborator)" data-entry-type="Resource">Remove a repository collaborator</h2>
+<pre><code>DELETE /repos/{owner}/{repo}/collaborators/{username}
+</code></pre>
+<p>Removes a collaborator from a repository.
+To use this endpoint, the authenticated user must either be an administrator of the repository or target themselves for removal.
 This endpoint also:</p>
-<p>Cancels any outstanding invitations sent by the collaborator<br>
-Unassigns the user from any issues<br>
-Removes access to organization projects if the user is not an organization member and is not a collaborator on any other organization repositories.<br>
-Unstars the repository<br>
+<p>Cancels any outstanding invitations sent by the collaborator
+Unassigns the user from any issues
+Removes access to organization projects if the user is not an organization member and is not a collaborator on any other organization repositories.
+Unstars the repository
 Updates access permissions to packages</p>
 <p>Removing a user as a collaborator has the following effects on forks:</p>
-<p>If the user had access to a fork through their membership to this repository, the user will also be removed from the fork.<br>
-If the user had their own fork of the repository, the fork will be deleted.<br>
+<p>If the user had access to a fork through their membership to this repository, the user will also be removed from the fork.
+If the user had their own fork of the repository, the fork will be deleted.
 If the user still has read access to the repository, open pull requests by this user from a fork will be denied.</p>
 <p>Note</p>
 <p>A user can still have access to the repository through organization permissions like base repository permissions.</p>
-<p>Although the API responds immediately, the additional permission updates might take some extra time to complete in the background.<br>
+<p>Although the API responds immediately, the additional permission updates might take some extra time to complete in the background.
 For more information on fork permissions, see "About permissions and visibility of forks".</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>username</code></strong> (string) (required)<br>
+<p><strong><code>username</code></strong> (string) (required)
 The handle for the GitHub user account.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content when collaborator was removed from the repository.</p>
@@ -496,46 +496,46 @@ The handle for the GitHub user account.</p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/collaborators/USERNAME
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/repos/OWNER/REPO/collaborators/USERNAME
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="get-repository-permissions-for-a-user" title="GET /repos/{owner}/{repo}/collaborators/{username}/permission (Get repository permissions for a user)" data-entry-type="Resource">Get repository permissions for a user<a href="#get-repository-permissions-for-a-user" aria-label="Link to heading 'Get repository permissions for a user'" data-heading-content="Get repository permissions for a user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/collaborators/{username}/permission
-</span></code></pre>
-<p>Checks the repository permission and role of a collaborator.<br>
-The permission attribute provides the legacy base roles of admin, write, read, and none, where the<br>
-maintain role is mapped to write and the triage role is mapped to read.<br>
-The role_name attribute provides the name of the assigned role, including custom roles. The<br>
-permission can also be used to determine which base level of access the collaborator has to the repository.<br>
-The calculated permissions are the highest role assigned to the collaborator after considering all sources of grants, including: repo, teams, organization, and enterprise.<br>
+<h2 title="GET /repos/{owner}/{repo}/collaborators/{username}/permission (Get repository permissions for a user)" data-entry-type="Resource">Get repository permissions for a user</h2>
+<pre><code>GET /repos/{owner}/{repo}/collaborators/{username}/permission
+</code></pre>
+<p>Checks the repository permission and role of a collaborator.
+The permission attribute provides the legacy base roles of admin, write, read, and none, where the
+maintain role is mapped to write and the triage role is mapped to read.
+The role_name attribute provides the name of the assigned role, including custom roles. The
+permission can also be used to determine which base level of access the collaborator has to the repository.
+The calculated permissions are the highest role assigned to the collaborator after considering all sources of grants, including: repo, teams, organization, and enterprise.
 There is presently not a way to differentiate between an organization level grant and a repository level grant from this endpoint response.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>username</code></strong> (string) (required)<br>
+<p><strong><code>username</code></strong> (string) (required)
 The handle for the GitHub user account.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - if user has admin permissions</p>
@@ -544,13 +544,13 @@ The handle for the GitHub user account.</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/collaborators/USERNAME/permission
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/collaborators/USERNAME/permission
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>permission</code>: required, string</li>

@@ -1,36 +1,36 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Rate limits for the REST API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Using the REST API</a> / </nav><h1 id="rate-limits-for-the-rest-api">Rate limits for the REST API<a href="#rate-limits-for-the-rest-api" aria-label="Link to heading 'Rate limits for the REST API'" data-heading-content="Rate limits for the REST API" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Rate limits for the REST API</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Using the REST API</a> / </nav><h1>Rate limits for the REST API</h1>
 <p>Learn about REST API rate limits, how to avoid exceeding them, and what to do if you do exceed them.</p>
-<h2 id="about-primary-rate-limits" title="About primary rate limits" data-entry-type="Section">About primary rate limits<a href="#about-primary-rate-limits" aria-label="Link to heading 'About primary rate limits'" data-heading-content="About primary rate limits" class="anchor"></a></h2>
+<h2 title="About primary rate limits" data-entry-type="Section">About primary rate limits</h2>
 <p>GitHub limits the number of REST API requests that you can make within a specific amount of time. This limit helps prevent abuse and denial-of-service attacks, and ensures that the API remains available for all users.</p>
 <p>Some endpoints, like the search endpoints, have more restrictive limits. For more information about these endpoints, see <a href="../rate-limit/rate-limit.html">REST API endpoints for rate limits</a>. The GraphQL API also has a separate primary rate limit. See <a href="https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api" class="external">Rate limits and query limits for the GraphQL API</a>.</p>
 <p>In general, you can calculate your primary rate limit for the REST API based on your method of authentication, as described below.</p>
-<h3 id="primary-rate-limit-for-unauthenticated-users">Primary rate limit for unauthenticated users<a href="#primary-rate-limit-for-unauthenticated-users" aria-label="Link to heading 'Primary rate limit for unauthenticated users'" data-heading-content="Primary rate limit for unauthenticated users" class="anchor"></a></h3>
+<h3>Primary rate limit for unauthenticated users</h3>
 <p>You can make unauthenticated requests if you are only fetching public data. Unauthenticated requests are associated with the originating IP address, not with the user or application that made the request.</p>
 <p>The primary rate limit for unauthenticated requests is 60 requests per hour.</p>
-<h3 id="primary-rate-limit-for-authenticated-users">Primary rate limit for authenticated users<a href="#primary-rate-limit-for-authenticated-users" aria-label="Link to heading 'Primary rate limit for authenticated users'" data-heading-content="Primary rate limit for authenticated users" class="anchor"></a></h3>
+<h3>Primary rate limit for authenticated users</h3>
 <p>You can use a personal access token to make API requests. Additionally, you can authorize a GitHub App or OAuth app, which can then make API requests on your behalf.</p>
 <p>All of these requests count towards your personal rate limit of 5,000 requests per hour. Requests made on your behalf by a GitHub App that is owned by a GitHub Enterprise Cloud organization have a higher rate limit of 15,000 requests per hour. Similarly, requests made on your behalf by a OAuth app that is owned or approved by a GitHub Enterprise Cloud organization have a higher rate limit of 15,000 requests per hour if you are a member of the GitHub Enterprise Cloud organization. However, requests made by a higher-limit app reduce the remaining budget available for lower-limit authentication methods. For example, if an app with a 15,000 request limit makes 10,000 requests on your behalf, you will have exhausted the 5,000 request budget for your personal access tokens, even though the app has 5,000 requests remaining.</p>
-<h3 id="primary-rate-limit-for-git-lfs-access">Primary rate limit for Git LFS access<a href="#primary-rate-limit-for-git-lfs-access" aria-label="Link to heading 'Primary rate limit for Git LFS access'" data-heading-content="Primary rate limit for Git LFS access" class="anchor"></a></h3>
+<h3>Primary rate limit for Git LFS access</h3>
 <p>API requests are required when you upload or download Git LFS content. These count towards a separate rate limiting bucket with a limit of 300 requests per minute for unauthenticated requests and 3,000 requests per minute for authenticated requests.</p>
 <p>Git LFS uses a batch API which processes 100 Git LFS objects per API request by default. That means unauthenticated users can download 30,000 Git LFS objects per minute and authenticated users can upload/download 300,000 Git LFS objects per minute.</p>
-<h3 id="primary-rate-limit-for-github-app-installations">Primary rate limit for GitHub App installations<a href="#primary-rate-limit-for-github-app-installations" aria-label="Link to heading 'Primary rate limit for GitHub App installations'" data-heading-content="Primary rate limit for GitHub App installations" class="anchor"></a></h3>
+<h3>Primary rate limit for GitHub App installations</h3>
 <p>GitHub Apps authenticating with an installation access token use the installation's minimum rate limit of 5,000 requests per hour. If the installation is on a GitHub Enterprise Cloud organization, the installation has a rate limit of 15,000 requests per hour.</p>
 <p>For installations that are not on a GitHub Enterprise Cloud organization, the rate limit for the installation will scale with the number of users and repositories. Installations that have more than 20 repositories receive another 50 requests per hour for each repository. Installations that are on an organization that have more than 20 users receive another 50 requests per hour for each user. The rate limit cannot increase beyond 12,500 requests per hour.</p>
 <p>Primary rate limits for GitHub App user access tokens (as opposed to installation access tokens) are dictated by the primary rate limits for the authenticated user. This rate limit is combined with any requests that another GitHub App or OAuth app makes on that user's behalf and any requests that the user makes with a personal access token. For more information, see <a href="#primary-rate-limit-for-authenticated-users">Rate limits for the REST API</a>.</p>
-<h3 id="primary-rate-limit-for-oauth-apps">Primary rate limit for OAuth apps<a href="#primary-rate-limit-for-oauth-apps" aria-label="Link to heading 'Primary rate limit for OAuth apps'" data-heading-content="Primary rate limit for OAuth apps" class="anchor"></a></h3>
+<h3>Primary rate limit for OAuth apps</h3>
 <p>Primary rate limits for OAuth access tokens generated by a OAuth app are dictated by the primary rate limits for authenticated users. This rate limit is combined with any requests that another GitHub App or OAuth app makes on that user's behalf and any requests that the user makes with a personal access token. See <a href="#primary-rate-limit-for-authenticated-users">Primary rate limit for authenticated users</a>.</p>
 <p>OAuth apps can also use their client ID and client secret to fetch public data. For example:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -u YOUR_CLIENT_ID:YOUR_CLIENT_SECRET -I https://api.github.com/meta
-</span></code></pre>
+<pre><code class="language-shell">curl -u YOUR_CLIENT_ID:YOUR_CLIENT_SECRET -I https://api.github.com/meta
+</code></pre>
 <p>For these requests, the rate limit is 5,000 requests per hour per OAuth app. If the app is owned by a GitHub Enterprise Cloud organization, the rate limit is 15,000 requests per hour.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Never include your app's client secret in client-side code or in code that runs on a user device. The client secret can be used to generate OAuth access tokens for users who have authorized your app, so you should always keep the client secret secure.</p>
 </div>
-<h3 id="primary-rate-limit-for-github_token-in-github-actions">Primary rate limit for <code>GITHUB_TOKEN</code> in GitHub Actions<a href="#primary-rate-limit-for-github_token-in-github-actions" aria-label="Link to heading 'Primary rate limit for GITHUB_TOKEN in GitHub Actions'" data-heading-content="Primary rate limit for GITHUB_TOKEN in GitHub Actions" class="anchor"></a></h3>
-<p>You can use the built-in <code>GITHUB_TOKEN</code> to authenticate requests in GitHub Actions workflows. See <a href="https://docs.github.com/en/actions/tutorials/authenticate-with-github_token" class="external">Use GITHUB<span data-escaped-char="">_</span>TOKEN for authentication in workflows</a>.</p>
+<h3>Primary rate limit for <code>GITHUB_TOKEN</code> in GitHub Actions</h3>
+<p>You can use the built-in <code>GITHUB_TOKEN</code> to authenticate requests in GitHub Actions workflows. See <a href="https://docs.github.com/en/actions/tutorials/authenticate-with-github_token" class="external">Use GITHUB_TOKEN for authentication in workflows</a>.</p>
 <p>The rate limit for <code>GITHUB_TOKEN</code> is 1,000 requests per hour per repository. For requests to resources that belong to a GitHub Enterprise Cloud account, the limit is 15,000 requests per hour per repository.</p>
-<h2 id="about-secondary-rate-limits" title="About secondary rate limits" data-entry-type="Section">About secondary rate limits<a href="#about-secondary-rate-limits" aria-label="Link to heading 'About secondary rate limits'" data-heading-content="About secondary rate limits" class="anchor"></a></h2>
+<h2 title="About secondary rate limits" data-entry-type="Section">About secondary rate limits</h2>
 <p>In addition to primary rate limits, GitHub enforces secondary rate limits in order to prevent abuse and keep the API available for all users.</p>
 <p>You may encounter a secondary rate limit if you:</p>
 <ul>
@@ -42,67 +42,24 @@
 <li><em>Make too many OAuth access token requests in a short period of time.</em> No more than 2,000 OAuth access token requests per hour are allowed for GitHub Apps and OAuth apps.</li>
 </ul>
 <p>These secondary rate limits are subject to change without notice. You may also encounter a secondary rate limit for undisclosed reasons.</p>
-<h3 id="calculating-points-for-the-secondary-rate-limit">Calculating points for the secondary rate limit<a href="#calculating-points-for-the-secondary-rate-limit" aria-label="Link to heading 'Calculating points for the secondary rate limit'" data-heading-content="Calculating points for the secondary rate limit" class="anchor"></a></h3>
+<h3>Calculating points for the secondary rate limit</h3>
 <p>Some secondary rate limits are determined by the point values of requests. For GraphQL requests, these point values are separate from the point value calculations for the primary rate limit.</p>
-<table>
-<thead>
-<tr>
-<th>Request</th>
-<th>Points</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>GraphQL requests without mutations</td>
-<td>1</td>
-</tr>
-<tr>
-<td>GraphQL requests with mutations</td>
-<td>5</td>
-</tr>
-<tr>
-<td>Most REST API <code>GET</code>, <code>HEAD</code>, and <code>OPTIONS</code> requests</td>
-<td>1</td>
-</tr>
-<tr>
-<td>Most REST API <code>POST</code>, <code>PATCH</code>, <code>PUT</code>, or <code>DELETE</code> requests</td>
-<td>5</td>
-</tr>
-</tbody>
-</table>
+<p>| Request                                                    | Points |
+| ---------------------------------------------------------- | ------ |
+| GraphQL requests without mutations                         | 1      |
+| GraphQL requests with mutations                            | 5      |
+| Most REST API <code>GET</code>, <code>HEAD</code>, and <code>OPTIONS</code> requests        | 1      |
+| Most REST API <code>POST</code>, <code>PATCH</code>, <code>PUT</code>, or <code>DELETE</code> requests | 5      |</p>
 <p>Some REST API endpoints have a different point cost that is not shared publicly.</p>
-<h2 id="checking-the-status-of-your-rate-limit" title="Checking the status of your rate limit" data-entry-type="Section">Checking the status of your rate limit<a href="#checking-the-status-of-your-rate-limit" aria-label="Link to heading 'Checking the status of your rate limit'" data-heading-content="Checking the status of your rate limit" class="anchor"></a></h2>
+<h2 title="Checking the status of your rate limit" data-entry-type="Section">Checking the status of your rate limit</h2>
 <p>You can use the headers that are sent with each response to determine the current status of your primary rate limit.</p>
-<table>
-<thead>
-<tr>
-<th>Header name</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>x-ratelimit-limit</code></td>
-<td>The maximum number of requests that you can make per hour</td>
-</tr>
-<tr>
-<td><code>x-ratelimit-remaining</code></td>
-<td>The number of requests remaining in the current rate limit window</td>
-</tr>
-<tr>
-<td><code>x-ratelimit-used</code></td>
-<td>The number of requests you have made in the current rate limit window</td>
-</tr>
-<tr>
-<td><code>x-ratelimit-reset</code></td>
-<td>The time at which the current rate limit window resets, in UTC epoch seconds</td>
-</tr>
-<tr>
-<td><code>x-ratelimit-resource</code></td>
-<td>The rate limit resource that the request counted against. For more information about the different resources, see <a href="../rate-limit/rate-limit.html#get-rate-limit-status-for-the-authenticated-user">REST API endpoints for rate limits</a>.</td>
-</tr>
-</tbody>
-</table>
+<p>| Header name             | Description                                                                                                                                                                                                                              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>x-ratelimit-limit</code>     | The maximum number of requests that you can make per hour                                                                                                                                                                                |
+| <code>x-ratelimit-remaining</code> | The number of requests remaining in the current rate limit window                                                                                                                                                                        |
+| <code>x-ratelimit-used</code>      | The number of requests you have made in the current rate limit window                                                                                                                                                                    |
+| <code>x-ratelimit-reset</code>     | The time at which the current rate limit window resets, in UTC epoch seconds                                                                                                                                                             |
+| <code>x-ratelimit-resource</code>  | The rate limit resource that the request counted against. For more information about the different resources, see <a href="../rate-limit/rate-limit.html#get-rate-limit-status-for-the-authenticated-user">REST API endpoints for rate limits</a>. |</p>
 <p>You can call the <code>GET /rate_limit</code> endpoint for a periodic overview of all resource families for the authenticated user. Calling this endpoint does not count against your primary rate limit, but it can count against your secondary rate limit. See <a href="../rate-limit/rate-limit.html">REST API endpoints for rate limits</a>.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
@@ -110,13 +67,13 @@
 </div>
 <p>Use the <code>x-ratelimit-*</code> response headers to pace and back off your requests, but avoid logic that depends on an exact remaining count. Ensure your integration handles <code>403</code> and <code>429</code> responses as described in <a href="#exceeding-the-rate-limit">Exceeding the rate limit</a> later in this article.</p>
 <p>There is not a way to check the status of your secondary rate limit.</p>
-<h2 id="exceeding-the-rate-limit" title="Exceeding the rate limit" data-entry-type="Section">Exceeding the rate limit<a href="#exceeding-the-rate-limit" aria-label="Link to heading 'Exceeding the rate limit'" data-heading-content="Exceeding the rate limit" class="anchor"></a></h2>
+<h2 title="Exceeding the rate limit" data-entry-type="Section">Exceeding the rate limit</h2>
 <p>If you exceed your primary rate limit, you will receive a <code>403</code> or <code>429</code> response, and the <code>x-ratelimit-remaining</code> header will be <code>0</code>. You should not retry your request until after the time specified by the <code>x-ratelimit-reset</code> header.</p>
 <p>If you exceed a secondary rate limit, you will receive a <code>403</code> or <code>429</code> response and an error message that indicates that you exceeded a secondary rate limit. If the <code>retry-after</code> response header is present, you should not retry your request until after that many seconds has elapsed. If the <code>x-ratelimit-remaining</code> header is <code>0</code>, you should not retry your request until after the time, in UTC epoch seconds, specified by the <code>x-ratelimit-reset</code> header. Otherwise, wait for at least one minute before retrying. If your request continues to fail due to a secondary rate limit, wait for an exponentially increasing amount of time between retries, and throw an error after a specific number of retries.</p>
 <p>Continuing to make requests while you are rate limited may result in the banning of your integration.</p>
-<h2 id="staying-under-the-rate-limit" title="Staying under the rate limit" data-entry-type="Section">Staying under the rate limit<a href="#staying-under-the-rate-limit" aria-label="Link to heading 'Staying under the rate limit'" data-heading-content="Staying under the rate limit" class="anchor"></a></h2>
+<h2 title="Staying under the rate limit" data-entry-type="Section">Staying under the rate limit</h2>
 <p>You should follow best practices to help you stay under the rate limits. See <a href="best-practices-for-using-the-rest-api.html">Best practices for using the REST API</a>.</p>
-<h2 id="getting-a-higher-rate-limit" title="Getting a higher rate limit" data-entry-type="Section">Getting a higher rate limit<a href="#getting-a-higher-rate-limit" aria-label="Link to heading 'Getting a higher rate limit'" data-heading-content="Getting a higher rate limit" class="anchor"></a></h2>
+<h2 title="Getting a higher rate limit" data-entry-type="Section">Getting a higher rate limit</h2>
 <p>If you want a higher primary rate limit, consider making authenticated requests instead of unauthenticated requests. Authenticated requests have a significantly higher rate limit than unauthenticated requests.</p>
 <p>If you are using a personal access token for automation in your organization, consider whether a GitHub App will work instead. The rate limit for GitHub Apps using an installation access token scales with the number of repositories and number of organization users. See <a href="https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/about-creating-github-apps" class="external">About creating GitHub Apps</a>.</p>
 <p>If you are using GitHub Apps or OAuth apps, consider upgrading to GitHub Enterprise Cloud. GitHub Apps or OAuth apps have higher rate limits for organizations that use GitHub Enterprise Cloud.</p>

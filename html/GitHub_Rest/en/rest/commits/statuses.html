@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for commit statuses</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Commits</a> / </nav><h1 id="rest-api-endpoints-for-commit-statuses">REST API endpoints for commit statuses<a href="#rest-api-endpoints-for-commit-statuses" aria-label="Link to heading 'REST API endpoints for commit statuses'" data-heading-content="REST API endpoints for commit statuses" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for commit statuses</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Commits</a> / </nav><h1>REST API endpoints for commit statuses</h1>
 <p>Use the REST API to interact with commit statuses.</p>
-<h2 id="about-commit-statuses" title="About commit statuses" data-entry-type="Section">About commit statuses<a href="#about-commit-statuses" aria-label="Link to heading 'About commit statuses'" data-heading-content="About commit statuses" class="anchor"></a></h2>
+<h2 title="About commit statuses" data-entry-type="Section">About commit statuses</h2>
 <p>You can use the REST API to allow external services to mark commits with an <code>error</code>, <code>failure</code>, <code>pending</code>, or <code>success</code> state, which is then reflected in pull requests involving those commits. Statuses can also include an optional <code>description</code> and <code>target_url</code>, and we highly recommend providing them as they make statuses much more useful in the GitHub UI.</p>
 <p>As an example, one common use is for continuous integration services to mark commits as passing or failing builds using status. The <code>target_url</code> would be the full URL to the build output, and the <code>description</code> would be the high level summary of what happened with the build.</p>
 <p>Statuses can include a <code>context</code> to indicate what service is providing that status. For example, you may have your continuous integration service push statuses with a context of <code>ci</code>, and a security audit tool push statuses with a context of <code>security</code>. You can then use the REST API to <a href="#get-the-combined-status-for-a-specific-reference">Get the combined status for a specific reference</a> to retrieve the whole status for a commit.</p>
@@ -10,46 +10,46 @@
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="get-the-combined-status-for-a-specific-reference" title="GET /repos/{owner}/{repo}/commits/{ref}/status (Get the combined status for a specific reference)" data-entry-type="Resource">Get the combined status for a specific reference<a href="#get-the-combined-status-for-a-specific-reference" aria-label="Link to heading 'Get the combined status for a specific reference'" data-heading-content="Get the combined status for a specific reference" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/commits/{ref}/status
-</span></code></pre>
-<p>Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref can be a SHA, a branch name, or a tag name.<br>
+<h2 title="GET /repos/{owner}/{repo}/commits/{ref}/status (Get the combined status for a specific reference)" data-entry-type="Resource">Get the combined status for a specific reference</h2>
+<pre><code>GET /repos/{owner}/{repo}/commits/{ref}/status
+</code></pre>
+<p>Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref can be a SHA, a branch name, or a tag name.
 Additionally, a combined state is returned. The state is one of:</p>
-<p>failure if any of the contexts report as error or failure<br>
-pending if there are no statuses or a context is pending<br>
+<p>failure if any of the contexts report as error or failure
+pending if there are no statuses or a context is pending
 success if the latest status for all contexts is success</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>ref</code></strong> (string) (required)<br>
-The commit reference. Can be a commit SHA, branch name (heads/BRANCH<span data-escaped-char="">_</span>NAME), or tag name (tags/TAG<span data-escaped-char="">_</span>NAME). For more information, see "Git References" in the Git documentation.</p>
+<p><strong><code>ref</code></strong> (string) (required)
+The commit reference. Can be a commit SHA, branch name (heads/BRANCH_NAME), or tag name (tags/TAG_NAME). For more information, see "Git References" in the Git documentation.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -58,13 +58,13 @@ Default: <code>1</code></p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/commits/REF/status
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/commits/REF/status
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>state</code>: required, string</li>
@@ -289,43 +289,43 @@ Default: <code>1</code></p>
 <li><code>commit_url</code>: required, string, format: uri</li>
 <li><code>url</code>: required, string, format: uri</li>
 </ul>
-<h2 id="list-commit-statuses-for-a-reference" title="GET /repos/{owner}/{repo}/commits/{ref}/statuses (List commit statuses for a reference)" data-entry-type="Resource">List commit statuses for a reference<a href="#list-commit-statuses-for-a-reference" aria-label="Link to heading 'List commit statuses for a reference'" data-heading-content="List commit statuses for a reference" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/commits/{ref}/statuses
-</span></code></pre>
-<p>Users with pull access in a repository can view commit statuses for a given ref. The ref can be a SHA, a branch name, or a tag name. Statuses are returned in reverse chronological order. The first status in the list will be the latest one.<br>
+<h2 title="GET /repos/{owner}/{repo}/commits/{ref}/statuses (List commit statuses for a reference)" data-entry-type="Resource">List commit statuses for a reference</h2>
+<pre><code>GET /repos/{owner}/{repo}/commits/{ref}/statuses
+</code></pre>
+<p>Users with pull access in a repository can view commit statuses for a given ref. The ref can be a SHA, a branch name, or a tag name. Statuses are returned in reverse chronological order. The first status in the list will be the latest one.
 This resource is also available via a legacy route: GET /repos/:owner/:repo/statuses/:ref.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>ref</code></strong> (string) (required)<br>
-The commit reference. Can be a commit SHA, branch name (heads/BRANCH<span data-escaped-char="">_</span>NAME), or tag name (tags/TAG<span data-escaped-char="">_</span>NAME). For more information, see "Git References" in the Git documentation.</p>
+<p><strong><code>ref</code></strong> (string) (required)
+The commit reference. Can be a commit SHA, branch name (heads/BRANCH_NAME), or tag name (tags/TAG_NAME). For more information, see "Git References" in the Git documentation.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -334,13 +334,13 @@ Default: <code>1</code></p>
 <p><strong>301</strong> - Moved permanently</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/commits/REF/statuses
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/commits/REF/statuses
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Status</code>:</p>
 <ul>
@@ -386,71 +386,71 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="create-a-commit-status" title="POST /repos/{owner}/{repo}/statuses/{sha} (Create a commit status)" data-entry-type="Resource">Create a commit status<a href="#create-a-commit-status" aria-label="Link to heading 'Create a commit status'" data-heading-content="Create a commit status" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /repos/{owner}/{repo}/statuses/{sha}
-</span></code></pre>
-<p>Users with push access in a repository can create commit statuses for a given SHA.<br>
+<h2 title="POST /repos/{owner}/{repo}/statuses/{sha} (Create a commit status)" data-entry-type="Resource">Create a commit status</h2>
+<pre><code>POST /repos/{owner}/{repo}/statuses/{sha}
+</code></pre>
+<p>Users with push access in a repository can create commit statuses for a given SHA.
 Note: there is a limit of 1000 statuses per sha and context within a repository. Attempts to create more than 1000 statuses will result in a validation error.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
 <p><strong><code>sha</code></strong> (string) (required)</p>
 </li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>state</code></strong> (string) (required)<br>
-The state of the status.<br>
+<p><strong><code>state</code></strong> (string) (required)
+The state of the status.
 Can be one of: <code>error</code>, <code>failure</code>, <code>pending</code>, <code>success</code></p>
 </li>
 <li>
-<p><strong><code>target_url</code></strong> (string or null)<br>
-The target URL to associate with this status. This URL will be linked from the GitHub UI to allow users to easily see the source of the status.<br>
-For example, if your continuous integration system is posting build status, you would want to provide the deep link for the build output for this specific SHA:<br>
+<p><strong><code>target_url</code></strong> (string or null)
+The target URL to associate with this status. This URL will be linked from the GitHub UI to allow users to easily see the source of the status.
+For example, if your continuous integration system is posting build status, you would want to provide the deep link for the build output for this specific SHA:
 <a href="http://ci.example.com/user/repo/build/sha" class="external">http://ci.example.com/user/repo/build/sha</a></p>
 </li>
 <li>
-<p><strong><code>description</code></strong> (string or null)<br>
+<p><strong><code>description</code></strong> (string or null)
 A short description of the status.</p>
 </li>
 <li>
-<p><strong><code>context</code></strong> (string)<br>
-A string label to differentiate this status from the status of other systems. This field is case-insensitive.<br>
+<p><strong><code>context</code></strong> (string)
+A string label to differentiate this status from the status of other systems. This field is case-insensitive.
 Default: <code>default</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>201</strong> - Created</li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/statuses/SHA \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "state": "success",
-</span><span style="color:#c0c5ce;">  "target_url": "https://example.com/build/status",
-</span><span style="color:#c0c5ce;">  "description": "The build succeeded!",
-</span><span style="color:#c0c5ce;">  "context": "continuous-integration/jenkins"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/repos/OWNER/REPO/statuses/SHA \
+  -d '{
+  "state": "success",
+  "target_url": "https://example.com/build/status",
+  "description": "The build succeeded!",
+  "context": "continuous-integration/jenkins"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <ul>
 <li><code>url</code>: required, string</li>

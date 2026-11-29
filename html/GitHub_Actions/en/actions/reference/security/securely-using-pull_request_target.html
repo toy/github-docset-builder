@@ -1,26 +1,26 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Securely using pull_request_target</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Reference</a> / <a href="index.html">Security</a> / </nav><h1 id="securely-using-pull_request_target">Securely using pull_request_target<a href="#securely-using-pull_request_target" aria-label="Link to heading 'Securely using pull_request_target'" data-heading-content="Securely using pull_request_target" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Securely using pull_request_target</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Reference</a> / <a href="index.html">Security</a> / </nav><h1>Securely using pull_request_target</h1>
 <p>Learn about the security risks of the pull_request_target event.</p>
 <p>This guide helps you assess whether your workflow should use the <code>pull_request_target</code> event and understand the security risks involved. It also explains the protections that GitHub applies to these risks by default, and how to opt out of those protections if necessary.</p>
-<h2 id="risks-of-pull_request_target" title="Risks of pull_request_target" data-entry-type="Section">Risks of <code>pull_request_target</code><a href="#risks-of-pull_request_target" aria-label="Link to heading 'Risks of pull_request_target'" data-heading-content="Risks of pull_request_target" class="anchor"></a></h2>
+<h2 title="Risks of pull_request_target" data-entry-type="Section">Risks of <code>pull_request_target</code></h2>
 <p>Workflows triggered by <code>pull_request_target</code> run with elevated trust: the job receives the base repository's <code>GITHUB_TOKEN</code> and access to repository and organization secrets. This is the same trust given to events like <code>push</code> that only collaborators can trigger, and it is what makes <code>pull_request_target</code> useful for automation that responds to pull requests from forks, such as labeling, triage, or for posting authenticated status checks.</p>
 <p>To understand why this is safe by default, and how that safety is commonly broken, review <code>pull_request_target</code> against <a href="../workflows-and-actions/events-that-trigger-workflows.html#pull_request"><code>pull_request</code></a>.</p>
 <p>The <code>pull_request</code> event (along with <code>pull_request_review</code> and <code>pull_request_review_comment</code>) is unusual: it runs the workflow file from the <strong>merge commit of the pull request</strong>. For a pull request opened from a fork, that commit is controlled by someone without write access to the base repository. To run untrusted workflow code safely, GitHub restricts these events to a read-only <code>GITHUB_TOKEN</code>, withholds access to other secrets, and applies fork approval policies to prevent compute abuse. By default, <code>actions/checkout</code> in a <code>pull_request</code> workflow also checks out the pull request's merge commit, so the code checked out and the workflow that runs are consistent.</p>
 <p><code>pull_request_target</code> makes one critical and subtle change: the workflow, and any subsequent <code>actions/checkout</code> call that does not specify a <code>ref</code>, is taken from the <strong>base repository's default branch</strong>, not from the pull request. Because only trusted code from the default branch runs, it is safe to grant secrets and a read/write token. No code from the fork is executed by default.</p>
 <p>You introduce risk when a workflow author overrides this default to run the fork's code. Developers frequently choose <code>pull_request_target</code> because they want to run a fork's pull request through CI <em>and</em> have access to secrets, for example to run tests that need a private registry. To do this, they point <code>actions/checkout</code> at the pull request head instead of the default branch, which is insecure:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#65737e;"># INSECURE. Provided as an example only.
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">pull_request_target</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">build</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">ref</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ github.event.pull_request.head.sha }}
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Test
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">make test
-</span></code></pre>
+<pre><code class="language-yaml"># INSECURE. Provided as an example only.
+on:
+  pull_request_target:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Test
+        run: make test
+</code></pre>
 <p>The checkout step alone does not execute untrusted code. The workflow file itself still comes from the default branch. The vulnerability is completed by the <em>next</em> step that runs code checked out into the current working directory. Here, <code>make test</code> executes a <code>Makefile</code> taken from the pull request head. An attacker only needs to open a pull request from a fork whose <code>Makefile</code> (or build script, test command, dependency, or configuration file) contains malicious commands. Those commands then run with the base repository's secrets and token.</p>
 <p>This pattern is known as a "pwn request" and has been the root cause of multiple supply-chain compromises. For more information, see <a href="https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/" class="external">Preventing pwn requests</a> from the GitHub Security Lab. Common vulnerable shapes include:</p>
 <ul>
@@ -29,9 +29,9 @@
 <li>Fetching the pull request code outside of <code>actions/checkout</code> (for example with <code>git fetch</code>, <code>gh pr checkout</code>, or by downloading an artifact from a fork's <code>pull_request</code> run) and then running it.</li>
 </ul>
 <p>Pwn requests are also not unique to <code>pull_request_target</code>. Any event that runs with secrets can introduce a pwn request if it checks out or downloads and executes untrusted code. For example, an <code>issue_comment</code> or <code>workflow_run</code> workflow that fetches and runs a fork's pull request code is vulnerable in the same way. A <code>workflow_run</code> workflow should treat artifacts uploaded by other workflows as untrusted data, since their contents can come from a fork.</p>
-<h2 id="default-policy-for-pull_request_target" title="Default policy for pull_request_target" data-entry-type="Section">Default policy for <code>pull_request_target</code><a href="#default-policy-for-pull_request_target" aria-label="Link to heading 'Default policy for pull_request_target'" data-heading-content="Default policy for pull_request_target" class="anchor"></a></h2>
+<h2 title="Default policy for pull_request_target" data-entry-type="Section">Default policy for <code>pull_request_target</code></h2>
 <p>To help protect your workflows from untrusted pull requests, GitHub provides a default event policy that blocks the <code>pull_request_target</code> event in public repositories.</p>
-<h3 id="how-the-default-policy-works">How the default policy works<a href="#how-the-default-policy-works" aria-label="Link to heading 'How the default policy works'" data-heading-content="How the default policy works" class="anchor"></a></h3>
+<h3>How the default policy works</h3>
 <p>For public repositories that do not already have an applicable Actions event policy, GitHub adds a default policy that blocks workflows triggered by <code>pull_request_target</code>. For more information about policies, see <a href="../../concepts/about-actions-policies.html">About Actions policies</a>.</p>
 <!-- expires 2026-12-02 -->
 <!-- default policy flips to active -->
@@ -43,7 +43,7 @@
 </ul>
 <p>On December 2, 2026, GitHub will enforce the default policy for affected repositories that were using the default <code>pull_request_target</code> policy before general availability.</p>
 <!-- end expires 2026-12-02 -->
-<h3 id="reviewing-the-impact-before-enforcement">Reviewing the impact before enforcement<a href="#reviewing-the-impact-before-enforcement" aria-label="Link to heading 'Reviewing the impact before enforcement'" data-heading-content="Reviewing the impact before enforcement" class="anchor"></a></h3>
+<h3>Reviewing the impact before enforcement</h3>
 <p>While the policy is in evaluate mode, review your policy insights to identify workflows that use <code>pull_request_target</code> and would be blocked when the policy is enforced.</p>
 <p>For each affected workflow, decide whether <code>pull_request_target</code> is still required:</p>
 <ul>
@@ -56,7 +56,7 @@
 <p>Only allow <code>pull_request_target</code> when it is necessary. Workflows triggered by this event should not check out, build, or run code from an untrusted pull request with access to repository secrets or a privileged <code>GITHUB_TOKEN</code>.</p>
 </div>
 <p>For more information about configuring event policies and viewing insights, see <a href="../../how-tos/administer/control-workflow-execution.html">Governing execution of GitHub Actions workflows</a>. To manage policies programmatically, see <a href="https://docs.github.com/en/rest/actions/policies" class="external">REST API endpoints for GitHub Actions policies</a>.</p>
-<h2 id="deciding-whether-to-use-pull_request_target" title="Deciding whether to use pull_request_target" data-entry-type="Section">Deciding whether to use <code>pull_request_target</code><a href="#deciding-whether-to-use-pull_request_target" aria-label="Link to heading 'Deciding whether to use pull_request_target'" data-heading-content="Deciding whether to use pull_request_target" class="anchor"></a></h2>
+<h2 title="Deciding whether to use pull_request_target" data-entry-type="Section">Deciding whether to use <code>pull_request_target</code></h2>
 <p>Some workflows need to check out fork pull request code with elevated trust, and this is why <code>pull_request_target</code> was created in the first place. For example, generating coverage reports that require a private artifact registry or producing and running authenticated checks against the changes introduced from the pull request. Consider the questions below before using <code>pull_request_target</code> or opting into the <code>allow-unsafe-pr-checkout</code> flag in <code>actions/checkout</code>.</p>
 <ul>
 <li>
@@ -66,11 +66,11 @@
 <p><strong>Is the checked-out code ever executed?</strong> This is the flaw that introduces pwn request vulnerabilities. It is most commonly introduced with <code>actions/checkout</code> by checking out a pull request head into the working directory and then running it. Unless the <code>path</code> input is set, <code>actions/checkout</code> writes the code into the <code>$GITHUB_WORKSPACE</code> directory, which is typically the working directory where subsequent commands run. Execution is not limited to your own steps: build and test commands such as <code>npm install</code> and <code>npm run build</code>, as well as configuration files and dependencies the code brings with it, can all run attacker-controlled code. Execution does not require an obvious build step. <strong>You must ensure the checked-out code is only ever inspected as data and never executed before using a <code>pull_request_target</code> event</strong>.</p>
 </li>
 </ul>
-<h2 id="hardening-a-pull_request_target-workflow" title="Hardening a pull_request_target workflow" data-entry-type="Section">Hardening a <code>pull_request_target</code> workflow<a href="#hardening-a-pull_request_target-workflow" aria-label="Link to heading 'Hardening a pull_request_target workflow'" data-heading-content="Hardening a pull_request_target workflow" class="anchor"></a></h2>
+<h2 title="Hardening a pull_request_target workflow" data-entry-type="Section">Hardening a <code>pull_request_target</code> workflow</h2>
 <p>If you have confirmed you need <code>pull_request_target</code>, apply these controls to limit the impact of this high-risk event. These apply whether or not your workflow checks out pull request code.</p>
 <ul>
 <li>
-<p><strong>Restrict secrets.</strong> Confirm that the permissions set on the <code>GITHUB_TOKEN</code> have the least privileges and that only the necessary repository and organization secrets are used for the workflow. For more information, see <a href="../../tutorials/authenticate-with-github_token.html#modifying-the-permissions-for-the-github_token">Use GITHUB<span data-escaped-char="">_</span>TOKEN for authentication in workflows</a>.</p>
+<p><strong>Restrict secrets.</strong> Confirm that the permissions set on the <code>GITHUB_TOKEN</code> have the least privileges and that only the necessary repository and organization secrets are used for the workflow. For more information, see <a href="../../tutorials/authenticate-with-github_token.html#modifying-the-permissions-for-the-github_token">Use GITHUB_TOKEN for authentication in workflows</a>.</p>
 </li>
 <li>
 <p><strong>Understand the impact to caching.</strong> To reduce the risk of cache poisoning, workflows triggered by <code>pull_request_target</code> have read-only access to the cache in the default branch's scope. These workflows can restore existing cache entries but cannot create or overwrite them, so they cannot affect the execution of other, unrelated, workflows through the shared cache. If such a workflow attempts to save a cache, the save fails but the step and the job continue, and the failure is reported as a warning in the workflow log. If your workflow needs to populate the cache, save it from a workflow that runs on a trusted trigger such as <code>push</code>. A workflow or job can opt out of this read-only restriction by explicitly declaring a write-capable <code>cache-mode</code>, but doing so on a <code>pull_request_target</code> workflow reintroduces the cache-poisoning risk this restriction is designed to prevent. For more information, see <a href="../workflows-and-actions/dependency-caching.html#cache-access-for-low-trust-workflow-triggers">Dependency caching reference</a>.</p>
@@ -82,7 +82,7 @@
 <p><strong>Enforce GitHub Actions security best practices.</strong> In addition to the specific risks of pwn requests, other common vulnerabilities, such as command injection, can exist and impact the code executed in this privileged event. For more information, see <a href="https://securitylab.github.com/resources/github-actions-untrusted-input/" class="external">Keeping your GitHub Actions and workflows secure: Untrusted input</a> from the GitHub Security Lab. To identify and proactively protect against common GitHub Actions vulnerabilities, enable CodeQL for GitHub Actions. For more information, see <a href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning" class="external">Configuring default setup for code scanning</a>.</p>
 </li>
 </ul>
-<h2 id="opting-out-of-built-in-protections" title="Opting out of built-in protections" data-entry-type="Section">Opting out of built-in protections<a href="#opting-out-of-built-in-protections" aria-label="Link to heading 'Opting out of built-in protections'" data-heading-content="Opting out of built-in protections" class="anchor"></a></h2>
+<h2 title="Opting out of built-in protections" data-entry-type="Section">Opting out of built-in protections</h2>
 <p>If you have worked through the questions above and confirmed your workflow requires <code>pull_request_target</code> and uses it safely, you can opt out of the default event policy and <code>actions/checkout</code> protection.</p>
 <p>Setting <code>allow-unsafe-pr-checkout: true</code> as an <code>actions/checkout</code> input allows checking out pull request head refs from forks. Only do this after confirming the checked-out code is never executed. The input is intentionally named to be easy to spot in code review and static analysis.</p>
 <p>This protection only covers fork pull request refs. Checking out other untrusted code, such as an unrelated third-party repository, fetching code with <code>git fetch</code> or <code>gh pr checkout</code>, or running a downloaded artifact, is not covered by the <code>actions/checkout</code> checks.</p>

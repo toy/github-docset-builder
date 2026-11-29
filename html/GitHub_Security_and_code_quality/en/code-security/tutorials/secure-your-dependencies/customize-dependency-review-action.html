@@ -1,15 +1,15 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Customizing your dependency review action configuration</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">Security and code quality</a> / <a href="../index.html">Tutorials</a> / <a href="index.html">Secure your dependencies</a> / </nav><h1 id="customizing-your-dependency-review-action-configuration">Customizing your dependency review action configuration<a href="#customizing-your-dependency-review-action-configuration" aria-label="Link to heading 'Customizing your dependency review action configuration'" data-heading-content="Customizing your dependency review action configuration" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Customizing your dependency review action configuration</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">Security and code quality</a> / <a href="../index.html">Tutorials</a> / <a href="index.html">Secure your dependencies</a> / </nav><h1>Customizing your dependency review action configuration</h1>
 <p>Learn how to add a basic customization to your dependency review action configuration.</p>
-<h2 id="introduction" title="Introduction" data-entry-type="Section">Introduction<a href="#introduction" aria-label="Link to heading 'Introduction'" data-heading-content="Introduction" class="anchor"></a></h2>
+<h2 title="Introduction" data-entry-type="Section">Introduction</h2>
 <p>The dependency review action scans your pull requests for dependency changes and raises an error if any new dependencies have known vulnerabilities. Once installed, if the workflow run is marked as required, pull requests introducing known vulnerable packages will be blocked from merging.</p>
 <p>This guide shows you how to add three very common customizations: failing builds based on vulnerability severity level, dependency license, and scope.</p>
-<h3 id="prerequisites">Prerequisites<a href="#prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h3>
+<h3>Prerequisites</h3>
 <p>This guide assumes that:</p>
 <ul>
 <li>Dependency graph is enabled for the repository. For more information, see <a href="../../how-tos/secure-your-supply-chain/secure-your-dependencies/enable-dependency-graph.html">Enabling the dependency graph</a>.</li>
 <li>GitHub Actions is enabled for the repository. For more information, see <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository" class="external">Managing GitHub Actions settings for a repository</a>.</li>
 </ul>
-<h2 id="step-1-adding-the-dependency-review-action" title="Step 1: Adding the dependency review action" data-entry-type="Section">Step 1: Adding the dependency review action<a href="#step-1-adding-the-dependency-review-action" aria-label="Link to heading 'Step 1: Adding the dependency review action'" data-heading-content="Step 1: Adding the dependency review action" class="anchor"></a></h2>
+<h2 title="Step 1: Adding the dependency review action" data-entry-type="Section">Step 1: Adding the dependency review action</h2>
 <p>In this step, we'll add the dependency review workflow to your repository.</p>
 <ol>
 <li>
@@ -27,89 +27,89 @@
 </li>
 <li>
 <p>This will open dependency review’s GitHub Actions workflow file, <code>dependency-review.yml</code>. It should contain the following:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Dependency review</span><span style="color:#c0c5ce;">'
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">pull_request</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">branches</span><span style="color:#c0c5ce;">: [ "</span><span style="color:#a3be8c;">main</span><span style="color:#c0c5ce;">" ]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">permissions</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">contents</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">read
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">dependency-review</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Checkout repository</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Dependency Review</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/dependency-review-action@v4
-</span></code></pre>
+<pre><code class="language-yaml">name: 'Dependency review'
+on:
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Checkout repository'
+        uses: actions/checkout@v6
+      - name: 'Dependency Review'
+        uses: actions/dependency-review-action@v4
+</code></pre>
 </li>
 </ol>
-<h2 id="step-2-changing-the-severity" title="Step 2: Changing the severity" data-entry-type="Section">Step 2: Changing the severity<a href="#step-2-changing-the-severity" aria-label="Link to heading 'Step 2: Changing the severity'" data-heading-content="Step 2: Changing the severity" class="anchor"></a></h2>
+<h2 title="Step 2: Changing the severity" data-entry-type="Section">Step 2: Changing the severity</h2>
 <p>You can block code containing vulnerable dependencies from ever being merged by setting the dependency review action to required. However, it's worth noting that blocking low-risk vulnerabilities may be too restrictive in some circumstances. In this step, we will change the severity of vulnerability that will cause a build to fail with the <code>fail-on-severity</code> option.</p>
 <ol>
 <li>
 <p>Add the <code>fail-on-severity</code> option to the end of the <code>dependency-review.yml</code> file:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Dependency Review</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/dependency-review-action@v4
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">fail-on-severity</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">moderate
-</span></code></pre>
+<pre><code class="language-yaml">      - name: 'Dependency Review'
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: moderate
+</code></pre>
 </li>
 </ol>
-<h2 id="step-3-adding-licenses-to-block" title="Step 3: Adding licenses to block" data-entry-type="Section">Step 3: Adding licenses to block<a href="#step-3-adding-licenses-to-block" aria-label="Link to heading 'Step 3: Adding licenses to block'" data-heading-content="Step 3: Adding licenses to block" class="anchor"></a></h2>
+<h2 title="Step 3: Adding licenses to block" data-entry-type="Section">Step 3: Adding licenses to block</h2>
 <p>Vulnerabilities aren’t the only reason you might want to block a dependency. If your organization has restrictions on what sorts of licenses you can use, you can use dependency review to enforce those policies with the <code>deny-licenses</code> option. In this step, we will add a customization that will break the build if the pull request introduces a dependency that contains the LGPL-2.0 or BSD-2-Clause license.</p>
 <ol>
 <li>
 <p>Add the <code>deny-licenses</code> option to the end of the <code>dependency-review.yml</code> file:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Dependency Review</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/dependency-review-action@v4
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">fail-on-severity</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">moderate
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">deny-licenses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">LGPL-2.0, BSD-2-Clause
-</span></code></pre>
+<pre><code class="language-yaml">      - name: 'Dependency Review'
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: moderate
+          deny-licenses: LGPL-2.0, BSD-2-Clause
+</code></pre>
 </li>
 </ol>
-<h2 id="step-4-adding-scopes" title="Step 4: Adding scopes" data-entry-type="Section">Step 4: Adding scopes<a href="#step-4-adding-scopes" aria-label="Link to heading 'Step 4: Adding scopes'" data-heading-content="Step 4: Adding scopes" class="anchor"></a></h2>
+<h2 title="Step 4: Adding scopes" data-entry-type="Section">Step 4: Adding scopes</h2>
 <p>Finally, we'll use the <code>fail-on-scopes</code> option to prevent merging vulnerable dependencies to specific deployment environments, in this case the development environment.</p>
 <ol>
 <li>
 <p>Add the <code>fail-on-scopes</code> option to the end of the <code>dependency-review.yml</code> file:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Dependency Review</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/dependency-review-action@v4
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">fail-on-severity</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">moderate
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">deny-licenses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">LGPL-2.0, BSD-2-Clause
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">fail-on-scopes</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">development
-</span></code></pre>
+<pre><code class="language-yaml">      - name: 'Dependency Review'
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: moderate
+          deny-licenses: LGPL-2.0, BSD-2-Clause
+          fail-on-scopes: development
+</code></pre>
 </li>
 </ol>
-<h2 id="step-5-check-the-configuration" title="Step 5: Check the configuration" data-entry-type="Section">Step 5: Check the configuration<a href="#step-5-check-the-configuration" aria-label="Link to heading 'Step 5: Check the configuration'" data-heading-content="Step 5: Check the configuration" class="anchor"></a></h2>
+<h2 title="Step 5: Check the configuration" data-entry-type="Section">Step 5: Check the configuration</h2>
 <p>The <code>dependency-review.yml</code> file should now look like this:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Dependency Review</span><span style="color:#c0c5ce;">'
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">pull_request</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">permissions</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">contents</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">read
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">dependency-review</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Checkout Repository</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Dependency Review
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/dependency-review-action@v4
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">fail-on-severity</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">moderate
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">deny-licenses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">LGPL-2.0, BSD-2-Clause
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">fail-on-scopes</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">development
-</span></code></pre>
+<pre><code class="language-yaml">
+name: 'Dependency Review'
+on: [pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@v6
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: moderate
+          deny-licenses: LGPL-2.0, BSD-2-Clause
+          fail-on-scopes: development
+</code></pre>
 <p>You can use this configuration as a template for your own custom configurations.</p>
 <p>For more information on all the possible customization options, see the <a href="https://github.com/actions/dependency-review-action/blob/main/README.md#configuration" class="external">README</a> in the dependency review action documentation.</p>
-<h2 id="best-practices" title="Best practices" data-entry-type="Section">Best practices<a href="#best-practices" aria-label="Link to heading 'Best practices'" data-heading-content="Best practices" class="anchor"></a></h2>
+<h2 title="Best practices" data-entry-type="Section">Best practices</h2>
 <p>When customizing your dependency review configuration, there are some best practices you can follow:</p>
 <ul>
 <li>
@@ -122,7 +122,7 @@
 <p>Choose <code>fail-on-severity</code>. Failing based on the severity of a vulnerability is a good way to balance the need for security with the need to create low-friction experiences for developers.</p>
 </li>
 </ul>
-<h2 id="further-reading" title="Further reading" data-entry-type="Section">Further reading<a href="#further-reading" aria-label="Link to heading 'Further reading'" data-heading-content="Further reading" class="anchor"></a></h2>
+<h2 title="Further reading" data-entry-type="Section">Further reading</h2>
 <ul>
 <li><a href="../../how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action.html">Configuring the dependency review action</a></li>
 <li><a href="../../how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/enforce-dependency-review.html">Enforcing dependency review across an organization</a></li>

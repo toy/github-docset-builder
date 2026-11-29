@@ -1,55 +1,55 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for organization migrations</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Migrations</a> / </nav><h1 id="rest-api-endpoints-for-organization-migrations">REST API endpoints for organization migrations<a href="#rest-api-endpoints-for-organization-migrations" aria-label="Link to heading 'REST API endpoints for organization migrations'" data-heading-content="REST API endpoints for organization migrations" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for organization migrations</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Migrations</a> / </nav><h1>REST API endpoints for organization migrations</h1>
 <p>Use the REST API to export one or more repositories so you can move them to  GitHub Enterprise Server.</p>
-<h2 id="about-organization-migrations" title="About organization migrations" data-entry-type="Section">About organization migrations<a href="#about-organization-migrations" aria-label="Link to heading 'About organization migrations'" data-heading-content="About organization migrations" class="anchor"></a></h2>
+<h2 title="About organization migrations" data-entry-type="Section">About organization migrations</h2>
 <p>These endpoints are only available to authenticated organization owners. For more information, see <a href="https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization#organization-owners" class="external">Roles in an organization</a> and <a href="../authentication/authenticating-to-the-rest-api.html">Authenticating to the REST API</a>.</p>
 <p>You can use these endpoints to export one or more repositories so you can move them to a GitHub Enterprise Server instance. For more information, see <a href="https://docs.github.com/en/migrations/using-ghe-migrator/exporting-migration-data-from-githubcom" class="external">Exporting migration data from GitHub.com</a>.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-organization-migrations" title="GET /orgs/{org}/migrations (List organization migrations)" data-entry-type="Resource">List organization migrations<a href="#list-organization-migrations" aria-label="Link to heading 'List organization migrations'" data-heading-content="List organization migrations" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/migrations
-</span></code></pre>
-<p>Lists the most recent migrations, including both exports (which can be started through the REST API) and imports (which cannot be started using the REST API).<br>
+<h2 title="GET /orgs/{org}/migrations (List organization migrations)" data-entry-type="Resource">List organization migrations</h2>
+<pre><code>GET /orgs/{org}/migrations
+</code></pre>
+<p>Lists the most recent migrations, including both exports (which can be started through the REST API) and imports (which cannot be started using the REST API).
 A list of repositories is only returned for export migrations.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 <li>
-<p><strong><code>exclude</code></strong> (array)<br>
+<p><strong><code>exclude</code></strong> (array)
 Exclude attributes from the API response to improve performance</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/migrations
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/migrations
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Migration</code>:</p>
 <ul>
@@ -151,69 +151,69 @@ Exclude attributes from the API response to improve performance</p>
 </ul>
 </li>
 </ul>
-<h2 id="start-an-organization-migration" title="POST /orgs/{org}/migrations (Start an organization migration)" data-entry-type="Resource">Start an organization migration<a href="#start-an-organization-migration" aria-label="Link to heading 'Start an organization migration'" data-heading-content="Start an organization migration" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /orgs/{org}/migrations
-</span></code></pre>
+<h2 title="POST /orgs/{org}/migrations (Start an organization migration)" data-entry-type="Resource">Start an organization migration</h2>
+<pre><code>POST /orgs/{org}/migrations
+</code></pre>
 <p>Initiates the generation of a migration archive.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>repositories</code></strong> (array of strings) (required)<br>
+<p><strong><code>repositories</code></strong> (array of strings) (required)
 A list of arrays indicating which repositories should be migrated.</p>
 </li>
 <li>
-<p><strong><code>lock_repositories</code></strong> (boolean)<br>
-Indicates whether repositories should be locked (to prevent manipulation) while migrating data.<br>
+<p><strong><code>lock_repositories</code></strong> (boolean)
+Indicates whether repositories should be locked (to prevent manipulation) while migrating data.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>exclude_metadata</code></strong> (boolean)<br>
-Indicates whether metadata should be excluded and only git source should be included for the migration.<br>
+<p><strong><code>exclude_metadata</code></strong> (boolean)
+Indicates whether metadata should be excluded and only git source should be included for the migration.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>exclude_git_data</code></strong> (boolean)<br>
-Indicates whether the repository git data should be excluded from the migration.<br>
+<p><strong><code>exclude_git_data</code></strong> (boolean)
+Indicates whether the repository git data should be excluded from the migration.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>exclude_attachments</code></strong> (boolean)<br>
-Indicates whether attachments should be excluded from the migration (to reduce migration archive file size).<br>
+<p><strong><code>exclude_attachments</code></strong> (boolean)
+Indicates whether attachments should be excluded from the migration (to reduce migration archive file size).
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>exclude_releases</code></strong> (boolean)<br>
-Indicates whether releases should be excluded from the migration (to reduce migration archive file size).<br>
+<p><strong><code>exclude_releases</code></strong> (boolean)
+Indicates whether releases should be excluded from the migration (to reduce migration archive file size).
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>exclude_owner_projects</code></strong> (boolean)<br>
-Indicates whether projects owned by the organization or users should be excluded. from the migration.<br>
+<p><strong><code>exclude_owner_projects</code></strong> (boolean)
+Indicates whether projects owned by the organization or users should be excluded. from the migration.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>org_metadata_only</code></strong> (boolean)<br>
-Indicates whether this should only include organization metadata (repositories array should be empty and will ignore other flags).<br>
+<p><strong><code>org_metadata_only</code></strong> (boolean)
+Indicates whether this should only include organization metadata (repositories array should be empty and will ignore other flags).
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>exclude</code></strong> (array of strings)<br>
-Exclude related items from being returned in the response in order to improve performance of the request.<br>
+<p><strong><code>exclude</code></strong> (array of strings)
+Exclude related items from being returned in the response in order to improve performance of the request.
 Supported values are: repositories</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - Created</p>
@@ -225,19 +225,19 @@ Supported values are: repositories</p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/migrations \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "repositories": [
-</span><span style="color:#c0c5ce;">    "github/Hello-World"
-</span><span style="color:#c0c5ce;">  ],
-</span><span style="color:#c0c5ce;">  "lock_repositories": true
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/migrations \
+  -d '{
+  "repositories": [
+    "github/Hello-World"
+  ],
+  "lock_repositories": true
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <ul>
 <li><code>id</code>: required, integer, format: int64</li>
@@ -338,79 +338,79 @@ Supported values are: repositories</p>
 </ul>
 </li>
 </ul>
-<h2 id="get-an-organization-migration-status" title="GET /orgs/{org}/migrations/{migration_id} (Get an organization migration status)" data-entry-type="Resource">Get an organization migration status<a href="#get-an-organization-migration-status" aria-label="Link to heading 'Get an organization migration status'" data-heading-content="Get an organization migration status" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/migrations/{migration_id}
-</span></code></pre>
-<p>Fetches the status of a migration.<br>
+<h2 title="GET /orgs/{org}/migrations/{migration_id} (Get an organization migration status)" data-entry-type="Resource">Get an organization migration status</h2>
+<pre><code>GET /orgs/{org}/migrations/{migration_id}
+</code></pre>
+<p>Fetches the status of a migration.
 The state of a migration can be one of the following values:</p>
-<p>pending, which means the migration hasn't started yet.<br>
-exporting, which means the migration is in progress.<br>
-exported, which means the migration finished successfully.<br>
+<p>pending, which means the migration hasn't started yet.
+exporting, which means the migration is in progress.
+exported, which means the migration finished successfully.
 failed, which means the migration failed.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>migration_id</code></strong> (integer) (required)<br>
+<p><strong><code>migration_id</code></strong> (integer) (required)
 The unique identifier of the migration.</p>
 </li>
 <li>
-<p><strong><code>exclude</code></strong> (array)<br>
+<p><strong><code>exclude</code></strong> (array)
 Exclude attributes from the API response to improve performance</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
-<p><strong>200</strong> - pending, which means the migration hasn't started yet.<br>
-exporting, which means the migration is in progress.<br>
-exported, which means the migration finished successfully.<br>
+<p><strong>200</strong> - pending, which means the migration hasn't started yet.
+exporting, which means the migration is in progress.
+exported, which means the migration finished successfully.
 failed, which means the migration failed.</p>
 </li>
 <li>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/migrations/MIGRATION_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/migrations/MIGRATION_ID
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#start-an-organization-migration">Start an organization migration</a>.</p>
-<h2 id="download-an-organization-migration-archive" title="GET /orgs/{org}/migrations/{migration_id}/archive (Download an organization migration archive)" data-entry-type="Resource">Download an organization migration archive<a href="#download-an-organization-migration-archive" aria-label="Link to heading 'Download an organization migration archive'" data-heading-content="Download an organization migration archive" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/migrations/{migration_id}/archive
-</span></code></pre>
+<h2 title="GET /orgs/{org}/migrations/{migration_id}/archive (Download an organization migration archive)" data-entry-type="Resource">Download an organization migration archive</h2>
+<pre><code>GET /orgs/{org}/migrations/{migration_id}/archive
+</code></pre>
 <p>Fetches the URL to a migration archive.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>migration_id</code></strong> (integer) (required)<br>
+<p><strong><code>migration_id</code></strong> (integer) (required)
 The unique identifier of the migration.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>302</strong> - Found</p>
@@ -419,36 +419,36 @@ The unique identifier of the migration.</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/migrations/MIGRATION_ID/archive
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/migrations/MIGRATION_ID/archive
+</code></pre>
 <p><strong>Response schema (Status: 302):</strong></p>
-<h2 id="delete-an-organization-migration-archive" title="DELETE /orgs/{org}/migrations/{migration_id}/archive (Delete an organization migration archive)" data-entry-type="Resource">Delete an organization migration archive<a href="#delete-an-organization-migration-archive" aria-label="Link to heading 'Delete an organization migration archive'" data-heading-content="Delete an organization migration archive" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /orgs/{org}/migrations/{migration_id}/archive
-</span></code></pre>
+<h2 title="DELETE /orgs/{org}/migrations/{migration_id}/archive (Delete an organization migration archive)" data-entry-type="Resource">Delete an organization migration archive</h2>
+<pre><code>DELETE /orgs/{org}/migrations/{migration_id}/archive
+</code></pre>
 <p>Deletes a previous migration archive. Migration archives are automatically deleted after seven days.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>migration_id</code></strong> (integer) (required)<br>
+<p><strong><code>migration_id</code></strong> (integer) (required)
 The unique identifier of the migration.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content</p>
@@ -457,40 +457,40 @@ The unique identifier of the migration.</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-4">Example<a href="#example-4" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/migrations/MIGRATION_ID/archive
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/migrations/MIGRATION_ID/archive
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="unlock-an-organization-repository" title="DELETE /orgs/{org}/migrations/{migration_id}/repos/{repo_name}/lock (Unlock an organization repository)" data-entry-type="Resource">Unlock an organization repository<a href="#unlock-an-organization-repository" aria-label="Link to heading 'Unlock an organization repository'" data-heading-content="Unlock an organization repository" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /orgs/{org}/migrations/{migration_id}/repos/{repo_name}/lock
-</span></code></pre>
+<h2 title="DELETE /orgs/{org}/migrations/{migration_id}/repos/{repo_name}/lock (Unlock an organization repository)" data-entry-type="Resource">Unlock an organization repository</h2>
+<pre><code>DELETE /orgs/{org}/migrations/{migration_id}/repos/{repo_name}/lock
+</code></pre>
 <p>Unlocks a repository that was locked for migration. You should unlock each migrated repository and delete them when the migration is complete and you no longer need the source data.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>migration_id</code></strong> (integer) (required)<br>
+<p><strong><code>migration_id</code></strong> (integer) (required)
 The unique identifier of the migration.</p>
 </li>
 <li>
-<p><strong><code>repo_name</code></strong> (string) (required)<br>
-repo<span data-escaped-char="">_</span>name parameter</p>
+<p><strong><code>repo_name</code></strong> (string) (required)
+repo_name parameter</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content</p>
@@ -499,46 +499,46 @@ repo<span data-escaped-char="">_</span>name parameter</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-5">Example<a href="#example-5" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/migrations/MIGRATION_ID/repos/REPO_NAME/lock
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/migrations/MIGRATION_ID/repos/REPO_NAME/lock
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="list-repositories-in-an-organization-migration" title="GET /orgs/{org}/migrations/{migration_id}/repositories (List repositories in an organization migration)" data-entry-type="Resource">List repositories in an organization migration<a href="#list-repositories-in-an-organization-migration" aria-label="Link to heading 'List repositories in an organization migration'" data-heading-content="List repositories in an organization migration" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/migrations/{migration_id}/repositories
-</span></code></pre>
+<h2 title="GET /orgs/{org}/migrations/{migration_id}/repositories (List repositories in an organization migration)" data-entry-type="Resource">List repositories in an organization migration</h2>
+<pre><code>GET /orgs/{org}/migrations/{migration_id}/repositories
+</code></pre>
 <p>List all the repositories for this organization migration.</p>
-<h3 id="parameters-6">Parameters<a href="#parameters-6" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-6">Headers<a href="#headers-6" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-6">Path and query parameters<a href="#path-and-query-parameters-6" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>migration_id</code></strong> (integer) (required)<br>
+<p><strong><code>migration_id</code></strong> (integer) (required)
 The unique identifier of the migration.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-6">HTTP response status codes<a href="#http-response-status-codes-6" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -547,12 +547,12 @@ Default: <code>1</code></p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-6">Code examples<a href="#code-examples-6" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-6">Example<a href="#example-6" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/migrations/MIGRATION_ID/repositories
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/migrations/MIGRATION_ID/repositories
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

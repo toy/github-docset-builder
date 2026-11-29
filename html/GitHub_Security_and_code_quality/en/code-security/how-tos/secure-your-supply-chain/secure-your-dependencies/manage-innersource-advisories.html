@@ -1,9 +1,9 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Managing innersource advisories</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">Security and code quality</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Secure your supply chain</a> / <a href="index.html">Secure your dependencies</a> / </nav><h1 id="managing-innersource-advisories">Managing innersource advisories<a href="#managing-innersource-advisories" aria-label="Link to heading 'Managing innersource advisories'" data-heading-content="Managing innersource advisories" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Managing innersource advisories</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">Security and code quality</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Secure your supply chain</a> / <a href="index.html">Secure your dependencies</a> / </nav><h1>Managing innersource advisories</h1>
 <p>Create, distribute, and withdraw enterprise-scoped advisories to alert your internal repositories to vulnerabilities and ship fixes automatically.</p>
 <p>For background on how innersource advisories work and who can create them, see <a href="../../../concepts/vulnerability-reporting-and-management/innersource-advisories.html">Innersource advisories</a>.</p>
-<h2 id="prerequisites" title="Prerequisites" data-entry-type="Section">Prerequisites<a href="#prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h2>
+<h2 title="Prerequisites" data-entry-type="Section">Prerequisites</h2>
 <p>Innersource advisories can only be created in enterprises with an active GitHub Code Security or GitHub Advanced Security license.</p>
-<h2 id="creating-innersource-advisories" title="Creating innersource advisories" data-entry-type="Section">Creating innersource advisories<a href="#creating-innersource-advisories" aria-label="Link to heading 'Creating innersource advisories'" data-heading-content="Creating innersource advisories" class="anchor"></a></h2>
+<h2 title="Creating innersource advisories" data-entry-type="Section">Creating innersource advisories</h2>
 <p>To create an innersource advisory:</p>
 <ol>
 <li>Create and install a GitHub App with the <code>enterprise_innersource_vulnerabilities</code> permission.</li>
@@ -11,79 +11,42 @@
 <li>Create a description of the vulnerability using the OSV format, and <code>POST</code> it to the REST API endpoint <code>/enterprises/{enterprise}/innersource-vulnerabilities/sync</code>.</li>
 </ol>
 <p>Each of these steps is described in more detail below.</p>
-<h3 id="step-1-create-a-github-app">Step 1: Create a GitHub App<a href="#step-1-create-a-github-app" aria-label="Link to heading 'Step 1: Create a GitHub App'" data-heading-content="Step 1: Create a GitHub App" class="anchor"></a></h3>
+<h3>Step 1: Create a GitHub App</h3>
 <p>Register a GitHub App that is owned by your enterprise, and grant it the <code>enterprise_innersource_vulnerabilities</code> permission with <code>read and write</code> access. See <a href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app" class="external">Registering a GitHub App</a>.</p>
 <p>After registering the app, install it on your enterprise so that it can act on the enterprise's behalf.</p>
-<h3 id="step-2-generate-an-access-token">Step 2: Generate an access token<a href="#step-2-generate-an-access-token" aria-label="Link to heading 'Step 2: Generate an access token'" data-heading-content="Step 2: Generate an access token" class="anchor"></a></h3>
+<h3>Step 2: Generate an access token</h3>
 <p>Authenticate as the GitHub App installation to generate an installation access token. This token carries the <code>enterprise_innersource_vulnerabilities</code> permission and is used to authenticate your requests to the REST API. See <a href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app" class="external">Generating an installation access token for a GitHub App</a>.</p>
-<h3 id="step-3-upload-an-advisory-description">Step 3: Upload an advisory description<a href="#step-3-upload-an-advisory-description" aria-label="Link to heading 'Step 3: Upload an advisory description'" data-heading-content="Step 3: Upload an advisory description" class="anchor"></a></h3>
+<h3>Step 3: Upload an advisory description</h3>
 <p>Describe the vulnerability using the OSV format, then <code>POST</code> the payload to <code>/enterprises/{enterprise}/innersource-vulnerabilities/sync</code>, using the installation access token to authenticate. The payload identifies the affected package and the range of vulnerable versions. If a fixed version is available, include a <code>fixed</code> field with the version number so that Dependabot can open pull requests to update affected repositories.</p>
 <p>For detailed information on the advisory schema, see <a href="https://docs.github.com/en/rest/enterprise-admin/security-advisories#sync-innersource-vulnerabilities-for-an-enterprise" class="external">REST API endpoints for security advisories</a>.</p>
-<h2 id="using-innersource-advisories" title="Using innersource advisories" data-entry-type="Section">Using innersource advisories<a href="#using-innersource-advisories" aria-label="Link to heading 'Using innersource advisories'" data-heading-content="Using innersource advisories" class="anchor"></a></h2>
+<h2 title="Using innersource advisories" data-entry-type="Section">Using innersource advisories</h2>
 <p>After you create an innersource advisory, repositories in the enterprise that use the affected component will receive alerts and updates.</p>
 <ol>
 <li>Ensure that the repositories in your enterprise have Dependabot alerts and updates enabled. You can enforce this at scale using a security configuration. See <a href="../../secure-at-scale/configure-organization-security/establish-complete-coverage/create-custom-configuration.html">Creating a custom security configuration</a>.</li>
 <li>Watch the dependent repositories' Dependabot alerts page for a new alert about the affected component. The alert will have a distinct "Innersource" label on it to distinguish it from open source advisory alerts.</li>
 <li>If your advisory payload included a <code>fixed</code> field with a version number that matches an available package, Dependabot will also create a pull request that updates the package manager's manifest file. See <a href="configure-version-updates.html">Configuring Dependabot version updates</a>.</li>
 </ol>
-<h2 id="withdrawing-innersource-advisories" title="Withdrawing innersource advisories" data-entry-type="Section">Withdrawing innersource advisories<a href="#withdrawing-innersource-advisories" aria-label="Link to heading 'Withdrawing innersource advisories'" data-heading-content="Withdrawing innersource advisories" class="anchor"></a></h2>
+<h2 title="Withdrawing innersource advisories" data-entry-type="Section">Withdrawing innersource advisories</h2>
 <p>When there are no more vulnerable versions of an affected component in use, or if an advisory is superseded, it can be helpful to withdraw it.</p>
 <p>To withdraw an advisory, use the same REST API endpoint as the creation step, but adjust the payload to include a <code>withdrawn</code> key, whose value is a <code>date-time</code> field indicating when the vulnerability was withdrawn.</p>
-<h2 id="osv-format-support-and-limitations" title="OSV format support and limitations" data-entry-type="Section">OSV format support and limitations<a href="#osv-format-support-and-limitations" aria-label="Link to heading 'OSV format support and limitations'" data-heading-content="OSV format support and limitations" class="anchor"></a></h2>
+<h2 title="OSV format support and limitations" data-entry-type="Section">OSV format support and limitations</h2>
 <p>GitHub accepts vulnerabilities in the <a href="https://ossf.github.io/osv-schema/" class="external">Open Source Vulnerability (OSV) format</a> through the innersource vulnerability sync API. While GitHub strives for compatibility with the OSV specification, there are differences between the standard OSV schema and what GitHub requires or supports.</p>
-<h3 id="supported-osv-schema-version">Supported OSV schema version<a href="#supported-osv-schema-version" aria-label="Link to heading 'Supported OSV schema version'" data-heading-content="Supported OSV schema version" class="anchor"></a></h3>
+<h3>Supported OSV schema version</h3>
 <p>GitHub supports OSV schema versions compatible with <code>~&gt; 1.0</code> (i.e., <code>1.0.0</code> through <code>1.x.x</code>). The recommended schema version is <code>1.4.0</code>.</p>
-<h3 id="affected-entry-formatting">Affected entry formatting<a href="#affected-entry-formatting" aria-label="Link to heading 'Affected entry formatting'" data-heading-content="Affected entry formatting" class="anchor"></a></h3>
+<h3>Affected entry formatting</h3>
 <p>The OSV specification allows a single <code>affected</code> entry to contain multiple <code>ranges</code> and multiple <code>versions</code> for the same package. GitHub normalizes these internally by splitting them into separate entries:</p>
-<table>
-<thead>
-<tr>
-<th>OSV standard</th>
-<th>GitHub behavior</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A single <code>affected</code> entry can contain multiple <code>ranges</code></td>
-<td>Accepted. Each range is processed as a separate vulnerable version range.</td>
-</tr>
-<tr>
-<td>A single <code>affected</code> entry can contain multiple <code>versions</code></td>
-<td>Accepted. Each version is treated as an exact match (<code>= x.y.z</code>) and processed as a separate vulnerable version range.</td>
-</tr>
-<tr>
-<td>A single <code>affected</code> entry can mix <code>ranges</code> and <code>versions</code></td>
-<td>Accepted. Ranges and versions are split into separate entries internally.</td>
-</tr>
-<tr>
-<td>A <code>SEMVER</code> range can contain multiple <code>introduced</code>/<code>fixed</code> pairs</td>
-<td>Accepted. Multiple disjoint intervals (e.g., <code>[1.0.0, 1.0.2)</code> and <code>[3.0.0, 3.2.5)</code>) within a single range are supported.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="supported-range-types">Supported range types<a href="#supported-range-types" aria-label="Link to heading 'Supported range types'" data-heading-content="Supported range types" class="anchor"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Range type</th>
-<th>Support</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ECOSYSTEM</code></td>
-<td><strong>Fully supported.</strong> Supports <code>introduced</code>, <code>fixed</code>, and <code>last_affected</code> events.</td>
-</tr>
-<tr>
-<td><code>SEMVER</code></td>
-<td><strong>Fully supported.</strong> Supports <code>introduced</code>, <code>fixed</code>, and <code>last_affected</code> events. The <code>last_affected</code> event is parsed as a <code>&lt;=</code> upper-bound comparator.</td>
-</tr>
-<tr>
-<td><code>GIT</code></td>
-<td><strong>Not supported.</strong> Git commit-based ranges are not processed.</td>
-</tr>
-</tbody>
-</table>
+<p>| OSV standard                                                     | GitHub behavior                                                                                                          |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| A single <code>affected</code> entry can contain multiple <code>ranges</code>          | Accepted. Each range is processed as a separate vulnerable version range.                                                |
+| A single <code>affected</code> entry can contain multiple <code>versions</code>        | Accepted. Each version is treated as an exact match (<code>= x.y.z</code>) and processed as a separate vulnerable version range.    |
+| A single <code>affected</code> entry can mix <code>ranges</code> and <code>versions</code>        | Accepted. Ranges and versions are split into separate entries internally.                                                |
+| A <code>SEMVER</code> range can contain multiple <code>introduced</code>/<code>fixed</code> pairs | Accepted. Multiple disjoint intervals (e.g., <code>[1.0.0, 1.0.2)</code> and <code>[3.0.0, 3.2.5)</code>) within a single range are supported. |</p>
+<h3>Supported range types</h3>
+<p>| Range type  | Support                                                                                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <code>ECOSYSTEM</code> | <strong>Fully supported.</strong> Supports <code>introduced</code>, <code>fixed</code>, and <code>last_affected</code> events.                                                                       |
+| <code>SEMVER</code>    | <strong>Fully supported.</strong> Supports <code>introduced</code>, <code>fixed</code>, and <code>last_affected</code> events. The <code>last_affected</code> event is parsed as a <code>&lt;=</code> upper-bound comparator. |
+| <code>GIT</code>       | <strong>Not supported.</strong> Git commit-based ranges are not processed.                                                                                          |</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <ul>
@@ -92,230 +55,60 @@
 <li><code>fixed</code> and <code>last_affected</code> <strong>cannot appear together</strong> in the same range. Use one or the other, with preference for <code>fixed</code>.</li>
 </ul>
 </div>
-<h3 id="required-fields">Required fields<a href="#required-fields" aria-label="Link to heading 'Required fields'" data-heading-content="Required fields" class="anchor"></a></h3>
+<h3>Required fields</h3>
 <p>The OSV specification treats several fields as optional, but GitHub requires them. Requests missing these fields are <strong>rejected with a 422 error</strong>.</p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>OSV spec</th>
-<th>GitHub requirement</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>id</code></td>
-<td>Required</td>
-<td>Required. Used as the external identifier for the vulnerability.</td>
-</tr>
-<tr>
-<td><code>severity</code> array</td>
-<td>Optional</td>
-<td><strong>Required.</strong> Must contain at least one <code>CVSS_V3</code> or <code>CVSS_V4</code> entry with a non-empty <code>score</code> string (e.g., <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>). Requests without a valid CVSS entry are rejected.</td>
-</tr>
-<tr>
-<td><code>affected[].package.ecosystem</code></td>
-<td>Required</td>
-<td>Must be a <a href="#ecosystem-mapping">supported ecosystem</a></td>
-</tr>
-<tr>
-<td><code>affected[].ranges</code> or <code>affected[].versions</code></td>
-<td>At least one required</td>
-<td>At least one range or version must be present for alert matching</td>
-</tr>
-</tbody>
-</table>
-<h3 id="optional-fields-with-automatic-derivation">Optional fields with automatic derivation<a href="#optional-fields-with-automatic-derivation" aria-label="Link to heading 'Optional fields with automatic derivation'" data-heading-content="Optional fields with automatic derivation" class="anchor"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Behavior</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>database_specific.severity</code></td>
-<td>If provided, used as the qualitative severity label (<code>critical</code>, <code>high</code>, <code>moderate</code>, or <code>low</code>). If absent, the severity is <strong>automatically derived</strong> from the CVSS vector score.</td>
-</tr>
-<tr>
-<td><code>summary</code></td>
-<td>If absent, falls back to the <code>id</code> field.</td>
-</tr>
-<tr>
-<td><code>details</code></td>
-<td>If absent, falls back to <code>summary</code> or <code>id</code>.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="supported-severity-types">Supported severity types<a href="#supported-severity-types" aria-label="Link to heading 'Supported severity types'" data-heading-content="Supported severity types" class="anchor"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Severity type</th>
-<th>Support</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>CVSS_V3</code></td>
-<td><strong>Supported.</strong> Must be a valid CVSS 3.1 vector string.</td>
-</tr>
-<tr>
-<td><code>CVSS_V4</code></td>
-<td><strong>Supported.</strong> Must be a valid CVSS 4.0 vector string.</td>
-</tr>
-<tr>
-<td>Other types</td>
-<td><strong>Not supported.</strong> Will cause a parsing error.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="supported-reference-types">Supported reference types<a href="#supported-reference-types" aria-label="Link to heading 'Supported reference types'" data-heading-content="Supported reference types" class="anchor"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Reference type</th>
-<th>Support</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ADVISORY</code></td>
-<td>Supported</td>
-</tr>
-<tr>
-<td><code>WEB</code></td>
-<td>Supported</td>
-</tr>
-<tr>
-<td><code>FIX</code></td>
-<td>Supported</td>
-</tr>
-<tr>
-<td><code>ARTICLE</code></td>
-<td>Supported</td>
-</tr>
-<tr>
-<td><code>REPORT</code></td>
-<td>Supported</td>
-</tr>
-<tr>
-<td><code>PACKAGE</code></td>
-<td>Supported (mapped to source code location)</td>
-</tr>
-<tr>
-<td><code>EVIDENCE</code></td>
-<td>Supported (ignored during processing)</td>
-</tr>
-<tr>
-<td><code>DETECTION</code></td>
-<td><strong>Not supported.</strong> Stripped during processing.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="alias-support">Alias support<a href="#alias-support" aria-label="Link to heading 'Alias support'" data-heading-content="Alias support" class="anchor"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Alias format</th>
-<th>Support</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>CVE-YYYY-NNNNN</code></td>
-<td><strong>Supported.</strong> Extracted as the CVE identifier. Only the first CVE alias is used.</td>
-</tr>
-<tr>
-<td>Other formats (GHSA, PYSEC, etc.)</td>
-<td><strong>Not supported.</strong> Stripped during processing.</td>
-</tr>
-</tbody>
-</table>
+<p>| Field                                        | OSV spec              | GitHub requirement                                                                                                                                                                                             |
+| -------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>id</code>                                         | Required              | Required. Used as the external identifier for the vulnerability.                                                                                                                                               |
+| <code>severity</code> array                             | Optional              | <strong>Required.</strong> Must contain at least one <code>CVSS_V3</code> or <code>CVSS_V4</code> entry with a non-empty <code>score</code> string (e.g., <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>). Requests without a valid CVSS entry are rejected. |
+| <code>affected[].package.ecosystem</code>               | Required              | Must be a <a href="#ecosystem-mapping">supported ecosystem</a>                                                                                                                                                            |
+| <code>affected[].ranges</code> or <code>affected[].versions</code> | At least one required | At least one range or version must be present for alert matching                                                                                                                                               |</p>
+<h3>Optional fields with automatic derivation</h3>
+<p>| Field                        | Behavior                                                                                                                                                                         |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>database_specific.severity</code> | If provided, used as the qualitative severity label (<code>critical</code>, <code>high</code>, <code>moderate</code>, or <code>low</code>). If absent, the severity is <strong>automatically derived</strong> from the CVSS vector score. |
+| <code>summary</code>                    | If absent, falls back to the <code>id</code> field.                                                                                                                                         |
+| <code>details</code>                    | If absent, falls back to <code>summary</code> or <code>id</code>.                                                                                                                                      |</p>
+<h3>Supported severity types</h3>
+<p>| Severity type | Support                                                |
+| ------------- | ------------------------------------------------------ |
+| <code>CVSS_V3</code>     | <strong>Supported.</strong> Must be a valid CVSS 3.1 vector string. |
+| <code>CVSS_V4</code>     | <strong>Supported.</strong> Must be a valid CVSS 4.0 vector string. |
+| Other types   | <strong>Not supported.</strong> Will cause a parsing error.         |</p>
+<h3>Supported reference types</h3>
+<p>| Reference type | Support                                        |
+| -------------- | ---------------------------------------------- |
+| <code>ADVISORY</code>     | Supported                                      |
+| <code>WEB</code>          | Supported                                      |
+| <code>FIX</code>          | Supported                                      |
+| <code>ARTICLE</code>      | Supported                                      |
+| <code>REPORT</code>       | Supported                                      |
+| <code>PACKAGE</code>      | Supported (mapped to source code location)     |
+| <code>EVIDENCE</code>     | Supported (ignored during processing)          |
+| <code>DETECTION</code>    | <strong>Not supported.</strong> Stripped during processing. |</p>
+<h3>Alias support</h3>
+<p>| Alias format                      | Support                                                                           |
+| --------------------------------- | --------------------------------------------------------------------------------- |
+| <code>CVE-YYYY-NNNNN</code>                  | <strong>Supported.</strong> Extracted as the CVE identifier. Only the first CVE alias is used. |
+| Other formats (GHSA, PYSEC, etc.) | <strong>Not supported.</strong> Stripped during processing.                                    |</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>If the vulnerability <code>id</code> field starts with <code>GHSA-</code>, it is recognized as a GHSA identifier. However, GHSA entries in the <code>aliases</code> array are stripped and not preserved.</p>
 </div>
-<h3 id="field-size-constraints">Field size constraints<a href="#field-size-constraints" aria-label="Link to heading 'Field size constraints'" data-heading-content="Field size constraints" class="anchor"></a></h3>
+<h3>Field size constraints</h3>
 <p>The OSV specification does not define maximum string lengths for any field — all strings are unbounded. However, GitHub enforces field size limits based on its internal database schema. These limits cannot be relaxed without breaking synchronization with GitHub Enterprise Server, which maintains its own compatible schema.</p>
 <p>Submissions exceeding these limits are rejected with a descriptive 422 error indicating which field exceeded the limit and the actual length provided (e.g., <code>affected[0].first_patched_version is 63 characters (max 50)</code>).</p>
-<table>
-<thead>
-<tr>
-<th>OSV field</th>
-<th>Maps to</th>
-<th>OSV standard limit</th>
-<th>GitHub limit</th>
-<th>Unit</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>summary</code></td>
-<td><code>vulnerabilities.summary</code></td>
-<td>No limit (recommended ≤120 chars)</td>
-<td><strong>1,024</strong></td>
-<td>bytes</td>
-</tr>
-<tr>
-<td><code>id</code></td>
-<td><code>vulnerabilities.external_id</code></td>
-<td>No limit</td>
-<td><strong>2,048</strong></td>
-<td>characters</td>
-</tr>
-<tr>
-<td><code>aliases[]</code> (CVE entry)</td>
-<td><code>vulnerabilities.cve_id</code></td>
-<td>No limit</td>
-<td><strong>20</strong></td>
-<td>characters</td>
-</tr>
-<tr>
-<td><code>severity[].score</code> (CVSS v3)</td>
-<td><code>vulnerabilities.cvss_v3</code></td>
-<td>No limit</td>
-<td><strong>255</strong></td>
-<td>bytes</td>
-</tr>
-<tr>
-<td><code>severity[].score</code> (CVSS v4)</td>
-<td><code>vulnerabilities.cvss_v4</code></td>
-<td>No limit</td>
-<td><strong>255</strong></td>
-<td>characters</td>
-</tr>
-<tr>
-<td><code>affected[].package.ecosystem</code></td>
-<td><code>vulnerable_version_ranges.ecosystem</code></td>
-<td>No limit</td>
-<td><strong>20</strong></td>
-<td>characters</td>
-</tr>
-<tr>
-<td><code>affected[].package.name</code></td>
-<td><code>vulnerable_version_ranges.affects</code></td>
-<td>No limit</td>
-<td><strong>255</strong></td>
-<td>characters</td>
-</tr>
-<tr>
-<td><code>affected[].ranges[].events[].fixed</code></td>
-<td><code>vulnerable_version_ranges.fixed_in</code></td>
-<td>No limit</td>
-<td><strong>50</strong></td>
-<td>characters</td>
-</tr>
-<tr>
-<td>Computed vulnerable version range</td>
-<td><code>vulnerable_version_ranges.requirements</code></td>
-<td>No limit</td>
-<td><strong>65,535</strong></td>
-<td>bytes</td>
-</tr>
-</tbody>
-</table>
+<p>| OSV field                            | Maps to                                  | OSV standard limit                | GitHub limit | Unit       |
+| ------------------------------------ | ---------------------------------------- | --------------------------------- | ------------ | ---------- |
+| <code>summary</code>                            | <code>vulnerabilities.summary</code>                | No limit (recommended ≤120 chars) | <strong>1,024</strong>    | bytes      |
+| <code>id</code>                                 | <code>vulnerabilities.external_id</code>            | No limit                          | <strong>2,048</strong>    | characters |
+| <code>aliases[]</code> (CVE entry)              | <code>vulnerabilities.cve_id</code>                 | No limit                          | <strong>20</strong>       | characters |
+| <code>severity[].score</code> (CVSS v3)         | <code>vulnerabilities.cvss_v3</code>                | No limit                          | <strong>255</strong>      | bytes      |
+| <code>severity[].score</code> (CVSS v4)         | <code>vulnerabilities.cvss_v4</code>                | No limit                          | <strong>255</strong>      | characters |
+| <code>affected[].package.ecosystem</code>       | <code>vulnerable_version_ranges.ecosystem</code>    | No limit                          | <strong>20</strong>       | characters |
+| <code>affected[].package.name</code>            | <code>vulnerable_version_ranges.affects</code>      | No limit                          | <strong>255</strong>      | characters |
+| <code>affected[].ranges[].events[].fixed</code> | <code>vulnerable_version_ranges.fixed_in</code>     | No limit                          | <strong>50</strong>       | characters |
+| Computed vulnerable version range    | <code>vulnerable_version_ranges.requirements</code> | No limit                          | <strong>65,535</strong>   | bytes      |</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <ul>
@@ -324,108 +117,64 @@
 <li>These limits are constrained by GitHub Enterprise Server schema compatibility. Widening columns on GitHub without matching GHES changes would cause advisory sync failures between environments.</li>
 </ul>
 </div>
-<h3 id="ecosystem-mapping">Ecosystem mapping<a href="#ecosystem-mapping" aria-label="Link to heading 'Ecosystem mapping'" data-heading-content="Ecosystem mapping" class="anchor"></a></h3>
+<h3>Ecosystem mapping</h3>
 <p>GitHub maps OSV ecosystem names to its internal ecosystem identifiers. The following ecosystems are supported:</p>
-<table>
-<thead>
-<tr>
-<th>OSV ecosystem</th>
-<th>GitHub ecosystem</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>npm</code></td>
-<td>npm</td>
-</tr>
-<tr>
-<td><code>PyPI</code></td>
-<td>pip</td>
-</tr>
-<tr>
-<td><code>RubyGems</code></td>
-<td>RubyGems</td>
-</tr>
-<tr>
-<td><code>Maven</code></td>
-<td>Maven</td>
-</tr>
-<tr>
-<td><code>NuGet</code></td>
-<td>NuGet</td>
-</tr>
-<tr>
-<td><code>Packagist</code></td>
-<td>Composer</td>
-</tr>
-<tr>
-<td><code>Go</code></td>
-<td>Go</td>
-</tr>
-<tr>
-<td><code>crates.io</code></td>
-<td>Rust</td>
-</tr>
-<tr>
-<td><code>Hex</code></td>
-<td>Erlang</td>
-</tr>
-<tr>
-<td><code>Pub</code></td>
-<td>Pub</td>
-</tr>
-<tr>
-<td><code>SwiftURL</code></td>
-<td>Swift</td>
-</tr>
-<tr>
-<td><code>GitHub Actions</code></td>
-<td>GitHub Actions</td>
-</tr>
-</tbody>
-</table>
-<h3 id="example-minimal-osv-payload-for-alert-generation">Example: minimal OSV payload for alert generation<a href="#example-minimal-osv-payload-for-alert-generation" aria-label="Link to heading 'Example: minimal OSV payload for alert generation'" data-heading-content="Example: minimal OSV payload for alert generation" class="anchor"></a></h3>
+<p>| OSV ecosystem    | GitHub ecosystem |
+| ---------------- | ---------------- |
+| <code>npm</code>            | npm              |
+| <code>PyPI</code>           | pip              |
+| <code>RubyGems</code>       | RubyGems         |
+| <code>Maven</code>          | Maven            |
+| <code>NuGet</code>          | NuGet            |
+| <code>Packagist</code>      | Composer         |
+| <code>Go</code>             | Go               |
+| <code>crates.io</code>      | Rust             |
+| <code>Hex</code>            | Erlang           |
+| <code>Pub</code>            | Pub              |
+| <code>SwiftURL</code>       | Swift            |
+| <code>GitHub Actions</code> | GitHub Actions   |</p>
+<h3>Example: minimal OSV payload for alert generation</h3>
 <p>The following is a minimal OSV payload that contains all required fields for GitHub to create a Dependabot alert:</p>
-<pre lang="json" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">{
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">schema_version</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">1.4.0</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">id</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">EXAMPLE-2024-001</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">modified</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">2024-01-15T10:00:00Z</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">summary</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">Example vulnerability in example-package</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">details</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">A detailed description of the vulnerability.</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">aliases</span><span style="color:#c0c5ce;">": ["</span><span style="color:#a3be8c;">CVE-2024-12345</span><span style="color:#c0c5ce;">"],
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">severity</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">    {
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">type</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">CVSS_V3</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">score</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  ],
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">affected</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">    {
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">package</span><span style="color:#c0c5ce;">": {
-</span><span style="color:#c0c5ce;">        "</span><span style="color:#a3be8c;">ecosystem</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">npm</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">        "</span><span style="color:#a3be8c;">name</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">example-package</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">      },
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">ranges</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">        {
-</span><span style="color:#c0c5ce;">          "</span><span style="color:#a3be8c;">type</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">ECOSYSTEM</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">          "</span><span style="color:#a3be8c;">events</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">            { "</span><span style="color:#a3be8c;">introduced</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">0</span><span style="color:#c0c5ce;">" },
-</span><span style="color:#c0c5ce;">            { "</span><span style="color:#a3be8c;">fixed</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">1.2.3</span><span style="color:#c0c5ce;">" }
-</span><span style="color:#c0c5ce;">          ]
-</span><span style="color:#c0c5ce;">        }
-</span><span style="color:#c0c5ce;">      ]
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  ],
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">database_specific</span><span style="color:#c0c5ce;">": {
-</span><span style="color:#c0c5ce;">    "</span><span style="color:#a3be8c;">severity</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">Critical</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">  },
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">references</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">    { "</span><span style="color:#a3be8c;">type</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">ADVISORY</span><span style="color:#c0c5ce;">", "</span><span style="color:#a3be8c;">url</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">https://example.com/advisory</span><span style="color:#c0c5ce;">" }
-</span><span style="color:#c0c5ce;">  ],
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">published</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">2024-01-15T10:00:00Z</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<h3 id="known-limitations">Known limitations<a href="#known-limitations" aria-label="Link to heading 'Known limitations'" data-heading-content="Known limitations" class="anchor"></a></h3>
+<pre><code class="language-json">{
+  "schema_version": "1.4.0",
+  "id": "EXAMPLE-2024-001",
+  "modified": "2024-01-15T10:00:00Z",
+  "summary": "Example vulnerability in example-package",
+  "details": "A detailed description of the vulnerability.",
+  "aliases": ["CVE-2024-12345"],
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "example-package"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            { "introduced": "0" },
+            { "fixed": "1.2.3" }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "severity": "Critical"
+  },
+  "references": [
+    { "type": "ADVISORY", "url": "https://example.com/advisory" }
+  ],
+  "published": "2024-01-15T10:00:00Z"
+}
+</code></pre>
+<h3>Known limitations</h3>
 <ul>
 <li><strong>Maximum 100 vulnerabilities per request.</strong> The sync API accepts at most 100 vulnerabilities in a single request.</li>
 <li><strong>No <code>GIT</code> range type.</strong> Git commit-based version ranges are not supported.</li>

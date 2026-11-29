@@ -1,29 +1,29 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using jobs in a workflow</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Write workflows</a> / <a href="index.html">Choose what workflows do</a> / </nav><h1 id="using-jobs-in-a-workflow">Using jobs in a workflow<a href="#using-jobs-in-a-workflow" aria-label="Link to heading 'Using jobs in a workflow'" data-heading-content="Using jobs in a workflow" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using jobs in a workflow</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Write workflows</a> / <a href="index.html">Choose what workflows do</a> / </nav><h1>Using jobs in a workflow</h1>
 <p>Use workflows to run multiple jobs.</p>
-<h2 id="prerequisites" title="Prerequisites" data-entry-type="Section">Prerequisites<a href="#prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h2>
+<h2 title="Prerequisites" data-entry-type="Section">Prerequisites</h2>
 <p>To implement jobs in your workflows, you need to understand what jobs are. See <a href="../../../get-started/understand-github-actions.html#jobs">Understanding GitHub Actions</a>.</p>
-<h2 id="setting-an-id-for-a-job" title="Setting an ID for a job" data-entry-type="Section">Setting an ID for a job<a href="#setting-an-id-for-a-job" aria-label="Link to heading 'Setting an ID for a job'" data-heading-content="Setting an ID for a job" class="anchor"></a></h2>
+<h2 title="Setting an ID for a job" data-entry-type="Section">Setting an ID for a job</h2>
 <p>Use <code>jobs.&lt;job_id&gt;</code> to give your job a unique identifier. The key <code>job_id</code> is a string and its value is a map of the job's configuration data. You must replace <code>&lt;job_id&gt;</code> with a string that is unique to the <code>jobs</code> object. The <code>&lt;job_id&gt;</code> must start with a letter or <code>_</code> and contain only alphanumeric characters, <code>-</code>, or <code>_</code>.</p>
-<h3 id="example-creating-jobs">Example: Creating jobs<a href="#example-creating-jobs" aria-label="Link to heading 'Example: Creating jobs'" data-heading-content="Example: Creating jobs" class="anchor"></a></h3>
+<h3>Example: Creating jobs</h3>
 <p>In this example, two jobs have been created, and their <code>job_id</code> values are <code>my_first_job</code> and <code>my_second_job</code>.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">my_first_job</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">My first job
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">my_second_job</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">My second job
-</span></code></pre>
-<h2 id="setting-a-name-for-a-job" title="Setting a name for a job" data-entry-type="Section">Setting a name for a job<a href="#setting-a-name-for-a-job" aria-label="Link to heading 'Setting a name for a job'" data-heading-content="Setting a name for a job" class="anchor"></a></h2>
+<pre><code class="language-yaml">jobs:
+  my_first_job:
+    name: My first job
+  my_second_job:
+    name: My second job
+</code></pre>
+<h2 title="Setting a name for a job" data-entry-type="Section">Setting a name for a job</h2>
 <p>Use <code>jobs.&lt;job_id&gt;.name</code> to set a name for the job, which is displayed in the GitHub UI.</p>
-<h2 id="defining-prerequisite-jobs" title="Defining prerequisite jobs" data-entry-type="Section">Defining prerequisite jobs<a href="#defining-prerequisite-jobs" aria-label="Link to heading 'Defining prerequisite jobs'" data-heading-content="Defining prerequisite jobs" class="anchor"></a></h2>
+<h2 title="Defining prerequisite jobs" data-entry-type="Section">Defining prerequisite jobs</h2>
 <p>Use <code>jobs.&lt;job_id&gt;.needs</code> to identify any jobs that must complete successfully before this job will run. It can be a string or array of strings. If a job fails or is skipped, all jobs that need it are skipped unless the jobs use a conditional expression that causes the job to continue. If a run contains a series of jobs that need each other, a failure or skip applies to all jobs in the dependency chain from the point of failure or skip onwards. If you would like a job to run even if a job it is dependent on did not succeed, use the <code>always()</code> conditional expression in <code>jobs.&lt;job_id&gt;.if</code>.</p>
-<h3 id="example-requiring-successful-dependent-jobs">Example: Requiring successful dependent jobs<a href="#example-requiring-successful-dependent-jobs" aria-label="Link to heading 'Example: Requiring successful dependent jobs'" data-heading-content="Example: Requiring successful dependent jobs" class="anchor"></a></h3>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">job1</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">job2</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">needs</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">job1
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">job3</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">needs</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">job1</span><span style="color:#c0c5ce;">, </span><span style="color:#a3be8c;">job2</span><span style="color:#c0c5ce;">]
-</span></code></pre>
+<h3>Example: Requiring successful dependent jobs</h3>
+<pre><code class="language-yaml">jobs:
+  job1:
+  job2:
+    needs: job1
+  job3:
+    needs: [job1, job2]
+</code></pre>
 <p>In this example, <code>job1</code> must complete successfully before <code>job2</code> begins, and <code>job3</code> waits for both <code>job1</code> and <code>job2</code> to complete.</p>
 <p>The jobs in this example run sequentially:</p>
 <ol>
@@ -31,17 +31,17 @@
 <li><code>job2</code></li>
 <li><code>job3</code></li>
 </ol>
-<h3 id="example-not-requiring-successful-dependent-jobs">Example: Not requiring successful dependent jobs<a href="#example-not-requiring-successful-dependent-jobs" aria-label="Link to heading 'Example: Not requiring successful dependent jobs'" data-heading-content="Example: Not requiring successful dependent jobs" class="anchor"></a></h3>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">job1</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">job2</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">needs</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">job1
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">job3</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">if</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ always() }}
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">needs</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">job1</span><span style="color:#c0c5ce;">, </span><span style="color:#a3be8c;">job2</span><span style="color:#c0c5ce;">]
-</span></code></pre>
+<h3>Example: Not requiring successful dependent jobs</h3>
+<pre><code class="language-yaml">jobs:
+  job1:
+  job2:
+    needs: job1
+  job3:
+    if: ${{ always() }}
+    needs: [job1, job2]
+</code></pre>
 <p>In this example, <code>job3</code> uses the <code>always()</code> conditional expression so that it always runs after <code>job1</code> and <code>job2</code> have completed, regardless of whether they were successful. For more information, see <a href="../../../reference/workflows-and-actions/expressions.html#status-check-functions">Evaluate expressions in workflows and actions</a>.</p>
-<h2 id="using-a-matrix-to-run-jobs-with-different-variables" title="Using a matrix to run jobs with different variables" data-entry-type="Section">Using a matrix to run jobs with different variables<a href="#using-a-matrix-to-run-jobs-with-different-variables" aria-label="Link to heading 'Using a matrix to run jobs with different variables'" data-heading-content="Using a matrix to run jobs with different variables" class="anchor"></a></h2>
+<h2 title="Using a matrix to run jobs with different variables" data-entry-type="Section">Using a matrix to run jobs with different variables</h2>
 <p>To automatically run a job with different combinations of variables, such as operating systems or language versions, define a <code>matrix</code> strategy in your workflow.</p>
 <p>For more information, see <a href="run-job-variations.html">Running variations of jobs in a workflow</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

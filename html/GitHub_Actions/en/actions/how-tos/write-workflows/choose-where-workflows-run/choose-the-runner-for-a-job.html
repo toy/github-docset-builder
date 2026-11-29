@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Choosing the runner for a job</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Write workflows</a> / <a href="index.html">Choose where workflows run</a> / </nav><h1 id="choosing-the-runner-for-a-job">Choosing the runner for a job<a href="#choosing-the-runner-for-a-job" aria-label="Link to heading 'Choosing the runner for a job'" data-heading-content="Choosing the runner for a job" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Choosing the runner for a job</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Write workflows</a> / <a href="index.html">Choose where workflows run</a> / </nav><h1>Choosing the runner for a job</h1>
 <p>Define the type of machine that will process a job in your workflow.</p>
-<h2 id="overview" title="Overview" data-entry-type="Section">Overview<a href="#overview" aria-label="Link to heading 'Overview'" data-heading-content="Overview" class="anchor"></a></h2>
+<h2 title="Overview" data-entry-type="Section">Overview</h2>
 <p>Use <code>jobs.&lt;job_id&gt;.runs-on</code> to define the type of machine to run the job on.</p>
 <ul>
 <li>
@@ -20,28 +20,28 @@
 </li>
 <li>
 <p>If you specify an array of strings or variables, your workflow will execute on any runner that matches all of the specified <code>runs-on</code> values. For example, here the job will only run on a self-hosted runner that has the labels <code>linux</code>, <code>x64</code>, and <code>gpu</code>:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">self-hosted</span><span style="color:#c0c5ce;">, </span><span style="color:#a3be8c;">linux</span><span style="color:#c0c5ce;">, </span><span style="color:#a3be8c;">x64</span><span style="color:#c0c5ce;">, </span><span style="color:#a3be8c;">gpu</span><span style="color:#c0c5ce;">]
-</span></code></pre>
+<pre><code class="language-yaml">runs-on: [self-hosted, linux, x64, gpu]
+</code></pre>
 <p>For more information, see <a href="#choosing-self-hosted-runners">Choosing self-hosted runners</a>.</p>
 </li>
 <li>
 <p>You can mix strings and variables in an array. For example:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">workflow_dispatch</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">inputs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">chosen-os</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">required</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">true
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">type</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">choice
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">options</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        - </span><span style="color:#a3be8c;">Ubuntu
-</span><span style="color:#c0c5ce;">        - </span><span style="color:#a3be8c;">macOS
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">test</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">self-hosted</span><span style="color:#c0c5ce;">, "</span><span style="color:#a3be8c;">${{ inputs.chosen-os }}</span><span style="color:#c0c5ce;">"]
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo Hello world!
-</span></code></pre>
+<pre><code class="language-yaml">on:
+  workflow_dispatch:
+    inputs:
+      chosen-os:
+        required: true
+        type: choice
+        options:
+        - Ubuntu
+        - macOS
+
+jobs:
+  test:
+    runs-on: [self-hosted, "${{ inputs.chosen-os }}"]
+    steps:
+    - run: echo Hello world!
+</code></pre>
 </li>
 <li>
 <p>If you would like to run your workflow on multiple machines, use <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idstrategy"><code>jobs.&lt;job_id&gt;.strategy</code></a>.</p>
@@ -51,11 +51,11 @@
 <p class="markdown-alert-title">Note</p>
 <p>Quotation marks are not required around simple strings like <code>self-hosted</code>, but they are required for expressions like  <code>"${{ inputs.chosen-os }}"</code>.</p>
 </div>
-<h2 id="choosing-github-hosted-runners" title="Choosing GitHub-hosted runners" data-entry-type="Section">Choosing GitHub-hosted runners<a href="#choosing-github-hosted-runners" aria-label="Link to heading 'Choosing GitHub-hosted runners'" data-heading-content="Choosing GitHub-hosted runners" class="anchor"></a></h2>
+<h2 title="Choosing GitHub-hosted runners" data-entry-type="Section">Choosing GitHub-hosted runners</h2>
 <p>If you use a GitHub-hosted runner, each job runs in a fresh instance of a runner image specified by <code>runs-on</code>.</p>
 <p>The value for runs-on, when you are using a GitHub-hosted runner, is a workflow label or the name of a runner group. The labels for the standard GitHub-hosted runners are shown in the following tables.</p>
 <p>For more information, see <a href="../../../concepts/runners/github-hosted-runners.html">GitHub-hosted runners</a>.</p>
-<h3 id="standard-github-hosted-runners-for-public-repositories">Standard GitHub-hosted runners for public repositories<a href="#standard-github-hosted-runners-for-public-repositories" aria-label="Link to heading 'Standard GitHub-hosted runners for public repositories'" data-heading-content="Standard GitHub-hosted runners for public repositories" class="anchor"></a></h3>
+<h3>Standard GitHub-hosted runners for public repositories</h3>
 <p>For public repositories, jobs using the workflow labels shown in the table below will run with the associated specifications. With the exception of single-CPU runners, each GitHub-hosted runner is a new virtual machine (VM) hosted by GitHub. Single-CPU runners are hosted in a container on a shared VM—see <a href="../../../reference/runners/github-hosted-runners.html#single-cpu-runners">GitHub-hosted runners reference</a>. Use of the standard GitHub-hosted runners is free and unlimited on public repositories.</p>
 <table style="width:100%">
   <thead>
@@ -154,7 +154,7 @@
     </tr>
   </tbody>
 </table>
-<h3 id="standard-github-hosted-runners-for--private-repositories">Standard GitHub-hosted runners for  private repositories<a href="#standard-github-hosted-runners-for--private-repositories" aria-label="Link to heading 'Standard GitHub-hosted runners for  private repositories'" data-heading-content="Standard GitHub-hosted runners for  private repositories" class="anchor"></a></h3>
+<h3>Standard GitHub-hosted runners for  private repositories</h3>
 <p>For  private repositories, jobs using the workflow labels shown in the table below will run on virtual machines with the associated specifications. These runners draw from your GitHub account's included compute usage, and are then charged at the per-minute rates. See <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing" class="external">Actions runner pricing</a>.</p>
 <table style="width:100%">
   <thead>
@@ -262,55 +262,55 @@
 <p class="markdown-alert-title">Warning</p>
 <p>Beta and Deprecated Images are provided "as-is", "with all faults" and "as available" and are excluded from the service level agreement and warranty. Beta Images may not be covered by customer support.</p>
 </div>
-<h4 id="example-specifying-an-operating-system">Example: Specifying an operating system<a href="#example-specifying-an-operating-system" aria-label="Link to heading 'Example: Specifying an operating system'" data-heading-content="Example: Specifying an operating system" class="anchor"></a></h4>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span></code></pre>
+<h4>Example: Specifying an operating system</h4>
+<pre><code class="language-yaml">runs-on: ubuntu-latest
+</code></pre>
 <p>For more information, see <a href="../../../concepts/runners/github-hosted-runners.html">GitHub-hosted runners</a>.</p>
-<h2 id="choosing-self-hosted-runners" title="Choosing self-hosted runners" data-entry-type="Section">Choosing self-hosted runners<a href="#choosing-self-hosted-runners" aria-label="Link to heading 'Choosing self-hosted runners'" data-heading-content="Choosing self-hosted runners" class="anchor"></a></h2>
+<h2 title="Choosing self-hosted runners" data-entry-type="Section">Choosing self-hosted runners</h2>
 <p>To specify a self-hosted runner for your job, configure <code>runs-on</code> in your workflow file with self-hosted runner labels.</p>
 <p>Self-hosted runners may have the <code>self-hosted</code> label. When setting up a self-hosted runner, by default we will include the label <code>self-hosted</code>. You may pass in the <code>--no-default-labels</code> flag to prevent the self-hosted label from being applied. Labels can be used to create targeting options for runners, such as operating system or architecture, we recommend providing an array of labels that begins with <code>self-hosted</code> (this must be listed first) and then includes additional labels as needed. When you specify an array of labels, jobs will be queued on runners that have all the labels that you specify.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Actions Runner Controller does not support the `self-hosted` label.</p>
 </div>
-<h4 id="example-using-labels-for-runner-selection">Example: Using labels for runner selection<a href="#example-using-labels-for-runner-selection" aria-label="Link to heading 'Example: Using labels for runner selection'" data-heading-content="Example: Using labels for runner selection" class="anchor"></a></h4>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">self-hosted</span><span style="color:#c0c5ce;">, </span><span style="color:#a3be8c;">linux</span><span style="color:#c0c5ce;">]
-</span></code></pre>
+<h4>Example: Using labels for runner selection</h4>
+<pre><code class="language-yaml">runs-on: [self-hosted, linux]
+</code></pre>
 <p>For more information, see <a href="../../../concepts/runners/self-hosted-runners.html">Self-hosted runners</a> and <a href="../../manage-runners/self-hosted-runners/use-in-a-workflow.html">Using self-hosted runners in a workflow</a>.</p>
-<h2 id="choosing-runners-in-a-group" title="Choosing runners in a group" data-entry-type="Section">Choosing runners in a group<a href="#choosing-runners-in-a-group" aria-label="Link to heading 'Choosing runners in a group'" data-heading-content="Choosing runners in a group" class="anchor"></a></h2>
+<h2 title="Choosing runners in a group" data-entry-type="Section">Choosing runners in a group</h2>
 <p>You can use <code>runs-on</code> to target runner groups, so that the job will execute on any runner that is a member of that group. For more granular control, you can also combine runner groups with labels.</p>
 <p>Runner groups can only have <a href="../../../concepts/runners/larger-runners.html">larger runners</a> or <a href="../../manage-runners/self-hosted-runners/index.html">self-hosted runners</a> as members.</p>
-<h4 id="example-using-groups-to-control-where-jobs-are-run">Example: Using groups to control where jobs are run<a href="#example-using-groups-to-control-where-jobs-are-run" aria-label="Link to heading 'Example: Using groups to control where jobs are run'" data-heading-content="Example: Using groups to control where jobs are run" class="anchor"></a></h4>
+<h4>Example: Using groups to control where jobs are run</h4>
 <p>In this example, runners have been added to a group called <code>build-runners</code>. The <code>runs-on</code> key sends the job to any available runner in the <code>build-runners</code> group:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-bats-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: 
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">group</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">build-runners
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">14</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm install -g bats
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bats -v
-</span></code></pre>
-<h4 id="example-combining-groups-and-labels">Example: Combining groups and labels<a href="#example-combining-groups-and-labels" aria-label="Link to heading 'Example: Combining groups and labels'" data-heading-content="Example: Combining groups and labels" class="anchor"></a></h4>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-bats-version:
+    runs-on: 
+      group: build-runners
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '14'
+      - run: npm install -g bats
+      - run: bats -v
+</code></pre>
+<h4>Example: Combining groups and labels</h4>
 <p>When you combine groups and labels, the runner must meet both requirements to be eligible to run the job.</p>
 <p>In this example, the <code>runs-on</code> key combines <code>group</code> and <code>labels</code> so that the job is routed to any available runner within the group that also has a matching label:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-bats-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">group</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-runners
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">labels</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-24.04-16core
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">14</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm install -g bats
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bats -v
-</span></code></pre>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-bats-version:
+    runs-on:
+      group: ubuntu-runners
+      labels: ubuntu-24.04-16core
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '14'
+      - run: npm install -g bats
+      - run: bats -v
+</code></pre>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

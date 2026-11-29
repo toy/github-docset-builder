@@ -1,108 +1,108 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for deployments</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Deployments</a> / </nav><h1 id="rest-api-endpoints-for-deployments">REST API endpoints for deployments<a href="#rest-api-endpoints-for-deployments" aria-label="Link to heading 'REST API endpoints for deployments'" data-heading-content="REST API endpoints for deployments" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for deployments</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Deployments</a> / </nav><h1>REST API endpoints for deployments</h1>
 <p>Use the REST API to create and delete deployments and deployment environments.</p>
-<h2 id="about-deployments" title="About deployments" data-entry-type="Section">About deployments<a href="#about-deployments" aria-label="Link to heading 'About deployments'" data-heading-content="About deployments" class="anchor"></a></h2>
+<h2 title="About deployments" data-entry-type="Section">About deployments</h2>
 <p>Deployments are requests to deploy a specific ref (branch, SHA, tag). GitHub dispatches a <a href="https://docs.github.com/en/webhooks/webhook-events-and-payloads#deployment" class="external"><code>deployment</code> event</a> that external services can listen for and act on when new deployments are created. Deployments enable developers and organizations to build loosely coupled tooling around deployments, without having to worry about the implementation details of delivering different types of applications (e.g., web, native).</p>
 <p>Deployment statuses allow external services to mark deployments with an <code>error</code>, <code>failure</code>, <code>pending</code>, <code>in_progress</code>, <code>queued</code>, or <code>success</code> state that systems listening to <a href="https://docs.github.com/en/webhooks/webhook-events-and-payloads#deployment_status" class="external"><code>deployment_status</code> events</a> can consume.</p>
-<p>Deployment statuses can also include an optional <code>description</code> and <code>log_url</code>, which are highly recommended because they make deployment statuses more useful. The <code>log_url</code> is the full URL to the deployment output, and<br>
+<p>Deployment statuses can also include an optional <code>description</code> and <code>log_url</code>, which are highly recommended because they make deployment statuses more useful. The <code>log_url</code> is the full URL to the deployment output, and
 the <code>description</code> is a high-level summary of what happened with the deployment.</p>
 <p>GitHub dispatches <code>deployment</code> and <code>deployment_status</code> events when new deployments and deployment statuses are created. These events allow third-party integrations to receive and respond to deployment requests, and update the status of a deployment as progress is made.</p>
 <p>Below is a simple sequence diagram for how these interactions would work.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">+---------+             +--------+            +-----------+        +-------------+
-</span><span style="color:#c0c5ce;">| Tooling |             | GitHub |            | 3rd Party |        | Your Server |
-</span><span style="color:#c0c5ce;">+---------+             +--------+            +-----------+        +-------------+
-</span><span style="color:#c0c5ce;">     |                      |                       |                     |
-</span><span style="color:#c0c5ce;">     |  Create Deployment   |                       |                     |
-</span><span style="color:#c0c5ce;">     |---------------------&gt;|                       |                     |
-</span><span style="color:#c0c5ce;">     |                      |                       |                     |
-</span><span style="color:#c0c5ce;">     |  Deployment Created  |                       |                     |
-</span><span style="color:#c0c5ce;">     |&lt;---------------------|                       |                     |
-</span><span style="color:#c0c5ce;">     |                      |                       |                     |
-</span><span style="color:#c0c5ce;">     |                      |   Deployment Event    |                     |
-</span><span style="color:#c0c5ce;">     |                      |----------------------&gt;|                     |
-</span><span style="color:#c0c5ce;">     |                      |                       |     SSH+Deploys     |
-</span><span style="color:#c0c5ce;">     |                      |                       |--------------------&gt;|
-</span><span style="color:#c0c5ce;">     |                      |                       |                     |
-</span><span style="color:#c0c5ce;">     |                      |   Deployment Status   |                     |
-</span><span style="color:#c0c5ce;">     |                      |&lt;----------------------|                     |
-</span><span style="color:#c0c5ce;">     |                      |                       |                     |
-</span><span style="color:#c0c5ce;">     |                      |                       |   Deploy Completed  |
-</span><span style="color:#c0c5ce;">     |                      |                       |&lt;--------------------|
-</span><span style="color:#c0c5ce;">     |                      |                       |                     |
-</span><span style="color:#c0c5ce;">     |                      |   Deployment Status   |                     |
-</span><span style="color:#c0c5ce;">     |                      |&lt;----------------------|                     |
-</span><span style="color:#c0c5ce;">     |                      |                       |                     |
-</span></code></pre>
+<pre><code class="language-text">+---------+             +--------+            +-----------+        +-------------+
+| Tooling |             | GitHub |            | 3rd Party |        | Your Server |
++---------+             +--------+            +-----------+        +-------------+
+     |                      |                       |                     |
+     |  Create Deployment   |                       |                     |
+     |---------------------&gt;|                       |                     |
+     |                      |                       |                     |
+     |  Deployment Created  |                       |                     |
+     |&lt;---------------------|                       |                     |
+     |                      |                       |                     |
+     |                      |   Deployment Event    |                     |
+     |                      |----------------------&gt;|                     |
+     |                      |                       |     SSH+Deploys     |
+     |                      |                       |--------------------&gt;|
+     |                      |                       |                     |
+     |                      |   Deployment Status   |                     |
+     |                      |&lt;----------------------|                     |
+     |                      |                       |                     |
+     |                      |                       |   Deploy Completed  |
+     |                      |                       |&lt;--------------------|
+     |                      |                       |                     |
+     |                      |   Deployment Status   |                     |
+     |                      |&lt;----------------------|                     |
+     |                      |                       |                     |
+</code></pre>
 <p>Keep in mind that GitHub is never actually accessing your servers. It's up to your third-party integration to interact with deployment events. Multiple systems can listen for deployment events, and it's up to each of those systems to decide whether they're responsible for pushing the code out to your servers, building native code, etc.</p>
 <p>Note that the <code>repo_deployment</code> <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps" class="external">OAuth scope</a> grants targeted access to deployments and deployment statuses <strong>without</strong> granting access to repository code, while the <code>public_repo</code> and <code>repo</code> scopes grant permission to code as well.</p>
-<h3 id="inactive-deployments">Inactive deployments<a href="#inactive-deployments" aria-label="Link to heading 'Inactive deployments'" data-heading-content="Inactive deployments" class="anchor"></a></h3>
+<h3>Inactive deployments</h3>
 <p>When you set the state of a deployment to <code>success</code>, then all prior non-transient, non-production environment deployments in the same repository with the same environment name will become <code>inactive</code>. To avoid this, you can set <code>auto_inactive</code> to <code>false</code> when creating the deployment status.</p>
 <p>You can communicate that a transient environment no longer exists by setting its <code>state</code> to <code>inactive</code>. Setting the <code>state</code> to <code>inactive</code> shows the deployment as <code>destroyed</code> in GitHub and removes access to it.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-deployments" title="GET /repos/{owner}/{repo}/deployments (List deployments)" data-entry-type="Resource">List deployments<a href="#list-deployments" aria-label="Link to heading 'List deployments'" data-heading-content="List deployments" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/deployments
-</span></code></pre>
+<h2 title="GET /repos/{owner}/{repo}/deployments (List deployments)" data-entry-type="Resource">List deployments</h2>
+<pre><code>GET /repos/{owner}/{repo}/deployments
+</code></pre>
 <p>Simple filtering of deployments is available via query parameters:</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>sha</code></strong> (string)<br>
-The SHA recorded at creation time.<br>
+<p><strong><code>sha</code></strong> (string)
+The SHA recorded at creation time.
 Default: <code>none</code></p>
 </li>
 <li>
-<p><strong><code>ref</code></strong> (string)<br>
-The name of the ref. This can be a branch, tag, or SHA.<br>
+<p><strong><code>ref</code></strong> (string)
+The name of the ref. This can be a branch, tag, or SHA.
 Default: <code>none</code></p>
 </li>
 <li>
-<p><strong><code>task</code></strong> (string)<br>
-The name of the task for the deployment (e.g., deploy or deploy:migrations).<br>
+<p><strong><code>task</code></strong> (string)
+The name of the task for the deployment (e.g., deploy or deploy:migrations).
 Default: <code>none</code></p>
 </li>
 <li>
-<p><strong><code>environment</code></strong> (string or null)<br>
-The name of the environment that was deployed to (e.g., staging or production).<br>
+<p><strong><code>environment</code></strong> (string or null)
+The name of the environment that was deployed to (e.g., staging or production).
 Default: <code>none</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/deployments
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/deployments
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Deployment</code>:</p>
 <ul>
@@ -208,105 +208,105 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="create-a-deployment" title="POST /repos/{owner}/{repo}/deployments (Create a deployment)" data-entry-type="Resource">Create a deployment<a href="#create-a-deployment" aria-label="Link to heading 'Create a deployment'" data-heading-content="Create a deployment" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /repos/{owner}/{repo}/deployments
-</span></code></pre>
-<p>Deployments offer a few configurable parameters with certain defaults.<br>
-The ref parameter can be any named branch, tag, or SHA. At GitHub we often deploy branches and verify them<br>
-before we merge a pull request.<br>
-The environment parameter allows deployments to be issued to different runtime environments. Teams often have<br>
-multiple environments for verifying their applications, such as production, staging, and qa. This parameter<br>
-makes it easier to track which environments have requested deployments. The default environment is production.<br>
-The auto<span data-escaped-char="">_</span>merge parameter is used to ensure that the requested ref is not behind the repository's default branch. If<br>
-the ref is behind the default branch for the repository, we will attempt to merge it for you. If the merge succeeds,<br>
-the API will return a successful merge commit. If merge conflicts prevent the merge from succeeding, the API will<br>
-return a failure response.<br>
-By default, commit statuses for every submitted context must be in a success<br>
-state. The required<span data-escaped-char="">_</span>contexts parameter allows you to specify a subset of contexts that must be success, or to<br>
-specify contexts that have not yet been submitted. You are not required to use commit statuses to deploy. If you do<br>
-not require any contexts or create any commit statuses, the deployment will always succeed.<br>
-The payload parameter is available for any extra information that a deployment system might need. It is a JSON text<br>
-field that will be passed on when a deployment event is dispatched.<br>
-The task parameter is used by the deployment system to allow different execution paths. In the web world this might<br>
-be deploy:migrations to run schema changes on the system. In the compiled world this could be a flag to compile an<br>
-application with debugging enabled.<br>
-Merged branch response:<br>
-You will see this response when GitHub automatically merges the base branch into the topic branch instead of creating<br>
+<h2 title="POST /repos/{owner}/{repo}/deployments (Create a deployment)" data-entry-type="Resource">Create a deployment</h2>
+<pre><code>POST /repos/{owner}/{repo}/deployments
+</code></pre>
+<p>Deployments offer a few configurable parameters with certain defaults.
+The ref parameter can be any named branch, tag, or SHA. At GitHub we often deploy branches and verify them
+before we merge a pull request.
+The environment parameter allows deployments to be issued to different runtime environments. Teams often have
+multiple environments for verifying their applications, such as production, staging, and qa. This parameter
+makes it easier to track which environments have requested deployments. The default environment is production.
+The auto_merge parameter is used to ensure that the requested ref is not behind the repository's default branch. If
+the ref is behind the default branch for the repository, we will attempt to merge it for you. If the merge succeeds,
+the API will return a successful merge commit. If merge conflicts prevent the merge from succeeding, the API will
+return a failure response.
+By default, commit statuses for every submitted context must be in a success
+state. The required_contexts parameter allows you to specify a subset of contexts that must be success, or to
+specify contexts that have not yet been submitted. You are not required to use commit statuses to deploy. If you do
+not require any contexts or create any commit statuses, the deployment will always succeed.
+The payload parameter is available for any extra information that a deployment system might need. It is a JSON text
+field that will be passed on when a deployment event is dispatched.
+The task parameter is used by the deployment system to allow different execution paths. In the web world this might
+be deploy:migrations to run schema changes on the system. In the compiled world this could be a flag to compile an
+application with debugging enabled.
+Merged branch response:
+You will see this response when GitHub automatically merges the base branch into the topic branch instead of creating
 a deployment. This auto-merge happens when:</p>
-<p>Auto-merge option is enabled in the repository<br>
-Topic branch does not include the latest changes on the base branch, which is master in the response example<br>
+<p>Auto-merge option is enabled in the repository
+Topic branch does not include the latest changes on the base branch, which is master in the response example
 There are no merge conflicts</p>
-<p>If there are no new commits in the base branch, a new request to create a deployment should give a successful<br>
-response.<br>
-Merge conflict response:<br>
-This error happens when the auto<span data-escaped-char="">_</span>merge option is enabled and when the default branch (in this case master), can't<br>
-be merged into the branch that's being deployed (in this case topic-branch), due to merge conflicts.<br>
-Failed commit status checks:<br>
-This error happens when the required<span data-escaped-char="">_</span>contexts parameter indicates that one or more contexts need to have a success<br>
-status for the commit to be deployed, but one or more of the required contexts do not have a state of success.<br>
-OAuth app tokens and personal access tokens (classic) need the repo or repo<span data-escaped-char="">_</span>deployment scope to use this endpoint.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<p>If there are no new commits in the base branch, a new request to create a deployment should give a successful
+response.
+Merge conflict response:
+This error happens when the auto_merge option is enabled and when the default branch (in this case master), can't
+be merged into the branch that's being deployed (in this case topic-branch), due to merge conflicts.
+Failed commit status checks:
+This error happens when the required_contexts parameter indicates that one or more contexts need to have a success
+status for the commit to be deployed, but one or more of the required contexts do not have a state of success.
+OAuth app tokens and personal access tokens (classic) need the repo or repo_deployment scope to use this endpoint.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>ref</code></strong> (string) (required)<br>
+<p><strong><code>ref</code></strong> (string) (required)
 The ref to deploy. This can be a branch, tag, or SHA.</p>
 </li>
 <li>
-<p><strong><code>task</code></strong> (string)<br>
-Specifies a task to execute (e.g., deploy or deploy:migrations).<br>
+<p><strong><code>task</code></strong> (string)
+Specifies a task to execute (e.g., deploy or deploy:migrations).
 Default: <code>deploy</code></p>
 </li>
 <li>
-<p><strong><code>auto_merge</code></strong> (boolean)<br>
-Attempts to automatically merge the default branch into the requested ref, if it's behind the default branch.<br>
+<p><strong><code>auto_merge</code></strong> (boolean)
+Attempts to automatically merge the default branch into the requested ref, if it's behind the default branch.
 Default: <code>true</code></p>
 </li>
 <li>
-<p><strong><code>required_contexts</code></strong> (array of strings)<br>
+<p><strong><code>required_contexts</code></strong> (array of strings)
 The status contexts to verify against commit status checks. If you omit this parameter, GitHub verifies all unique contexts before creating a deployment. To bypass checking entirely, pass an empty array. Defaults to all unique contexts.</p>
 </li>
 <li>
-<p><strong><code>payload</code></strong> (object or string)<br>
+<p><strong><code>payload</code></strong> (object or string)
 JSON payload with extra information about the deployment.</p>
 </li>
 <li>
-<p><strong><code>environment</code></strong> (string)<br>
-Name for the target deployment environment (e.g., production, staging, qa).<br>
+<p><strong><code>environment</code></strong> (string)
+Name for the target deployment environment (e.g., production, staging, qa).
 Default: <code>production</code></p>
 </li>
 <li>
-<p><strong><code>description</code></strong> (string or null)<br>
-Short description of the deployment.<br>
-Default: <span data-escaped-char="">`</span><span data-escaped-char="">`</span></p>
+<p><strong><code>description</code></strong> (string or null)
+Short description of the deployment.
+Default: ``</p>
 </li>
 <li>
-<p><strong><code>transient_environment</code></strong> (boolean)<br>
-Specifies if the given environment is specific to the deployment and will no longer exist at some point in the future. Default: false<br>
+<p><strong><code>transient_environment</code></strong> (boolean)
+Specifies if the given environment is specific to the deployment and will no longer exist at some point in the future. Default: false
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>production_environment</code></strong> (boolean)<br>
+<p><strong><code>production_environment</code></strong> (boolean)
 Specifies if the given environment is one that end-users directly interact with. Default: true when environment is production and false otherwise.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - Created</p>
@@ -321,18 +321,18 @@ Specifies if the given environment is one that end-users directly interact with.
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="simple-example">Simple example<a href="#simple-example" aria-label="Link to heading 'Simple example'" data-heading-content="Simple example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Simple example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/deployments \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "ref": "topic-branch",
-</span><span style="color:#c0c5ce;">  "payload": "{ \"deploy\": \"migrate\" }",
-</span><span style="color:#c0c5ce;">  "description": "Deploy request from hubot"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/repos/OWNER/REPO/deployments \
+  -d '{
+  "ref": "topic-branch",
+  "payload": "{ \"deploy\": \"migrate\" }",
+  "description": "Deploy request from hubot"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <ul>
 <li><code>url</code>: required, string, format: uri</li>
@@ -437,31 +437,31 @@ Specifies if the given environment is one that end-users directly interact with.
 </ul>
 </li>
 </ul>
-<h2 id="get-a-deployment" title="GET /repos/{owner}/{repo}/deployments/{deployment_id} (Get a deployment)" data-entry-type="Resource">Get a deployment<a href="#get-a-deployment" aria-label="Link to heading 'Get a deployment'" data-heading-content="Get a deployment" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/deployments/{deployment_id}
-</span></code></pre>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h2 title="GET /repos/{owner}/{repo}/deployments/{deployment_id} (Get a deployment)" data-entry-type="Resource">Get a deployment</h2>
+<pre><code>GET /repos/{owner}/{repo}/deployments/{deployment_id}
+</code></pre>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>deployment_id</code></strong> (integer) (required)<br>
-deployment<span data-escaped-char="">_</span>id parameter</p>
+<p><strong><code>deployment_id</code></strong> (integer) (required)
+deployment_id parameter</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -470,46 +470,46 @@ deployment<span data-escaped-char="">_</span>id parameter</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/deployments/DEPLOYMENT_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/deployments/DEPLOYMENT_ID
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#create-a-deployment">Create a deployment</a>.</p>
-<h2 id="delete-a-deployment" title="DELETE /repos/{owner}/{repo}/deployments/{deployment_id} (Delete a deployment)" data-entry-type="Resource">Delete a deployment<a href="#delete-a-deployment" aria-label="Link to heading 'Delete a deployment'" data-heading-content="Delete a deployment" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /repos/{owner}/{repo}/deployments/{deployment_id}
-</span></code></pre>
-<p>If the repository only has one deployment, you can delete the deployment regardless of its status. If the repository has more than one deployment, you can only delete inactive deployments. This ensures that repositories with multiple deployments will always have an active deployment.<br>
+<h2 title="DELETE /repos/{owner}/{repo}/deployments/{deployment_id} (Delete a deployment)" data-entry-type="Resource">Delete a deployment</h2>
+<pre><code>DELETE /repos/{owner}/{repo}/deployments/{deployment_id}
+</code></pre>
+<p>If the repository only has one deployment, you can delete the deployment regardless of its status. If the repository has more than one deployment, you can only delete inactive deployments. This ensures that repositories with multiple deployments will always have an active deployment.
 To set a deployment as inactive, you must:</p>
-<p>Create a new deployment that is active so that the system has a record of the current state, then delete the previously active deployment.<br>
+<p>Create a new deployment that is active so that the system has a record of the current state, then delete the previously active deployment.
 Mark the active deployment as inactive by adding any non-successful deployment status.</p>
-<p>For more information, see "Create a deployment" and "Create a deployment status."<br>
-OAuth app tokens and personal access tokens (classic) need the repo or repo<span data-escaped-char="">_</span>deployment scope to use this endpoint.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<p>For more information, see "Create a deployment" and "Create a deployment status."
+OAuth app tokens and personal access tokens (classic) need the repo or repo_deployment scope to use this endpoint.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>deployment_id</code></strong> (integer) (required)<br>
-deployment<span data-escaped-char="">_</span>id parameter</p>
+<p><strong><code>deployment_id</code></strong> (integer) (required)
+deployment_id parameter</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content</p>
@@ -521,12 +521,12 @@ deployment<span data-escaped-char="">_</span>id parameter</p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/deployments/DEPLOYMENT_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/repos/OWNER/REPO/deployments/DEPLOYMENT_ID
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

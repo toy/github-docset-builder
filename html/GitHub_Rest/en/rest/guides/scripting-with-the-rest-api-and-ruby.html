@@ -1,11 +1,11 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Scripting with the REST API and Ruby</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Guides</a> / </nav><h1 id="scripting-with-the-rest-api-and-ruby">Scripting with the REST API and Ruby<a href="#scripting-with-the-rest-api-and-ruby" aria-label="Link to heading 'Scripting with the REST API and Ruby'" data-heading-content="Scripting with the REST API and Ruby" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Scripting with the REST API and Ruby</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Guides</a> / </nav><h1>Scripting with the REST API and Ruby</h1>
 <p>Learn how to write a script using the Octokit.rb SDK to interact with the REST API.</p>
-<h2 id="about-octokitrb" title="About Octokit.rb" data-entry-type="Section">About Octokit.rb<a href="#about-octokitrb" aria-label="Link to heading 'About Octokit.rb'" data-heading-content="About Octokit.rb" class="anchor"></a></h2>
+<h2 title="About Octokit.rb" data-entry-type="Section">About Octokit.rb</h2>
 <p>If you want to write a script using Ruby to interact with the GitHub REST API, GitHub recommends that you use the Octokit.rb SDK. Octokit.rb is maintained by GitHub. The SDK implements best practices and makes it easier for you to interact with the REST API via Ruby. Octokit.rb works with all modern browsers, Node.rb, and Deno. For more information about Octokit.rb, see <a href="https://github.com/octokit/octokit.rb/#readme" class="external">the Octokit.rb README</a>.</p>
-<h2 id="prerequisites" title="Prerequisites" data-entry-type="Section">Prerequisites<a href="#prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h2>
+<h2 title="Prerequisites" data-entry-type="Section">Prerequisites</h2>
 <p>This guide assumes that you are familiar with Ruby and the GitHub REST API. For more information about the REST API, see <a href="../using-the-rest-api/getting-started-with-the-rest-api.html">Getting started with the REST API</a>.</p>
 <p>You must install and import the <code>octokit</code> gem in order to use the Octokit.rb library. This guide uses import statements in accordance with Ruby's conventions. For more information about different installation methods, see <a href="https://github.com/octokit/octokit.rb/#installation" class="external">the Octokit.rb README's Installation section</a>.</p>
-<h2 id="instantiating-and-authenticating" title="Instantiating and authenticating" data-entry-type="Section">Instantiating and authenticating<a href="#instantiating-and-authenticating" aria-label="Link to heading 'Instantiating and authenticating'" data-heading-content="Instantiating and authenticating" class="anchor"></a></h2>
+<h2 title="Instantiating and authenticating" data-entry-type="Section">Instantiating and authenticating</h2>
 <div class="markdown-alert markdown-alert-warning">
 <p class="markdown-alert-title">Warning</p>
 <p>Treat your authentication credentials like a password.</p>
@@ -17,217 +17,217 @@
 <blockquote>
 <p>If these options are not possible, consider using another CLI service to store your credentials securely.</p>
 </blockquote>
-<h3 id="authenticating-with-a-personal-access-token">Authenticating with a personal access token<a href="#authenticating-with-a-personal-access-token" aria-label="Link to heading 'Authenticating with a personal access token'" data-heading-content="Authenticating with a personal access token" class="anchor"></a></h3>
+<h3>Authenticating with a personal access token</h3>
 <p>If you want to use the GitHub REST API for personal use, you can create a personal access token. For more information about creating a personal access token, see <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" class="external">Managing your personal access tokens</a>.</p>
 <p>First, require the <code>octokit</code> library. Then, create an instance of <code>Octokit</code> by passing your personal access token as the <code>access_token</code> option. In the following example, replace <code>YOUR-TOKEN</code> with your personal access token.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">require </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">octokit</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">octokit = </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::</span><span style="color:#ebcb8b;">Client</span><span style="color:#c0c5ce;">.</span><span style="color:#8fa1b3;">new</span><span style="color:#c0c5ce;">(</span><span style="color:#a3be8c;">access_token: </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">YOUR-TOKEN</span><span style="color:#c0c5ce;">')
-</span></code></pre>
-<h3 id="authenticating-with-a-github-app">Authenticating with a GitHub App<a href="#authenticating-with-a-github-app" aria-label="Link to heading 'Authenticating with a GitHub App'" data-heading-content="Authenticating with a GitHub App" class="anchor"></a></h3>
+<pre><code class="language-ruby">require 'octokit'
+
+octokit = Octokit::Client.new(access_token: 'YOUR-TOKEN')
+</code></pre>
+<h3>Authenticating with a GitHub App</h3>
 <p>If you want to use the API on behalf of an organization or another user, GitHub recommends that you use a GitHub App. If an endpoint is available to GitHub Apps, the REST reference documentation for that endpoint will indicate what type of GitHub App token is required. For more information, see <a href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app" class="external">Registering a GitHub App</a> and <a href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/about-authentication-with-a-github-app" class="external">About authentication with a GitHub App</a>.</p>
 <p>Instead of requiring <code>octokit</code>, create an instance of <code>Octokit::Client</code> by passing your GitHub App's information as options. In the following example, replace <code>APP_ID</code> with your app's ID, <code>PRIVATE_KEY</code> with your app's private key, and <code>INSTALLATION_ID</code> with the ID of the installation of your app that you want to authenticate on behalf of. You can find your app's ID and generate a private key on the settings page for your app. For more information, see <a href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps" class="external">Managing private keys for GitHub Apps</a>. You can get an installation ID with the <code>GET /users/{username}/installation</code>, <code>GET /repos/{owner}/{repo}/installation</code>, or <code>GET /orgs/{org}/installation</code> endpoints. For more information, see <a href="../apps/apps.html">REST API endpoints for GitHub Apps</a>.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">require </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">octokit</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">app = </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::</span><span style="color:#ebcb8b;">Client</span><span style="color:#c0c5ce;">.</span><span style="color:#8fa1b3;">new</span><span style="color:#c0c5ce;">(
-</span><span style="color:#c0c5ce;">  </span><span style="color:#a3be8c;">client_id: </span><span style="color:#bf616a;">APP_ID</span><span style="color:#c0c5ce;">,
-</span><span style="color:#c0c5ce;">  </span><span style="color:#a3be8c;">client_secret: </span><span style="color:#bf616a;">PRIVATE_KEY</span><span style="color:#c0c5ce;">,
-</span><span style="color:#c0c5ce;">  </span><span style="color:#a3be8c;">installation_id: </span><span style="color:#bf616a;">INSTALLATION_ID
-</span><span style="color:#c0c5ce;">)
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">octokit = </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::</span><span style="color:#ebcb8b;">Client</span><span style="color:#c0c5ce;">.</span><span style="color:#8fa1b3;">new</span><span style="color:#c0c5ce;">(</span><span style="color:#a3be8c;">bearer_token:</span><span style="color:#c0c5ce;"> app.create_app_installation.access_token)
-</span></code></pre>
-<h3 id="authenticating-in-github-actions">Authenticating in GitHub Actions<a href="#authenticating-in-github-actions" aria-label="Link to heading 'Authenticating in GitHub Actions'" data-heading-content="Authenticating in GitHub Actions" class="anchor"></a></h3>
-<p>If you want to use the API in a GitHub Actions workflow, GitHub recommends that you authenticate with the built-in <code>GITHUB_TOKEN</code> instead of creating a token. You can grant permissions to the <code>GITHUB_TOKEN</code> with the <code>permissions</code> key. For more information about <code>GITHUB_TOKEN</code>, see <a href="https://docs.github.com/en/actions/concepts/security/github_token" class="external">GITHUB<span data-escaped-char="">_</span>TOKEN</a>.</p>
+<pre><code class="language-ruby">require 'octokit'
+
+app = Octokit::Client.new(
+  client_id: APP_ID,
+  client_secret: PRIVATE_KEY,
+  installation_id: INSTALLATION_ID
+)
+
+octokit = Octokit::Client.new(bearer_token: app.create_app_installation.access_token)
+</code></pre>
+<h3>Authenticating in GitHub Actions</h3>
+<p>If you want to use the API in a GitHub Actions workflow, GitHub recommends that you authenticate with the built-in <code>GITHUB_TOKEN</code> instead of creating a token. You can grant permissions to the <code>GITHUB_TOKEN</code> with the <code>permissions</code> key. For more information about <code>GITHUB_TOKEN</code>, see <a href="https://docs.github.com/en/actions/concepts/security/github_token" class="external">GITHUB_TOKEN</a>.</p>
 <p>If your workflow needs to access resources outside of the workflow's repository, then you will not be able to use <code>GITHUB_TOKEN</code>. In that case, store your credentials as a secret and replace <code>GITHUB_TOKEN</code> in the examples below with the name of your secret. For more information about secrets, see <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets" class="external">Using secrets in GitHub Actions</a>.</p>
 <p>If you use the <code>run</code> keyword to execute your Ruby script in your GitHub Actions workflows, you can store the value of <code>GITHUB_TOKEN</code> as an environment variable. Your script can access the environment variable as <code>ENV['VARIABLE_NAME']</code>.</p>
 <p>For example, this workflow step stores <code>GITHUB_TOKEN</code> in an environment variable called <code>TOKEN</code>:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Run script
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">TOKEN</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.GITHUB_TOKEN }}
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">    ruby .github/actions-scripts/use-the-api.rb
-</span></code></pre>
+<pre><code class="language-yaml">- name: Run script
+  env:
+    TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  run: |
+    ruby .github/actions-scripts/use-the-api.rb
+</code></pre>
 <p>The script that the workflow runs uses <code>ENV['TOKEN']</code> to authenticate:</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">require </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">octokit</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">octokit = </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::</span><span style="color:#ebcb8b;">Client</span><span style="color:#c0c5ce;">.</span><span style="color:#8fa1b3;">new</span><span style="color:#c0c5ce;">(</span><span style="color:#a3be8c;">access_token: </span><span style="color:#bf616a;">ENV</span><span style="color:#c0c5ce;">['</span><span style="color:#a3be8c;">TOKEN</span><span style="color:#c0c5ce;">'])
-</span></code></pre>
-<h3 id="instantiating-without-authentication">Instantiating without authentication<a href="#instantiating-without-authentication" aria-label="Link to heading 'Instantiating without authentication'" data-heading-content="Instantiating without authentication" class="anchor"></a></h3>
+<pre><code class="language-ruby">require 'octokit'
+
+octokit = Octokit::Client.new(access_token: ENV['TOKEN'])
+</code></pre>
+<h3>Instantiating without authentication</h3>
 <p>You can use the REST API without authentication, although you will have a lower rate limit and will not be able to use some endpoints. To create an instance of <code>Octokit</code> without authenticating, do not pass the <code>access_token</code> option.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">require </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">octokit</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">octokit = </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::</span><span style="color:#ebcb8b;">Client</span><span style="color:#c0c5ce;">.</span><span style="color:#8fa1b3;">new
-</span></code></pre>
-<h2 id="making-requests" title="Making requests" data-entry-type="Section">Making requests<a href="#making-requests" aria-label="Link to heading 'Making requests'" data-heading-content="Making requests" class="anchor"></a></h2>
+<pre><code class="language-ruby">require 'octokit'
+
+octokit = Octokit::Client.new
+</code></pre>
+<h2 title="Making requests" data-entry-type="Section">Making requests</h2>
 <p>Octokit supports multiple ways of making requests. You can use the <code>request</code> method to make requests if you know the HTTP verb and path for the endpoint. You can use the <code>rest</code> method if you want to take advantage of autocompletion in your IDE and typing. For paginated endpoints, you can use the <code>paginate</code> method to request multiple pages of data.</p>
-<h3 id="using-the-request-method-to-make-requests">Using the <code>request</code> method to make requests<a href="#using-the-request-method-to-make-requests" aria-label="Link to heading 'Using the request method to make requests'" data-heading-content="Using the request method to make requests" class="anchor"></a></h3>
+<h3>Using the <code>request</code> method to make requests</h3>
 <p>To use the <code>request</code> method to make requests, pass the HTTP method and path as the first argument. Pass any body, query, or path parameters in a hash as the second argument. For example, to make a <code>GET</code> request to <code>/repos/{owner}/{repo}/issues</code> and pass the <code>owner</code>, <code>repo</code>, and <code>per_page</code> parameters:</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">octokit.request("</span><span style="color:#a3be8c;">GET /repos/{owner}/{repo}/issues</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">per_page: </span><span style="color:#d08770;">2</span><span style="color:#c0c5ce;">)
-</span></code></pre>
+<pre><code class="language-ruby">octokit.request("GET /repos/{owner}/{repo}/issues", owner: "github", repo: "docs", per_page: 2)
+</code></pre>
 <p>The <code>request</code> method automatically passes the <code>Accept: application/vnd.github+json</code> header. To pass additional headers or a different <code>Accept</code> header, add a <code>headers</code> option to the hash that is passed as a second argument. The value of the <code>headers</code> option is a hash with the header names as keys and header values as values. For example, to send a <code>content-type</code> header with a value of <code>text/plain</code>:</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">octokit.request("</span><span style="color:#a3be8c;">POST /markdown/raw</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">text: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">Hello **world**</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">headers: </span><span style="color:#c0c5ce;">{ "</span><span style="color:#a3be8c;">content-type</span><span style="color:#c0c5ce;">" =&gt; "</span><span style="color:#a3be8c;">text/plain</span><span style="color:#c0c5ce;">" })
-</span></code></pre>
-<h3 id="using-rest-endpoint-methods-to-make-requests">Using <code>rest</code> endpoint methods to make requests<a href="#using-rest-endpoint-methods-to-make-requests" aria-label="Link to heading 'Using rest endpoint methods to make requests'" data-heading-content="Using rest endpoint methods to make requests" class="anchor"></a></h3>
+<pre><code class="language-ruby">octokit.request("POST /markdown/raw", text: "Hello **world**", headers: { "content-type" =&gt; "text/plain" })
+</code></pre>
+<h3>Using <code>rest</code> endpoint methods to make requests</h3>
 <p>Every REST API endpoint has an associated <code>rest</code> endpoint method in Octokit. These methods generally autocomplete in your IDE for convenience. You can pass any parameters as a hash to the method.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">octokit.rest.issues.list_for_repo(</span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">per_page: </span><span style="color:#d08770;">2</span><span style="color:#c0c5ce;">)
-</span></code></pre>
-<h3 id="making-paginated-requests">Making paginated requests<a href="#making-paginated-requests" aria-label="Link to heading 'Making paginated requests'" data-heading-content="Making paginated requests" class="anchor"></a></h3>
+<pre><code class="language-ruby">octokit.rest.issues.list_for_repo(owner: "github", repo: "docs", per_page: 2)
+</code></pre>
+<h3>Making paginated requests</h3>
 <p>If the endpoint is paginated and you want to fetch more than one page of results, you can use the <code>paginate</code> method. <code>paginate</code> will fetch the next page of results until it reaches the last page and then return all of the results as an array. A few endpoints return paginated results as an array in an object, as opposed to returning the paginated results as an array. <code>paginate</code> always returns an array of items even if the raw result was an object.</p>
 <p>For example, the following example gets all of the issues from the <code>github/docs</code> repository. Although it requests 100 issues at a time, the function won't return until the last page of data is reached.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">issue_data = octokit.paginate("</span><span style="color:#a3be8c;">GET /repos/{owner}/{repo}/issues</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">per_page: </span><span style="color:#d08770;">100</span><span style="color:#c0c5ce;">)
-</span></code></pre>
+<pre><code class="language-ruby">issue_data = octokit.paginate("GET /repos/{owner}/{repo}/issues", owner: "github", repo: "docs", per_page: 100)
+</code></pre>
 <p>The <code>paginate</code> method accepts an optional block, which you can use to process each page of results. This allows you to collect only the data that you want from the response. For example, the following example continues to fetch results until an issue that includes "test" in the title is returned. For the pages of data that were returned, only the issue title and author are stored.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">issue_data = octokit.paginate("</span><span style="color:#a3be8c;">GET /repos/{owner}/{repo}/issues</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">per_page: </span><span style="color:#d08770;">100</span><span style="color:#c0c5ce;">) </span><span style="color:#b48ead;">do </span><span style="color:#c0c5ce;">|</span><span style="color:#bf616a;">response</span><span style="color:#c0c5ce;">, </span><span style="color:#bf616a;">done</span><span style="color:#c0c5ce;">|
-</span><span style="color:#c0c5ce;">  response.data.map </span><span style="color:#b48ead;">do </span><span style="color:#c0c5ce;">|</span><span style="color:#bf616a;">issue</span><span style="color:#c0c5ce;">|
-</span><span style="color:#c0c5ce;">    </span><span style="color:#b48ead;">if</span><span style="color:#c0c5ce;"> issue.title.</span><span style="color:#96b5b4;">include?</span><span style="color:#c0c5ce;">("</span><span style="color:#a3be8c;">test</span><span style="color:#c0c5ce;">")
-</span><span style="color:#c0c5ce;">      done.call
-</span><span style="color:#c0c5ce;">    </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;">    { </span><span style="color:#a3be8c;">title:</span><span style="color:#c0c5ce;"> issue.title, </span><span style="color:#a3be8c;">author:</span><span style="color:#c0c5ce;"> issue.user.login }
-</span><span style="color:#c0c5ce;">  </span><span style="color:#b48ead;">end
-</span><span style="color:#b48ead;">end
-</span></code></pre>
+<pre><code class="language-ruby">issue_data = octokit.paginate("GET /repos/{owner}/{repo}/issues", owner: "github", repo: "docs", per_page: 100) do |response, done|
+  response.data.map do |issue|
+    if issue.title.include?("test")
+      done.call
+    end
+    { title: issue.title, author: issue.user.login }
+  end
+end
+</code></pre>
 <p>Instead of fetching all of the results at once, you can use <code>octokit.paginate.iterator()</code> to iterate through a single page at a time. For example, the following example fetches one page of results at a time and processes each object from the page before fetching the next page. Once an issue that includes "test" in the title is reached, the script stops the iteration and returns the issue title and issue author of each object that was processed. The iterator is the most memory-efficient method for fetching paginated data.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">iterator = octokit.paginate.iterator("</span><span style="color:#a3be8c;">GET /repos/{owner}/{repo}/issues</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">per_page: </span><span style="color:#d08770;">100</span><span style="color:#c0c5ce;">)
-</span><span style="color:#c0c5ce;">issue_data = []
-</span><span style="color:#c0c5ce;">break_loop = </span><span style="color:#d08770;">false
-</span><span style="color:#c0c5ce;">iterator.each </span><span style="color:#b48ead;">do </span><span style="color:#c0c5ce;">|</span><span style="color:#bf616a;">data</span><span style="color:#c0c5ce;">|
-</span><span style="color:#c0c5ce;">  </span><span style="color:#b48ead;">break if</span><span style="color:#c0c5ce;"> break_loop
-</span><span style="color:#c0c5ce;">  data.each </span><span style="color:#b48ead;">do </span><span style="color:#c0c5ce;">|</span><span style="color:#bf616a;">issue</span><span style="color:#c0c5ce;">|
-</span><span style="color:#c0c5ce;">    </span><span style="color:#b48ead;">if</span><span style="color:#c0c5ce;"> issue.title.</span><span style="color:#96b5b4;">include?</span><span style="color:#c0c5ce;">("</span><span style="color:#a3be8c;">test</span><span style="color:#c0c5ce;">")
-</span><span style="color:#c0c5ce;">      break_loop = </span><span style="color:#d08770;">true
-</span><span style="color:#c0c5ce;">      </span><span style="color:#b48ead;">break
-</span><span style="color:#c0c5ce;">    </span><span style="color:#b48ead;">else
-</span><span style="color:#c0c5ce;">      issue_data &lt;&lt; { </span><span style="color:#a3be8c;">title:</span><span style="color:#c0c5ce;"> issue.title, </span><span style="color:#a3be8c;">author:</span><span style="color:#c0c5ce;"> issue.user.login }
-</span><span style="color:#c0c5ce;">    </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;">  </span><span style="color:#b48ead;">end
-</span><span style="color:#b48ead;">end
-</span></code></pre>
+<pre><code class="language-ruby">iterator = octokit.paginate.iterator("GET /repos/{owner}/{repo}/issues", owner: "github", repo: "docs", per_page: 100)
+issue_data = []
+break_loop = false
+iterator.each do |data|
+  break if break_loop
+  data.each do |issue|
+    if issue.title.include?("test")
+      break_loop = true
+      break
+    else
+      issue_data &lt;&lt; { title: issue.title, author: issue.user.login }
+    end
+  end
+end
+</code></pre>
 <p>You can use the <code>paginate</code> method with the <code>rest</code> endpoint methods as well. Pass the <code>rest</code> endpoint method as the first argument and any parameters as the second argument.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">iterator = octokit.paginate.iterator(octokit.rest.issues.list_for_repo, </span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">per_page: </span><span style="color:#d08770;">100</span><span style="color:#c0c5ce;">)
-</span></code></pre>
+<pre><code class="language-ruby">iterator = octokit.paginate.iterator(octokit.rest.issues.list_for_repo, owner: "github", repo: "docs", per_page: 100)
+</code></pre>
 <p>For more information about pagination, see <a href="../using-the-rest-api/using-pagination-in-the-rest-api.html">Using pagination in the REST API</a>.</p>
-<h2 id="catching-errors" title="Catching errors" data-entry-type="Section">Catching errors<a href="#catching-errors" aria-label="Link to heading 'Catching errors'" data-heading-content="Catching errors" class="anchor"></a></h2>
-<h3 id="catching-all-errors">Catching all errors<a href="#catching-all-errors" aria-label="Link to heading 'Catching all errors'" data-heading-content="Catching all errors" class="anchor"></a></h3>
+<h2 title="Catching errors" data-entry-type="Section">Catching errors</h2>
+<h3>Catching all errors</h3>
 <p>Sometimes, the GitHub REST API will return an error. For example, you will get an error if your access token is expired or if you omitted a required parameter. Octokit.rb automatically retries the request when it gets an error other than <code>400 Bad Request</code>, <code>401 Unauthorized</code>, <code>403 Forbidden</code>, <code>404 Not Found</code>, and <code>422 Unprocessable Entity</code>. If an API error occurs even after retries, Octokit.rb throws an error that includes the HTTP status code of the response (<code>response.status</code>) and the response headers (<code>response.headers</code>). You should handle these errors in your code. For example, you can use a try/catch block to catch errors:</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#b48ead;">begin
-</span><span style="color:#c0c5ce;">files_changed = []
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">iterator = octokit.paginate.iterator("</span><span style="color:#a3be8c;">GET /repos/{owner}/{repo}/pulls/{pull_number}/files</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">pull_number: </span><span style="color:#d08770;">22809</span><span style="color:#c0c5ce;">, </span><span style="color:#a3be8c;">per_page: </span><span style="color:#d08770;">100</span><span style="color:#c0c5ce;">)
-</span><span style="color:#c0c5ce;">iterator.each </span><span style="color:#b48ead;">do </span><span style="color:#c0c5ce;">| </span><span style="color:#bf616a;">data </span><span style="color:#c0c5ce;">|
-</span><span style="color:#c0c5ce;">    files_changed.concat(data.map {
-</span><span style="color:#c0c5ce;">      | </span><span style="color:#bf616a;">file_data </span><span style="color:#c0c5ce;">| file_data.filename
-</span><span style="color:#c0c5ce;">    })
-</span><span style="color:#c0c5ce;">  </span><span style="color:#b48ead;">end
-</span><span style="color:#b48ead;">rescue </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::Error =&gt; error
-</span><span style="color:#b48ead;">if</span><span style="color:#c0c5ce;"> error.response
-</span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">Error! Status: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">error.response.status</span><span style="color:#ab7967;">}</span><span style="color:#a3be8c;">. Message: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">error.response.data.message</span><span style="color:#ab7967;">}</span><span style="color:#c0c5ce;">"
-</span><span style="color:#b48ead;">end
-</span><span style="color:#96b5b4;">puts</span><span style="color:#c0c5ce;"> error
-</span><span style="color:#b48ead;">end
-</span></code></pre>
-<h3 id="handling-intended-error-codes">Handling intended error codes<a href="#handling-intended-error-codes" aria-label="Link to heading 'Handling intended error codes'" data-heading-content="Handling intended error codes" class="anchor"></a></h3>
+<pre><code class="language-ruby">begin
+files_changed = []
+
+iterator = octokit.paginate.iterator("GET /repos/{owner}/{repo}/pulls/{pull_number}/files", owner: "github", repo: "docs", pull_number: 22809, per_page: 100)
+iterator.each do | data |
+    files_changed.concat(data.map {
+      | file_data | file_data.filename
+    })
+  end
+rescue Octokit::Error =&gt; error
+if error.response
+puts "Error! Status: #{error.response.status}. Message: #{error.response.data.message}"
+end
+puts error
+end
+</code></pre>
+<h3>Handling intended error codes</h3>
 <p>Sometimes, GitHub uses a 4xx status code to indicate a non-error response. If the endpoint you are using does this, you can add additional handling for specific errors. For example, the <code>GET /user/starred/{owner}/{repo}</code> endpoint will return a <code>404</code> if the repository is not starred. The following example uses the <code>404</code> response to indicate that the repository was not starred; all other error codes are treated as errors.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#b48ead;">begin
-</span><span style="color:#c0c5ce;">octokit.request("</span><span style="color:#a3be8c;">GET /user/starred/{owner}/{repo}</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">")
-</span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">The repository is starred by me</span><span style="color:#c0c5ce;">"
-</span><span style="color:#b48ead;">rescue </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::NotFound =&gt; error
-</span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">The repository is not starred by me</span><span style="color:#c0c5ce;">"
-</span><span style="color:#b48ead;">rescue </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::Error =&gt; error
-</span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">An error occurred while checking if the repository is starred: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">error</span><span style="color:#c0c5ce;">&amp;</span><span style="color:#a3be8c;">.response</span><span style="color:#c0c5ce;">&amp;</span><span style="color:#a3be8c;">.data</span><span style="color:#c0c5ce;">&amp;</span><span style="color:#a3be8c;">.message</span><span style="color:#ab7967;">}</span><span style="color:#c0c5ce;">"
-</span><span style="color:#b48ead;">end
-</span></code></pre>
-<h3 id="handling-rate-limit-errors">Handling rate limit errors<a href="#handling-rate-limit-errors" aria-label="Link to heading 'Handling rate limit errors'" data-heading-content="Handling rate limit errors" class="anchor"></a></h3>
+<pre><code class="language-ruby">begin
+octokit.request("GET /user/starred/{owner}/{repo}", owner: "github", repo: "docs")
+puts "The repository is starred by me"
+rescue Octokit::NotFound =&gt; error
+puts "The repository is not starred by me"
+rescue Octokit::Error =&gt; error
+puts "An error occurred while checking if the repository is starred: #{error&amp;.response&amp;.data&amp;.message}"
+end
+</code></pre>
+<h3>Handling rate limit errors</h3>
 <p>If you receive a rate limit error, you may want to retry your request after waiting. When you are rate limited, GitHub responds with a <code>403 Forbidden</code> error, and the <code>x-ratelimit-remaining</code> response header value will be <code>"0"</code>. The response headers will include a <code>x-ratelimit-reset</code> header, which tells you the time at which the current rate limit window resets, in UTC epoch seconds. You can retry your request after the time specified by <code>x-ratelimit-reset</code>.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#b48ead;">def </span><span style="color:#8fa1b3;">request_retry</span><span style="color:#c0c5ce;">(</span><span style="color:#bf616a;">route</span><span style="color:#c0c5ce;">, </span><span style="color:#bf616a;">parameters</span><span style="color:#c0c5ce;">)
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">begin
-</span><span style="color:#c0c5ce;"> response = octokit.request(route, parameters)
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">return</span><span style="color:#c0c5ce;"> response
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">rescue </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::RateLimitExceeded =&gt; error
-</span><span style="color:#c0c5ce;"> reset_time_epoch_seconds = error.response.headers['</span><span style="color:#a3be8c;">x-ratelimit-reset</span><span style="color:#c0c5ce;">'].</span><span style="color:#96b5b4;">to_i
-</span><span style="color:#c0c5ce;"> current_time_epoch_seconds = </span><span style="color:#ebcb8b;">Time</span><span style="color:#c0c5ce;">.now.</span><span style="color:#96b5b4;">to_i
-</span><span style="color:#c0c5ce;"> seconds_to_wait = reset_time_epoch_seconds - current_time_epoch_seconds
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">You have exceeded your rate limit. Retrying in </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">seconds_to_wait</span><span style="color:#ab7967;">}</span><span style="color:#a3be8c;"> seconds.</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">sleep</span><span style="color:#c0c5ce;">(seconds_to_wait)
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">retry
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">rescue </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::Error =&gt; error
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">puts</span><span style="color:#c0c5ce;"> error
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"> response = request_retry("</span><span style="color:#a3be8c;">GET /repos/{owner}/{repo}/issues</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">per_page: </span><span style="color:#d08770;">2</span><span style="color:#c0c5ce;">)
-</span></code></pre>
-<h2 id="using-the-response" title="Using the response" data-entry-type="Section">Using the response<a href="#using-the-response" aria-label="Link to heading 'Using the response'" data-heading-content="Using the response" class="anchor"></a></h2>
+<pre><code class="language-ruby">def request_retry(route, parameters)
+ begin
+ response = octokit.request(route, parameters)
+ return response
+ rescue Octokit::RateLimitExceeded =&gt; error
+ reset_time_epoch_seconds = error.response.headers['x-ratelimit-reset'].to_i
+ current_time_epoch_seconds = Time.now.to_i
+ seconds_to_wait = reset_time_epoch_seconds - current_time_epoch_seconds
+ puts "You have exceeded your rate limit. Retrying in #{seconds_to_wait} seconds."
+ sleep(seconds_to_wait)
+ retry
+ rescue Octokit::Error =&gt; error
+ puts error
+ end
+ end
+
+ response = request_retry("GET /repos/{owner}/{repo}/issues", owner: "github", repo: "docs", per_page: 2)
+</code></pre>
+<h2 title="Using the response" data-entry-type="Section">Using the response</h2>
 <p>The <code>request</code> method returns a response object if the request was successful. The response object contains <code>data</code> (the response body returned by the endpoint), <code>status</code> (the HTTP response code), <code>url</code> (the URL of the request), and <code>headers</code> (a hash containing the response headers). Unless otherwise specified, the response body is in JSON format. Some endpoints do not return a response body; in those cases, the <code>data</code> property is omitted.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">response = octokit.request("</span><span style="color:#a3be8c;">GET /repos/{owner}/{repo}/issues/{issue_number}</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">issue_number: </span><span style="color:#d08770;">11901</span><span style="color:#c0c5ce;">)
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">The status of the response is: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">response.status</span><span style="color:#ab7967;">}</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">The request URL was: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">response.url</span><span style="color:#ab7967;">}</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">The x-ratelimit-remaining response header is: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">response.headers[</span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">x-ratelimit-remaining</span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">]</span><span style="color:#ab7967;">}</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">The issue title is: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">response.data[</span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">title</span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">]</span><span style="color:#ab7967;">}</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-ruby">response = octokit.request("GET /repos/{owner}/{repo}/issues/{issue_number}", owner: "github", repo: "docs", issue_number: 11901)
+ puts "The status of the response is: #{response.status}"
+ puts "The request URL was: #{response.url}"
+ puts "The x-ratelimit-remaining response header is: #{response.headers['x-ratelimit-remaining']}"
+ puts "The issue title is: #{response.data['title']}"
+</code></pre>
 <p>Similarly, the <code>paginate</code> method returns a response object. If the <code>request</code> was successful, the <code>response</code> object contains data, status, url, and headers.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">response = octokit.paginate("</span><span style="color:#a3be8c;">GET /repos/{owner}/{repo}/issues</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">owner: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">repo: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">per_page: </span><span style="color:#d08770;">100</span><span style="color:#c0c5ce;">)
-</span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">response.data.length</span><span style="color:#ab7967;">}</span><span style="color:#a3be8c;"> issues were returned</span><span style="color:#c0c5ce;">"
-</span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">The title of the first issue is: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">response.data[</span><span style="color:#d08770;">0</span><span style="color:#a3be8c;">][</span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">title</span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">]</span><span style="color:#ab7967;">}</span><span style="color:#c0c5ce;">"
-</span></code></pre>
-<h2 id="example-script" title="Example script" data-entry-type="Section">Example script<a href="#example-script" aria-label="Link to heading 'Example script'" data-heading-content="Example script" class="anchor"></a></h2>
+<pre><code class="language-ruby">response = octokit.paginate("GET /repos/{owner}/{repo}/issues", owner: "github", repo: "docs", per_page: 100)
+puts "#{response.data.length} issues were returned"
+puts "The title of the first issue is: #{response.data[0]['title']}"
+</code></pre>
+<h2 title="Example script" data-entry-type="Section">Example script</h2>
 <p>Here is a full example script that uses Octokit.rb. The script imports <code>Octokit</code> and creates a new instance of <code>Octokit</code>. If you want to authenticate with a GitHub App instead of a personal access token, you would import and instantiate <code>App</code> instead of <code>Octokit</code>. For more information, see <a href="#authenticating-with-a-github-app">Authenticating with a GitHub App</a> in this guide.</p>
 <p>The <code>get_changed_files</code> function gets all of the files changed for a pull request. The <code>comment_if_data_files_changed</code> function calls the <code>get_changed_files</code> function. If any of the files that the pull request changed include <code>/data/</code> in the file path, then the function will comment on the pull request.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">require </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">octokit</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"> octokit = </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::</span><span style="color:#ebcb8b;">Client</span><span style="color:#c0c5ce;">.</span><span style="color:#8fa1b3;">new</span><span style="color:#c0c5ce;">(</span><span style="color:#a3be8c;">access_token: </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">YOUR-TOKEN</span><span style="color:#c0c5ce;">")
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">def </span><span style="color:#8fa1b3;">get_changed_files</span><span style="color:#c0c5ce;">(</span><span style="color:#bf616a;">octokit</span><span style="color:#c0c5ce;">, </span><span style="color:#bf616a;">owner</span><span style="color:#c0c5ce;">, </span><span style="color:#bf616a;">repo</span><span style="color:#c0c5ce;">, </span><span style="color:#bf616a;">pull_number</span><span style="color:#c0c5ce;">)
-</span><span style="color:#c0c5ce;"> files_changed = []
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">begin
-</span><span style="color:#c0c5ce;"> iterator = octokit.paginate.iterator("</span><span style="color:#a3be8c;">GET /repos/{owner}/{repo}/pulls/{pull_number}/files</span><span style="color:#c0c5ce;">", </span><span style="color:#a3be8c;">owner:</span><span style="color:#c0c5ce;"> owner, </span><span style="color:#a3be8c;">repo:</span><span style="color:#c0c5ce;"> repo, </span><span style="color:#a3be8c;">pull_number:</span><span style="color:#c0c5ce;"> pull_number, </span><span style="color:#a3be8c;">per_page: </span><span style="color:#d08770;">100</span><span style="color:#c0c5ce;">)
-</span><span style="color:#c0c5ce;"> iterator.each </span><span style="color:#b48ead;">do </span><span style="color:#c0c5ce;">| </span><span style="color:#bf616a;">data </span><span style="color:#c0c5ce;">|
-</span><span style="color:#c0c5ce;">     files_changed.concat(data.map {
-</span><span style="color:#c0c5ce;">       | </span><span style="color:#bf616a;">file_data </span><span style="color:#c0c5ce;">| file_data.filename
-</span><span style="color:#c0c5ce;">     })
-</span><span style="color:#c0c5ce;">   </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">rescue </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::Error =&gt; error
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">if</span><span style="color:#c0c5ce;"> error.response
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">Error! Status: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">error.response.status</span><span style="color:#ab7967;">}</span><span style="color:#a3be8c;">. Message: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">error.response.data.message</span><span style="color:#ab7967;">}</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">puts</span><span style="color:#c0c5ce;"> error
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"> files_changed
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">def </span><span style="color:#8fa1b3;">comment_if_data_files_changed</span><span style="color:#c0c5ce;">(</span><span style="color:#bf616a;">octokit</span><span style="color:#c0c5ce;">, </span><span style="color:#bf616a;">owner</span><span style="color:#c0c5ce;">, </span><span style="color:#bf616a;">repo</span><span style="color:#c0c5ce;">, </span><span style="color:#bf616a;">pull_number</span><span style="color:#c0c5ce;">)
-</span><span style="color:#c0c5ce;"> changed_files = get_changed_files(octokit, owner, repo, pull_number)
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">if</span><span style="color:#c0c5ce;"> changed_files.any ? {
-</span><span style="color:#c0c5ce;">   | </span><span style="color:#bf616a;">file_name </span><span style="color:#c0c5ce;">| /</span><span style="color:#96b5b4;">\/data\/</span><span style="color:#c0c5ce;">/</span><span style="color:#b48ead;">i</span><span style="color:#c0c5ce;">.</span><span style="color:#96b5b4;">match </span><span style="color:#c0c5ce;">? (file_name)
-</span><span style="color:#c0c5ce;"> }
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">begin
-</span><span style="color:#c0c5ce;"> comment = octokit.create_pull_request_review_comment(owner, repo, pull_number, "</span><span style="color:#a3be8c;">It looks like you changed a data file. These files are auto-generated. </span><span style="color:#96b5b4;">\n\n</span><span style="color:#a3be8c;">You must revert any changes to data files before your pull request will be reviewed.</span><span style="color:#c0c5ce;">")
-</span><span style="color:#c0c5ce;"> comment.html_url
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">rescue </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::Error =&gt; error
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">if</span><span style="color:#c0c5ce;"> error.response
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">Error! Status: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">error.response.status</span><span style="color:#ab7967;">}</span><span style="color:#a3be8c;">. Message: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">error.response.data.message</span><span style="color:#ab7967;">}</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;"> </span><span style="color:#96b5b4;">puts</span><span style="color:#c0c5ce;"> error
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;"> </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#65737e;"># Example usage
-</span><span style="color:#c0c5ce;">owner = "</span><span style="color:#a3be8c;">github</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">repo = "</span><span style="color:#a3be8c;">docs</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">pull_number = </span><span style="color:#d08770;">22809
-</span><span style="color:#c0c5ce;">comment_url = comment_if_data_files_changed(octokit, owner, repo, pull_number)
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">A comment was added to the pull request: </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">comment_url</span><span style="color:#ab7967;">}</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-ruby">require "octokit"
+
+ octokit = Octokit::Client.new(access_token: "YOUR-TOKEN")
+
+ def get_changed_files(octokit, owner, repo, pull_number)
+ files_changed = []
+
+ begin
+ iterator = octokit.paginate.iterator("GET /repos/{owner}/{repo}/pulls/{pull_number}/files", owner: owner, repo: repo, pull_number: pull_number, per_page: 100)
+ iterator.each do | data |
+     files_changed.concat(data.map {
+       | file_data | file_data.filename
+     })
+   end
+ rescue Octokit::Error =&gt; error
+ if error.response
+ puts "Error! Status: #{error.response.status}. Message: #{error.response.data.message}"
+ end
+ puts error
+ end
+
+ files_changed
+ end
+
+ def comment_if_data_files_changed(octokit, owner, repo, pull_number)
+ changed_files = get_changed_files(octokit, owner, repo, pull_number)
+
+ if changed_files.any ? {
+   | file_name | /\/data\//i.match ? (file_name)
+ }
+ begin
+ comment = octokit.create_pull_request_review_comment(owner, repo, pull_number, "It looks like you changed a data file. These files are auto-generated. \n\nYou must revert any changes to data files before your pull request will be reviewed.")
+ comment.html_url
+ rescue Octokit::Error =&gt; error
+ if error.response
+ puts "Error! Status: #{error.response.status}. Message: #{error.response.data.message}"
+ end
+ puts error
+ end
+ end
+ end
+
+# Example usage
+owner = "github"
+repo = "docs"
+pull_number = 22809
+comment_url = comment_if_data_files_changed(octokit, owner, repo, pull_number)
+
+puts "A comment was added to the pull request: #{comment_url}"
+</code></pre>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>This is just a basic example. In practice, you may want to use error handling and conditional checks to handle various scenarios.</p>
 </div>
-<h2 id="next-steps" title="Next steps" data-entry-type="Section">Next steps<a href="#next-steps" aria-label="Link to heading 'Next steps'" data-heading-content="Next steps" class="anchor"></a></h2>
+<h2 title="Next steps" data-entry-type="Section">Next steps</h2>
 <p>To learn more about working with the GitHub REST API and Octokit.rb, explore the following resources:</p>
 <ul>
 <li>To learn more about Octokit.rb see <a href="https://github.com/octokit/octokit.rb/#readme" class="external">the Octokit.rb documentation</a>.</li>

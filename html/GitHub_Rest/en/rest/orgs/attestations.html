@@ -1,71 +1,71 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for artifact attestations</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Organizations</a> / </nav><h1 id="rest-api-endpoints-for-artifact-attestations">REST API endpoints for artifact attestations<a href="#rest-api-endpoints-for-artifact-attestations" aria-label="Link to heading 'REST API endpoints for artifact attestations'" data-heading-content="REST API endpoints for artifact attestations" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for artifact attestations</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Organizations</a> / </nav><h1>REST API endpoints for artifact attestations</h1>
 <p>Use the REST API to interact with artifact attestations.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-attestations-by-bulk-subject-digests" title="POST /orgs/{org}/attestations/bulk-list (List attestations by bulk subject digests)" data-entry-type="Resource">List attestations by bulk subject digests<a href="#list-attestations-by-bulk-subject-digests" aria-label="Link to heading 'List attestations by bulk subject digests'" data-heading-content="List attestations by bulk subject digests" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /orgs/{org}/attestations/bulk-list
-</span></code></pre>
-<p>List a collection of artifact attestations associated with any entry in a list of subject digests owned by an organization.<br>
-The collection of attestations returned by this endpoint is filtered according to the authenticated user's permissions; if the authenticated user cannot read a repository, the attestations associated with that repository will not be included in the response. In addition, when using a fine-grained access token the attestations:read permission is required.<br>
+<h2 title="POST /orgs/{org}/attestations/bulk-list (List attestations by bulk subject digests)" data-entry-type="Resource">List attestations by bulk subject digests</h2>
+<pre><code>POST /orgs/{org}/attestations/bulk-list
+</code></pre>
+<p>List a collection of artifact attestations associated with any entry in a list of subject digests owned by an organization.
+The collection of attestations returned by this endpoint is filtered according to the authenticated user's permissions; if the authenticated user cannot read a repository, the attestations associated with that repository will not be included in the response. In addition, when using a fine-grained access token the attestations:read permission is required.
 Please note: in order to offer meaningful security benefits, an attestation's signature and timestamps must be cryptographically verified, and the identity of the attestation signer must be validated. Attestations can be verified using the GitHub CLI attestation verify command. For more information, see our guide on how to use artifact attestations to establish a build's provenance.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>before</code></strong> (string)<br>
+<p><strong><code>before</code></strong> (string)
 A cursor, as given in the Link header. If specified, the query only searches for results before this cursor. For more information, see "Using pagination in the REST API."</p>
 </li>
 <li>
-<p><strong><code>after</code></strong> (string)<br>
+<p><strong><code>after</code></strong> (string)
 A cursor, as given in the Link header. If specified, the query only searches for results after this cursor. For more information, see "Using pagination in the REST API."</p>
 </li>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>subject_digests</code></strong> (array of strings) (required)<br>
+<p><strong><code>subject_digests</code></strong> (array of strings) (required)
 List of subject digests to fetch attestations for.</p>
 </li>
 <li>
-<p><strong><code>predicate_type</code></strong> (string)<br>
-Optional filter for fetching attestations with a given predicate type.<br>
-This option accepts provenance, sbom, release, or freeform text<br>
+<p><strong><code>predicate_type</code></strong> (string)
+Optional filter for fetching attestations with a given predicate type.
+This option accepts provenance, sbom, release, or freeform text
 for custom predicate types.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/attestations/bulk-list \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "subject_digests": [
-</span><span style="color:#c0c5ce;">    "sha256:abc123",
-</span><span style="color:#c0c5ce;">    "sha512:def456"
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/attestations/bulk-list \
+  -d '{
+  "subject_digests": [
+    "sha256:abc123",
+    "sha512:def456"
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>attestations_subject_digests</code>: object, additional properties: array or null</li>
@@ -78,27 +78,27 @@ for custom predicate types.</p>
 </ul>
 </li>
 </ul>
-<h2 id="delete-attestations-in-bulk" title="POST /orgs/{org}/attestations/delete-request (Delete attestations in bulk)" data-entry-type="Resource">Delete attestations in bulk<a href="#delete-attestations-in-bulk" aria-label="Link to heading 'Delete attestations in bulk'" data-heading-content="Delete attestations in bulk" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /orgs/{org}/attestations/delete-request
-</span></code></pre>
+<h2 title="POST /orgs/{org}/attestations/delete-request (Delete attestations in bulk)" data-entry-type="Resource">Delete attestations in bulk</h2>
+<pre><code>POST /orgs/{org}/attestations/delete-request
+</code></pre>
 <p>Delete artifact attestations in bulk by either subject digests or unique ID.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h4 id="body-parameters-1">Body parameters<a href="#body-parameters-1" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>subject_digests</code></strong> (array of strings) (required)<br>
+<li><strong><code>subject_digests</code></strong> (array of strings) (required)
 List of subject digests associated with the artifact attestations to delete.</li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -107,55 +107,55 @@ List of subject digests associated with the artifact attestations to delete.</li
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="delete-by-subject-digests">Delete by subject digests<a href="#delete-by-subject-digests" aria-label="Link to heading 'Delete by subject digests'" data-heading-content="Delete by subject digests" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Delete by subject digests</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/attestations/delete-request \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "subject_digests": [
-</span><span style="color:#c0c5ce;">    "sha256:abc123",
-</span><span style="color:#c0c5ce;">    "sha512:def456"
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/attestations/delete-request \
+  -d '{
+  "subject_digests": [
+    "sha256:abc123",
+    "sha512:def456"
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
-<h4 id="delete-by-attestation-ids">Delete by attestation IDs<a href="#delete-by-attestation-ids" aria-label="Link to heading 'Delete by attestation IDs'" data-heading-content="Delete by attestation IDs" class="anchor"></a></h4>
+<h4>Delete by attestation IDs</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/attestations/delete-request \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "attestation_ids": [
-</span><span style="color:#c0c5ce;">    111,
-</span><span style="color:#c0c5ce;">    222
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/attestations/delete-request \
+  -d '{
+  "attestation_ids": [
+    111,
+    222
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
-<h2 id="delete-attestations-by-subject-digest" title="DELETE /orgs/{org}/attestations/digest/{subject_digest} (Delete attestations by subject digest)" data-entry-type="Resource">Delete attestations by subject digest<a href="#delete-attestations-by-subject-digest" aria-label="Link to heading 'Delete attestations by subject digest'" data-heading-content="Delete attestations by subject digest" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /orgs/{org}/attestations/digest/{subject_digest}
-</span></code></pre>
+<h2 title="DELETE /orgs/{org}/attestations/digest/{subject_digest} (Delete attestations by subject digest)" data-entry-type="Resource">Delete attestations by subject digest</h2>
+<pre><code>DELETE /orgs/{org}/attestations/digest/{subject_digest}
+</code></pre>
 <p>Delete an artifact attestation by subject digest.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>subject_digest</code></strong> (string) (required)<br>
+<p><strong><code>subject_digest</code></strong> (string) (required)
 Subject Digest</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -167,97 +167,97 @@ Subject Digest</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1-status-code-200">Example 1: Status Code 200<a href="#example-1-status-code-200" aria-label="Link to heading 'Example 1: Status Code 200'" data-heading-content="Example 1: Status Code 200" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example 1: Status Code 200</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/attestations/digest/SUBJECT_DIGEST
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/attestations/digest/SUBJECT_DIGEST
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
-<h4 id="example-2-status-code-204">Example 2: Status Code 204<a href="#example-2-status-code-204" aria-label="Link to heading 'Example 2: Status Code 204'" data-heading-content="Example 2: Status Code 204" class="anchor"></a></h4>
+<h4>Example 2: Status Code 204</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/attestations/digest/SUBJECT_DIGEST
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/attestations/digest/SUBJECT_DIGEST
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="list-attestation-repositories" title="GET /orgs/{org}/attestations/repositories (List attestation repositories)" data-entry-type="Resource">List attestation repositories<a href="#list-attestation-repositories" aria-label="Link to heading 'List attestation repositories'" data-heading-content="List attestation repositories" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/attestations/repositories
-</span></code></pre>
-<p>List repositories owned by the provided organization that have created at least one attested artifact.<br>
+<h2 title="GET /orgs/{org}/attestations/repositories (List attestation repositories)" data-entry-type="Resource">List attestation repositories</h2>
+<pre><code>GET /orgs/{org}/attestations/repositories
+</code></pre>
+<p>List repositories owned by the provided organization that have created at least one attested artifact.
 Results will be sorted in ascending order by repository ID.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>before</code></strong> (string)<br>
+<p><strong><code>before</code></strong> (string)
 A cursor, as given in the Link header. If specified, the query only searches for results before this cursor. For more information, see "Using pagination in the REST API."</p>
 </li>
 <li>
-<p><strong><code>after</code></strong> (string)<br>
+<p><strong><code>after</code></strong> (string)
 A cursor, as given in the Link header. If specified, the query only searches for results after this cursor. For more information, see "Using pagination in the REST API."</p>
 </li>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>predicate_type</code></strong> (string)<br>
-Optional filter for fetching attestations with a given predicate type.<br>
-This option accepts provenance, sbom, release, or freeform text<br>
+<p><strong><code>predicate_type</code></strong> (string)
+Optional filter for fetching attestations with a given predicate type.
+This option accepts provenance, sbom, release, or freeform text
 for custom predicate types.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/attestations/repositories
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/attestations/repositories
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of objects:</p>
 <ul>
 <li><code>id</code>: integer</li>
 <li><code>name</code>: string</li>
 </ul>
-<h2 id="delete-attestations-by-id" title="DELETE /orgs/{org}/attestations/{attestation_id} (Delete attestations by ID)" data-entry-type="Resource">Delete attestations by ID<a href="#delete-attestations-by-id" aria-label="Link to heading 'Delete attestations by ID'" data-heading-content="Delete attestations by ID" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /orgs/{org}/attestations/{attestation_id}
-</span></code></pre>
+<h2 title="DELETE /orgs/{org}/attestations/{attestation_id} (Delete attestations by ID)" data-entry-type="Resource">Delete attestations by ID</h2>
+<pre><code>DELETE /orgs/{org}/attestations/{attestation_id}
+</code></pre>
 <p>Delete an artifact attestation by unique ID that is associated with a repository owned by an org.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>attestation_id</code></strong> (integer) (required)<br>
+<p><strong><code>attestation_id</code></strong> (integer) (required)
 Attestation ID</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -272,74 +272,74 @@ Attestation ID</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1-status-code-200-1">Example 1: Status Code 200<a href="#example-1-status-code-200-1" aria-label="Link to heading 'Example 1: Status Code 200'" data-heading-content="Example 1: Status Code 200" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example 1: Status Code 200</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/attestations/ATTESTATION_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/attestations/ATTESTATION_ID
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
-<h4 id="example-2-status-code-204-1">Example 2: Status Code 204<a href="#example-2-status-code-204-1" aria-label="Link to heading 'Example 2: Status Code 204'" data-heading-content="Example 2: Status Code 204" class="anchor"></a></h4>
+<h4>Example 2: Status Code 204</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/attestations/ATTESTATION_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/attestations/ATTESTATION_ID
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="list-attestations" title="GET /orgs/{org}/attestations/{subject_digest} (List attestations)" data-entry-type="Resource">List attestations<a href="#list-attestations" aria-label="Link to heading 'List attestations'" data-heading-content="List attestations" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/attestations/{subject_digest}
-</span></code></pre>
-<p>List a collection of artifact attestations with a given subject digest that are associated with repositories owned by an organization.<br>
-The collection of attestations returned by this endpoint is filtered according to the authenticated user's permissions; if the authenticated user cannot read a repository, the attestations associated with that repository will not be included in the response. In addition, when using a fine-grained access token the attestations:read permission is required.<br>
+<h2 title="GET /orgs/{org}/attestations/{subject_digest} (List attestations)" data-entry-type="Resource">List attestations</h2>
+<pre><code>GET /orgs/{org}/attestations/{subject_digest}
+</code></pre>
+<p>List a collection of artifact attestations with a given subject digest that are associated with repositories owned by an organization.
+The collection of attestations returned by this endpoint is filtered according to the authenticated user's permissions; if the authenticated user cannot read a repository, the attestations associated with that repository will not be included in the response. In addition, when using a fine-grained access token the attestations:read permission is required.
 Please note: in order to offer meaningful security benefits, an attestation's signature and timestamps must be cryptographically verified, and the identity of the attestation signer must be validated. Attestations can be verified using the GitHub CLI attestation verify command. For more information, see our guide on how to use artifact attestations to establish a build's provenance.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>before</code></strong> (string)<br>
+<p><strong><code>before</code></strong> (string)
 A cursor, as given in the Link header. If specified, the query only searches for results before this cursor. For more information, see "Using pagination in the REST API."</p>
 </li>
 <li>
-<p><strong><code>after</code></strong> (string)<br>
+<p><strong><code>after</code></strong> (string)
 A cursor, as given in the Link header. If specified, the query only searches for results after this cursor. For more information, see "Using pagination in the REST API."</p>
 </li>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>subject_digest</code></strong> (string) (required)<br>
+<p><strong><code>subject_digest</code></strong> (string) (required)
 The parameter should be set to the attestation's subject's SHA256 digest, in the form sha256:HEX_DIGEST.</p>
 </li>
 <li>
-<p><strong><code>predicate_type</code></strong> (string)<br>
-Optional filter for fetching attestations with a given predicate type.<br>
-This option accepts provenance, sbom, release, or freeform text<br>
+<p><strong><code>predicate_type</code></strong> (string)
+Optional filter for fetching attestations with a given predicate type.
+This option accepts provenance, sbom, release, or freeform text
 for custom predicate types.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/attestations/SUBJECT_DIGEST
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/attestations/SUBJECT_DIGEST
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>attestations</code>: array of objects:

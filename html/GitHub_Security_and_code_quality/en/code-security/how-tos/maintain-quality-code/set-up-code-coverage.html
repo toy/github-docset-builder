@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Setting up code coverage for your repository</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">Security and code quality</a> / <a href="../index.html">How-tos</a> / <a href="index.html">Maintain quality code</a> / </nav><h1 id="setting-up-code-coverage-for-your-repository">Setting up code coverage for your repository<a href="#setting-up-code-coverage-for-your-repository" aria-label="Link to heading 'Setting up code coverage for your repository'" data-heading-content="Setting up code coverage for your repository" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Setting up code coverage for your repository</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">Security and code quality</a> / <a href="../index.html">How-tos</a> / <a href="index.html">Maintain quality code</a> / </nav><h1>Setting up code coverage for your repository</h1>
 <p>Use built-in code coverage from Code Quality to find untested code on pull requests, without paying for or maintaining a separate third-party service.</p>
 <p>You can set up code coverage for your repository in two ways:</p>
 <ul>
@@ -21,18 +21,18 @@
 <p class="markdown-alert-title">Important</p>
 <p>If you use the <strong>Restrict code coverage</strong> rule, make each status check associated with an expected coverage upload a required status check. For more information, see <a href="restrict-code-coverage.html#how-the-code-coverage-rule-works">How the code coverage rule works</a>.</p>
 </div>
-<h2 id="automatic-setup" title="Automatic setup" data-entry-type="Section">Automatic setup<a href="#automatic-setup" aria-label="Link to heading 'Automatic setup'" data-heading-content="Automatic setup" class="anchor"></a></h2>
+<h2 title="Automatic setup" data-entry-type="Section">Automatic setup</h2>
 <p>You can use the automatic setup option to generate a working code coverage workflow without manually authoring CI configuration. An agent analyzes your repository, identifies your test framework, and opens a pull request with a coverage workflow ready for review.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Automatic setup uses AI to generate the workflow file. There is no additional cost for using this feature.</p>
 </div>
-<h3 id="prerequisites-for-automatic-setup">Prerequisites for automatic setup<a href="#prerequisites-for-automatic-setup" aria-label="Link to heading 'Prerequisites for automatic setup'" data-heading-content="Prerequisites for automatic setup" class="anchor"></a></h3>
+<h3>Prerequisites for automatic setup</h3>
 <ul>
 <li>Code Quality is enabled for your repository. See <a href="enable-code-quality.html">Enabling GitHub Code Quality</a>.</li>
 <li>Your repository has an existing test suite.</li>
 </ul>
-<h3 id="generating-a-coverage-workflow-automatically">Generating a coverage workflow automatically<a href="#generating-a-coverage-workflow-automatically" aria-label="Link to heading 'Generating a coverage workflow automatically'" data-heading-content="Generating a coverage workflow automatically" class="anchor"></a></h3>
+<h3>Generating a coverage workflow automatically</h3>
 <ol>
 <li>
 <p>On GitHub, navigate to the main page of the repository.</p>
@@ -51,7 +51,7 @@
 <p>In the list, select <strong>Generate workflow with AI</strong>. Wait for the agent to analyze your repository. The agent opens a draft pull request and posts a checklist of the steps it is working through.</p>
 </li>
 <li>
-<p>To review the pull request, click <strong>Review pull request</strong>.<br>
+<p>To review the pull request, click <strong>Review pull request</strong>.
 Review the pull request once the agent completes its work. The pull request description summarizes the changes, including any project configuration updates, workflow file changes, and coverage output settings.</p>
 </li>
 <li>
@@ -60,61 +60,32 @@ Review the pull request once the agent completes its work. The pull request desc
 </li>
 </ol>
 <p>For more information about how the agent works and what to expect, see <a href="../../concepts/code-quality/automatic-code-coverage-setup.html">Automatic code coverage setup</a>.</p>
-<h2 id="manual-setup" title="Manual setup" data-entry-type="Section">Manual setup<a href="#manual-setup" aria-label="Link to heading 'Manual setup'" data-heading-content="Manual setup" class="anchor"></a></h2>
+<h2 title="Manual setup" data-entry-type="Section">Manual setup</h2>
 <p>Built-in code coverage lets you track how thoroughly your tests exercise your code, without adding a third-party service to your toolchain or budget. In the following procedures, you will generate a Cobertura XML coverage report from your test suite, upload it to GitHub, and view the coverage results on your pull requests.</p>
-<h3 id="prerequisites-for-manual-setup">Prerequisites for manual setup<a href="#prerequisites-for-manual-setup" aria-label="Link to heading 'Prerequisites for manual setup'" data-heading-content="Prerequisites for manual setup" class="anchor"></a></h3>
+<h3>Prerequisites for manual setup</h3>
 <ul>
 <li>Code Quality is enabled for your repository.</li>
 <li>Your repository has a test suite that runs in GitHub Actions.</li>
 <li>Your test framework can produce a coverage report in <strong>Cobertura XML</strong> format.</li>
 </ul>
-<h3 id="step-1-generate-a-cobertura-xml-coverage-report">Step 1: Generate a Cobertura XML coverage report<a href="#step-1-generate-a-cobertura-xml-coverage-report" aria-label="Link to heading 'Step 1: Generate a Cobertura XML coverage report'" data-heading-content="Step 1: Generate a Cobertura XML coverage report" class="anchor"></a></h3>
+<h3>Step 1: Generate a Cobertura XML coverage report</h3>
 <p>Configure your test framework to output a coverage report in the Cobertura XML format. Code coverage works with any programming language that can produce this format.</p>
 <ol>
 <li>Identify the coverage tool for your language from the table below.</li>
 <li>Add the appropriate command or configuration to your CI workflow so that a Cobertura XML file is generated each time your tests run.</li>
 </ol>
-<table>
-<thead>
-<tr>
-<th>Language</th>
-<th>Framework / Tool</th>
-<th>How to generate Cobertura XML</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Python</td>
-<td><code>pytest</code> + <code>pytest-cov</code></td>
-<td><code>pytest --cov=. --cov-report=xml</code></td>
-</tr>
-<tr>
-<td>Java</td>
-<td>JaCoCo</td>
-<td>Use the <code>cover2cover.py</code> script or the JaCoCo-to-Cobertura Gradle/Maven plugin</td>
-</tr>
-<tr>
-<td>JavaScript/TypeScript</td>
-<td>Istanbul / <code>nyc</code></td>
-<td><code>nyc report --reporter=cobertura</code></td>
-</tr>
-<tr>
-<td>Ruby</td>
-<td>SimpleCov</td>
-<td>Add <code>SimpleCov::Formatter::CoberturaFormatter</code></td>
-</tr>
-<tr>
-<td>Go</td>
-<td><code>go test</code> + <code>gocover-cobertura</code></td>
-<td><code>go test -coverprofile=cover.out &amp;&amp; gocover-cobertura &lt; cover.out &gt; coverage.xml</code></td>
-</tr>
-</tbody>
-</table>
+<p>| Language              | Framework / Tool                | How to generate Cobertura XML                                                     |
+| --------------------- | ------------------------------- | --------------------------------------------------------------------------------- |
+| Python                | <code>pytest</code> + <code>pytest-cov</code>         | <code>pytest --cov=. --cov-report=xml</code>                                                 |
+| Java                  | JaCoCo                          | Use the <code>cover2cover.py</code> script or the JaCoCo-to-Cobertura Gradle/Maven plugin    |
+| JavaScript/TypeScript | Istanbul / <code>nyc</code>                | <code>nyc report --reporter=cobertura</code>                                                 |
+| Ruby                  | SimpleCov                       | Add <code>SimpleCov::Formatter::CoberturaFormatter</code>                                    |
+| Go                    | <code>go test</code> + <code>gocover-cobertura</code> | <code>go test -coverprofile=cover.out &amp;&amp; gocover-cobertura &lt; cover.out &gt; coverage.xml</code> |</p>
 <div class="markdown-alert markdown-alert-tip">
 <p class="markdown-alert-title">Tip</p>
 <p>If your framework isn't listed above, check its documentation for Cobertura output support. Many tools either support it directly or can convert to Cobertura XML from other formats.</p>
 </div>
-<h3 id="step-2-upload-the-coverage-report">Step 2: Upload the coverage report<a href="#step-2-upload-the-coverage-report" aria-label="Link to heading 'Step 2: Upload the coverage report'" data-heading-content="Step 2: Upload the coverage report" class="anchor"></a></h3>
+<h3>Step 2: Upload the coverage report</h3>
 <p>After your tests generate a Cobertura XML report, upload it to GitHub so coverage results appear on pull requests.</p>
 <ol>
 <li>
@@ -122,14 +93,14 @@ Review the pull request once the agent completes its work. The pull request desc
 </li>
 <li>
 <p>Add the following step after the step that runs your tests and generates the coverage report:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Upload coverage report
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">if</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/upload-code-coverage@v1
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">file</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">COVERAGE-FILE-PATH.xml
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">language</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">LANGUAGE
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">label</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">LABEL
-</span></code></pre>
+<pre><code class="language-yaml">- name: Upload coverage report
+  if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+  uses: actions/upload-code-coverage@v1
+  with:
+    file: COVERAGE-FILE-PATH.xml
+    language: LANGUAGE
+    label: LABEL
+</code></pre>
 </li>
 <li>
 <p>Replace the following values:</p>
@@ -147,57 +118,57 @@ Review the pull request once the agent completes its work. The pull request desc
 <p class="markdown-alert-title">Note</p>
 <p>The upload action checks that your file is a Cobertura XML report. If it isn't, for example because your test tool produced an LCOV report, the upload step fails with the error <code>This file is not a Cobertura XML report. Upload a Cobertura XML report.</code> To fix this, configure your test framework to output Cobertura XML, or convert your report to Cobertura XML before the upload step.</p>
 </div>
-<h3 id="full-workflow-example">Full workflow example<a href="#full-workflow-example" aria-label="Link to heading 'Full workflow example'" data-heading-content="Full workflow example" class="anchor"></a></h3>
+<h3>Full workflow example</h3>
 <p>This example runs Python tests with <code>pytest-cov</code> and uploads the coverage report:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#65737e;"># This workflow runs your test suite, generates a Cobertura XML coverage report, and uploads it to GitHub. Once this workflow is committed, coverage results appear automatically on every pull request.
-</span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Code Coverage
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#65737e;"># Run on pushes to the default branch (to establish the baseline) and on pull requests (to compare against it). Code Quality compares PR branch coverage to the default branch, so both triggers are needed.
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">push</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">branches</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">main</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">pull_request</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">branches</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">main</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#65737e;"># The `code-quality: write` permission is required to upload coverage data. No other elevated permissions are needed.
-</span><span style="color:#bf616a;">permissions</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">contents</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">read
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">code-quality</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">write
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">test</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># Check out the PR head commit (not the merge commit) so coverage line numbers map correctly to the diff.
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">ref</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ github.event.pull_request.head.sha || github.sha }}
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># Replace this step with whatever language setup your project uses (Node.js, Java, Go, etc.). The upload action works with any language that produces a Cobertura XML report.
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-python@v5
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">python-version</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">3.x</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Install dependencies
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          python -m pip install --upgrade pip
-</span><span style="color:#a3be8c;">          pip install -r requirements.txt
-</span><span style="color:#a3be8c;">          pip install pytest pytest-cov
-</span><span style="color:#a3be8c;">
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># Adapt this step for your test framework. The key requirement is producing a Cobertura XML file. For other languages, see the framework table earlier in this article.
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Run tests with coverage
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">pytest --cov=. --cov-report=xml
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># This step replaces any third-party coverage upload (Codecov, Coveralls, etc.). After this runs, the `github-code-quality[bot]` bot posts a coverage summary directly on the pull request.
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Upload coverage report
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">if</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/upload-code-coverage@v1
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">file</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">coverage.xml
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">language</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Python
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">label</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">code-coverage/pytest
-</span></code></pre>
-<h3 id="step-3-view-coverage-results-on-pull-requests">Step 3: View coverage results on pull requests<a href="#step-3-view-coverage-results-on-pull-requests" aria-label="Link to heading 'Step 3: View coverage results on pull requests'" data-heading-content="Step 3: View coverage results on pull requests" class="anchor"></a></h3>
+<pre><code class="language-yaml"># This workflow runs your test suite, generates a Cobertura XML coverage report, and uploads it to GitHub. Once this workflow is committed, coverage results appear automatically on every pull request.
+name: Code Coverage
+
+# Run on pushes to the default branch (to establish the baseline) and on pull requests (to compare against it). Code Quality compares PR branch coverage to the default branch, so both triggers are needed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# The `code-quality: write` permission is required to upload coverage data. No other elevated permissions are needed.
+permissions:
+  contents: read
+  code-quality: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Check out the PR head commit (not the merge commit) so coverage line numbers map correctly to the diff.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      # Replace this step with whatever language setup your project uses (Node.js, Java, Go, etc.). The upload action works with any language that produces a Cobertura XML report.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-cov
+
+      # Adapt this step for your test framework. The key requirement is producing a Cobertura XML file. For other languages, see the framework table earlier in this article.
+      - name: Run tests with coverage
+        run: pytest --cov=. --cov-report=xml
+
+      # This step replaces any third-party coverage upload (Codecov, Coveralls, etc.). After this runs, the `github-code-quality[bot]` bot posts a coverage summary directly on the pull request.
+      - name: Upload coverage report
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-code-coverage@v1
+        with:
+          file: coverage.xml
+          language: Python
+          label: code-coverage/pytest
+</code></pre>
+<h3>Step 3: View coverage results on pull requests</h3>
 <ol>
 <li>Open a pull request (or push to an existing one) that triggers the workflow you configured.</li>
 <li>After the workflow completes, look for a comment from <code>github-code-quality[bot]</code> on the pull request. The comment includes:

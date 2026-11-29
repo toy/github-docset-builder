@@ -1,11 +1,11 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Managing caches</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">How-tos</a> / <a href="index.html">Manage workflow runs</a> / </nav><h1 id="managing-caches">Managing caches<a href="#managing-caches" aria-label="Link to heading 'Managing caches'" data-heading-content="Managing caches" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Managing caches</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">How-tos</a> / <a href="index.html">Manage workflow runs</a> / </nav><h1>Managing caches</h1>
 <p>You can monitor, filter, and delete dependency caches created from your workflows.</p>
 <p>This article describes managing caches with the GitHub web interface, but you can also manage them:</p>
 <ul>
 <li>Using the REST API. See <a href="https://docs.github.com/en/rest/actions/cache" class="external">REST API endpoints for GitHub Actions cache</a>.</li>
 <li>With the <code>gh cache</code> subcommand from the command line. See the <a href="https://cli.github.com/manual/gh_cache" class="external">GitHub CLI documentation</a>.</li>
 </ul>
-<h2 id="viewing-cache-entries" title="Viewing cache entries" data-entry-type="Section">Viewing cache entries<a href="#viewing-cache-entries" aria-label="Link to heading 'Viewing cache entries'" data-heading-content="Viewing cache entries" class="anchor"></a></h2>
+<h2 title="Viewing cache entries" data-entry-type="Section">Viewing cache entries</h2>
 <p>You can use the web interface to view a list of cache entries for a repository. In the cache list, you can see how much disk space each cache is using, when the cache was created, and when the cache was last used.</p>
 <ol>
 <li>
@@ -27,7 +27,7 @@
 <p><img src="../../../..//assets/images/help/repository/actions-cache-entry-list.png" alt="Screenshot of the list of cache entries."></p>
 </li>
 </ol>
-<h2 id="deleting-cache-entries" title="Deleting cache entries" data-entry-type="Section">Deleting cache entries<a href="#deleting-cache-entries" aria-label="Link to heading 'Deleting cache entries'" data-heading-content="Deleting cache entries" class="anchor"></a></h2>
+<h2 title="Deleting cache entries" data-entry-type="Section">Deleting cache entries</h2>
 <p>Users with <code>write</code> access to a repository can use the GitHub web interface to delete cache entries.</p>
 <ol>
 <li>
@@ -45,40 +45,40 @@
 <p><img src="../../../..//assets/images/help/repository/actions-cache-delete.png" alt="Screenshot of the list of cache entries. A trash can icon, used to delete a cache, is highlighted with a dark orange outline."></p>
 </li>
 </ol>
-<h2 id="force-deleting-cache-entries" title="Force deleting cache entries" data-entry-type="Section">Force deleting cache entries<a href="#force-deleting-cache-entries" aria-label="Link to heading 'Force deleting cache entries'" data-heading-content="Force deleting cache entries" class="anchor"></a></h2>
+<h2 title="Force deleting cache entries" data-entry-type="Section">Force deleting cache entries</h2>
 <p>Caches have branch scope restrictions in place, which means some caches have limited usage options. For more information on cache scope restrictions, see <a href="../../reference/workflows-and-actions/dependency-caching.html">Dependency caching reference</a>. If caches limited to a specific branch are using a lot of storage quota, it may cause caches from the <code>default</code> branch to be created and deleted at a high frequency.</p>
 <p>For example, a repository could have many new pull requests opened, each with their own caches that are restricted to that branch. These caches could take up the majority of the cache storage for that repository. Once a repository has reached its maximum cache storage, the cache eviction policy will create space by deleting the caches in order of last access date, from oldest to most recent. In order to prevent cache thrashing when this happens, you can set up workflows to delete caches on a faster cadence than the cache eviction policy will. You can use the GitHub CLI to delete caches for specific branches.</p>
 <p>The following example workflow uses <code>gh cache</code> to delete up to 100 caches created by a branch once a pull request is closed.</p>
 <p>To run the following example on cross-repository pull requests or pull requests from forks, you can trigger the workflow with the <code>pull_request_target</code> event. If you do use <code>pull_request_target</code> to trigger the workflow, there are security considerations to keep in mind. For more information, see <a href="../../reference/workflows-and-actions/events-that-trigger-workflows.html#pull_request_target">Events that trigger workflows</a>.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Cleanup github runner caches on closed pull requests
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">pull_request</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">types</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#a3be8c;">closed
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">cleanup</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">permissions</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">actions</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">write
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Cleanup
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          echo "Fetching list of cache keys"
-</span><span style="color:#a3be8c;">          cacheKeysForPR=$(gh cache list --ref $BRANCH --limit 100 --json id --jq '.[].id')
-</span><span style="color:#a3be8c;">
-</span><span style="color:#a3be8c;">          ## Setting this to not fail the workflow while deleting cache keys.
-</span><span style="color:#a3be8c;">          set +e
-</span><span style="color:#a3be8c;">          echo "Deleting caches..."
-</span><span style="color:#a3be8c;">          for cacheKey in $cacheKeysForPR
-</span><span style="color:#a3be8c;">          do
-</span><span style="color:#a3be8c;">              gh cache delete $cacheKey
-</span><span style="color:#a3be8c;">          done
-</span><span style="color:#a3be8c;">          echo "Done"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">GH_TOKEN</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ github.token }}
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">GH_REPO</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ github.repository }}
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">BRANCH</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">refs/pull/${{ github.event.pull_request.number }}/merge
-</span></code></pre>
+<pre><code class="language-yaml">name: Cleanup github runner caches on closed pull requests
+on:
+  pull_request:
+    types:
+      - closed
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Cleanup
+        run: |
+          echo "Fetching list of cache keys"
+          cacheKeysForPR=$(gh cache list --ref $BRANCH --limit 100 --json id --jq '.[].id')
+
+          ## Setting this to not fail the workflow while deleting cache keys.
+          set +e
+          echo "Deleting caches..."
+          for cacheKey in $cacheKeysForPR
+          do
+              gh cache delete $cacheKey
+          done
+          echo "Done"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: refs/pull/${{ github.event.pull_request.number }}/merge
+</code></pre>
 <p>Alternatively, you can use the API to automatically list or delete all caches on your own cadence. For more information, see <a href="https://docs.github.com/en/rest/actions/cache#about-the-cache-in-github-actions" class="external">REST API endpoints for GitHub Actions cache</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

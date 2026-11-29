@@ -1,104 +1,104 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>database import</title><link rel="stylesheet" href="../../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../../index.html">Security and code quality</a> / <a href="../../../index.html">Reference</a> / <a href="../../index.html">Code scanning</a> / <a href="../index.html">CodeQL</a> / <a href="index.html">CodeQL CLI manual</a> / </nav><h1 id="database-import">database import<a href="#database-import" aria-label="Link to heading 'database import'" data-heading-content="database import" class="anchor"></a></h1>
-<p>[Advanced] [Plumbing] Import unfinalized database(s) into another<br>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>database import</title><link rel="stylesheet" href="../../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../../index.html">Security and code quality</a> / <a href="../../../index.html">Reference</a> / <a href="../../index.html">Code scanning</a> / <a href="../index.html">CodeQL</a> / <a href="index.html">CodeQL CLI manual</a> / </nav><h1>database import</h1>
+<p>[Advanced] [Plumbing] Import unfinalized database(s) into another
 unfinalized database.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>This content describes the most recent release of the CodeQL CLI. For more information about this release, see <a href="https://github.com/github/codeql-cli-binaries/releases" class="external">https://github.com/github/codeql-cli-binaries/releases</a>.</p>
 <p>To see details of the options available for this command in an earlier release, run the command with the <span style="white-space: nowrap;"><code>--help</code></span> option in your terminal.</p>
 </div>
-<h2 id="synopsis" title="Synopsis" data-entry-type="Section">Synopsis<a href="#synopsis" aria-label="Link to heading 'Synopsis'" data-heading-content="Synopsis" class="anchor"></a></h2>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">codeql database import [--dbscheme=&lt;file&gt;] [--threads=&lt;num&gt;] [--ram=&lt;MB&gt;] &lt;options&gt;... -- &lt;database&gt; &lt;additionalDbs&gt;...
-</span></code></pre>
-<h2 id="description" title="Description" data-entry-type="Section">Description<a href="#description" aria-label="Link to heading 'Description'" data-heading-content="Description" class="anchor"></a></h2>
-<p><span data-escaped-char="">[</span>Advanced] <span data-escaped-char="">[</span>Plumbing] Import unfinalized database(s) into another<br>
+<h2 title="Synopsis" data-entry-type="Section">Synopsis</h2>
+<pre><code class="language-shell">codeql database import [--dbscheme=&lt;file&gt;] [--threads=&lt;num&gt;] [--ram=&lt;MB&gt;] &lt;options&gt;... -- &lt;database&gt; &lt;additionalDbs&gt;...
+</code></pre>
+<h2 title="Description" data-entry-type="Section">Description</h2>
+<p>[Advanced] [Plumbing] Import unfinalized database(s) into another
 unfinalized database.</p>
-<p>The result of this command is that the target database (the one in the<br>
-<em>first</em> argument) will be augmented with the data from all the other<br>
-databases passed. In particular, TRAP files from the other databases<br>
+<p>The result of this command is that the target database (the one in the
+<em>first</em> argument) will be augmented with the data from all the other
+databases passed. In particular, TRAP files from the other databases
 will be imported and sources in them will be copied.</p>
-<p>Note that this command will probably not have the desired effect in most<br>
-cases. In particular, the resulting database may not correctly track<br>
-dataflow between the partial databases that were combined. It is only<br>
-intended to be used in certain advanced scenarios involving distributed<br>
-build systems where special care has been taken in how the build was<br>
-separated in order to ensure that the resulting final database is<br>
+<p>Note that this command will probably not have the desired effect in most
+cases. In particular, the resulting database may not correctly track
+dataflow between the partial databases that were combined. It is only
+intended to be used in certain advanced scenarios involving distributed
+build systems where special care has been taken in how the build was
+separated in order to ensure that the resulting final database is
 meaningful.</p>
-<h2 id="options" title="Options" data-entry-type="Section">Options<a href="#options" aria-label="Link to heading 'Options'" data-heading-content="Options" class="anchor"></a></h2>
-<h3 id="primary-options">Primary Options<a href="#primary-options" aria-label="Link to heading 'Primary Options'" data-heading-content="Primary Options" class="anchor"></a></h3>
-<h4 id="database"><code>&lt;database&gt;</code><a href="#database" aria-label="Link to heading '&lt;database&gt;'" data-heading-content="&lt;database&gt;" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Mandatory] Path to the CodeQL database under construction. This must<br>
+<h2 title="Options" data-entry-type="Section">Options</h2>
+<h3>Primary Options</h3>
+<h4><code>&lt;database&gt;</code></h4>
+<p>[Mandatory] Path to the CodeQL database under construction. This must
 have been prepared for extraction with <a href="database-init.html">codeql database init</a>.</p>
-<p>If the <code>--db-cluster</code> option is given, this is not a database itself,<br>
-but a directory that <em>contains</em> databases, and all of those databases<br>
+<p>If the <code>--db-cluster</code> option is given, this is not a database itself,
+but a directory that <em>contains</em> databases, and all of those databases
 will be processed together.</p>
-<h4 id="additionaldbs"><code>&lt;additionalDbs&gt;...</code><a href="#additionaldbs" aria-label="Link to heading '&lt;additionalDbs&gt;...'" data-heading-content="&lt;additionalDbs&gt;..." class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Mandatory] Paths to the unfinished database(s) that should imported<br>
+<h4><code>&lt;additionalDbs&gt;...</code></h4>
+<p>[Mandatory] Paths to the unfinished database(s) that should imported
 into the first database.</p>
-<p>If the <code>--db-cluster</code> option is given, it is expected that these will be<br>
+<p>If the <code>--db-cluster</code> option is given, it is expected that these will be
 database clusters rather than individual CodeQL databases.</p>
-<h4 id="--no-db-cluster"><code>--[no-]db-cluster</code><a href="#--no-db-cluster" aria-label="Link to heading '--[no-]db-cluster'" data-heading-content="--[no-]db-cluster" class="anchor"></a></h4>
-<p>Indicates that the directory given on the command line is not a database<br>
-itself, but a directory that <em>contains</em> one or more databases under<br>
+<h4><code>--[no-]db-cluster</code></h4>
+<p>Indicates that the directory given on the command line is not a database
+itself, but a directory that <em>contains</em> one or more databases under
 construction. Those databases will be processed together.</p>
-<h3 id="options-for-controlling-the-trap-import-operation">Options for controlling the TRAP import operation<a href="#options-for-controlling-the-trap-import-operation" aria-label="Link to heading 'Options for controlling the TRAP import operation'" data-heading-content="Options for controlling the TRAP import operation" class="anchor"></a></h3>
-<h4 id="-s---dbschemefile"><code>-S, --dbscheme=&lt;file&gt;</code><a href="#-s---dbschemefile" aria-label="Link to heading '-S, --dbscheme=&lt;file&gt;'" data-heading-content="-S, --dbscheme=&lt;file&gt;" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Override the auto-detected dbscheme definition that the<br>
-TRAP files are assumed to adhere to. Normally, this is taken from the<br>
+<h3>Options for controlling the TRAP import operation</h3>
+<h4><code>-S, --dbscheme=&lt;file&gt;</code></h4>
+<p>[Advanced] Override the auto-detected dbscheme definition that the
+TRAP files are assumed to adhere to. Normally, this is taken from the
 database's extractor.</p>
-<h4 id="-j---threadsnum"><code>-j, --threads=&lt;num&gt;</code><a href="#-j---threadsnum" aria-label="Link to heading '-j, --threads=&lt;num&gt;'" data-heading-content="-j, --threads=&lt;num&gt;" class="anchor"></a></h4>
+<h4><code>-j, --threads=&lt;num&gt;</code></h4>
 <p>Use this many threads for the import operation.</p>
-<p>Defaults to 1. You can pass 0 to use one thread per core on the machine,<br>
-or -<em>N</em> to leave <em>N</em> cores unused (except still use at least one<br>
+<p>Defaults to 1. You can pass 0 to use one thread per core on the machine,
+or -<em>N</em> to leave <em>N</em> cores unused (except still use at least one
 thread).</p>
-<h4 id="-m---rammb"><code>-M, --ram=&lt;MB&gt;</code><a href="#-m---rammb" aria-label="Link to heading '-M, --ram=&lt;MB&gt;'" data-heading-content="-M, --ram=&lt;MB&gt;" class="anchor"></a></h4>
+<h4><code>-M, --ram=&lt;MB&gt;</code></h4>
 <p>Use this much memory for the import operation.</p>
-<h3 id="options-for-checking-imported-trap">Options for checking imported TRAP<a href="#options-for-checking-imported-trap" aria-label="Link to heading 'Options for checking imported TRAP'" data-heading-content="Options for checking imported TRAP" class="anchor"></a></h3>
-<h4 id="--no-check-undefined-labels"><code>--[no-]check-undefined-labels</code><a href="#--no-check-undefined-labels" aria-label="Link to heading '--[no-]check-undefined-labels'" data-heading-content="--[no-]check-undefined-labels" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Report errors for undefined labels.</p>
-<h4 id="--no-check-unused-labels"><code>--[no-]check-unused-labels</code><a href="#--no-check-unused-labels" aria-label="Link to heading '--[no-]check-unused-labels'" data-heading-content="--[no-]check-unused-labels" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Report errors for unused labels.</p>
-<h4 id="--no-check-repeated-labels"><code>--[no-]check-repeated-labels</code><a href="#--no-check-repeated-labels" aria-label="Link to heading '--[no-]check-repeated-labels'" data-heading-content="--[no-]check-repeated-labels" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Report errors for repeated labels.</p>
-<h4 id="--no-check-redefined-labels"><code>--[no-]check-redefined-labels</code><a href="#--no-check-redefined-labels" aria-label="Link to heading '--[no-]check-redefined-labels'" data-heading-content="--[no-]check-redefined-labels" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Report errors for redefined labels.</p>
-<h4 id="--no-check-use-before-definition"><code>--[no-]check-use-before-definition</code><a href="#--no-check-use-before-definition" aria-label="Link to heading '--[no-]check-use-before-definition'" data-heading-content="--[no-]check-use-before-definition" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Report errors for labels used before they're defined.</p>
-<h4 id="--no-fail-on-trap-errors"><code>--[no-]fail-on-trap-errors</code><a href="#--no-fail-on-trap-errors" aria-label="Link to heading '--[no-]fail-on-trap-errors'" data-heading-content="--[no-]fail-on-trap-errors" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Exit non-zero if an error occurs during trap import.</p>
-<h4 id="--no-include-location-in-star"><code>--[no-]include-location-in-star</code><a href="#--no-include-location-in-star" aria-label="Link to heading '--[no-]include-location-in-star'" data-heading-content="--[no-]include-location-in-star" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Construct entity IDs that encode the location in the TRAP<br>
-file they came from. Can be useful for debugging of TRAP generators, but<br>
+<h3>Options for checking imported TRAP</h3>
+<h4><code>--[no-]check-undefined-labels</code></h4>
+<p>[Advanced] Report errors for undefined labels.</p>
+<h4><code>--[no-]check-unused-labels</code></h4>
+<p>[Advanced] Report errors for unused labels.</p>
+<h4><code>--[no-]check-repeated-labels</code></h4>
+<p>[Advanced] Report errors for repeated labels.</p>
+<h4><code>--[no-]check-redefined-labels</code></h4>
+<p>[Advanced] Report errors for redefined labels.</p>
+<h4><code>--[no-]check-use-before-definition</code></h4>
+<p>[Advanced] Report errors for labels used before they're defined.</p>
+<h4><code>--[no-]fail-on-trap-errors</code></h4>
+<p>[Advanced] Exit non-zero if an error occurs during trap import.</p>
+<h4><code>--[no-]include-location-in-star</code></h4>
+<p>[Advanced] Construct entity IDs that encode the location in the TRAP
+file they came from. Can be useful for debugging of TRAP generators, but
 takes up a lot of space in the dataset.</p>
-<h4 id="--no-linkage-aware-import"><code>--[no-]linkage-aware-import</code><a href="#--no-linkage-aware-import" aria-label="Link to heading '--[no-]linkage-aware-import'" data-heading-content="--[no-]linkage-aware-import" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Controls whether <a href="dataset-import.html">codeql dataset import</a> is linkage-aware <em>(default)</em> or not. On projects where this part of database creation<br>
-consumes too much memory, disabling this option may help them progress<br>
+<h4><code>--[no-]linkage-aware-import</code></h4>
+<p>[Advanced] Controls whether <a href="dataset-import.html">codeql dataset import</a> is linkage-aware <em>(default)</em> or not. On projects where this part of database creation
+consumes too much memory, disabling this option may help them progress
 at the expense of database completeness.</p>
 <p>Available since <code>v2.15.3</code>.</p>
-<h3 id="common-options">Common options<a href="#common-options" aria-label="Link to heading 'Common options'" data-heading-content="Common options" class="anchor"></a></h3>
-<h4 id="-h---help"><code>-h, --help</code><a href="#-h---help" aria-label="Link to heading '-h, --help'" data-heading-content="-h, --help" class="anchor"></a></h4>
+<h3>Common options</h3>
+<h4><code>-h, --help</code></h4>
 <p>Show this help text.</p>
-<h4 id="-jopt"><code>-J=&lt;opt&gt;</code><a href="#-jopt" aria-label="Link to heading '-J=&lt;opt&gt;'" data-heading-content="-J=&lt;opt&gt;" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Give option to the JVM running the command.</p>
+<h4><code>-J=&lt;opt&gt;</code></h4>
+<p>[Advanced] Give option to the JVM running the command.</p>
 <p>(Beware that options containing spaces will not be handled correctly.)</p>
-<h4 id="-v---verbose"><code>-v, --verbose</code><a href="#-v---verbose" aria-label="Link to heading '-v, --verbose'" data-heading-content="-v, --verbose" class="anchor"></a></h4>
+<h4><code>-v, --verbose</code></h4>
 <p>Incrementally increase the number of progress messages printed.</p>
-<h4 id="-q---quiet"><code>-q, --quiet</code><a href="#-q---quiet" aria-label="Link to heading '-q, --quiet'" data-heading-content="-q, --quiet" class="anchor"></a></h4>
+<h4><code>-q, --quiet</code></h4>
 <p>Incrementally decrease the number of progress messages printed.</p>
-<h4 id="--verbositylevel"><code>--verbosity=&lt;level&gt;</code><a href="#--verbositylevel" aria-label="Link to heading '--verbosity=&lt;level&gt;'" data-heading-content="--verbosity=&lt;level&gt;" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Explicitly set the verbosity level to one of errors,<br>
-warnings, progress, progress+, progress++, progress+++. Overrides <code>-v</code><br>
+<h4><code>--verbosity=&lt;level&gt;</code></h4>
+<p>[Advanced] Explicitly set the verbosity level to one of errors,
+warnings, progress, progress+, progress++, progress+++. Overrides <code>-v</code>
 and <code>-q</code>.</p>
-<h4 id="--logdirdir"><code>--logdir=&lt;dir&gt;</code><a href="#--logdirdir" aria-label="Link to heading '--logdir=&lt;dir&gt;'" data-heading-content="--logdir=&lt;dir&gt;" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Write detailed logs to one or more files in the given<br>
-directory, with generated names that include timestamps and the name of<br>
+<h4><code>--logdir=&lt;dir&gt;</code></h4>
+<p>[Advanced] Write detailed logs to one or more files in the given
+directory, with generated names that include timestamps and the name of
 the running subcommand.</p>
-<p>(To write a log file with a name you have full control over, instead<br>
+<p>(To write a log file with a name you have full control over, instead
 give <code>--log-to-stderr</code> and redirect stderr as desired.)</p>
-<h4 id="--common-cachesdir"><code>--common-caches=&lt;dir&gt;</code><a href="#--common-cachesdir" aria-label="Link to heading '--common-caches=&lt;dir&gt;'" data-heading-content="--common-caches=&lt;dir&gt;" class="anchor"></a></h4>
-<p><span data-escaped-char="">[</span>Advanced] Controls the location of cached data on disk that will<br>
-persist between several runs of the CLI, such as downloaded QL packs and<br>
-compiled query plans. If not set explicitly, this defaults to a<br>
-directory named <code>.codeql</code> in the user's home directory; it will be<br>
+<h4><code>--common-caches=&lt;dir&gt;</code></h4>
+<p>[Advanced] Controls the location of cached data on disk that will
+persist between several runs of the CLI, such as downloaded QL packs and
+compiled query plans. If not set explicitly, this defaults to a
+directory named <code>.codeql</code> in the user's home directory; it will be
 created if it doesn't already exist.</p>
 <p>Available since <code>v2.15.2</code>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using GitHub-hosted runners</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Manage runners</a> / <a href="index.html">GitHub-hosted runners</a> / </nav><h1 id="using-github-hosted-runners">Using GitHub-hosted runners<a href="#using-github-hosted-runners" aria-label="Link to heading 'Using GitHub-hosted runners'" data-heading-content="Using GitHub-hosted runners" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using GitHub-hosted runners</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Manage runners</a> / <a href="index.html">GitHub-hosted runners</a> / </nav><h1>Using GitHub-hosted runners</h1>
 <p>You can assign a job to run on a virtual machine hosted by GitHub.</p>
-<h2 id="using-a-github-hosted-runner" title="Using a GitHub-hosted runner" data-entry-type="Section">Using a GitHub-hosted runner<a href="#using-a-github-hosted-runner" aria-label="Link to heading 'Using a GitHub-hosted runner'" data-heading-content="Using a GitHub-hosted runner" class="anchor"></a></h2>
+<h2 title="Using a GitHub-hosted runner" data-entry-type="Section">Using a GitHub-hosted runner</h2>
 <p>To use a GitHub-hosted runner, create a job and use <code>runs-on</code> to specify the type of runner that will process the job, such as <code>ubuntu-latest</code>, <code>windows-latest</code>, or <code>macos-latest</code>. For the full list of runner types, see <a href="../../../reference/runners/github-hosted-runners.html#supported-runners-and-hardware-resources">GitHub-hosted runners reference</a>. If you have <code>repo: write</code> access to a repository, you can view a list of the runners available to use in workflows in the repository. For more information, see <a href="#viewing-available-runners-for-a-repository">Viewing available runners for a repository</a>.</p>
 <p>When the job begins, GitHub automatically provisions a new VM for that job. All steps in the job execute on the VM, allowing the steps in that job to share information using the runner's filesystem. You can run workflows directly on the VM or in a Docker container. When the job has finished, the VM is automatically decommissioned.</p>
 <p>The following diagram demonstrates how two jobs in a workflow are executed on two different GitHub-hosted runners.</p>
@@ -10,43 +10,43 @@
 <li>The job named <code>Run-npm-on-Ubuntu</code> is executed on a Linux VM, because the job's <code>runs-on:</code> specifies <code>ubuntu-latest</code>.</li>
 <li>The job named <code>Run-PSScriptAnalyzer-on-Windows</code> is executed on a Windows VM, because the job's <code>runs-on:</code> specifies <code>windows-latest</code>.</li>
 </ul>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Run commands on different operating systems
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">push</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">branches</span><span style="color:#c0c5ce;">: [ </span><span style="color:#a3be8c;">main </span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">pull_request</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">branches</span><span style="color:#c0c5ce;">: [ </span><span style="color:#a3be8c;">main </span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">Run-npm-on-Ubuntu</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Run npm on Ubuntu
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">14</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm help
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">Run-PSScriptAnalyzer-on-Windows</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Run PSScriptAnalyzer on Windows
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">windows-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Install PSScriptAnalyzer module
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">pwsh
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          Set-PSRepository PSGallery -InstallationPolicy Trusted
-</span><span style="color:#a3be8c;">          Install-Module PSScriptAnalyzer -ErrorAction Stop
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Get list of rules
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">pwsh
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          Get-ScriptAnalyzerRule
-</span></code></pre>
+<pre><code class="language-yaml">name: Run commands on different operating systems
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  Run-npm-on-Ubuntu:
+    name: Run npm on Ubuntu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '14'
+      - run: npm help
+
+  Run-PSScriptAnalyzer-on-Windows:
+    name: Run PSScriptAnalyzer on Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install PSScriptAnalyzer module
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -ErrorAction Stop
+      - name: Get list of rules
+        shell: pwsh
+        run: |
+          Get-ScriptAnalyzerRule
+</code></pre>
 <p>While the job runs, the logs and output can be viewed in the GitHub UI:</p>
 <p><img src="../../../../..//assets/images/help/repository/actions-runner-output.png" alt="Screenshot of a workflow run. The steps for the &quot;Run PSScriptAnalyzer on Windows&quot; job are displayed."></p>
 <p>The GitHub Actions runner application is open source. You can contribute and file issues in the <a href="https://github.com/actions/runner" class="external">runner</a> repository.</p>
-<h2 id="viewing-available-runners-for-a-repository" title="Viewing available runners for a repository" data-entry-type="Section">Viewing available runners for a repository<a href="#viewing-available-runners-for-a-repository" aria-label="Link to heading 'Viewing available runners for a repository'" data-heading-content="Viewing available runners for a repository" class="anchor"></a></h2>
+<h2 title="Viewing available runners for a repository" data-entry-type="Section">Viewing available runners for a repository</h2>
 <p>If you have <code>repo: write</code> access to a repository, you can view a list of the runners available to the repository.</p>
 <ol>
 <li>

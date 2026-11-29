@@ -1,17 +1,17 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>CodeQL build options and steps for compiled languages</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">Security and code quality</a> / <a href="../../index.html">Reference</a> / <a href="../index.html">Code scanning</a> / <a href="index.html">CodeQL</a> / </nav><h1 id="codeql-build-options-and-steps-for-compiled-languages">CodeQL build options and steps for compiled languages<a href="#codeql-build-options-and-steps-for-compiled-languages" aria-label="Link to heading 'CodeQL build options and steps for compiled languages'" data-heading-content="CodeQL build options and steps for compiled languages" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>CodeQL build options and steps for compiled languages</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">Security and code quality</a> / <a href="../../index.html">Reference</a> / <a href="../index.html">Code scanning</a> / <a href="index.html">CodeQL</a> / </nav><h1>CodeQL build options and steps for compiled languages</h1>
 <p>Learn how CodeQL builds compiled languages, including available build modes and language-specific autobuild behavior for C/C++, C#, Go, Java, Kotlin, Rust, and Swift.</p>
-<h2 id="autobuild-steps-for-compiled-languages" title="Autobuild steps for compiled languages" data-entry-type="Section">Autobuild steps for compiled languages<a href="#autobuild-steps-for-compiled-languages" aria-label="Link to heading 'Autobuild steps for compiled languages'" data-heading-content="Autobuild steps for compiled languages" class="anchor"></a></h2>
+<h2 title="Autobuild steps for compiled languages" data-entry-type="Section">Autobuild steps for compiled languages</h2>
 <p>GitHub-hosted runners are always run with the software required by <code>autobuild</code>. If you use self-hosted runners for GitHub Actions, you may need to install additional software to use the <code>autobuild</code> process. Additionally, if your repository requires a specific version of a build tool, you may need to install it manually.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>If your workflow uses a <code>language</code> matrix, <code>autobuild</code> attempts to build each of the compiled languages listed in the matrix. Without a matrix <code>autobuild</code> attempts to build the supported compiled language that has the most source files in the repository. With the exception of Go, analysis of other compiled languages in your repository will fail unless you supply explicit build commands.</p>
 </div>
-<h2 id="building-cc" title="Building C/C++" data-entry-type="Section">Building C/C++<a href="#building-cc" aria-label="Link to heading 'Building C/C++'" data-heading-content="Building C/C++" class="anchor"></a></h2>
+<h2 title="Building C/C++" data-entry-type="Section">Building C/C++</h2>
 <p>CodeQL supports build modes <code>none</code>, <code>autobuild</code> or <code>manual</code> for C/C++ code.</p>
 <p>When you enable default setup for a repository that contains C/C++ code, the build mode is set to <code>none</code> automatically.</p>
-<h3 id="no-build-for-cc">No build for C/C++<a href="#no-build-for-cc" aria-label="Link to heading 'No build for C/C++'" data-heading-content="No build for C/C++" class="anchor"></a></h3>
+<h3>No build for C/C++</h3>
 <p>CodeQL will infer C/C++ compilation units through source file extensions. For each source file found, compilation flags and include paths are inferred by inspecting the codebase without the need for a working build command.</p>
-<h4 id="accuracy-of-no-build-analysis-for-cc">Accuracy of no build analysis for C/C++<a href="#accuracy-of-no-build-analysis-for-cc" aria-label="Link to heading 'Accuracy of no build analysis for C/C++'" data-heading-content="Accuracy of no build analysis for C/C++" class="anchor"></a></h4>
+<h4>Accuracy of no build analysis for C/C++</h4>
 <p>Creating a CodeQL C/C++ database without a build may produce less accurate results than using <code>autobuild</code> or manual build steps in some cases; for example, if:</p>
 <ul>
 <li>The code depends heavily on custom macros/defines not available in existing headers</li>
@@ -23,49 +23,35 @@
 <li>Ensure external dependencies (headers) are available in system include directories or in the workspace</li>
 <li>Run the extraction on the target platform. For example, choose a Windows runner to analyze Windows projects to give access to platform specific headers and compilers</li>
 </ul>
-<h3 id="autobuild-summary-for-cc">Autobuild summary for C/C++<a href="#autobuild-summary-for-cc" aria-label="Link to heading 'Autobuild summary for C/C++'" data-heading-content="Autobuild summary for C/C++" class="anchor"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Supported system type</th>
-<th>System name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Operating system</td>
-<td>Windows, macOS, and Linux</td>
-</tr>
-<tr>
-<td>Build system</td>
-<td>Windows: MSbuild and build scripts<br>Linux and macOS: Autoconf, Make, CMake, qmake, Meson, Waf, SCons, Linux Kbuild, and build scripts</td>
-</tr>
-</tbody>
-</table>
+<h3>Autobuild summary for C/C++</h3>
+<p>| Supported system type | System name                                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Operating system      | Windows, macOS, and Linux                                                                                                                |
+| Build system          | Windows: MSbuild and build scripts<br>Linux and macOS: Autoconf, Make, CMake, qmake, Meson, Waf, SCons, Linux Kbuild, and build scripts |</p>
 <p>The behavior of the <code>autobuild</code> step varies according to the operating system that the extraction runs on.</p>
-<h3 id="windows-autodetection">Windows autodetection<a href="#windows-autodetection" aria-label="Link to heading 'Windows autodetection'" data-heading-content="Windows autodetection" class="anchor"></a></h3>
+<h3>Windows autodetection</h3>
 <p>On Windows, the <code>autobuild</code> step attempts to autodetect a suitable build method for C/C++ using the following approach:</p>
 <ol>
-<li>Invoke <code>MSBuild.exe</code> on the solution (<code>.sln</code>) or project (<code>.vcxproj</code>) file closest to the root.<br>
+<li>Invoke <code>MSBuild.exe</code> on the solution (<code>.sln</code>) or project (<code>.vcxproj</code>) file closest to the root.
 If <code>autobuild</code> detects multiple solution or project files at the same (shortest) depth from the top level directory, it will attempt to build all of them.</li>
 <li>Invoke a script that looks like a build script—<em>build.bat</em>, <em>build.cmd</em>, <em>and build.exe</em> (in that order).</li>
 </ol>
-<h3 id="linux-and-macos-autodetection">Linux and macOS autodetection<a href="#linux-and-macos-autodetection" aria-label="Link to heading 'Linux and macOS autodetection'" data-heading-content="Linux and macOS autodetection" class="anchor"></a></h3>
+<h3>Linux and macOS autodetection</h3>
 <p>On Linux and macOS, the <code>autobuild</code> step reviews the files present in the repository to determine the build system used:</p>
 <ol>
 <li>Look for a build system in the root directory.</li>
 <li>If none are found, search subdirectories for a unique directory with a build system for C/C++.</li>
 <li>Run an appropriate command to configure the system.</li>
 </ol>
-<h4 id="runner-requirements-for-cc">Runner requirements for C/C++<a href="#runner-requirements-for-cc" aria-label="Link to heading 'Runner requirements for C/C++'" data-heading-content="Runner requirements for C/C++" class="anchor"></a></h4>
+<h4>Runner requirements for C/C++</h4>
 <p>On Ubuntu Linux runners, <code>autobuild</code> may try to automatically install dependencies required by the detected configuration and build steps. By default, this behavior is enabled on GitHub-hosted runners and disabled on self-hosted runners. You can enable or disable this feature explicitly by setting <code>CODEQL_EXTRACTOR_CPP_AUTOINSTALL_DEPENDENCIES</code> to <code>true</code> or <code>false</code> in the environment. For more information about defining environment variables, see <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables#defining-environment-variables-for-a-single-workflow" class="external">Store information in variables</a>.</p>
-<p>For self-hosted runners, unless automatic installation of dependencies is enabled, you will likely need to install the <code>gcc</code> compiler, and specific projects may also require access to <code>clang</code> or <code>msvc</code> executables. You will also need to install the build system (for example <code>msbuild</code>, <code>make</code>, <code>cmake</code>, <code>bazel</code>) and utilities (such as <code>python</code>, <code>perl</code>, <code>lex</code>, and <code>yacc</code>) that your projects depend on.<br>
+<p>For self-hosted runners, unless automatic installation of dependencies is enabled, you will likely need to install the <code>gcc</code> compiler, and specific projects may also require access to <code>clang</code> or <code>msvc</code> executables. You will also need to install the build system (for example <code>msbuild</code>, <code>make</code>, <code>cmake</code>, <code>bazel</code>) and utilities (such as <code>python</code>, <code>perl</code>, <code>lex</code>, and <code>yacc</code>) that your projects depend on.
 If you enable automatic installation of dependencies, you must ensure that the runner is using Ubuntu and that it can run <code>sudo apt-get</code> without requiring a password.</p>
 <p>Windows runners require <code>powershell.exe</code> to be on the <code>PATH</code>.</p>
-<h2 id="building-c" title="Building C#" data-entry-type="Section">Building C<span data-escaped-char="">#</span><a href="#building-c" aria-label="Link to heading 'Building C#'" data-heading-content="Building C#" class="anchor"></a></h2>
+<h2 title="Building C#" data-entry-type="Section">Building C#</h2>
 <p>CodeQL supports build modes <code>none</code>, <code>autobuild</code> or <code>manual</code> for C# code.</p>
 <p>When you enable default setup for a repository that contains C# code, the build mode is set to <code>none</code> automatically.</p>
-<h3 id="no-build-for-c">No build for C<span data-escaped-char="">#</span><a href="#no-build-for-c" aria-label="Link to heading 'No build for C#'" data-heading-content="No build for C#" class="anchor"></a></h3>
+<h3>No build for C#</h3>
 <p>CodeQL restores dependencies and generates a few additional source files, to give more accurate results, before creating a database from all the source files and dependencies.</p>
 <p>Dependencies are restored using multiple heuristics and strategies. The following files are the primary source of information: <code>*.csproj</code>, <code>*.sln</code>, <code>nuget.config</code>, <code>packages.config</code>, <code>global.json</code>, and <code>project.assets.json</code>. If a private NuGet feed is defined for the organization, this is also used, see <a href="../../../how-tos/secure-at-scale/configure-organization-security/manage-usage-and-access/giving-org-access-private-registries.html#code-scanning-default-setup-access-to-private-registries">Code scanning default setup access to private registries</a> and <a href="../code-scanning-logs.html#diagnostic-information-for-private-package-registries">Determining whether code scanning default setup used any private registries</a>.</p>
 <p>The following generated source files are optional, but significantly increase the correctness of the CodeQL database:</p>
@@ -74,7 +60,7 @@ If you enable automatic installation of dependencies, you must ensure that the r
 <li>ASP.NET core view files, <code>.cshtml</code> files are converted to <code>.cs</code> files.</li>
 </ul>
 <p>The information from the dependency assembly names, generated source files, dependencies stored in private feeds, and the source files in the repository is compiled and used to create a CodeQL database.</p>
-<h4 id="accuracy-of-no-build-analysis-for-c">Accuracy of no build analysis for C<span data-escaped-char="">#</span><a href="#accuracy-of-no-build-analysis-for-c" aria-label="Link to heading 'Accuracy of no build analysis for C#'" data-heading-content="Accuracy of no build analysis for C#" class="anchor"></a></h4>
+<h4>Accuracy of no build analysis for C#</h4>
 <p>Creating a CodeQL database without building the full code relies on being able to restore dependencies and being able to compile together the source files in the repository. When there are problems restoring dependencies or compiling the source code, this can affect the accuracy of the CodeQL database and code scanning analysis results.</p>
 <p>You can ensure a more accurate analysis by taking the following steps:</p>
 <ul>
@@ -83,80 +69,52 @@ If you enable automatic installation of dependencies, you must ensure that the r
 <li>Check whether multiple versions of .NET are referenced, for example, <code>net48</code>, <code>net5.0</code>, and <code>netstandard1.6</code>. CodeQL can use only one version and this may affect accuracy.</li>
 <li>Avoid colliding class names, otherwise this may cause missing method call targets, which has an impact on dataflow analysis.</li>
 </ul>
-<h3 id="autobuild-summary-for-c">Autobuild summary for C<span data-escaped-char="">#</span><a href="#autobuild-summary-for-c" aria-label="Link to heading 'Autobuild summary for C#'" data-heading-content="Autobuild summary for C#" class="anchor"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Supported system type</th>
-<th>System name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Operating system</td>
-<td>Windows, macOS, and Linux</td>
-</tr>
-<tr>
-<td>Build system</td>
-<td>.NET and MSbuild, as well as build scripts</td>
-</tr>
-</tbody>
-</table>
-<h4 id="windows-autodetection-1">Windows autodetection<a href="#windows-autodetection-1" aria-label="Link to heading 'Windows autodetection'" data-heading-content="Windows autodetection" class="anchor"></a></h4>
+<h3>Autobuild summary for C#</h3>
+<p>| Supported system type | System name                                |
+| --------------------- | ------------------------------------------ |
+| Operating system      | Windows, macOS, and Linux                  |
+| Build system          | .NET and MSbuild, as well as build scripts |</p>
+<h4>Windows autodetection</h4>
 <p>The <code>autobuild</code> process attempts to autodetect a suitable build method for C# using the following approach:</p>
 <ol>
 <li>Invoke <code>dotnet build</code> on the solution (<code>.sln</code>) or project (<code>.csproj</code>) file closest to the root.</li>
-<li>Invoke <code>MSBuild.exe</code> on the solution or project file closest to the root.<br>
+<li>Invoke <code>MSBuild.exe</code> on the solution or project file closest to the root.
 If <code>autobuild</code> detects multiple solution or project files at the same (shortest) depth from the top level directory, it will attempt to build all of them.</li>
 <li>Invoke a script that looks like a build script—<code>build.bat</code>, <code>build.cmd</code>, and <code>build.exe</code> (in that order).</li>
 </ol>
-<h4 id="runner-requirements-for-c-on-windows">Runner requirements for C# on Windows<a href="#runner-requirements-for-c-on-windows" aria-label="Link to heading 'Runner requirements for C# on Windows'" data-heading-content="Runner requirements for C# on Windows" class="anchor"></a></h4>
+<h4>Runner requirements for C# on Windows</h4>
 <p>For .NET Core application development on self-hosted runners, the .NET SDK is required (for <code>dotnet</code>).</p>
 <p>For .NET Framework application development, you will need Microsoft Build Tools (for <code>msbuild</code>) and NuGet CLI (for <code>nuget</code>).</p>
 <p>Windows runners require <code>powershell.exe</code> to be on the <code>PATH</code>.</p>
 <p>If you plan to create CodeQL databases using <code>build-mode: none</code>, you also need to provide access to the public internet, or you must ensure that access to a private NuGet feed is available.</p>
-<h4 id="linux-and-macos-autodetection-1">Linux and macOS autodetection<a href="#linux-and-macos-autodetection-1" aria-label="Link to heading 'Linux and macOS autodetection'" data-heading-content="Linux and macOS autodetection" class="anchor"></a></h4>
+<h4>Linux and macOS autodetection</h4>
 <ol>
 <li>Invoke <code>dotnet build</code> on the solution (<code>.sln</code>) or project (<code>.csproj</code>) file closest to the root.</li>
-<li>Invoke <code>MSbuild</code> on the solution or project file closest to the root.<br>
+<li>Invoke <code>MSbuild</code> on the solution or project file closest to the root.
 If <code>autobuild</code> detects multiple solution or project files at the same (shortest) depth from the top level directory, it will attempt to build all of them.</li>
 <li>Invoke a script that looks like a build script—<code>build</code> and <code>build.sh</code> (in that order).</li>
 </ol>
-<h4 id="runner-requirements-for-c-on-linux-and-macos">Runner requirements for C# on Linux and macOS<a href="#runner-requirements-for-c-on-linux-and-macos" aria-label="Link to heading 'Runner requirements for C# on Linux and macOS'" data-heading-content="Runner requirements for C# on Linux and macOS" class="anchor"></a></h4>
+<h4>Runner requirements for C# on Linux and macOS</h4>
 <p>For .NET Core application development on self-hosted runners, the .NET SDK is required (for <code>dotnet</code>).</p>
 <p>For .NET Framework application development, you will require Mono Runtime (to run <code>mono</code>, <code>msbuild</code>, or <code>nuget</code>).</p>
 <p>If you plan to create CodeQL databases using <code>build-mode: none</code>, you also need to provide access to the public internet, or you must ensure that access to a private NuGet feed is available.</p>
-<h3 id="c-compiler-flags-injected-by-codeql-for-manual-builds">C# compiler flags injected by CodeQL for manual builds<a href="#c-compiler-flags-injected-by-codeql-for-manual-builds" aria-label="Link to heading 'C# compiler flags injected by CodeQL for manual builds'" data-heading-content="C# compiler flags injected by CodeQL for manual builds" class="anchor"></a></h3>
+<h3>C# compiler flags injected by CodeQL for manual builds</h3>
 <p>The CodeQL tracer enables the extraction of all compiled languages by intercepting build processes and forwarding information to the relevant CodeQL language extractors. The tracer injects certain flags into the C# compiler invocation to ensure every component is built and included in the CodeQL database, which may cause your C# code to build in a different way to what you expect during CodeQL analysis.</p>
-<h4 id="pmvcbuildviewstrue"><code>/p:MvcBuildViews=true</code><a href="#pmvcbuildviewstrue" aria-label="Link to heading '/p:MvcBuildViews=true'" data-heading-content="/p:MvcBuildViews=true" class="anchor"></a></h4>
+<h4><code>/p:MvcBuildViews=true</code></h4>
 <p>When this option is set to <code>true</code>, the views in ASP.NET model-view-controller (MVC) projects are precompiled as part of the build process, which can help to catch errors and improve performance. The tracer injects this flag to make sure CodeQL finds and highlights security issues that may involve dataflow through the code generated from these views. For more information, see <a href="https://learn.microsoft.com/en-us/aspnet/mvc/overview/getting-started/introduction/adding-a-view" class="external">Adding a View to an MVC Application</a> in Microsoft Learn.</p>
-<h4 id="pusesharedcompilationfalse"><code>/p:UseSharedCompilation=false</code><a href="#pusesharedcompilationfalse" aria-label="Link to heading '/p:UseSharedCompilation=false'" data-heading-content="/p:UseSharedCompilation=false" class="anchor"></a></h4>
+<h4><code>/p:UseSharedCompilation=false</code></h4>
 <p>Setting this option to <code>false</code> disables the use of the shared compilation feature, which may result in slower build times. When <code>/p:UseSharedCompilation=false</code> is <strong>not</strong> specified, <code>msbuild</code> starts a compiler server process, and all the compilation will be done by that single process. However, the CodeQL tracer depends on inspecting the arguments of newly created processes.</p>
-<h4 id="pemitcompilergeneratedfilestrue"><code>/p:EmitCompilerGeneratedFiles=true</code><a href="#pemitcompilergeneratedfilestrue" aria-label="Link to heading '/p:EmitCompilerGeneratedFiles=true'" data-heading-content="/p:EmitCompilerGeneratedFiles=true" class="anchor"></a></h4>
+<h4><code>/p:EmitCompilerGeneratedFiles=true</code></h4>
 <p>Setting this option to <code>true</code> will emit compiler-generated files during the build process. This option causes the compiler to generate additional source files that are used to support features such as improved regular expression support, serialization, and web application view generation. These generated artifacts are typically not written to disk by the compiler, but setting the option to <code>true</code> forces writing the files to disk, and so the extractor can process the files.</p>
 <p>For some legacy projects, and projects that use <code>.sqlproj</code> files, you may see that the injected <code>/p:EmitCompilerGeneratedFiles=true</code> property causes unexpected issues with <code>msbuild</code>. For information about troubleshooting this, see <a href="../troubleshoot-analysis-errors/c-sharp-compiler-unexpectedly-failing.html">C# compiler unexpectedly failing</a>.</p>
-<h2 id="building-go" title="Building Go" data-entry-type="Section">Building Go<a href="#building-go" aria-label="Link to heading 'Building Go'" data-heading-content="Building Go" class="anchor"></a></h2>
+<h2 title="Building Go" data-entry-type="Section">Building Go</h2>
 <p>CodeQL supports build modes <code>autobuild</code> or <code>manual</code> for Go code.</p>
-<h3 id="autobuild-summary-for-go">Autobuild summary for Go<a href="#autobuild-summary-for-go" aria-label="Link to heading 'Autobuild summary for Go'" data-heading-content="Autobuild summary for Go" class="anchor"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Supported system type</th>
-<th>System name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Operating system</td>
-<td>Windows, macOS, and Linux</td>
-</tr>
-<tr>
-<td>Build system</td>
-<td>Go modules, <code>dep</code> and Glide, as well as build scripts including Makefiles and Ninja scripts</td>
-</tr>
-</tbody>
-</table>
-<h3 id="autodetection-for-go">Autodetection for Go<a href="#autodetection-for-go" aria-label="Link to heading 'Autodetection for Go'" data-heading-content="Autodetection for Go" class="anchor"></a></h3>
+<h3>Autobuild summary for Go</h3>
+<p>| Supported system type | System name                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| Operating system      | Windows, macOS, and Linux                                                                   |
+| Build system          | Go modules, <code>dep</code> and Glide, as well as build scripts including Makefiles and Ninja scripts |</p>
+<h3>Autodetection for Go</h3>
 <p>The <code>autobuild</code> process attempts to autodetect a suitable way to install the dependencies needed by a Go repository before extracting all <code>.go</code> files:</p>
 <ol>
 <li>Invoke <code>make</code>, <code>ninja</code>, <code>./build</code> or <code>./build.sh</code> (in that order) until one of these commands succeeds and a subsequent <code>go list ./...</code> also succeeds, indicating that the needed dependencies have been installed.</li>
@@ -168,10 +126,10 @@ If <code>autobuild</code> detects multiple solution or project files at the same
 <p class="markdown-alert-title">Note</p>
 <p>If you use default setup, it will look for a <code>go.mod</code> file to automatically install a compatible version of the Go language.</p>
 </div>
-<h3 id="extractor-options-for-go">Extractor options for Go<a href="#extractor-options-for-go" aria-label="Link to heading 'Extractor options for Go'" data-heading-content="Extractor options for Go" class="anchor"></a></h3>
+<h3>Extractor options for Go</h3>
 <p>By default, test code (code in files ending in <code>_test.go</code>) is not analyzed. You can override this with the option <code>--extractor-option extract_tests=true</code> when using the CodeQL CLI, or by setting the environment variable <code>CODEQL_EXTRACTOR_GO_OPTION_EXTRACT_TESTS</code> to <code>true</code>.</p>
 <p>Additionally, <code>vendor</code> directories are excluded from CodeQL Go analysis by default. You can override this by passing the <code>--extractor-option extract_vendor_dirs=true</code> option when using the CodeQL CLI, or by setting the environment variable <code>CODEQL_EXTRACTOR_GO_OPTION_EXTRACT_VENDOR_DIRS</code> to <code>true</code>.</p>
-<h2 id="building-java-and-kotlin" title="Building Java and Kotlin" data-entry-type="Section">Building Java and Kotlin<a href="#building-java-and-kotlin" aria-label="Link to heading 'Building Java and Kotlin'" data-heading-content="Building Java and Kotlin" class="anchor"></a></h2>
+<h2 title="Building Java and Kotlin" data-entry-type="Section">Building Java and Kotlin</h2>
 <p>CodeQL supports the following build modes.</p>
 <ul>
 <li>Java: <code>none</code>, <code>autobuild</code>, or <code>manual</code></li>
@@ -179,10 +137,10 @@ If <code>autobuild</code> detects multiple solution or project files at the same
 </ul>
 <p>When you first enable default setup for a repository, if only Java code is detected then the build mode is set to <code>none</code>. If Kotlin or a combination of Java and Kotlin code is detected, then the build mode is set to <code>autobuild</code>.</p>
 <p>If you later add Kotlin code to a repository that uses the <code>none</code> build mode, CodeQL analysis reports a warning message explaining that Kotlin is not supported. You will need to disable default setup and re-enable it. When you re-enable default setup, the build mode will change to <code>autobuild</code> so that both languages can be analyzed. Alternatively, you can change to an advanced setup. For more information, see <a href="../troubleshoot-analysis-errors/kotlin-detected-in-no-build.html">Warning: Detected X Kotlin files in your project that could not be processed without a build</a>.</p>
-<h3 id="no-build-for-java">No build for Java<a href="#no-build-for-java" aria-label="Link to heading 'No build for Java'" data-heading-content="No build for Java" class="anchor"></a></h3>
+<h3>No build for Java</h3>
 <p>CodeQL will attempt to run Gradle or Maven to extract accurate dependency information (but not to invoke a build), before creating a database from all Java files present. Every root Maven or Gradle project file (a build script without any build script present in an ancestor directory) is queried for dependency information, and more recent dependency versions are preferred if there is a clash. For information about the runner requirements to run Maven or Gradle, see <a href="#runner-requirements-for-java">Runner requirements for Java</a>.</p>
 <p>If a private Maven registry is defined for the organization, this is also used, see <a href="../../../how-tos/secure-at-scale/configure-organization-security/manage-usage-and-access/giving-org-access-private-registries.html#code-scanning-default-setup-access-to-private-registries">Code scanning default setup access to private registries</a> and <a href="../code-scanning-logs.html#diagnostic-information-for-private-package-registries">Determining whether code scanning default setup used any private registries</a>.</p>
-<h4 id="accuracy-of-no-build-analysis-for-java">Accuracy of no build analysis for Java<a href="#accuracy-of-no-build-analysis-for-java" aria-label="Link to heading 'Accuracy of no build analysis for Java'" data-heading-content="Accuracy of no build analysis for Java" class="anchor"></a></h4>
+<h4>Accuracy of no build analysis for Java</h4>
 <p>Creating a CodeQL Java database without a build may produce less accurate results than using <code>autobuild</code> or manual build steps if:</p>
 <ul>
 <li>Gradle or Maven build scripts cannot be queried for dependency information, and dependency guesses (based on Java package names) are inaccurate.</li>
@@ -195,33 +153,19 @@ If <code>autobuild</code> detects multiple solution or project files at the same
 <li>Check whether more than one version of the JDK API is required by different source Java files. When multiple versions are seen, CodeQL will use the highest version required by any build script. This may mean that some files that require a lower version of the JDK will be partially analyzed. For example, if some files require JDK 8 but a JDK 17 requirement is found in one or more build scripts, CodeQL will use JDK 17. Any files that require JDK 8 and could not be built using JDK 17 will be partially analyzed.</li>
 <li>Avoid colliding class names (for example, multiple files defining <code>org.myproject.Test</code>), otherwise this may cause missing method call targets, which has an impact on dataflow analysis.</li>
 </ul>
-<h3 id="autobuild-summary-for-java">Autobuild summary for Java<a href="#autobuild-summary-for-java" aria-label="Link to heading 'Autobuild summary for Java'" data-heading-content="Autobuild summary for Java" class="anchor"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Supported system type</th>
-<th>System name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Operating system</td>
-<td>Windows, macOS, and Linux (no restriction)</td>
-</tr>
-<tr>
-<td>Build system</td>
-<td>Gradle, Maven and Ant</td>
-</tr>
-</tbody>
-</table>
-<h3 id="autodetection-for-java">Autodetection for Java<a href="#autodetection-for-java" aria-label="Link to heading 'Autodetection for Java'" data-heading-content="Autodetection for Java" class="anchor"></a></h3>
+<h3>Autobuild summary for Java</h3>
+<p>| Supported system type | System name                                |
+| --------------------- | ------------------------------------------ |
+| Operating system      | Windows, macOS, and Linux (no restriction) |
+| Build system          | Gradle, Maven and Ant                      |</p>
+<h3>Autodetection for Java</h3>
 <p>The <code>autobuild</code> process tries to determine the build system for Java codebases by applying this strategy:</p>
 <ol>
 <li>Search for a build file in the root directory. Check for Gradle then Maven then Ant build files.</li>
 <li>Run the first build file found. If both Gradle and Maven files are present, the Gradle file is used.</li>
 <li>Otherwise, search for build files in direct subdirectories of the root directory. If only one subdirectory contains build files, run the first file identified in that subdirectory (using the same preference as for 1). If more than one subdirectory contains build files, report an error.</li>
 </ol>
-<h3 id="runner-requirements-for-java">Runner requirements for Java<a href="#runner-requirements-for-java" aria-label="Link to heading 'Runner requirements for Java'" data-heading-content="Runner requirements for Java" class="anchor"></a></h3>
+<h3>Runner requirements for Java</h3>
 <p>If you're using self-hosted runners, the required version(s) of Java should be present:</p>
 <ul>
 <li>
@@ -239,37 +183,23 @@ If <code>autobuild</code> detects multiple solution or project files at the same
 </ul>
 <p>You will also need to install the build system (for example <code>make</code>, <code>cmake</code>, <code>bazel</code>) and utilities (such as <code>python</code>, <code>perl</code>, <code>lex</code>, and <code>yacc</code>) that your projects depend on.</p>
 <p>Windows runners require <code>powershell.exe</code> to be on the <code>PATH</code>.</p>
-<h2 id="building-rust" title="Building Rust" data-entry-type="Section">Building Rust<a href="#building-rust" aria-label="Link to heading 'Building Rust'" data-heading-content="Building Rust" class="anchor"></a></h2>
+<h2 title="Building Rust" data-entry-type="Section">Building Rust</h2>
 <p>CodeQL supports build mode <code>none</code> for Rust code.</p>
-<h3 id="no-build-for-rust">No build for Rust<a href="#no-build-for-rust" aria-label="Link to heading 'No build for Rust'" data-heading-content="No build for Rust" class="anchor"></a></h3>
+<h3>No build for Rust</h3>
 <p>CodeQL uses <code>rust-analyzer</code> to compile and run build scripts (<code>build.rs</code> files) and compile macro code, but does not invoke a full build. A database is created from all Rust files present. A <code>Cargo.toml</code> or <code>rust-project.json</code> file must be present.</p>
-<h3 id="runner-requirements-for-rust">Runner requirements for Rust<a href="#runner-requirements-for-rust" aria-label="Link to heading 'Runner requirements for Rust'" data-heading-content="Runner requirements for Rust" class="anchor"></a></h3>
+<h3>Runner requirements for Rust</h3>
 <p>Rust analysis requires <code>rustup</code> and <code>cargo</code> to be installed.</p>
-<h2 id="building-swift" title="Building Swift" data-entry-type="Section">Building Swift<a href="#building-swift" aria-label="Link to heading 'Building Swift'" data-heading-content="Building Swift" class="anchor"></a></h2>
+<h2 title="Building Swift" data-entry-type="Section">Building Swift</h2>
 <p>CodeQL supports build modes <code>autobuild</code> or <code>manual</code> for Swift code.</p>
-<h3 id="autobuild-summary-for-swift">Autobuild summary for Swift<a href="#autobuild-summary-for-swift" aria-label="Link to heading 'Autobuild summary for Swift'" data-heading-content="Autobuild summary for Swift" class="anchor"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Supported system type</th>
-<th>System name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Operating system</td>
-<td>macOS</td>
-</tr>
-<tr>
-<td>Build system</td>
-<td>Xcode</td>
-</tr>
-</tbody>
-</table>
+<h3>Autobuild summary for Swift</h3>
+<p>| Supported system type | System name |
+| --------------------- | ----------- |
+| Operating system      | macOS       |
+| Build system          | Xcode       |</p>
 <p>The <code>autobuild</code> process tries to build the biggest target from an Xcode project or workspace.</p>
 <p>Code scanning of Swift code uses macOS runners by default. Since GitHub-hosted macOS runners are more expensive than Linux and Windows runners, we recommend that you build only the code that you want to analyze. For more information about pricing for GitHub-hosted runners, see <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions" class="external">GitHub Actions billing</a>.</p>
 <p>Code scanning of Swift code is not supported for runners that are part of an Actions Runner Controller (ARC), because ARC runners only use Linux and Swift requires macOS runners. However, you can have a mixture of both ARC runners and self-hosted macOS runners. For more information, see <a href="https://docs.github.com/en/actions/concepts/runners/actions-runner-controller" class="external">Actions Runner Controller</a>.</p>
-<h3 id="customizing-swift-compilation-in-a-codeql-analysis-workflow">Customizing Swift compilation in a CodeQL analysis workflow<a href="#customizing-swift-compilation-in-a-codeql-analysis-workflow" aria-label="Link to heading 'Customizing Swift compilation in a CodeQL analysis workflow'" data-heading-content="Customizing Swift compilation in a CodeQL analysis workflow" class="anchor"></a></h3>
+<h3>Customizing Swift compilation in a CodeQL analysis workflow</h3>
 <p><code>xcodebuild</code> and <code>swift build</code> are both supported for Swift builds. We recommend only targeting one architecture during the build. For example, <code>ARCH=arm64</code> for <code>xcodebuild</code>, or <code>--arch arm64</code> for <code>swift build</code>.</p>
 <p>You can pass the <code>archive</code> and <code>test</code> options to <code>xcodebuild</code>. However, the standard <code>xcodebuild</code> command is recommended as it should be the fastest, and should be all that CodeQL requires for a successful scan.</p>
 <p>For Swift analysis, you must always explicitly install dependencies managed via CocoaPods or Carthage before generating the CodeQL database.</p>

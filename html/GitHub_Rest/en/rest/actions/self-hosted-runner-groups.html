@@ -1,55 +1,55 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for self-hosted runner groups</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Actions</a> / </nav><h1 id="rest-api-endpoints-for-self-hosted-runner-groups">REST API endpoints for self-hosted runner groups<a href="#rest-api-endpoints-for-self-hosted-runner-groups" aria-label="Link to heading 'REST API endpoints for self-hosted runner groups'" data-heading-content="REST API endpoints for self-hosted runner groups" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for self-hosted runner groups</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Actions</a> / </nav><h1>REST API endpoints for self-hosted runner groups</h1>
 <p>Use the REST API to interact with self-hosted runner groups for GitHub Actions.</p>
-<h2 id="about-self-hosted-runner-groups-in-github-actions" title="About self-hosted runner groups in GitHub Actions" data-entry-type="Section">About self-hosted runner groups in GitHub Actions<a href="#about-self-hosted-runner-groups-in-github-actions" aria-label="Link to heading 'About self-hosted runner groups in GitHub Actions'" data-heading-content="About self-hosted runner groups in GitHub Actions" class="anchor"></a></h2>
+<h2 title="About self-hosted runner groups in GitHub Actions" data-entry-type="Section">About self-hosted runner groups in GitHub Actions</h2>
 <p>You can use the REST API to manage groups of self-hosted runners in GitHub Actions. For more information, see <a href="https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access" class="external">Managing access to self-hosted runners using groups</a>.</p>
 <p>These endpoints are available for authenticated users, OAuth apps, and GitHub Apps. Access tokens require <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes" class="external"><code>repo</code> scope</a> for private repositories and <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes" class="external"><code>public_repo</code> scope</a> for public repositories. GitHub Apps must have the <code>administration</code> permission for repositories or the <code>organization_self_hosted_runners</code> permission for organizations. Authenticated users must have admin access to repositories or organizations, or the <code>manage_runners:enterprise</code> scope for enterprises to use these endpoints.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-self-hosted-runner-groups-for-an-organization" title="GET /orgs/{org}/actions/runner-groups (List self-hosted runner groups for an organization)" data-entry-type="Resource">List self-hosted runner groups for an organization<a href="#list-self-hosted-runner-groups-for-an-organization" aria-label="Link to heading 'List self-hosted runner groups for an organization'" data-heading-content="List self-hosted runner groups for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/actions/runner-groups
-</span></code></pre>
-<p>Lists all self-hosted runner groups configured in an organization and inherited from an enterprise.<br>
+<h2 title="GET /orgs/{org}/actions/runner-groups (List self-hosted runner groups for an organization)" data-entry-type="Resource">List self-hosted runner groups for an organization</h2>
+<pre><code>GET /orgs/{org}/actions/runner-groups
+</code></pre>
+<p>Lists all self-hosted runner groups configured in an organization and inherited from an enterprise.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 <li>
-<p><strong><code>visible_to_repository</code></strong> (string)<br>
+<p><strong><code>visible_to_repository</code></strong> (string)
 Only return runner groups that are allowed to be used by this repository.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/actions/runner-groups
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, number</li>
@@ -72,84 +72,84 @@ Only return runner groups that are allowed to be used by this repository.</p>
 </ul>
 </li>
 </ul>
-<h2 id="create-a-self-hosted-runner-group-for-an-organization" title="POST /orgs/{org}/actions/runner-groups (Create a self-hosted runner group for an organization)" data-entry-type="Resource">Create a self-hosted runner group for an organization<a href="#create-a-self-hosted-runner-group-for-an-organization" aria-label="Link to heading 'Create a self-hosted runner group for an organization'" data-heading-content="Create a self-hosted runner group for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /orgs/{org}/actions/runner-groups
-</span></code></pre>
-<p>Creates a new self-hosted runner group for an organization.<br>
+<h2 title="POST /orgs/{org}/actions/runner-groups (Create a self-hosted runner group for an organization)" data-entry-type="Resource">Create a self-hosted runner group for an organization</h2>
+<pre><code>POST /orgs/{org}/actions/runner-groups
+</code></pre>
+<p>Creates a new self-hosted runner group for an organization.
 OAuth tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>name</code></strong> (string) (required)<br>
+<p><strong><code>name</code></strong> (string) (required)
 Name of the runner group.</p>
 </li>
 <li>
-<p><strong><code>visibility</code></strong> (string)<br>
-Visibility of a runner group. You can select all repositories, select individual repositories, or limit access to private repositories.<br>
-Default: <code>all</code><br>
+<p><strong><code>visibility</code></strong> (string)
+Visibility of a runner group. You can select all repositories, select individual repositories, or limit access to private repositories.
+Default: <code>all</code>
 Can be one of: <code>selected</code>, <code>all</code>, <code>private</code></p>
 </li>
 <li>
-<p><strong><code>selected_repository_ids</code></strong> (array of integers)<br>
+<p><strong><code>selected_repository_ids</code></strong> (array of integers)
 List of repository IDs that can access the runner group.</p>
 </li>
 <li>
-<p><strong><code>runners</code></strong> (array of integers)<br>
+<p><strong><code>runners</code></strong> (array of integers)
 List of runner IDs to add to the runner group.</p>
 </li>
 <li>
-<p><strong><code>allows_public_repositories</code></strong> (boolean)<br>
-Whether the runner group can be used by public repositories.<br>
+<p><strong><code>allows_public_repositories</code></strong> (boolean)
+Whether the runner group can be used by public repositories.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>restricted_to_workflows</code></strong> (boolean)<br>
-If true, the runner group will be restricted to running only the workflows specified in the selected<span data-escaped-char="">_</span>workflows array.<br>
+<p><strong><code>restricted_to_workflows</code></strong> (boolean)
+If true, the runner group will be restricted to running only the workflows specified in the selected_workflows array.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>selected_workflows</code></strong> (array of strings)<br>
-List of workflows the runner group should be allowed to run. This setting will be ignored unless restricted<span data-escaped-char="">_</span>to<span data-escaped-char="">_</span>workflows is set to true.</p>
+<p><strong><code>selected_workflows</code></strong> (array of strings)
+List of workflows the runner group should be allowed to run. This setting will be ignored unless restricted_to_workflows is set to true.</p>
 </li>
 <li>
-<p><strong><code>network_configuration_id</code></strong> (string)<br>
+<p><strong><code>network_configuration_id</code></strong> (string)
 The identifier of a hosted compute network configuration.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>201</strong> - Created</li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "name": "Expensive hardware runners",
-</span><span style="color:#c0c5ce;">  "visibility": "selected",
-</span><span style="color:#c0c5ce;">  "selected_repository_ids": [
-</span><span style="color:#c0c5ce;">    32,
-</span><span style="color:#c0c5ce;">    91
-</span><span style="color:#c0c5ce;">  ],
-</span><span style="color:#c0c5ce;">  "runners": [
-</span><span style="color:#c0c5ce;">    9,
-</span><span style="color:#c0c5ce;">    2
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/actions/runner-groups \
+  -d '{
+  "name": "Expensive hardware runners",
+  "visibility": "selected",
+  "selected_repository_ids": [
+    32,
+    91
+  ],
+  "runners": [
+    9,
+    2
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <ul>
 <li><code>id</code>: required, number</li>
@@ -167,187 +167,187 @@ The identifier of a hosted compute network configuration.</p>
 <li><code>restricted_to_workflows</code>: boolean, default: <code>false</code></li>
 <li><code>selected_workflows</code>: array of string</li>
 </ul>
-<h2 id="get-a-self-hosted-runner-group-for-an-organization" title="GET /orgs/{org}/actions/runner-groups/{runner_group_id} (Get a self-hosted runner group for an organization)" data-entry-type="Resource">Get a self-hosted runner group for an organization<a href="#get-a-self-hosted-runner-group-for-an-organization" aria-label="Link to heading 'Get a self-hosted runner group for an organization'" data-heading-content="Get a self-hosted runner group for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/actions/runner-groups/{runner_group_id}
-</span></code></pre>
-<p>Gets a specific self-hosted runner group for an organization.<br>
+<h2 title="GET /orgs/{org}/actions/runner-groups/{runner_group_id} (Get a self-hosted runner group for an organization)" data-entry-type="Resource">Get a self-hosted runner group for an organization</h2>
+<pre><code>GET /orgs/{org}/actions/runner-groups/{runner_group_id}
+</code></pre>
+<p>Gets a specific self-hosted runner group for an organization.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#create-a-self-hosted-runner-group-for-an-organization">Create a self-hosted runner group for an organization</a>.</p>
-<h2 id="update-a-self-hosted-runner-group-for-an-organization" title="PATCH /orgs/{org}/actions/runner-groups/{runner_group_id} (Update a self-hosted runner group for an organization)" data-entry-type="Resource">Update a self-hosted runner group for an organization<a href="#update-a-self-hosted-runner-group-for-an-organization" aria-label="Link to heading 'Update a self-hosted runner group for an organization'" data-heading-content="Update a self-hosted runner group for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PATCH /orgs/{org}/actions/runner-groups/{runner_group_id}
-</span></code></pre>
-<p>Updates the name and visibility of a self-hosted runner group in an organization.<br>
+<h2 title="PATCH /orgs/{org}/actions/runner-groups/{runner_group_id} (Update a self-hosted runner group for an organization)" data-entry-type="Resource">Update a self-hosted runner group for an organization</h2>
+<pre><code>PATCH /orgs/{org}/actions/runner-groups/{runner_group_id}
+</code></pre>
+<p>Updates the name and visibility of a self-hosted runner group in an organization.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 </ul>
-<h4 id="body-parameters-1">Body parameters<a href="#body-parameters-1" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>name</code></strong> (string) (required)<br>
+<p><strong><code>name</code></strong> (string) (required)
 Name of the runner group.</p>
 </li>
 <li>
-<p><strong><code>visibility</code></strong> (string)<br>
-Visibility of a runner group. You can select all repositories, select individual repositories, or all private repositories.<br>
+<p><strong><code>visibility</code></strong> (string)
+Visibility of a runner group. You can select all repositories, select individual repositories, or all private repositories.
 Can be one of: <code>selected</code>, <code>all</code>, <code>private</code></p>
 </li>
 <li>
-<p><strong><code>allows_public_repositories</code></strong> (boolean)<br>
-Whether the runner group can be used by public repositories.<br>
+<p><strong><code>allows_public_repositories</code></strong> (boolean)
+Whether the runner group can be used by public repositories.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>restricted_to_workflows</code></strong> (boolean)<br>
-If true, the runner group will be restricted to running only the workflows specified in the selected<span data-escaped-char="">_</span>workflows array.<br>
+<p><strong><code>restricted_to_workflows</code></strong> (boolean)
+If true, the runner group will be restricted to running only the workflows specified in the selected_workflows array.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>selected_workflows</code></strong> (array of strings)<br>
-List of workflows the runner group should be allowed to run. This setting will be ignored unless restricted<span data-escaped-char="">_</span>to<span data-escaped-char="">_</span>workflows is set to true.</p>
+<p><strong><code>selected_workflows</code></strong> (array of strings)
+List of workflows the runner group should be allowed to run. This setting will be ignored unless restricted_to_workflows is set to true.</p>
 </li>
 <li>
-<p><strong><code>network_configuration_id</code></strong> (string or null)<br>
+<p><strong><code>network_configuration_id</code></strong> (string or null)
 The identifier of a hosted compute network configuration.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PATCH \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "name": "Expensive hardware runners",
-</span><span style="color:#c0c5ce;">  "visibility": "selected"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PATCH \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID \
+  -d '{
+  "name": "Expensive hardware runners",
+  "visibility": "selected"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#create-a-self-hosted-runner-group-for-an-organization">Create a self-hosted runner group for an organization</a>.</p>
-<h2 id="delete-a-self-hosted-runner-group-from-an-organization" title="DELETE /orgs/{org}/actions/runner-groups/{runner_group_id} (Delete a self-hosted runner group from an organization)" data-entry-type="Resource">Delete a self-hosted runner group from an organization<a href="#delete-a-self-hosted-runner-group-from-an-organization" aria-label="Link to heading 'Delete a self-hosted runner group from an organization'" data-heading-content="Delete a self-hosted runner group from an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}
-</span></code></pre>
-<p>Deletes a self-hosted runner group for an organization.<br>
+<h2 title="DELETE /orgs/{org}/actions/runner-groups/{runner_group_id} (Delete a self-hosted runner group from an organization)" data-entry-type="Resource">Delete a self-hosted runner group from an organization</h2>
+<pre><code>DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}
+</code></pre>
+<p>Deletes a self-hosted runner group for an organization.
 OAuth tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>204</strong> - No Content</li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-4">Example<a href="#example-4" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="list-github-hosted-runners-in-a-group-for-an-organization" title="GET /orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners (List GitHub-hosted runners in a group for an organization)" data-entry-type="Resource">List GitHub-hosted runners in a group for an organization<a href="#list-github-hosted-runners-in-a-group-for-an-organization" aria-label="Link to heading 'List GitHub-hosted runners in a group for an organization'" data-heading-content="List GitHub-hosted runners in a group for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners
-</span></code></pre>
-<p>Lists the GitHub-hosted runners in an organization group.<br>
+<h2 title="GET /orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners (List GitHub-hosted runners in a group for an organization)" data-entry-type="Resource">List GitHub-hosted runners in a group for an organization</h2>
+<pre><code>GET /orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners
+</code></pre>
+<p>Lists the GitHub-hosted runners in an organization group.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-5">Example<a href="#example-5" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/hosted-runners
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/hosted-runners
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, number</li>
@@ -394,49 +394,49 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="list-repository-access-to-a-self-hosted-runner-group-in-an-organization" title="GET /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories (List repository access to a self-hosted runner group in an organization)" data-entry-type="Resource">List repository access to a self-hosted runner group in an organization<a href="#list-repository-access-to-a-self-hosted-runner-group-in-an-organization" aria-label="Link to heading 'List repository access to a self-hosted runner group in an organization'" data-heading-content="List repository access to a self-hosted runner group in an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories
-</span></code></pre>
-<p>Lists the repositories with access to a self-hosted runner group configured in an organization.<br>
+<h2 title="GET /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories (List repository access to a self-hosted runner group in an organization)" data-entry-type="Resource">List repository access to a self-hosted runner group in an organization</h2>
+<pre><code>GET /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories
+</code></pre>
+<p>Lists the repositories with access to a self-hosted runner group configured in an organization.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-6">Parameters<a href="#parameters-6" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-6">Headers<a href="#headers-6" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-6">Path and query parameters<a href="#path-and-query-parameters-6" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-6">HTTP response status codes<a href="#http-response-status-codes-6" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-6">Code examples<a href="#code-examples-6" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-6">Example<a href="#example-6" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/repositories
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/repositories
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, number</li>
@@ -642,170 +642,170 @@ Default: <code>30</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="set-repository-access-for-a-self-hosted-runner-group-in-an-organization" title="PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories (Set repository access for a self-hosted runner group in an organization)" data-entry-type="Resource">Set repository access for a self-hosted runner group in an organization<a href="#set-repository-access-for-a-self-hosted-runner-group-in-an-organization" aria-label="Link to heading 'Set repository access for a self-hosted runner group in an organization'" data-heading-content="Set repository access for a self-hosted runner group in an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories
-</span></code></pre>
-<p>Replaces the list of repositories that have access to a self-hosted runner group configured in an organization.<br>
+<h2 title="PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories (Set repository access for a self-hosted runner group in an organization)" data-entry-type="Resource">Set repository access for a self-hosted runner group in an organization</h2>
+<pre><code>PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories
+</code></pre>
+<p>Replaces the list of repositories that have access to a self-hosted runner group configured in an organization.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-7">Parameters<a href="#parameters-7" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-7">Headers<a href="#headers-7" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-7">Path and query parameters<a href="#path-and-query-parameters-7" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 </ul>
-<h4 id="body-parameters-2">Body parameters<a href="#body-parameters-2" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>selected_repository_ids</code></strong> (array of integers) (required)<br>
+<li><strong><code>selected_repository_ids</code></strong> (array of integers) (required)
 List of repository IDs that can access the runner group.</li>
 </ul>
-<h3 id="http-response-status-codes-7">HTTP response status codes<a href="#http-response-status-codes-7" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>204</strong> - No Content</li>
 </ul>
-<h3 id="code-examples-7">Code examples<a href="#code-examples-7" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-7">Example<a href="#example-7" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/repositories \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "selected_repository_ids": [
-</span><span style="color:#c0c5ce;">    32,
-</span><span style="color:#c0c5ce;">    91
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/repositories \
+  -d '{
+  "selected_repository_ids": [
+    32,
+    91
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="add-repository-access-to-a-self-hosted-runner-group-in-an-organization" title="PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id} (Add repository access to a self-hosted runner group in an organization)" data-entry-type="Resource">Add repository access to a self-hosted runner group in an organization<a href="#add-repository-access-to-a-self-hosted-runner-group-in-an-organization" aria-label="Link to heading 'Add repository access to a self-hosted runner group in an organization'" data-heading-content="Add repository access to a self-hosted runner group in an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}
-</span></code></pre>
-<p>Adds a repository to the list of repositories that can access a self-hosted runner group. The runner group must have visibility set to selected. For more information, see "Create a self-hosted runner group for an organization."<br>
+<h2 title="PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id} (Add repository access to a self-hosted runner group in an organization)" data-entry-type="Resource">Add repository access to a self-hosted runner group in an organization</h2>
+<pre><code>PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}
+</code></pre>
+<p>Adds a repository to the list of repositories that can access a self-hosted runner group. The runner group must have visibility set to selected. For more information, see "Create a self-hosted runner group for an organization."
 OAuth tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-8">Parameters<a href="#parameters-8" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-8">Headers<a href="#headers-8" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-8">Path and query parameters<a href="#path-and-query-parameters-8" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 <li>
-<p><strong><code>repository_id</code></strong> (integer) (required)<br>
+<p><strong><code>repository_id</code></strong> (integer) (required)
 The unique identifier of the repository.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-8">HTTP response status codes<a href="#http-response-status-codes-8" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>204</strong> - No Content</li>
 </ul>
-<h3 id="code-examples-8">Code examples<a href="#code-examples-8" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-8">Example<a href="#example-8" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/repositories/REPOSITORY_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/repositories/REPOSITORY_ID
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="remove-repository-access-to-a-self-hosted-runner-group-in-an-organization" title="DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id} (Remove repository access to a self-hosted runner group in an organization)" data-entry-type="Resource">Remove repository access to a self-hosted runner group in an organization<a href="#remove-repository-access-to-a-self-hosted-runner-group-in-an-organization" aria-label="Link to heading 'Remove repository access to a self-hosted runner group in an organization'" data-heading-content="Remove repository access to a self-hosted runner group in an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}
-</span></code></pre>
-<p>Removes a repository from the list of selected repositories that can access a self-hosted runner group. The runner group must have visibility set to selected. For more information, see "Create a self-hosted runner group for an organization."<br>
+<h2 title="DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id} (Remove repository access to a self-hosted runner group in an organization)" data-entry-type="Resource">Remove repository access to a self-hosted runner group in an organization</h2>
+<pre><code>DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}
+</code></pre>
+<p>Removes a repository from the list of selected repositories that can access a self-hosted runner group. The runner group must have visibility set to selected. For more information, see "Create a self-hosted runner group for an organization."
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-9">Parameters<a href="#parameters-9" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-9">Headers<a href="#headers-9" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-9">Path and query parameters<a href="#path-and-query-parameters-9" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 <li>
-<p><strong><code>repository_id</code></strong> (integer) (required)<br>
+<p><strong><code>repository_id</code></strong> (integer) (required)
 The unique identifier of the repository.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-9">HTTP response status codes<a href="#http-response-status-codes-9" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>204</strong> - No Content</li>
 </ul>
-<h3 id="code-examples-9">Code examples<a href="#code-examples-9" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-9">Example<a href="#example-9" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/repositories/REPOSITORY_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/repositories/REPOSITORY_ID
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="list-self-hosted-runners-in-a-group-for-an-organization" title="GET /orgs/{org}/actions/runner-groups/{runner_group_id}/runners (List self-hosted runners in a group for an organization)" data-entry-type="Resource">List self-hosted runners in a group for an organization<a href="#list-self-hosted-runners-in-a-group-for-an-organization" aria-label="Link to heading 'List self-hosted runners in a group for an organization'" data-heading-content="List self-hosted runners in a group for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/actions/runner-groups/{runner_group_id}/runners
-</span></code></pre>
-<p>Lists self-hosted runners that are in a specific organization group.<br>
+<h2 title="GET /orgs/{org}/actions/runner-groups/{runner_group_id}/runners (List self-hosted runners in a group for an organization)" data-entry-type="Resource">List self-hosted runners in a group for an organization</h2>
+<pre><code>GET /orgs/{org}/actions/runner-groups/{runner_group_id}/runners
+</code></pre>
+<p>Lists self-hosted runners that are in a specific organization group.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-10">Parameters<a href="#parameters-10" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-10">Headers<a href="#headers-10" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-10">Path and query parameters<a href="#path-and-query-parameters-10" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-10">HTTP response status codes<a href="#http-response-status-codes-10" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>200</strong> - OK</li>
 </ul>
-<h3 id="code-examples-10">Code examples<a href="#code-examples-10" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-10">Example<a href="#example-10" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/runners
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/runners
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, number</li>
@@ -829,125 +829,125 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="set-self-hosted-runners-in-a-group-for-an-organization" title="PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/runners (Set self-hosted runners in a group for an organization)" data-entry-type="Resource">Set self-hosted runners in a group for an organization<a href="#set-self-hosted-runners-in-a-group-for-an-organization" aria-label="Link to heading 'Set self-hosted runners in a group for an organization'" data-heading-content="Set self-hosted runners in a group for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/runners
-</span></code></pre>
-<p>Replaces the list of self-hosted runners that are part of an organization runner group.<br>
+<h2 title="PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/runners (Set self-hosted runners in a group for an organization)" data-entry-type="Resource">Set self-hosted runners in a group for an organization</h2>
+<pre><code>PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/runners
+</code></pre>
+<p>Replaces the list of self-hosted runners that are part of an organization runner group.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-11">Parameters<a href="#parameters-11" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-11">Headers<a href="#headers-11" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-11">Path and query parameters<a href="#path-and-query-parameters-11" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 </ul>
-<h4 id="body-parameters-3">Body parameters<a href="#body-parameters-3" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>runners</code></strong> (array of integers) (required)<br>
+<li><strong><code>runners</code></strong> (array of integers) (required)
 List of runner IDs to add to the runner group.</li>
 </ul>
-<h3 id="http-response-status-codes-11">HTTP response status codes<a href="#http-response-status-codes-11" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>204</strong> - No Content</li>
 </ul>
-<h3 id="code-examples-11">Code examples<a href="#code-examples-11" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-11">Example<a href="#example-11" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/runners \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "runners": [
-</span><span style="color:#c0c5ce;">    9,
-</span><span style="color:#c0c5ce;">    2
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/runners \
+  -d '{
+  "runners": [
+    9,
+    2
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="add-a-self-hosted-runner-to-a-group-for-an-organization" title="PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id} (Add a self-hosted runner to a group for an organization)" data-entry-type="Resource">Add a self-hosted runner to a group for an organization<a href="#add-a-self-hosted-runner-to-a-group-for-an-organization" aria-label="Link to heading 'Add a self-hosted runner to a group for an organization'" data-heading-content="Add a self-hosted runner to a group for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id}
-</span></code></pre>
-<p>Adds a self-hosted runner to a runner group configured in an organization.<br>
+<h2 title="PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id} (Add a self-hosted runner to a group for an organization)" data-entry-type="Resource">Add a self-hosted runner to a group for an organization</h2>
+<pre><code>PUT /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id}
+</code></pre>
+<p>Adds a self-hosted runner to a runner group configured in an organization.
 OAuth tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-12">Parameters<a href="#parameters-12" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-12">Headers<a href="#headers-12" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-12">Path and query parameters<a href="#path-and-query-parameters-12" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 <li>
-<p><strong><code>runner_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-12">HTTP response status codes<a href="#http-response-status-codes-12" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>204</strong> - No Content</li>
 </ul>
-<h3 id="code-examples-12">Code examples<a href="#code-examples-12" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-12">Example<a href="#example-12" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/runners/RUNNER_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/runners/RUNNER_ID
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="remove-a-self-hosted-runner-from-a-group-for-an-organization" title="DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id} (Remove a self-hosted runner from a group for an organization)" data-entry-type="Resource">Remove a self-hosted runner from a group for an organization<a href="#remove-a-self-hosted-runner-from-a-group-for-an-organization" aria-label="Link to heading 'Remove a self-hosted runner from a group for an organization'" data-heading-content="Remove a self-hosted runner from a group for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id}
-</span></code></pre>
-<p>Removes a self-hosted runner from a group configured in an organization. The runner is then returned to the default group.<br>
+<h2 title="DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id} (Remove a self-hosted runner from a group for an organization)" data-entry-type="Resource">Remove a self-hosted runner from a group for an organization</h2>
+<pre><code>DELETE /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id}
+</code></pre>
+<p>Removes a self-hosted runner from a group configured in an organization. The runner is then returned to the default group.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-13">Parameters<a href="#parameters-13" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-13">Headers<a href="#headers-13" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-13">Path and query parameters<a href="#path-and-query-parameters-13" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>runner_group_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_group_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner group.</p>
 </li>
 <li>
-<p><strong><code>runner_id</code></strong> (integer) (required)<br>
+<p><strong><code>runner_id</code></strong> (integer) (required)
 Unique identifier of the self-hosted runner.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-13">HTTP response status codes<a href="#http-response-status-codes-13" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li><strong>204</strong> - No Content</li>
 </ul>
-<h3 id="code-examples-13">Code examples<a href="#code-examples-13" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-13">Example<a href="#example-13" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/runners/RUNNER_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/actions/runner-groups/RUNNER_GROUP_ID/runners/RUNNER_ID
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

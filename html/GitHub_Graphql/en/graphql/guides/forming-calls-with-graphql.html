@@ -1,45 +1,45 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Forming calls with GraphQL</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">GraphQL API</a> / <a href="index.html">Guides</a> / </nav><h1 id="forming-calls-with-graphql">Forming calls with GraphQL<a href="#forming-calls-with-graphql" aria-label="Link to heading 'Forming calls with GraphQL'" data-heading-content="Forming calls with GraphQL" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Forming calls with GraphQL</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">GraphQL API</a> / <a href="index.html">Guides</a> / </nav><h1>Forming calls with GraphQL</h1>
 <p>Learn how to authenticate to the GraphQL API, then learn how to create and run queries and mutations.</p>
-<h2 id="authenticating-with-graphql" title="Authenticating with GraphQL" data-entry-type="Section">Authenticating with GraphQL<a href="#authenticating-with-graphql" aria-label="Link to heading 'Authenticating with GraphQL'" data-heading-content="Authenticating with GraphQL" class="anchor"></a></h2>
+<h2 title="Authenticating with GraphQL" data-entry-type="Section">Authenticating with GraphQL</h2>
 <p>You can authenticate to the GraphQL API using a personal access token, GitHub App, or OAuth app.</p>
-<h3 id="authenticating-with-a-personal-access-token">Authenticating with a personal access token<a href="#authenticating-with-a-personal-access-token" aria-label="Link to heading 'Authenticating with a personal access token'" data-heading-content="Authenticating with a personal access token" class="anchor"></a></h3>
+<h3>Authenticating with a personal access token</h3>
 <p>To authenticate with a personal access token, follow the steps in <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" class="external">Managing your personal access tokens</a>. The data that you are requesting will dictate which scopes or permissions you will need.</p>
 <p>For example, select the "issues:read" permission to read all of the issues in the repositories your token has access to.</p>
-<p>All fine-grained personal access tokens include read access to public repositories. To access public repositories with a personal access token (classic), select the "public<span data-escaped-char="">_</span>repo" scope.</p>
+<p>All fine-grained personal access tokens include read access to public repositories. To access public repositories with a personal access token (classic), select the "public_repo" scope.</p>
 <p>If your token does not have the required scopes or permissions to access a resource, the API will return an error message that states the scopes or permissions your token needs.</p>
-<h3 id="authenticating-with-a-github-app">Authenticating with a GitHub App<a href="#authenticating-with-a-github-app" aria-label="Link to heading 'Authenticating with a GitHub App'" data-heading-content="Authenticating with a GitHub App" class="anchor"></a></h3>
+<h3>Authenticating with a GitHub App</h3>
 <p>If you want to use the API on behalf of an organization or another user, GitHub recommends that you use a GitHub App. In order to attribute activity to your app, you can make your app authenticate as an app installation. In order to attribute app activity to a user, you can make your app authenticate on behalf of a user. In both cases, you will generate a token that you can use to authenticate to the GraphQL API. For more information, see <a href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app" class="external">Registering a GitHub App</a> and <a href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/about-authentication-with-a-github-app" class="external">About authentication with a GitHub App</a>.</p>
-<h3 id="authenticating-with-a-oauth-app">Authenticating with a OAuth app<a href="#authenticating-with-a-oauth-app" aria-label="Link to heading 'Authenticating with a OAuth app'" data-heading-content="Authenticating with a OAuth app" class="anchor"></a></h3>
+<h3>Authenticating with a OAuth app</h3>
 <p>To authenticate with an OAuth token from an OAuth app, you must first authorize your OAuth app using either a web application flow or device flow. Then, you can use the access token that you received to access the API. For more information, see <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app" class="external">Creating an OAuth app</a> and <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps" class="external">Authorizing OAuth apps</a>.</p>
-<h2 id="the-graphql-endpoint" title="The GraphQL endpoint" data-entry-type="Section">The GraphQL endpoint<a href="#the-graphql-endpoint" aria-label="Link to heading 'The GraphQL endpoint'" data-heading-content="The GraphQL endpoint" class="anchor"></a></h2>
+<h2 title="The GraphQL endpoint" data-entry-type="Section">The GraphQL endpoint</h2>
 <p>The REST API has numerous endpoints. With the GraphQL API, the endpoint remains constant, no matter what operation you perform. For GitHub.com, that endpoint is:</p>
 <pre>https://api.github.com/graphql</pre>
-<h2 id="communicating-with-graphql" title="Communicating with GraphQL" data-entry-type="Section">Communicating with GraphQL<a href="#communicating-with-graphql" aria-label="Link to heading 'Communicating with GraphQL'" data-heading-content="Communicating with GraphQL" class="anchor"></a></h2>
+<h2 title="Communicating with GraphQL" data-entry-type="Section">Communicating with GraphQL</h2>
 <p>Because GraphQL operations consist of multiline JSON, GitHub recommends using the <a href="using-graphql-clients.html">GraphQL Clients</a> to make GraphQL calls. You can also use <code>curl</code> or any other HTTP-speaking library.</p>
 <p>In REST, <a href="https://docs.github.com/en/rest#http-verbs" class="external">HTTP verbs</a> determine the operation performed. In GraphQL, you'll provide a JSON-encoded body whether you're performing a query or a mutation, so the HTTP verb is <code>POST</code>. The exception is an <a href="introduction-to-graphql.html#discovering-the-graphql-api">introspection query</a>, which is a simple <code>GET</code> to the endpoint. For more information on GraphQL versus REST, see <a href="migrating-from-rest-to-graphql.html">Migrating from REST to GraphQL</a>.</p>
 <p>To query GraphQL in a <code>curl</code> command, make a <code>POST</code> request with a JSON payload. The payload must contain a string called <code>query</code>:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -H "Authorization: bearer TOKEN" -X POST -d " \
-</span><span style="color:#c0c5ce;"> { \
-</span><span style="color:#c0c5ce;">   \"query\": \"query { viewer { login }}\" \
-</span><span style="color:#c0c5ce;"> } \
-</span><span style="color:#c0c5ce;">" https://api.github.com/graphql
-</span></code></pre>
+<pre><code class="language-shell">curl -H "Authorization: bearer TOKEN" -X POST -d " \
+ { \
+   \"query\": \"query { viewer { login }}\" \
+ } \
+" https://api.github.com/graphql
+</code></pre>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>The string value of <code>"query"</code> must escape newline characters or the schema will not parse it correctly. For the <code>POST</code> body, use outer double quotes and escaped inner double quotes.</p>
 </div>
-<h3 id="about-query-and-mutation-operations">About query and mutation operations<a href="#about-query-and-mutation-operations" aria-label="Link to heading 'About query and mutation operations'" data-heading-content="About query and mutation operations" class="anchor"></a></h3>
+<h3>About query and mutation operations</h3>
 <p>The two types of allowed operations in GitHub's GraphQL API are <em>queries</em> and <em>mutations</em>. Comparing GraphQL to REST, queries operate like <code>GET</code> requests, while mutations operate like <code>POST</code>/<code>PATCH</code>/<code>DELETE</code>. The mutation name determines which modification is executed.</p>
 <p>For information about rate limiting, see <a href="../overview/rate-limits-and-query-limits-for-the-graphql-api.html">Rate limits and query limits for the GraphQL API</a>.</p>
 <p>Queries and mutations share similar forms, with some important differences.</p>
-<h3 id="about-queries">About queries<a href="#about-queries" aria-label="Link to heading 'About queries'" data-heading-content="About queries" class="anchor"></a></h3>
+<h3>About queries</h3>
 <p>GraphQL queries return only the data you specify. To form a query, you must specify <a href="introduction-to-graphql.html#field">fields within fields</a> (also known as <em>nested subfields</em>) until you return only scalars.</p>
 <p>Queries are structured like this:</p>
 <pre>query {
   JSON-OBJECT-TO-RETURN
 }</pre>
 <p>For a real-world example, see <a href="#example-query">Example query</a>.</p>
-<h3 id="about-mutations">About mutations<a href="#about-mutations" aria-label="Link to heading 'About mutations'" data-heading-content="About mutations" class="anchor"></a></h3>
+<h3>About mutations</h3>
 <p>To form a mutation, you must specify three things:</p>
 <ol>
 <li><em>Mutation name</em>. The type of modification you want to perform.</li>
@@ -55,71 +55,71 @@
 <p>The input object in this example is <code>MutationNameInput</code>, and the payload object is <code>MutationNamePayload</code>.</p>
 <p>In the mutations reference, the listed <em>input fields</em> are what you pass as the input object. The listed <em>return fields</em> are what you pass as the payload object.</p>
 <p>For a real-world example, see <a href="#example-mutation">Example mutation</a>.</p>
-<h2 id="working-with-variables" title="Working with variables" data-entry-type="Section">Working with variables<a href="#working-with-variables" aria-label="Link to heading 'Working with variables'" data-heading-content="Working with variables" class="anchor"></a></h2>
+<h2 title="Working with variables" data-entry-type="Section">Working with variables</h2>
 <p><a href="https://graphql.org/learn/queries/#variables" class="external">Variables</a> can make queries more dynamic and powerful, and they can reduce complexity when passing mutation input objects.</p>
 <p>Here's an example query with a single variable:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">query($number_of_repos:Int!) {
-</span><span style="color:#c0c5ce;">  viewer {
-</span><span style="color:#c0c5ce;">    name
-</span><span style="color:#c0c5ce;">     repositories(last: $number_of_repos) {
-</span><span style="color:#c0c5ce;">       nodes {
-</span><span style="color:#c0c5ce;">         name
-</span><span style="color:#c0c5ce;">       }
-</span><span style="color:#c0c5ce;">     }
-</span><span style="color:#c0c5ce;">   }
-</span><span style="color:#c0c5ce;">}
-</span><span style="color:#c0c5ce;">variables {
-</span><span style="color:#c0c5ce;">   "number_of_repos": 3
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">query($number_of_repos:Int!) {
+  viewer {
+    name
+     repositories(last: $number_of_repos) {
+       nodes {
+         name
+       }
+     }
+   }
+}
+variables {
+   "number_of_repos": 3
+}
+</code></pre>
 <p>There are three steps to using variables:</p>
 <ol>
 <li>
 <p>Define the variable outside the operation in a <code>variables</code> object:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">variables {
-</span><span style="color:#c0c5ce;">   "number_of_repos": 3
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">variables {
+   "number_of_repos": 3
+}
+</code></pre>
 <p>The object must be valid JSON. This example shows a simple <code>Int</code> variable type, but it's possible to define more complex variable types, such as input objects. You can also define multiple variables here.</p>
 </li>
 <li>
 <p>Pass the variable to the operation as an argument:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">query($number_of_repos:Int!){
-</span></code></pre>
+<pre><code class="language-graphql">query($number_of_repos:Int!){
+</code></pre>
 <p>The argument is a key-value pair, where the key is the <em>name</em> starting with <code>$</code> (e.g., <code>$number_of_repos</code>), and the value is the <em>type</em> (e.g., <code>Int</code>). Add a <code>!</code> to indicate whether the type is required. If you've defined multiple variables, include them here as multiple arguments.</p>
 </li>
 <li>
 <p>Use the variable within the operation:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">repositories(last: $number_of_repos) {
-</span></code></pre>
+<pre><code class="language-graphql">repositories(last: $number_of_repos) {
+</code></pre>
 <p>In this example, we substitute the variable for the number of repositories to retrieve. We specify a type in step 2 because GraphQL enforces strong typing.</p>
 </li>
 </ol>
 <p>This process makes the query argument dynamic. We can now simply change the value in the <code>variables</code> object and keep the rest of the query the same.</p>
 <p>Using variables as arguments lets you dynamically update values in the <code>variables</code> object without changing the query.</p>
-<h2 id="example-query" title="Example query" data-entry-type="Section">Example query<a href="#example-query" aria-label="Link to heading 'Example query'" data-heading-content="Example query" class="anchor"></a></h2>
+<h2 title="Example query" data-entry-type="Section">Example query</h2>
 <p>Let's walk through a more complex query and put this information in context.</p>
 <p>The following query looks up the <code>octocat/Hello-World</code> repository, finds the 20 most recent closed issues, and returns each issue's title, URL, and first 5 labels:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">query {
-</span><span style="color:#c0c5ce;">  repository(owner:"octocat", name:"Hello-World") {
-</span><span style="color:#c0c5ce;">    issues(last:20, states:CLOSED) {
-</span><span style="color:#c0c5ce;">      edges {
-</span><span style="color:#c0c5ce;">        node {
-</span><span style="color:#c0c5ce;">          title
-</span><span style="color:#c0c5ce;">          url
-</span><span style="color:#c0c5ce;">          labels(first:5) {
-</span><span style="color:#c0c5ce;">            edges {
-</span><span style="color:#c0c5ce;">              node {
-</span><span style="color:#c0c5ce;">                name
-</span><span style="color:#c0c5ce;">              }
-</span><span style="color:#c0c5ce;">            }
-</span><span style="color:#c0c5ce;">          }
-</span><span style="color:#c0c5ce;">        }
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">query {
+  repository(owner:"octocat", name:"Hello-World") {
+    issues(last:20, states:CLOSED) {
+      edges {
+        node {
+          title
+          url
+          labels(first:5) {
+            edges {
+              node {
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+</code></pre>
 <p>Looking at the composition line by line:</p>
 <ul>
 <li>
@@ -150,46 +150,46 @@
 </li>
 <li>
 <p>Now that we know we're retrieving an <code>Issue</code> object, we can look at the <a href="../reference/issues.html#object-issue">docs</a> and specify the fields we want to return:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">title
-</span><span style="color:#c0c5ce;">url
-</span><span style="color:#c0c5ce;">labels(first:5) {
-</span><span style="color:#c0c5ce;">  edges {
-</span><span style="color:#c0c5ce;">    node {
-</span><span style="color:#c0c5ce;">      name
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">title
+url
+labels(first:5) {
+  edges {
+    node {
+      name
+    }
+  }
+}
+</code></pre>
 <p>Here we specify the <code>title</code>, <code>url</code>, and <code>labels</code> fields of the <code>Issue</code> object.</p>
 <p>The <code>labels</code> field has the type <a href="../reference/issues.html#object-labelconnection"><code>LabelConnection</code></a>. As with the <code>issues</code> object, because <code>labels</code> is a connection, we must travel its edges to a connected node: the <code>label</code> object. At the node, we can specify the <code>label</code> object fields we want to return, in this case, <code>name</code>.</p>
 </li>
 </ul>
 <p>You may notice that running this query on the Octocat's public <code>Hello-World</code> repository won't return many labels. Try running it on one of your own repositories that does use labels, and you'll likely see a difference.</p>
-<h2 id="example-mutation" title="Example mutation" data-entry-type="Section">Example mutation<a href="#example-mutation" aria-label="Link to heading 'Example mutation'" data-heading-content="Example mutation" class="anchor"></a></h2>
+<h2 title="Example mutation" data-entry-type="Section">Example mutation</h2>
 <p>Mutations often require information that you can only find out by performing a query first. This example shows two operations:</p>
 <ol>
 <li>A query to get an issue ID.</li>
 <li>A mutation to add an emoji reaction to the issue.</li>
 </ol>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">query FindIssueID {
-</span><span style="color:#c0c5ce;">  repository(owner:"octocat", name:"Hello-World") {
-</span><span style="color:#c0c5ce;">    issue(number:349) {
-</span><span style="color:#c0c5ce;">      id
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">mutation AddReactionToIssue {
-</span><span style="color:#c0c5ce;">  addReaction(input:{subjectId:"MDU6SXNzdWUyMzEzOTE1NTE=",content:HOORAY}) {
-</span><span style="color:#c0c5ce;">    reaction {
-</span><span style="color:#c0c5ce;">      content
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">    subject {
-</span><span style="color:#c0c5ce;">      id
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">query FindIssueID {
+  repository(owner:"octocat", name:"Hello-World") {
+    issue(number:349) {
+      id
+    }
+  }
+}
+
+mutation AddReactionToIssue {
+  addReaction(input:{subjectId:"MDU6SXNzdWUyMzEzOTE1NTE=",content:HOORAY}) {
+    reaction {
+      content
+    }
+    subject {
+      id
+    }
+  }
+}
+</code></pre>
 <p>Let's walk through the example. The task sounds simple: add an emoji reaction to an issue.</p>
 <p>So how do we know to begin with a query? We don't, yet.</p>
 <p>Because we want to modify data on the server (attach an emoji to an issue), we begin by searching the schema for a helpful mutation. The reference docs show the <a href="../reference/reactions.html#mutation-addreaction"><code>addReaction</code></a> mutation, with this description: <code>Adds a reaction to a subject.</code> Perfect!</p>
@@ -295,38 +295,38 @@
 </li>
 </ul>
 <p>When we run the mutation, this is the response:</p>
-<pre lang="json" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">{
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">data</span><span style="color:#c0c5ce;">": {
-</span><span style="color:#c0c5ce;">    "</span><span style="color:#a3be8c;">addReaction</span><span style="color:#c0c5ce;">": {
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">reaction</span><span style="color:#c0c5ce;">": {
-</span><span style="color:#c0c5ce;">        "</span><span style="color:#a3be8c;">content</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">HOORAY</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">      },
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">subject</span><span style="color:#c0c5ce;">": {
-</span><span style="color:#c0c5ce;">        "</span><span style="color:#a3be8c;">id</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">MDU6SXNzdWUyMTc5NTQ0OTc=</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<p>That's it! Check out your <a href="https://github.com/octocat/Hello-World/issues/349" class="external">reaction to the issue</a> by hovering over the 🎉 to find your username.</p>
+<pre><code class="language-json">{
+  "data": {
+    "addReaction": {
+      "reaction": {
+        "content": "HOORAY"
+      },
+      "subject": {
+        "id": "MDU6SXNzdWUyMTc5NTQ0OTc="
+      }
+    }
+  }
+}
+</code></pre>
+<p>That's it! Check out your <a href="https://github.com/octocat/Hello-World/issues/349" class="external">reaction to the issue</a> by hovering over the :tada: to find your username.</p>
 <p>One final note: when you pass multiple fields in an input object, the syntax can get unwieldy. Moving the fields into a <a href="#working-with-variables">variable</a> can help. Here's how you could rewrite the original mutation using a variable:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">mutation($myVar:AddReactionInput!) {
-</span><span style="color:#c0c5ce;">  addReaction(input:$myVar) {
-</span><span style="color:#c0c5ce;">    reaction {
-</span><span style="color:#c0c5ce;">      content
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">    subject {
-</span><span style="color:#c0c5ce;">      id
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span><span style="color:#c0c5ce;">variables {
-</span><span style="color:#c0c5ce;">  "myVar": {
-</span><span style="color:#c0c5ce;">    "subjectId":"MDU6SXNzdWUyMTc5NTQ0OTc=",
-</span><span style="color:#c0c5ce;">    "content":"HOORAY"
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">mutation($myVar:AddReactionInput!) {
+  addReaction(input:$myVar) {
+    reaction {
+      content
+    }
+    subject {
+      id
+    }
+  }
+}
+variables {
+  "myVar": {
+    "subjectId":"MDU6SXNzdWUyMTc5NTQ0OTc=",
+    "content":"HOORAY"
+  }
+}
+</code></pre>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>You may notice that the <code>content</code> field value in the earlier example (where it's used directly in the mutation) does not have quotes around <code>HOORAY</code>, but it does have quotes when used in the variable. There's a reason for this:</p>
@@ -336,7 +336,7 @@
 </ul>
 <p>For more information on the difference between enums and strings, see the <a href="https://spec.graphql.org/June2018/#sec-Enums" class="external">official GraphQL spec</a>.</p>
 </div>
-<h2 id="further-reading" title="Further reading" data-entry-type="Section">Further reading<a href="#further-reading" aria-label="Link to heading 'Further reading'" data-heading-content="Further reading" class="anchor"></a></h2>
+<h2 title="Further reading" data-entry-type="Section">Further reading</h2>
 <p>There is a <em>lot</em> more you can do when forming GraphQL calls. Here are some places to look next:</p>
 <ul>
 <li><a href="using-pagination-in-the-graphql-api.html">Using pagination in the GraphQL API</a></li>

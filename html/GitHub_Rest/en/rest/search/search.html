@@ -1,199 +1,176 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for search</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Search</a> / </nav><h1 id="rest-api-endpoints-for-search">REST API endpoints for search<a href="#rest-api-endpoints-for-search" aria-label="Link to heading 'REST API endpoints for search'" data-heading-content="REST API endpoints for search" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for search</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Search</a> / </nav><h1>REST API endpoints for search</h1>
 <p>Use the REST API to search for specific items on GitHub.</p>
-<h2 id="about-search" title="About search" data-entry-type="Section">About search<a href="#about-search" aria-label="Link to heading 'About search'" data-heading-content="About search" class="anchor"></a></h2>
+<h2 title="About search" data-entry-type="Section">About search</h2>
 <p>You can use the REST API to search for the specific item you want to find. For example, you can find a user or a specific file in a repository. Think of it the way you think of performing a search on Google. It's designed to help you find the one result you're looking for (or maybe the few results you're looking for). Just like searching on Google, you sometimes want to see a few pages of search results so that you can find the item that best meets your needs. To satisfy that need, the GitHub REST API provides <strong>up to 1,000 results for each search</strong>.</p>
 <p>You can narrow your search using queries. To learn more about the search query syntax, see <a href="#constructing-a-search-query">REST API endpoints for search</a>.</p>
-<h3 id="ranking-search-results">Ranking search results<a href="#ranking-search-results" aria-label="Link to heading 'Ranking search results'" data-heading-content="Ranking search results" class="anchor"></a></h3>
+<h3>Ranking search results</h3>
 <p>Unless another sort option is provided as a query parameter, results are sorted by best match in descending order. Multiple factors are combined to boost the most relevant item to the top of the result list.</p>
-<h3 id="rate-limit">Rate limit<a href="#rate-limit" aria-label="Link to heading 'Rate limit'" data-heading-content="Rate limit" class="anchor"></a></h3>
-<p>The REST API has a custom rate limit for searching. For authenticated requests, you can make up to<br>
+<h3>Rate limit</h3>
+<p>The REST API has a custom rate limit for searching. For authenticated requests, you can make up to
 30 requests per minute for all search endpoints except for the <a href="#search-code">Search code</a> endpoint. The <a href="#search-code">Search code</a> endpoint requires you to authenticate and limits you to 10 requests per minute. For unauthenticated requests, the rate limit allows you to make up to 10 requests per minute.</p>
 <p>For information about how to determine your current rate limit status, see <a href="../rate-limit/rate-limit.html">Rate Limit</a>.</p>
-<h3 id="constructing-a-search-query">Constructing a search query<a href="#constructing-a-search-query" aria-label="Link to heading 'Constructing a search query'" data-heading-content="Constructing a search query" class="anchor"></a></h3>
+<h3>Constructing a search query</h3>
 <p>Each endpoint for searching uses <a href="https://en.wikipedia.org/wiki/Query_string" class="external">query parameters</a> to perform searches on GitHub. See the individual endpoints for examples that include the endpoint and query parameters.</p>
 <p>A query can contain any combination of search qualifiers supported on GitHub. The format of the search query is:</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">SEARCH_KEYWORD_1 SEARCH_KEYWORD_N QUALIFIER_1 QUALIFIER_N
-</span></code></pre>
-<p>For example, if you wanted to search for all <em>repositories</em> owned by <code>defunkt</code> that<br>
-contained the word <code>GitHub</code> and <code>Octocat</code> in the README file, you would use the<br>
+<pre><code class="language-text">SEARCH_KEYWORD_1 SEARCH_KEYWORD_N QUALIFIER_1 QUALIFIER_N
+</code></pre>
+<p>For example, if you wanted to search for all <em>repositories</em> owned by <code>defunkt</code> that
+contained the word <code>GitHub</code> and <code>Octocat</code> in the README file, you would use the
 following query with the <em>search repositories</em> endpoint:</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GitHub Octocat in:readme user:defunkt
-</span></code></pre>
+<pre><code class="language-text">GitHub Octocat in:readme user:defunkt
+</code></pre>
 <p><strong>Note:</strong> Be sure to use your language's preferred HTML-encoder to construct your query strings. For example:</p>
-<pre lang="javascript" style="background-color:#2b303b;"><code><span style="color:#65737e;">// JavaScript
-</span><span style="color:#b48ead;">const </span><span style="color:#bf616a;">queryString </span><span style="color:#c0c5ce;">= '</span><span style="color:#a3be8c;">q=</span><span style="color:#c0c5ce;">' + </span><span style="color:#96b5b4;">encodeURIComponent</span><span style="color:#c0c5ce;">('</span><span style="color:#a3be8c;">GitHub Octocat in:readme user:defunkt</span><span style="color:#c0c5ce;">');
-</span></code></pre>
-<p>See <a href="https://docs.github.com/en/search-github/searching-on-github" class="external">Searching on GitHub</a><br>
-for a complete list of available qualifiers, their format, and an example of<br>
-how to use them. For information about how to use operators to match specific<br>
+<pre><code class="language-javascript">// JavaScript
+const queryString = 'q=' + encodeURIComponent('GitHub Octocat in:readme user:defunkt');
+</code></pre>
+<p>See <a href="https://docs.github.com/en/search-github/searching-on-github" class="external">Searching on GitHub</a>
+for a complete list of available qualifiers, their format, and an example of
+how to use them. For information about how to use operators to match specific
 quantities, dates, or to exclude results, see <a href="https://docs.github.com/en/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax" class="external">Understanding the search syntax</a>.</p>
-<h3 id="limitations-on-query-length">Limitations on query length<a href="#limitations-on-query-length" aria-label="Link to heading 'Limitations on query length'" data-heading-content="Limitations on query length" class="anchor"></a></h3>
+<h3>Limitations on query length</h3>
 <p>You cannot use queries that:</p>
 <ul>
 <li>Are longer than 256 characters (not including operators or qualifiers).</li>
 <li>Have more than five <code>AND</code>, <code>OR</code>, or <code>NOT</code> operators.</li>
 </ul>
 <p>These search queries will return a "Validation failed" error message.</p>
-<h3 id="search-scope-limits">Search scope limits<a href="#search-scope-limits" aria-label="Link to heading 'Search scope limits'" data-heading-content="Search scope limits" class="anchor"></a></h3>
+<h3>Search scope limits</h3>
 <p>To keep the REST API fast for everyone, we limit the number of repositories a query will search through. The REST API will find up to 4,000 repositories that match your filters and return results from those repositories.</p>
-<h3 id="timeouts-and-incomplete-results">Timeouts and incomplete results<a href="#timeouts-and-incomplete-results" aria-label="Link to heading 'Timeouts and incomplete results'" data-heading-content="Timeouts and incomplete results" class="anchor"></a></h3>
-<p>To keep the REST API fast for everyone, we limit how long any individual query<br>
-can run. For queries that <a href="https://developer.github.com/changes/2014-04-07-understanding-search-results-and-potential-timeouts/" class="external">exceed the time limit</a>,<br>
-the API returns the matches that were already found prior to the timeout, and<br>
+<h3>Timeouts and incomplete results</h3>
+<p>To keep the REST API fast for everyone, we limit how long any individual query
+can run. For queries that <a href="https://developer.github.com/changes/2014-04-07-understanding-search-results-and-potential-timeouts/" class="external">exceed the time limit</a>,
+the API returns the matches that were already found prior to the timeout, and
 the response has the <code>incomplete_results</code> property set to <code>true</code>.</p>
-<p>Reaching a timeout does not necessarily mean that search results are incomplete.<br>
+<p>Reaching a timeout does not necessarily mean that search results are incomplete.
 More results might have been found, but also might not.</p>
-<h3 id="access-errors-or-missing-search-results">Access errors or missing search results<a href="#access-errors-or-missing-search-results" aria-label="Link to heading 'Access errors or missing search results'" data-heading-content="Access errors or missing search results" class="anchor"></a></h3>
+<h3>Access errors or missing search results</h3>
 <p>You need to successfully authenticate and have access to the repositories in your search queries, otherwise, you'll see a <code>422 Unprocessable Entry</code> error with a "Validation Failed" message. For example, your search will fail if your query includes <code>repo:</code>, <code>user:</code>, or <code>org:</code> qualifiers that request resources that you don't have access to when you sign in on GitHub.</p>
 <p>When your search query requests multiple resources, the response will only contain the resources that you have access to and will <strong>not</strong> provide an error message listing the resources that were not returned.</p>
 <p>For example, if your search query searches for the <code>octocat/test</code> and <code>codertocat/test</code> repositories, but you only have access to <code>octocat/test</code>, your response will show search results for <code>octocat/test</code> and nothing for <code>codertocat/test</code>. This behavior mimics how search works on GitHub.</p>
-<h3 id="text-match-metadata">Text match metadata<a href="#text-match-metadata" aria-label="Link to heading 'Text match metadata'" data-heading-content="Text match metadata" class="anchor"></a></h3>
+<h3>Text match metadata</h3>
 <p>On GitHub, you can use the context provided by code snippets and highlights in search results. The endpoints for searching return additional metadata that allows you to highlight the matching search terms when displaying search results.</p>
 <p>Requests can opt to receive those text fragments in the response, and every fragment is accompanied by numeric offsets identifying the exact location of each matching search term.</p>
 <p>To get this metadata in your search results, specify the <code>text-match</code> media type in your <code>Accept</code> header.</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">application/vnd.github.text-match+json
-</span></code></pre>
-<p>When you provide the <code>text-match</code> media type, you will receive an extra key in the JSON payload called <code>text_matches</code> that provides information about the position of your search terms within the text and the <code>property</code> that includes the search term. Inside the <code>text_matches</code> array, each object includes<br>
+<pre><code class="language-shell">application/vnd.github.text-match+json
+</code></pre>
+<p>When you provide the <code>text-match</code> media type, you will receive an extra key in the JSON payload called <code>text_matches</code> that provides information about the position of your search terms within the text and the <code>property</code> that includes the search term. Inside the <code>text_matches</code> array, each object includes
 the following attributes:</p>
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>object_url</code></td>
-<td>The URL for the resource that contains a string property matching one of the search terms.</td>
-</tr>
-<tr>
-<td><code>object_type</code></td>
-<td>The name for the type of resource that exists at the given <code>object_url</code>.</td>
-</tr>
-<tr>
-<td><code>property</code></td>
-<td>The name of a property of the resource that exists at <code>object_url</code>. That property is a string that matches one of the search terms. (In the JSON returned from <code>object_url</code>, the full content for the <code>fragment</code> will be found in the property with this name.)</td>
-</tr>
-<tr>
-<td><code>fragment</code></td>
-<td>A subset of the value of <code>property</code>. This is the text fragment that matches one or more of the search terms.</td>
-</tr>
-<tr>
-<td><code>matches</code></td>
-<td>An array of one or more search terms that are present in <code>fragment</code>. The indices (i.e., "offsets") are relative to the fragment. (They are not relative to the <em>full</em> content of <code>property</code>.)</td>
-</tr>
-</tbody>
-</table>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
-<p>Using a <code>curl</code> command, and the <a href="#search-issues-and-pull-requests">example issue search</a> above, our API<br>
+<p>| Name          | Description                                                                                                                                                                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <code>object_url</code>  | The URL for the resource that contains a string property matching one of the search terms.                                                                                                                                                                      |
+| <code>object_type</code> | The name for the type of resource that exists at the given <code>object_url</code>.                                                                                                                                                                                        |
+| <code>property</code>    | The name of a property of the resource that exists at <code>object_url</code>. That property is a string that matches one of the search terms. (In the JSON returned from <code>object_url</code>, the full content for the <code>fragment</code> will be found in the property with this name.) |
+| <code>fragment</code>    | A subset of the value of <code>property</code>. This is the text fragment that matches one or more of the search terms.                                                                                                                                                    |
+| <code>matches</code>     | An array of one or more search terms that are present in <code>fragment</code>. The indices (i.e., "offsets") are relative to the fragment. (They are not relative to the <em>full</em> content of <code>property</code>.)                                                                   |</p>
+<h4>Example</h4>
+<p>Using a <code>curl</code> command, and the <a href="#search-issues-and-pull-requests">example issue search</a> above, our API
 request would look like this:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -H 'Accept: application/vnd.github.text-match+json' \
-</span><span style="color:#c0c5ce;">'https://api.github.com/search/issues?q=windows+label:bug \
-</span><span style="color:#c0c5ce;">+language:python+state:open&amp;sort=created&amp;order=asc'
-</span></code></pre>
+<pre><code class="language-shell">curl -H 'Accept: application/vnd.github.text-match+json' \
+'https://api.github.com/search/issues?q=windows+label:bug \
++language:python+state:open&amp;sort=created&amp;order=asc'
+</code></pre>
 <p>The response will include a <code>text_matches</code> array for each search result. In the JSON below, we have two objects in the <code>text_matches</code> array.</p>
 <p>The first text match occurred in the <code>body</code> property of the issue. We see a fragment of text from the issue body. The search term (<code>windows</code>) appears twice within that fragment, and we have the indices for each occurrence.</p>
 <p>The second text match occurred in the <code>body</code> property of one of the issue's comments. We have the URL for the issue comment. And of course, we see a fragment of text from the comment body. The search term (<code>windows</code>) appears once within that fragment.</p>
-<pre lang="json" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">{
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">text_matches</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">    {
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">object_url</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">https://api.github.com/repositories/215335/issues/132</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">object_type</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">Issue</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">property</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">body</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">fragment</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">comprehensive windows font I know of).</span><span style="color:#96b5b4;">\n\n</span><span style="color:#a3be8c;">If we can find a commonly</span><span style="background-color:#bf616a;color:#2b303b;">
-</span><span style="color:#c0c5ce;">      </span><span style="background-color:#bf616a;color:#2b303b;">distributed</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">windows</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">font</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">that</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">supports</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">them</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">then</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">no</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">problem</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">(we</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">can</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">use</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">html</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      </span><span style="background-color:#bf616a;color:#2b303b;">font</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">tags)</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">but</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">otherwise</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">the</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">'(</span><span style="color:#d08770;">21</span><span style="background-color:#bf616a;color:#2b303b;">)'</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">style</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">is</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">probably</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">better.\n</span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">,</span><span style="background-color:#bf616a;color:#2b303b;">
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">matches</span><span style="color:#c0c5ce;">"</span><span style="background-color:#bf616a;color:#2b303b;">:</span><span style="color:#c0c5ce;"> [
-</span><span style="color:#c0c5ce;">        {
-</span><span style="color:#c0c5ce;">          "</span><span style="color:#a3be8c;">text</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">windows</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">          "</span><span style="color:#a3be8c;">indices</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">            </span><span style="color:#d08770;">14</span><span style="color:#c0c5ce;">,
-</span><span style="color:#c0c5ce;">            </span><span style="color:#d08770;">21
-</span><span style="color:#c0c5ce;">          ]
-</span><span style="color:#c0c5ce;">        },
-</span><span style="color:#c0c5ce;">        {
-</span><span style="color:#c0c5ce;">          "</span><span style="color:#a3be8c;">text</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">windows</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">          "</span><span style="color:#a3be8c;">indices</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">            </span><span style="color:#d08770;">78</span><span style="color:#c0c5ce;">,
-</span><span style="color:#c0c5ce;">            </span><span style="color:#d08770;">85
-</span><span style="color:#c0c5ce;">          ]
-</span><span style="color:#c0c5ce;">        }
-</span><span style="color:#c0c5ce;">      ]
-</span><span style="color:#c0c5ce;">    },
-</span><span style="color:#c0c5ce;">    {
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">object_url</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">https://api.github.com/repositories/215335/issues/comments/25688</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">object_type</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">IssueComment</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">property</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">body</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">fragment</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;"> right after that are a bit broken IMHO :). I suppose we could</span><span style="background-color:#bf616a;color:#2b303b;">
-</span><span style="color:#c0c5ce;">      </span><span style="background-color:#bf616a;color:#2b303b;">have</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">some</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">hack</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">that</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">maxes</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">out</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">at</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">whatever</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">the</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">font</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">does...\n\nI'll</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">check</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      </span><span style="background-color:#bf616a;color:#2b303b;">what</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">the</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">state</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">of</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">play</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">is</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">on</span><span style="color:#c0c5ce;"> </span><span style="background-color:#bf616a;color:#2b303b;">Windows.\n</span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">,</span><span style="background-color:#bf616a;color:#2b303b;">
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">matches</span><span style="color:#c0c5ce;">"</span><span style="background-color:#bf616a;color:#2b303b;">:</span><span style="color:#c0c5ce;"> [
-</span><span style="color:#c0c5ce;">        {
-</span><span style="color:#c0c5ce;">          "</span><span style="color:#a3be8c;">text</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">Windows</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">          "</span><span style="color:#a3be8c;">indices</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">            </span><span style="color:#d08770;">163</span><span style="color:#c0c5ce;">,
-</span><span style="color:#c0c5ce;">            </span><span style="color:#d08770;">170
-</span><span style="color:#c0c5ce;">          ]
-</span><span style="color:#c0c5ce;">        }
-</span><span style="color:#c0c5ce;">      ]
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-json">{
+  "text_matches": [
+    {
+      "object_url": "https://api.github.com/repositories/215335/issues/132",
+      "object_type": "Issue",
+      "property": "body",
+      "fragment": "comprehensive windows font I know of).\n\nIf we can find a commonly
+      distributed windows font that supports them then no problem (we can use html
+      font tags) but otherwise the '(21)' style is probably better.\n",
+      "matches": [
+        {
+          "text": "windows",
+          "indices": [
+            14,
+            21
+          ]
+        },
+        {
+          "text": "windows",
+          "indices": [
+            78,
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "object_url": "https://api.github.com/repositories/215335/issues/comments/25688",
+      "object_type": "IssueComment",
+      "property": "body",
+      "fragment": " right after that are a bit broken IMHO :). I suppose we could
+      have some hack that maxes out at whatever the font does...\n\nI'll check
+      what the state of play is on Windows.\n",
+      "matches": [
+        {
+          "text": "Windows",
+          "indices": [
+            163,
+            170
+          ]
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="search-code" title="GET /search/code (Search code)" data-entry-type="Resource">Search code<a href="#search-code" aria-label="Link to heading 'Search code'" data-heading-content="Search code" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /search/code
-</span></code></pre>
-<p>Searches for query terms inside of a file. This method returns up to 100 results per page.<br>
-When searching for code, you can get text match metadata for the file content and file path fields when you pass the text-match media type. For more details about how to receive highlighted search results, see Text match metadata.<br>
-For example, if you want to find the definition of the addClass function inside jQuery repository, your query would look something like this:<br>
-q=addClass+in:file+language:js+repo:jquery/jquery<br>
-This query searches for the keyword addClass within a file's contents. The query limits the search to files where the language is JavaScript in the jquery/jquery repository.<br>
-Considerations for code search:<br>
+<h2 title="GET /search/code (Search code)" data-entry-type="Resource">Search code</h2>
+<pre><code>GET /search/code
+</code></pre>
+<p>Searches for query terms inside of a file. This method returns up to 100 results per page.
+When searching for code, you can get text match metadata for the file content and file path fields when you pass the text-match media type. For more details about how to receive highlighted search results, see Text match metadata.
+For example, if you want to find the definition of the addClass function inside jQuery repository, your query would look something like this:
+q=addClass+in:file+language:js+repo:jquery/jquery
+This query searches for the keyword addClass within a file's contents. The query limits the search to files where the language is JavaScript in the jquery/jquery repository.
+Considerations for code search:
 Due to the complexity of searching code, there are a few restrictions on how searches are performed:</p>
-<p>Only the default branch is considered. In most cases, this will be the master branch.<br>
-Only files smaller than 384 KB are searchable.<br>
+<p>Only the default branch is considered. In most cases, this will be the master branch.
+Only files smaller than 384 KB are searchable.
 You must always include at least one search term when searching source code. For example, searching for language:go is not valid, while amazing language:go is.</p>
 <p>This endpoint requires you to authenticate and limits you to 10 requests per minute.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>q</code></strong> (string) (required)<br>
+<p><strong><code>q</code></strong> (string) (required)
 The query contains one or more search keywords and qualifiers. Qualifiers allow you to limit your search to specific areas of GitHub. The REST API supports the same qualifiers as the web interface for GitHub. To learn more about the format of the query, see Constructing a search query. See "Searching code" for a detailed list of qualifiers.</p>
 </li>
 <li>
-<p><strong><code>sort</code></strong> (string)<br>
-This field is closing down. Sorts the results of your query. Can only be indexed, which indicates how recently a file has been indexed by the GitHub search infrastructure. Default: best match<br>
+<p><strong><code>sort</code></strong> (string)
+This field is closing down. Sorts the results of your query. Can only be indexed, which indicates how recently a file has been indexed by the GitHub search infrastructure. Default: best match
 Can be one of: <code>indexed</code></p>
 </li>
 <li>
-<p><strong><code>order</code></strong> (string)<br>
-This field is closing down. Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.<br>
-Default: <code>desc</code><br>
+<p><strong><code>order</code></strong> (string)
+This field is closing down. Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.
+Default: <code>desc</code>
 Can be one of: <code>desc</code>, <code>asc</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -211,13 +188,13 @@ Default: <code>1</code></p>
 <p><strong>503</strong> - Service unavailable</p>
 </li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  "https://api.github.com/search/code?q=Q"
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  "https://api.github.com/search/code?q=Q"
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -447,49 +424,49 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="search-commits" title="GET /search/commits (Search commits)" data-entry-type="Resource">Search commits<a href="#search-commits" aria-label="Link to heading 'Search commits'" data-heading-content="Search commits" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /search/commits
-</span></code></pre>
-<p>Find commits via various criteria on the default branch (usually main). This method returns up to 100 results per page.<br>
-When searching for commits, you can get text match metadata for the message field when you provide the text-match media type. For more details about how to receive highlighted search results, see Text match<br>
-metadata.<br>
-For example, if you want to find commits related to CSS in the octocat/Spoon-Knife repository. Your query would look something like this:<br>
+<h2 title="GET /search/commits (Search commits)" data-entry-type="Resource">Search commits</h2>
+<pre><code>GET /search/commits
+</code></pre>
+<p>Find commits via various criteria on the default branch (usually main). This method returns up to 100 results per page.
+When searching for commits, you can get text match metadata for the message field when you provide the text-match media type. For more details about how to receive highlighted search results, see Text match
+metadata.
+For example, if you want to find commits related to CSS in the octocat/Spoon-Knife repository. Your query would look something like this:
 q=repo:octocat/Spoon-Knife+css</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>q</code></strong> (string) (required)<br>
+<p><strong><code>q</code></strong> (string) (required)
 The query contains one or more search keywords and qualifiers. Qualifiers allow you to limit your search to specific areas of GitHub. The REST API supports the same qualifiers as the web interface for GitHub. To learn more about the format of the query, see Constructing a search query. See "Searching commits" for a detailed list of qualifiers.</p>
 </li>
 <li>
-<p><strong><code>sort</code></strong> (string)<br>
-Sorts the results of your query by author-date or committer-date. Default: best match<br>
+<p><strong><code>sort</code></strong> (string)
+Sorts the results of your query by author-date or committer-date. Default: best match
 Can be one of: <code>author-date</code>, <code>committer-date</code></p>
 </li>
 <li>
-<p><strong><code>order</code></strong> (string)<br>
-Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.<br>
-Default: <code>desc</code><br>
+<p><strong><code>order</code></strong> (string)
+Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.
+Default: <code>desc</code>
 Can be one of: <code>desc</code>, <code>asc</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -498,13 +475,13 @@ Default: <code>1</code></p>
 <p><strong>304</strong> - Not modified</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  "https://api.github.com/search/commits?q=Q"
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  "https://api.github.com/search/commits?q=Q"
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -789,66 +766,66 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="search-issues-and-pull-requests" title="GET /search/issues (Search issues and pull requests)" data-entry-type="Resource">Search issues and pull requests<a href="#search-issues-and-pull-requests" aria-label="Link to heading 'Search issues and pull requests'" data-heading-content="Search issues and pull requests" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /search/issues
-</span></code></pre>
-<p>Find issues by state and keyword. This method returns up to 100 results per page.<br>
-When searching for issues, you can get text match metadata for the issue title, issue body, and issue comment body fields when you pass the text-match media type. For more details about how to receive highlighted<br>
-search results, see Text match metadata.<br>
-For example, if you want to find the oldest unresolved Python bugs on Windows. Your query might look something like this.<br>
-q=windows+label:bug+language:python+state:open<span data-escaped-char="">&amp;</span>sort=created<span data-escaped-char="">&amp;</span>order=asc<br>
-This query searches for the keyword windows, within any open issue that is labeled as bug. The search runs across repositories whose primary language is Python. The results are sorted by creation date in ascending order, which means the oldest issues appear first in the search results.<br>
+<h2 title="GET /search/issues (Search issues and pull requests)" data-entry-type="Resource">Search issues and pull requests</h2>
+<pre><code>GET /search/issues
+</code></pre>
+<p>Find issues by state and keyword. This method returns up to 100 results per page.
+When searching for issues, you can get text match metadata for the issue title, issue body, and issue comment body fields when you pass the text-match media type. For more details about how to receive highlighted
+search results, see Text match metadata.
+For example, if you want to find the oldest unresolved Python bugs on Windows. Your query might look something like this.
+q=windows+label:bug+language:python+state:open&amp;sort=created&amp;order=asc
+This query searches for the keyword windows, within any open issue that is labeled as bug. The search runs across repositories whose primary language is Python. The results are sorted by creation date in ascending order, which means the oldest issues appear first in the search results.
 Note</p>
 <p>For requests made by GitHub Apps with a user access token, you can't retrieve a combination of issues and pull requests in a single query. Requests that don't include the is:issue or is:pull-request qualifier will receive an HTTP 422 Unprocessable Entity response. To get results for both issues and pull requests, you must send separate queries for issues and pull requests. For more information about the is qualifier, see "Searching only issues or pull requests."</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>q</code></strong> (string) (required)<br>
+<p><strong><code>q</code></strong> (string) (required)
 The query contains one or more search keywords and qualifiers. Qualifiers allow you to limit your search to specific areas of GitHub. The REST API supports the same qualifiers as the web interface for GitHub. To learn more about the format of the query, see Constructing a search query. See "Searching issues and pull requests" for a detailed list of qualifiers.</p>
 </li>
 <li>
-<p><strong><code>sort</code></strong> (string)<br>
-Sorts the results of your query by the number of comments, reactions, reactions-+1, reactions--1, reactions-smile, reactions-thinking<span data-escaped-char="">_</span>face, reactions-heart, reactions-tada, or interactions. You can also sort results by how recently the items were created or updated, Default: best match<br>
+<p><strong><code>sort</code></strong> (string)
+Sorts the results of your query by the number of comments, reactions, reactions-+1, reactions--1, reactions-smile, reactions-thinking_face, reactions-heart, reactions-tada, or interactions. You can also sort results by how recently the items were created or updated, Default: best match
 Can be one of: <code>comments</code>, <code>reactions</code>, <code>reactions-+1</code>, <code>reactions--1</code>, <code>reactions-smile</code>, <code>reactions-thinking_face</code>, <code>reactions-heart</code>, <code>reactions-tada</code>, <code>interactions</code>, <code>created</code>, <code>updated</code></p>
 </li>
 <li>
-<p><strong><code>order</code></strong> (string)<br>
-Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.<br>
-Default: <code>desc</code><br>
+<p><strong><code>order</code></strong> (string)
+Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.
+Default: <code>desc</code>
 Can be one of: <code>desc</code>, <code>asc</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 <li>
-<p><strong><code>advanced_search</code></strong> (string)<br>
-Set to true to use advanced search.<br>
+<p><strong><code>advanced_search</code></strong> (string)
+Set to true to use advanced search.
 Example: <a href="http://api.github.com/search/issues?q=%7Bquery%7D&amp;advanced_search=true" class="external">http://api.github.com/search/issues?q={query}&amp;advanced_search=true</a></p>
 </li>
 <li>
-<p><strong><code>search_type</code></strong> (string)<br>
+<p><strong><code>search_type</code></strong> (string)
 The type of search to perform on issues. When not specified, the default is lexical search.</p>
-<p>semantic — performs a pure semantic (vector) search using embedding-based understanding.<br>
+<p>semantic — performs a pure semantic (vector) search using embedding-based understanding.
 hybrid — combines semantic search with lexical search for best results.</p>
-<p>Semantic and hybrid search require authentication and are rate limited to 10 requests per minute.<br>
-Only applies to issue searches (/search/issues).<br>
+<p>Semantic and hybrid search require authentication and are rate limited to 10 requests per minute.
+Only applies to issue searches (/search/issues).
 Can be one of: <code>semantic</code>, <code>hybrid</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -869,13 +846,13 @@ Can be one of: <code>semantic</code>, <code>hybrid</code></p>
 <p><strong>503</strong> - Service unavailable</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1-status-code-200">Example 1: Status Code 200<a href="#example-1-status-code-200" aria-label="Link to heading 'Example 1: Status Code 200'" data-heading-content="Example 1: Status Code 200" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example 1: Status Code 200</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  "https://api.github.com/search/issues?q=Q"
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  "https://api.github.com/search/issues?q=Q"
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -1325,12 +1302,12 @@ Can be one of: <code>semantic</code>, <code>hybrid</code></p>
 <li><code>search_type</code>: required, string, enum: <code>lexical</code>, <code>semantic</code>, <code>hybrid</code></li>
 <li><code>lexical_fallback_reason</code>: array of string, enum: <code>no_text_terms</code>, <code>quoted_text</code>, <code>non_issue_target</code>, <code>or_boolean_not_supported</code>, <code>no_accessible_repos</code>, <code>server_error</code>, <code>only_non_semantic_fields_requested</code>, <code>service_unavailable</code></li>
 </ul>
-<h4 id="example-2-status-code-200">Example 2: Status Code 200<a href="#example-2-status-code-200" aria-label="Link to heading 'Example 2: Status Code 200'" data-heading-content="Example 2: Status Code 200" class="anchor"></a></h4>
+<h4>Example 2: Status Code 200</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  "https://api.github.com/search/issues?q=Q"
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  "https://api.github.com/search/issues?q=Q"
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -1780,53 +1757,53 @@ Can be one of: <code>semantic</code>, <code>hybrid</code></p>
 <li><code>search_type</code>: required, string, enum: <code>lexical</code>, <code>semantic</code>, <code>hybrid</code></li>
 <li><code>lexical_fallback_reason</code>: array of string, enum: <code>no_text_terms</code>, <code>quoted_text</code>, <code>non_issue_target</code>, <code>or_boolean_not_supported</code>, <code>no_accessible_repos</code>, <code>server_error</code>, <code>only_non_semantic_fields_requested</code>, <code>service_unavailable</code></li>
 </ul>
-<h2 id="search-labels" title="GET /search/labels (Search labels)" data-entry-type="Resource">Search labels<a href="#search-labels" aria-label="Link to heading 'Search labels'" data-heading-content="Search labels" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /search/labels
-</span></code></pre>
-<p>Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results per page.<br>
-When searching for labels, you can get text match metadata for the label name and description fields when you pass the text-match media type. For more details about how to receive highlighted search results, see Text match metadata.<br>
-For example, if you want to find labels in the linguist repository that match bug, defect, or enhancement. Your query might look like this:<br>
-q=bug+defect+enhancement<span data-escaped-char="">&amp;</span>repository<span data-escaped-char="">_</span>id=64778136<br>
+<h2 title="GET /search/labels (Search labels)" data-entry-type="Resource">Search labels</h2>
+<pre><code>GET /search/labels
+</code></pre>
+<p>Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results per page.
+When searching for labels, you can get text match metadata for the label name and description fields when you pass the text-match media type. For more details about how to receive highlighted search results, see Text match metadata.
+For example, if you want to find labels in the linguist repository that match bug, defect, or enhancement. Your query might look like this:
+q=bug+defect+enhancement&amp;repository_id=64778136
 The labels that best match the query appear first in the search results.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>repository_id</code></strong> (integer) (required)<br>
+<p><strong><code>repository_id</code></strong> (integer) (required)
 The id of the repository.</p>
 </li>
 <li>
-<p><strong><code>q</code></strong> (string) (required)<br>
+<p><strong><code>q</code></strong> (string) (required)
 The search keywords. This endpoint does not accept qualifiers in the query. To learn more about the format of the query, see Constructing a search query.</p>
 </li>
 <li>
-<p><strong><code>sort</code></strong> (string)<br>
-Sorts the results of your query by when the label was created or updated. Default: best match<br>
+<p><strong><code>sort</code></strong> (string)
+Sorts the results of your query by when the label was created or updated. Default: best match
 Can be one of: <code>created</code>, <code>updated</code></p>
 </li>
 <li>
-<p><strong><code>order</code></strong> (string)<br>
-Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.<br>
-Default: <code>desc</code><br>
+<p><strong><code>order</code></strong> (string)
+Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.
+Default: <code>desc</code>
 Can be one of: <code>desc</code>, <code>asc</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -1844,13 +1821,13 @@ Default: <code>1</code></p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  "https://api.github.com/search/labels?repository_id=REPOSITORY_ID&amp;q=Q"
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  "https://api.github.com/search/labels?repository_id=REPOSITORY_ID&amp;q=Q"
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -1913,49 +1890,49 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="search-repositories" title="GET /search/repositories (Search repositories)" data-entry-type="Resource">Search repositories<a href="#search-repositories" aria-label="Link to heading 'Search repositories'" data-heading-content="Search repositories" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /search/repositories
-</span></code></pre>
-<p>Find repositories via various criteria. This method returns up to 100 results per page.<br>
-When searching for repositories, you can get text match metadata for the name and description fields when you pass the text-match media type. For more details about how to receive highlighted search results, see Text match metadata.<br>
-For example, if you want to search for popular Tetris repositories written in assembly code, your query might look like this:<br>
-q=tetris+language:assembly<span data-escaped-char="">&amp;</span>sort=stars<span data-escaped-char="">&amp;</span>order=desc<br>
+<h2 title="GET /search/repositories (Search repositories)" data-entry-type="Resource">Search repositories</h2>
+<pre><code>GET /search/repositories
+</code></pre>
+<p>Find repositories via various criteria. This method returns up to 100 results per page.
+When searching for repositories, you can get text match metadata for the name and description fields when you pass the text-match media type. For more details about how to receive highlighted search results, see Text match metadata.
+For example, if you want to search for popular Tetris repositories written in assembly code, your query might look like this:
+q=tetris+language:assembly&amp;sort=stars&amp;order=desc
 This query searches for repositories with the word tetris in the name, the description, or the README. The results are limited to repositories where the primary language is assembly. The results are sorted by stars in descending order, so that the most popular repositories appear first in the search results.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>q</code></strong> (string) (required)<br>
+<p><strong><code>q</code></strong> (string) (required)
 The query contains one or more search keywords and qualifiers. Qualifiers allow you to limit your search to specific areas of GitHub. The REST API supports the same qualifiers as the web interface for GitHub. To learn more about the format of the query, see Constructing a search query. See "Searching for repositories" for a detailed list of qualifiers.</p>
 </li>
 <li>
-<p><strong><code>sort</code></strong> (string)<br>
-Sorts the results of your query by number of stars, forks, or help-wanted-issues or how recently the items were updated. Default: best match<br>
+<p><strong><code>sort</code></strong> (string)
+Sorts the results of your query by number of stars, forks, or help-wanted-issues or how recently the items were updated. Default: best match
 Can be one of: <code>stars</code>, <code>forks</code>, <code>help-wanted-issues</code>, <code>updated</code></p>
 </li>
 <li>
-<p><strong><code>order</code></strong> (string)<br>
-Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.<br>
-Default: <code>desc</code><br>
+<p><strong><code>order</code></strong> (string)
+Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.
+Default: <code>desc</code>
 Can be one of: <code>desc</code>, <code>asc</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -1970,13 +1947,13 @@ Default: <code>1</code></p>
 <p><strong>503</strong> - Service unavailable</p>
 </li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-4">Example<a href="#example-4" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  "https://api.github.com/search/repositories?q=Q"
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  "https://api.github.com/search/repositories?q=Q"
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -2142,38 +2119,38 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="search-topics" title="GET /search/topics (Search topics)" data-entry-type="Resource">Search topics<a href="#search-topics" aria-label="Link to heading 'Search topics'" data-heading-content="Search topics" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /search/topics
-</span></code></pre>
-<p>Find topics via various criteria. Results are sorted by best match. This method returns up to 100 results per page. See "Searching topics" for a detailed list of qualifiers.<br>
-When searching for topics, you can get text match metadata for the topic's short<span data-escaped-char="">_</span>description, description, name, or display<span data-escaped-char="">_</span>name field when you pass the text-match media type. For more details about how to receive highlighted search results, see Text match metadata.<br>
-For example, if you want to search for topics related to Ruby that are featured on <a href="https://github.com/topics" class="external">https://github.com/topics</a>. Your query might look like this:<br>
-q=ruby+is:featured<br>
+<h2 title="GET /search/topics (Search topics)" data-entry-type="Resource">Search topics</h2>
+<pre><code>GET /search/topics
+</code></pre>
+<p>Find topics via various criteria. Results are sorted by best match. This method returns up to 100 results per page. See "Searching topics" for a detailed list of qualifiers.
+When searching for topics, you can get text match metadata for the topic's short_description, description, name, or display_name field when you pass the text-match media type. For more details about how to receive highlighted search results, see Text match metadata.
+For example, if you want to search for topics related to Ruby that are featured on <a href="https://github.com/topics" class="external">https://github.com/topics</a>. Your query might look like this:
+q=ruby+is:featured
 This query searches for topics with the keyword ruby and limits the results to find only topics that are featured. The topics that are the best match for the query appear first in the search results.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>q</code></strong> (string) (required)<br>
+<p><strong><code>q</code></strong> (string) (required)
 The query contains one or more search keywords and qualifiers. Qualifiers allow you to limit your search to specific areas of GitHub. The REST API supports the same qualifiers as the web interface for GitHub. To learn more about the format of the query, see Constructing a search query.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -2182,13 +2159,13 @@ Default: <code>1</code></p>
 <p><strong>304</strong> - Not modified</p>
 </li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-5">Example<a href="#example-5" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  "https://api.github.com/search/topics?q=Q"
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  "https://api.github.com/search/topics?q=Q"
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -2249,50 +2226,50 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="search-users" title="GET /search/users (Search users)" data-entry-type="Resource">Search users<a href="#search-users" aria-label="Link to heading 'Search users'" data-heading-content="Search users" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /search/users
-</span></code></pre>
-<p>Find users via various criteria. This method returns up to 100 results per page.<br>
-When searching for users, you can get text match metadata for the issue login, public email, and name fields when you pass the text-match media type. For more details about highlighting search results, see Text match metadata. For more details about how to receive highlighted search results, see Text match metadata.<br>
-For example, if you're looking for a list of popular users, you might try this query:<br>
-q=tom+repos:%3E42+followers:%3E1000<br>
-This query searches for users with the name tom. The results are restricted to users with more than 42 repositories and over 1,000 followers.<br>
+<h2 title="GET /search/users (Search users)" data-entry-type="Resource">Search users</h2>
+<pre><code>GET /search/users
+</code></pre>
+<p>Find users via various criteria. This method returns up to 100 results per page.
+When searching for users, you can get text match metadata for the issue login, public email, and name fields when you pass the text-match media type. For more details about highlighting search results, see Text match metadata. For more details about how to receive highlighted search results, see Text match metadata.
+For example, if you're looking for a list of popular users, you might try this query:
+q=tom+repos:%3E42+followers:%3E1000
+This query searches for users with the name tom. The results are restricted to users with more than 42 repositories and over 1,000 followers.
 This endpoint does not accept authentication and will only include publicly visible users. As an alternative, you can use the GraphQL API. The GraphQL API requires authentication and will return private users, including Enterprise Managed Users (EMUs), that you are authorized to view. For more information, see "GraphQL Queries."</p>
-<h3 id="parameters-6">Parameters<a href="#parameters-6" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-6">Headers<a href="#headers-6" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-6">Path and query parameters<a href="#path-and-query-parameters-6" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>q</code></strong> (string) (required)<br>
+<p><strong><code>q</code></strong> (string) (required)
 The query contains one or more search keywords and qualifiers. Qualifiers allow you to limit your search to specific areas of GitHub. The REST API supports the same qualifiers as the web interface for GitHub. To learn more about the format of the query, see Constructing a search query. See "Searching users" for a detailed list of qualifiers.</p>
 </li>
 <li>
-<p><strong><code>sort</code></strong> (string)<br>
-Sorts the results of your query by number of followers or repositories, or when the person joined GitHub. Default: best match<br>
+<p><strong><code>sort</code></strong> (string)
+Sorts the results of your query by number of followers or repositories, or when the person joined GitHub. Default: best match
 Can be one of: <code>followers</code>, <code>repositories</code>, <code>joined</code></p>
 </li>
 <li>
-<p><strong><code>order</code></strong> (string)<br>
-Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.<br>
-Default: <code>desc</code><br>
+<p><strong><code>order</code></strong> (string)
+Determines whether the first search result returned is the highest number of matches (desc) or lowest number of matches (asc). This parameter is ignored unless you provide sort.
+Default: <code>desc</code>
 Can be one of: <code>desc</code>, <code>asc</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-6">HTTP response status codes<a href="#http-response-status-codes-6" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -2307,13 +2284,13 @@ Default: <code>1</code></p>
 <p><strong>503</strong> - Service unavailable</p>
 </li>
 </ul>
-<h3 id="code-examples-6">Code examples<a href="#code-examples-6" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-6">Example<a href="#example-6" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  "https://api.github.com/search/users?q=Q"
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  "https://api.github.com/search/users?q=Q"
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>

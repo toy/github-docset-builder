@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Migrating from Jenkins to GitHub Actions</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">Tutorials</a> / <a href="../index.html">Migrate to GitHub Actions</a> / <a href="index.html">Manual migrations</a> / </nav><h1 id="migrating-from-jenkins-to-github-actions">Migrating from Jenkins to GitHub Actions<a href="#migrating-from-jenkins-to-github-actions" aria-label="Link to heading 'Migrating from Jenkins to GitHub Actions'" data-heading-content="Migrating from Jenkins to GitHub Actions" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Migrating from Jenkins to GitHub Actions</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">Tutorials</a> / <a href="../index.html">Migrate to GitHub Actions</a> / <a href="index.html">Manual migrations</a> / </nav><h1>Migrating from Jenkins to GitHub Actions</h1>
 <p>GitHub Actions and Jenkins share multiple similarities, which makes migration to GitHub Actions relatively straightforward.</p>
-<h2 id="introduction" title="Introduction" data-entry-type="Section">Introduction<a href="#introduction" aria-label="Link to heading 'Introduction'" data-heading-content="Introduction" class="anchor"></a></h2>
+<h2 title="Introduction" data-entry-type="Section">Introduction</h2>
 <p>Jenkins and GitHub Actions both allow you to create workflows that automatically build, test, publish, release, and deploy code. Jenkins and GitHub Actions share some similarities in workflow configuration:</p>
 <ul>
 <li>Jenkins creates workflows using <em>Declarative Pipelines</em>, which are similar to GitHub Actions workflow files.</li>
@@ -9,250 +9,153 @@
 <li>Steps or tasks can be reused and shared with the community.</li>
 </ul>
 <p>For more information, see <a href="../../../get-started/understand-github-actions.html">Understanding GitHub Actions</a>.</p>
-<h2 id="key-differences" title="Key differences" data-entry-type="Section">Key differences<a href="#key-differences" aria-label="Link to heading 'Key differences'" data-heading-content="Key differences" class="anchor"></a></h2>
+<h2 title="Key differences" data-entry-type="Section">Key differences</h2>
 <ul>
 <li>Jenkins has two types of syntax for creating pipelines: Declarative Pipeline and Scripted Pipeline. GitHub Actions uses YAML to create workflows and configuration files. For more information, see <a href="../../../reference/workflows-and-actions/workflow-syntax.html">Workflow syntax for GitHub Actions</a>.</li>
 <li>Jenkins deployments are typically self-hosted, with users maintaining the servers in their own data centers. GitHub Actions offers a hybrid cloud approach by hosting its own runners that you can use to run jobs, while also supporting self-hosted runners. For more information, see <a href="../../../concepts/runners/self-hosted-runners.html">Self-hosted runners</a>.</li>
 </ul>
-<h2 id="comparing-capabilities" title="Comparing capabilities" data-entry-type="Section">Comparing capabilities<a href="#comparing-capabilities" aria-label="Link to heading 'Comparing capabilities'" data-heading-content="Comparing capabilities" class="anchor"></a></h2>
-<h3 id="distributing-your-builds">Distributing your builds<a href="#distributing-your-builds" aria-label="Link to heading 'Distributing your builds'" data-heading-content="Distributing your builds" class="anchor"></a></h3>
+<h2 title="Comparing capabilities" data-entry-type="Section">Comparing capabilities</h2>
+<h3>Distributing your builds</h3>
 <p>Jenkins lets you send builds to a single build agent, or you can distribute them across multiple agents. You can also classify these agents according to various attributes, such as operating system types.</p>
 <p>Similarly, GitHub Actions can send jobs to GitHub-hosted or self-hosted runners, and you can use labels to classify runners according to various attributes. For more information, see <a href="../../../get-started/understand-github-actions.html#runners">Understanding GitHub Actions</a> and <a href="../../../concepts/runners/self-hosted-runners.html">Self-hosted runners</a>.</p>
-<h3 id="using-sections-to-organize-pipelines">Using sections to organize pipelines<a href="#using-sections-to-organize-pipelines" aria-label="Link to heading 'Using sections to organize pipelines'" data-heading-content="Using sections to organize pipelines" class="anchor"></a></h3>
+<h3>Using sections to organize pipelines</h3>
 <p>Jenkins splits its Declarative Pipelines into multiple sections. Similarly, GitHub Actions organizes its workflows into separate sections. The table below compares Jenkins sections with the GitHub Actions workflow.</p>
-<table>
-<thead>
-<tr>
-<th>Jenkins Directives</th>
-<th>GitHub Actions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#agent" class="external"><code>agent</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idruns-on"><code>jobs.&lt;job_id&gt;.runs-on</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idcontainer"><code>jobs.&lt;job_id&gt;.container</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#post" class="external"><code>post</code></a></td>
-<td>None</td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#stages" class="external"><code>stages</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobs"><code>jobs</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#steps" class="external"><code>steps</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idsteps"><code>jobs.&lt;job_id&gt;.steps</code></a></td>
-</tr>
-</tbody>
-</table>
-<h2 id="using-directives" title="Using directives" data-entry-type="Section">Using directives<a href="#using-directives" aria-label="Link to heading 'Using directives'" data-heading-content="Using directives" class="anchor"></a></h2>
+<p>| Jenkins Directives                                              | GitHub Actions                                                                                                                                                                                                             |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#agent" class="external"><code>agent</code></a>   | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idruns-on"><code>jobs.&lt;job_id&gt;.runs-on</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idcontainer"><code>jobs.&lt;job_id&gt;.container</code></a> |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#post" class="external"><code>post</code></a>     | None                                                                                                                                                                                                                       |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#stages" class="external"><code>stages</code></a> | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobs"><code>jobs</code></a>                                                                                                                                                 |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#steps" class="external"><code>steps</code></a>   | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idsteps"><code>jobs.&lt;job_id&gt;.steps</code></a>                                                                                                                       |</p>
+<h2 title="Using directives" data-entry-type="Section">Using directives</h2>
 <p>Jenkins uses directives to manage <em>Declarative Pipelines</em>. These directives define the characteristics of your workflow and how it will execute. The table below demonstrates how these directives map to concepts within GitHub Actions.</p>
-<table>
-<thead>
-<tr>
-<th>Jenkins Directives</th>
-<th>GitHub Actions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#environment" class="external"><code>environment</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#env"><code>jobs.&lt;job_id&gt;.env</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idstepsenv"><code>jobs.&lt;job_id&gt;.steps[*].env</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#options" class="external"><code>options</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idstrategy"><code>jobs.&lt;job_id&gt;.strategy</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idstrategyfail-fast"><code>jobs.&lt;job_id&gt;.strategy.fail-fast</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idtimeout-minutes"><code>jobs.&lt;job_id&gt;.timeout-minutes</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#options" class="external"><code>parameters</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/metadata-syntax.html#inputs"><code>inputs</code></a> <br> <a href="../../../reference/workflows-and-actions/metadata-syntax.html#outputs-for-docker-container-and-javascript-actions"><code>outputs</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#triggers" class="external"><code>triggers</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#on"><code>on</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#onevent_nametypes"><code>on.&lt;event_name&gt;.types</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#onpushbranchestagsbranches-ignoretags-ignore"><code>on.<span data-escaped-char="">&lt;</span>push&gt;.<span data-escaped-char="">&lt;</span>branches|tags&gt;</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#onpull_requestpull_request_targetbranchesbranches-ignore"><code>on.<span data-escaped-char="">&lt;</span>pull<span data-escaped-char="">_</span>request&gt;.<span data-escaped-char="">&lt;</span>branches&gt;</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#onpushpull_requestpull_request_targetpathspaths-ignore"><code>on.<span data-escaped-char="">&lt;</span>push|pull<span data-escaped-char="">_</span>request&gt;.paths</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#triggers" class="external"><code>triggers { upstreamprojects() }</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idneeds"><code>jobs.&lt;job_id&gt;.needs</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#cron-syntax" class="external">Jenkins cron syntax</a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#onschedule"><code>on.schedule</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#stage" class="external"><code>stage</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_id"><code>jobs.&lt;job_id&gt;</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idname"><code>jobs.&lt;job_id&gt;.name</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#tools" class="external"><code>tools</code></a></td>
-<td><a href="../../../concepts/runners/github-hosted-runners.html#preinstalled-software-for-github-owned-images">Specifications for GitHub-hosted runners</a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#input" class="external"><code>input</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/metadata-syntax.html#inputs"><code>inputs</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#when" class="external"><code>when</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idif"><code>jobs.&lt;job_id&gt;.if</code></a></td>
-</tr>
-</tbody>
-</table>
-<h2 id="using-sequential-stages" title="Using sequential stages" data-entry-type="Section">Using sequential stages<a href="#using-sequential-stages" aria-label="Link to heading 'Using sequential stages'" data-heading-content="Using sequential stages" class="anchor"></a></h2>
-<h3 id="parallel-job-processing">Parallel job processing<a href="#parallel-job-processing" aria-label="Link to heading 'Parallel job processing'" data-heading-content="Parallel job processing" class="anchor"></a></h3>
+<p>| Jenkins Directives                                                                         | GitHub Actions                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#environment" class="external"><code>environment</code></a>                  | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#env"><code>jobs.&lt;job_id&gt;.env</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idstepsenv"><code>jobs.&lt;job_id&gt;.steps[*].env</code></a>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#options" class="external"><code>options</code></a>                          | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idstrategy"><code>jobs.&lt;job_id&gt;.strategy</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idstrategyfail-fast"><code>jobs.&lt;job_id&gt;.strategy.fail-fast</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idtimeout-minutes"><code>jobs.&lt;job_id&gt;.timeout-minutes</code></a>                                                                                                                                                                                                                                                                                                                       |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#options" class="external"><code>parameters</code></a>                       | <a href="../../../reference/workflows-and-actions/metadata-syntax.html#inputs"><code>inputs</code></a> <br> <a href="../../../reference/workflows-and-actions/metadata-syntax.html#outputs-for-docker-container-and-javascript-actions"><code>outputs</code></a>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#triggers" class="external"><code>triggers</code></a>                        | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#on"><code>on</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#onevent_nametypes"><code>on.&lt;event_name&gt;.types</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#onpushbranchestagsbranches-ignoretags-ignore"><code>on.&lt;push&gt;.&lt;branches|tags&gt;</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#onpull_requestpull_request_targetbranchesbranches-ignore"><code>on.&lt;pull_request&gt;.&lt;branches&gt;</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#onpushpull_requestpull_request_targetpathspaths-ignore"><code>on.&lt;push|pull_request&gt;.paths</code></a> |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#triggers" class="external"><code>triggers { upstreamprojects() }</code></a> | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idneeds"><code>jobs.&lt;job_id&gt;.needs</code></a>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#cron-syntax" class="external">Jenkins cron syntax</a>            | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#onschedule"><code>on.schedule</code></a>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#stage" class="external"><code>stage</code></a>                              | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_id"><code>jobs.&lt;job_id&gt;</code></a> <br> <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idname"><code>jobs.&lt;job_id&gt;.name</code></a>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#tools" class="external"><code>tools</code></a>                              | <a href="../../../concepts/runners/github-hosted-runners.html#preinstalled-software-for-github-owned-images">Specifications for GitHub-hosted runners</a>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#input" class="external"><code>input</code></a>                              | <a href="../../../reference/workflows-and-actions/metadata-syntax.html#inputs"><code>inputs</code></a>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#when" class="external"><code>when</code></a>                                | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idif"><code>jobs.&lt;job_id&gt;.if</code></a>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |</p>
+<h2 title="Using sequential stages" data-entry-type="Section">Using sequential stages</h2>
+<h3>Parallel job processing</h3>
 <p>Jenkins can run the <code>stages</code> and <code>steps</code> in parallel. GitHub Actions runs jobs in parallel and can also run steps concurrently within a job using step-level syntax. For more information, see <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idstepsbackground">Workflow syntax for GitHub Actions</a>.</p>
-<table>
-<thead>
-<tr>
-<th>Jenkins Parallel</th>
-<th>GitHub Actions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#parallel" class="external"><code>parallel</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idstrategymax-parallel"><code>jobs.&lt;job_id&gt;.strategy.max-parallel</code></a></td>
-</tr>
-</tbody>
-</table>
-<h3 id="matrix">Matrix<a href="#matrix" aria-label="Link to heading 'Matrix'" data-heading-content="Matrix" class="anchor"></a></h3>
+<p>| Jenkins Parallel                                                    | GitHub Actions                                                                                                                      |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#parallel" class="external"><code>parallel</code></a> | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idstrategymax-parallel"><code>jobs.&lt;job_id&gt;.strategy.max-parallel</code></a> |</p>
+<h3>Matrix</h3>
 <p>Both GitHub Actions and Jenkins let you use a matrix to define various system combinations.</p>
-<table>
-<thead>
-<tr>
-<th>Jenkins</th>
-<th>GitHub Actions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#matrix-axes" class="external"><code>axis</code></a></td>
-<td><a href="../../../how-tos/write-workflows/choose-what-workflows-do/run-job-variations.html#about-matrix-strategies"><code>strategy/matrix</code></a> <br> <a href="../../../reference/workflows-and-actions/contexts.html"><code>context</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#matrix-stages" class="external"><code>stages</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/contexts.html#steps-context"><code>steps-context</code></a></td>
-</tr>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#matrix-stages" class="external"><code>excludes</code></a></td>
-<td>None</td>
-</tr>
-</tbody>
-</table>
-<h3 id="using-steps-to-execute-tasks">Using steps to execute tasks<a href="#using-steps-to-execute-tasks" aria-label="Link to heading 'Using steps to execute tasks'" data-heading-content="Using steps to execute tasks" class="anchor"></a></h3>
+<p>| Jenkins                                                                  | GitHub Actions                                                                                                                                                                                      |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#matrix-axes" class="external"><code>axis</code></a>       | <a href="../../../how-tos/write-workflows/choose-what-workflows-do/run-job-variations.html#about-matrix-strategies"><code>strategy/matrix</code></a> <br> <a href="../../../reference/workflows-and-actions/contexts.html"><code>context</code></a> |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#matrix-stages" class="external"><code>stages</code></a>   | <a href="../../../reference/workflows-and-actions/contexts.html#steps-context"><code>steps-context</code></a>                                                                                                               |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#matrix-stages" class="external"><code>excludes</code></a> | None                                                                                                                                                                                                |</p>
+<h3>Using steps to execute tasks</h3>
 <p>Jenkins groups <code>steps</code> together in <code>stages</code>. Each of these steps can be a script, function, or command, among others. Similarly, GitHub Actions uses <code>jobs</code> to execute specific groups of <code>steps</code>.</p>
-<table>
-<thead>
-<tr>
-<th>Jenkins</th>
-<th>GitHub Actions</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://jenkins.io/doc/book/pipeline/syntax/#steps" class="external"><code>steps</code></a></td>
-<td><a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idsteps"><code>jobs.&lt;job_id&gt;.steps</code></a></td>
-</tr>
-</tbody>
-</table>
-<h2 id="examples-of-common-tasks" title="Examples of common tasks" data-entry-type="Section">Examples of common tasks<a href="#examples-of-common-tasks" aria-label="Link to heading 'Examples of common tasks'" data-heading-content="Examples of common tasks" class="anchor"></a></h2>
-<h3 id="scheduling-a-pipeline-to-run-with-cron">Scheduling a pipeline to run with <code>cron</code><a href="#scheduling-a-pipeline-to-run-with-cron" aria-label="Link to heading 'Scheduling a pipeline to run with cron'" data-heading-content="Scheduling a pipeline to run with cron" class="anchor"></a></h3>
-<h4 id="jenkins-pipeline-with-cron">Jenkins pipeline with <code>cron</code><a href="#jenkins-pipeline-with-cron" aria-label="Link to heading 'Jenkins pipeline with cron'" data-heading-content="Jenkins pipeline with cron" class="anchor"></a></h4>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#a3be8c;">pipeline {
-</span><span style="color:#c0c5ce;">  </span><span style="color:#a3be8c;">agent any
-</span><span style="color:#c0c5ce;">  </span><span style="color:#a3be8c;">triggers {
-</span><span style="color:#c0c5ce;">    </span><span style="color:#a3be8c;">cron('H/15 * * * 1-5')
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<h4 id="github-actions-workflow-with-cron">GitHub Actions workflow with <code>cron</code><a href="#github-actions-workflow-with-cron" aria-label="Link to heading 'GitHub Actions workflow with cron'" data-heading-content="GitHub Actions workflow with cron" class="anchor"></a></h4>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">cron</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">*/15 * * * 1-5</span><span style="color:#c0c5ce;">'
-</span></code></pre>
+<p>| Jenkins                                                       | GitHub Actions                                                                                       |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| <a href="https://jenkins.io/doc/book/pipeline/syntax/#steps" class="external"><code>steps</code></a> | <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idsteps"><code>jobs.&lt;job_id&gt;.steps</code></a> |</p>
+<h2 title="Examples of common tasks" data-entry-type="Section">Examples of common tasks</h2>
+<h3>Scheduling a pipeline to run with <code>cron</code></h3>
+<h4>Jenkins pipeline with <code>cron</code></h4>
+<pre><code class="language-yaml">pipeline {
+  agent any
+  triggers {
+    cron('H/15 * * * 1-5')
+  }
+}
+</code></pre>
+<h4>GitHub Actions workflow with <code>cron</code></h4>
+<pre><code class="language-yaml">on:
+  schedule:
+    - cron: '*/15 * * * 1-5'
+</code></pre>
 <p>For more information about <code>schedule</code> events and accepted cron syntax, see <a href="../../../reference/workflows-and-actions/events-that-trigger-workflows.html#schedule">Events that trigger workflows</a>.</p>
-<h3 id="configuring-environment-variables-in-a-pipeline">Configuring environment variables in a pipeline<a href="#configuring-environment-variables-in-a-pipeline" aria-label="Link to heading 'Configuring environment variables in a pipeline'" data-heading-content="Configuring environment variables in a pipeline" class="anchor"></a></h3>
-<h4 id="jenkins-pipeline-with-an-environment-variable">Jenkins pipeline with an environment variable<a href="#jenkins-pipeline-with-an-environment-variable" aria-label="Link to heading 'Jenkins pipeline with an environment variable'" data-heading-content="Jenkins pipeline with an environment variable" class="anchor"></a></h4>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#a3be8c;">pipeline {
-</span><span style="color:#c0c5ce;">  </span><span style="color:#a3be8c;">agent any
-</span><span style="color:#c0c5ce;">  </span><span style="color:#a3be8c;">environment {
-</span><span style="color:#c0c5ce;">    </span><span style="color:#a3be8c;">MAVEN_PATH = '/usr/local/maven'
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<h4 id="github-actions-workflow-with-an-environment-variable">GitHub Actions workflow with an environment variable<a href="#github-actions-workflow-with-an-environment-variable" aria-label="Link to heading 'GitHub Actions workflow with an environment variable'" data-heading-content="GitHub Actions workflow with an environment variable" class="anchor"></a></h4>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">maven-build</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">MAVEN_PATH</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">/usr/local/maven</span><span style="color:#c0c5ce;">'
-</span></code></pre>
-<h3 id="building-from-upstream-projects">Building from upstream projects<a href="#building-from-upstream-projects" aria-label="Link to heading 'Building from upstream projects'" data-heading-content="Building from upstream projects" class="anchor"></a></h3>
-<h4 id="jenkins-pipeline-that-builds-from-an-upstream-project">Jenkins pipeline that builds from an upstream project<a href="#jenkins-pipeline-that-builds-from-an-upstream-project" aria-label="Link to heading 'Jenkins pipeline that builds from an upstream project'" data-heading-content="Jenkins pipeline that builds from an upstream project" class="anchor"></a></h4>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#a3be8c;">pipeline {
-</span><span style="color:#c0c5ce;">  </span><span style="color:#a3be8c;">triggers {
-</span><span style="color:#c0c5ce;">    </span><span style="color:#a3be8c;">upstream(
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">upstreamProjects</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">job1,job2</span><span style="color:#c0c5ce;">',
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">threshold</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">hudson.model.Result.SUCCESS
-</span><span style="color:#c0c5ce;">    </span><span style="color:#a3be8c;">)
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<h4 id="github-actions-workflow-that-builds-from-an-upstream-project">GitHub Actions workflow that builds from an upstream project<a href="#github-actions-workflow-that-builds-from-an-upstream-project" aria-label="Link to heading 'GitHub Actions workflow that builds from an upstream project'" data-heading-content="GitHub Actions workflow that builds from an upstream project" class="anchor"></a></h4>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">job1</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">job2</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">needs</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">job1
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">job3</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">needs</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">job1</span><span style="color:#c0c5ce;">, </span><span style="color:#a3be8c;">job2</span><span style="color:#c0c5ce;">]
-</span></code></pre>
-<h3 id="building-with-multiple-operating-systems">Building with multiple operating systems<a href="#building-with-multiple-operating-systems" aria-label="Link to heading 'Building with multiple operating systems'" data-heading-content="Building with multiple operating systems" class="anchor"></a></h3>
-<h4 id="jenkins-pipeline-that-builds-with-multiple-operating-systems">Jenkins pipeline that builds with multiple operating systems<a href="#jenkins-pipeline-that-builds-with-multiple-operating-systems" aria-label="Link to heading 'Jenkins pipeline that builds with multiple operating systems'" data-heading-content="Jenkins pipeline that builds with multiple operating systems" class="anchor"></a></h4>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#a3be8c;">pipeline {
-</span><span style="color:#c0c5ce;">  </span><span style="color:#a3be8c;">agent none
-</span><span style="color:#c0c5ce;">  </span><span style="color:#a3be8c;">stages {
-</span><span style="color:#c0c5ce;">    </span><span style="color:#a3be8c;">stage('Run Tests') {
-</span><span style="color:#c0c5ce;">      </span><span style="color:#a3be8c;">matrix {
-</span><span style="color:#c0c5ce;">        </span><span style="color:#a3be8c;">axes {
-</span><span style="color:#c0c5ce;">          </span><span style="color:#a3be8c;">axis {
-</span><span style="color:#c0c5ce;">            </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">PLATFORM</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">            </span><span style="color:#bf616a;">values</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">macos</span><span style="color:#c0c5ce;">', '</span><span style="color:#a3be8c;">linux</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">          }
-</span><span style="color:#c0c5ce;">        }
-</span><span style="color:#c0c5ce;">        </span><span style="color:#a3be8c;">agent { label "${PLATFORM}" }
-</span><span style="color:#c0c5ce;">        </span><span style="color:#a3be8c;">stages {
-</span><span style="color:#c0c5ce;">          </span><span style="color:#a3be8c;">stage('test') {
-</span><span style="color:#c0c5ce;">            </span><span style="color:#a3be8c;">tools { nodejs "node-20" }
-</span><span style="color:#c0c5ce;">            </span><span style="color:#a3be8c;">steps {
-</span><span style="color:#c0c5ce;">              </span><span style="color:#a3be8c;">dir("scripts/myapp") {
-</span><span style="color:#c0c5ce;">                </span><span style="color:#bf616a;">sh(script</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">npm install -g bats</span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">)
-</span><span style="color:#c0c5ce;">                </span><span style="color:#bf616a;">sh(script</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">bats tests</span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">)
-</span><span style="color:#c0c5ce;">              }
-</span><span style="color:#c0c5ce;">            }
-</span><span style="color:#c0c5ce;">          }
-</span><span style="color:#c0c5ce;">        }
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<h4 id="github-actions-workflow-that-builds-with-multiple-operating-systems">GitHub Actions workflow that builds with multiple operating systems<a href="#github-actions-workflow-that-builds-with-multiple-operating-systems" aria-label="Link to heading 'GitHub Actions workflow that builds with multiple operating systems'" data-heading-content="GitHub Actions workflow that builds with multiple operating systems" class="anchor"></a></h4>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">demo-workflow
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">push</span><span style="color:#c0c5ce;">:
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">test</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ matrix.os }}
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">strategy</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">fail-fast</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">false
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">matrix</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">os</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">macos-latest</span><span style="color:#c0c5ce;">, </span><span style="color:#a3be8c;">ubuntu-latest</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">20
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm install -g bats
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bats tests
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">working-directory</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">./scripts/myapp
-</span></code></pre>
+<h3>Configuring environment variables in a pipeline</h3>
+<h4>Jenkins pipeline with an environment variable</h4>
+<pre><code class="language-yaml">pipeline {
+  agent any
+  environment {
+    MAVEN_PATH = '/usr/local/maven'
+  }
+}
+</code></pre>
+<h4>GitHub Actions workflow with an environment variable</h4>
+<pre><code class="language-yaml">jobs:
+  maven-build:
+    env:
+      MAVEN_PATH: '/usr/local/maven'
+</code></pre>
+<h3>Building from upstream projects</h3>
+<h4>Jenkins pipeline that builds from an upstream project</h4>
+<pre><code class="language-yaml">pipeline {
+  triggers {
+    upstream(
+      upstreamProjects: 'job1,job2',
+      threshold: hudson.model.Result.SUCCESS
+    )
+  }
+}
+</code></pre>
+<h4>GitHub Actions workflow that builds from an upstream project</h4>
+<pre><code class="language-yaml">jobs:
+  job1:
+  job2:
+    needs: job1
+  job3:
+    needs: [job1, job2]
+</code></pre>
+<h3>Building with multiple operating systems</h3>
+<h4>Jenkins pipeline that builds with multiple operating systems</h4>
+<pre><code class="language-yaml">pipeline {
+  agent none
+  stages {
+    stage('Run Tests') {
+      matrix {
+        axes {
+          axis {
+            name: 'PLATFORM'
+            values: 'macos', 'linux'
+          }
+        }
+        agent { label "${PLATFORM}" }
+        stages {
+          stage('test') {
+            tools { nodejs "node-20" }
+            steps {
+              dir("scripts/myapp") {
+                sh(script: "npm install -g bats")
+                sh(script: "bats tests")
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+</code></pre>
+<h4>GitHub Actions workflow that builds with multiple operating systems</h4>
+<pre><code class="language-yaml">name: demo-workflow
+on:
+  push:
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - run: npm install -g bats
+      - run: bats tests
+        working-directory: ./scripts/myapp
+</code></pre>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

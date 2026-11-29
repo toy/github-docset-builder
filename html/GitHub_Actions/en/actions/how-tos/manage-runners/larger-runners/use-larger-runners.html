@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Running jobs on larger runners</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Manage runners</a> / <a href="index.html">Larger runners</a> / </nav><h1 id="running-jobs-on-larger-runners">Running jobs on larger runners<a href="#running-jobs-on-larger-runners" aria-label="Link to heading 'Running jobs on larger runners'" data-heading-content="Running jobs on larger runners" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Running jobs on larger runners</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Manage runners</a> / <a href="index.html">Larger runners</a> / </nav><h1>Running jobs on larger runners</h1>
 <p>Identify available larger runners, then route jobs to the right runners by using runner groups and workflow labels.</p>
-<h2 id="identifying-available-runners-for-a-repository" title="Identifying available runners for a repository" data-entry-type="Section">Identifying available runners for a repository<a href="#identifying-available-runners-for-a-repository" aria-label="Link to heading 'Identifying available runners for a repository'" data-heading-content="Identifying available runners for a repository" class="anchor"></a></h2>
+<h2 title="Identifying available runners for a repository" data-entry-type="Section">Identifying available runners for a repository</h2>
 <p>If you have <code>repo: write</code> access to a repository, you can view a list of the runners available to the repository.</p>
 <ol>
 <li>
@@ -25,172 +25,172 @@
 <p>Enterprise and organization owners can create runners from this page. To create a new runner, click <strong>New runner</strong> at the top right of the list of runners to add runners to the repository.</p>
 <p>For more information, see <a href="manage-larger-runners.html">Managing larger runners</a> and <a href="../self-hosted-runners/add-runners.html">Adding self-hosted runners</a>.</p>
 </div>
-<h2 id="targeting-larger-runners-in-a-workflow" title="Targeting larger runners in a workflow" data-entry-type="Section">Targeting larger runners in a workflow<a href="#targeting-larger-runners-in-a-workflow" aria-label="Link to heading 'Targeting larger runners in a workflow'" data-heading-content="Targeting larger runners in a workflow" class="anchor"></a></h2>
+<h2 title="Targeting larger runners in a workflow" data-entry-type="Section">Targeting larger runners in a workflow</h2>
 <p>After you identify the larger runners you want to use, you can target them in your workflow with runner groups, workflow labels, or both. Use runner groups to route jobs to a set of runners, workflow labels to target runners with a specific label, or both when a job must match both conditions.</p>
 <p>If an administrator has disabled standard GitHub-hosted runners, you can only use runner groups.</p>
-<h3 id="targeting-by-runner-group">Targeting by runner group<a href="#targeting-by-runner-group" aria-label="Link to heading 'Targeting by runner group'" data-heading-content="Targeting by runner group" class="anchor"></a></h3>
+<h3>Targeting by runner group</h3>
 <p>Reference the runner group name in your workflow. Use this when you want to route a job to any available runner in a specific group.</p>
 <div class="ghd-tool linux">
 <p>In this example, runners have been added to a group called <code>build-runners</code>. The <code>runs-on</code> key sends the job to any available runner in the <code>build-runners</code> group:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-bats-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: 
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">group</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">build-runners
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">14</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm install -g bats
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bats -v
-</span></code></pre>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-bats-version:
+    runs-on: 
+      group: build-runners
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '14'
+      - run: npm install -g bats
+      - run: bats -v
+</code></pre>
 </div>
 <div class="ghd-tool windows">
 <p>In this example, runners have been added to a group called <code>build-runners</code>. The <code>runs-on</code> key sends the job to any available runner in the <code>build-runners</code> group:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-bats-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: 
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">group</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">build-runners
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">14</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm install -g bats
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bats -v
-</span></code></pre>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-bats-version:
+    runs-on: 
+      group: build-runners
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '14'
+      - run: npm install -g bats
+      - run: bats -v
+</code></pre>
 </div>
 <div class="ghd-tool mac">
 <p>In this example, the <code>runs-on</code> key sends the job to any available runner in the <code>macos-build-runners</code> group:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-swift-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">group</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">macos-build-runners
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Build
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">swift build
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Run tests
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">swift test
-</span></code></pre>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-swift-version:
+    runs-on:
+      group: macos-build-runners
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build
+        run: swift build
+      - name: Run tests
+        run: swift test
+</code></pre>
 </div>
-<h3 id="targeting-by-workflow-label">Targeting by workflow label<a href="#targeting-by-workflow-label" aria-label="Link to heading 'Targeting by workflow label'" data-heading-content="Targeting by workflow label" class="anchor"></a></h3>
+<h3>Targeting by workflow label</h3>
 <p>Reference a workflow label in your workflow when you want to route a job to runners that share a specific label.</p>
 <p>Larger runners are automatically assigned a workflow label that matches the runner name.</p>
 <div class="ghd-tool linux">
 <p>In this example, the <code>runs-on</code> key sends the job to any available runner that has been assigned the <code>ubuntu-24.04-16core</code> label:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-bats-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">labels</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-24.04-16core
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">14</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm install -g bats
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bats -v
-</span></code></pre>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-bats-version:
+    runs-on:
+      labels: ubuntu-24.04-16core
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '14'
+      - run: npm install -g bats
+      - run: bats -v
+</code></pre>
 </div>
 <div class="ghd-tool windows">
 <p>In this example, the <code>runs-on</code> key sends the job to any available runner that has been assigned the <code>windows-2022-16core</code> label:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-bats-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">labels</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">windows-2022-16core
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">14</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm install -g bats
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bats -v
-</span></code></pre>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-bats-version:
+    runs-on:
+      labels: windows-2022-16core
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '14'
+      - run: npm install -g bats
+      - run: bats -v
+</code></pre>
 </div>
 <div class="ghd-tool mac">
 <p>For macOS larger runners, you can use either GitHub-defined workflow labels or the workflow label that is automatically assigned from the larger runner name you set when you create it. For a list of available macOS workflow labels, see <a href="../../../reference/runners/larger-runners.html#available-macos-larger-runners-and-labels">Larger runners reference</a>.</p>
 <p>In this example, the <code>runs-on</code> key sends the job to any available runner that has been assigned the <code>macos-26-xlarge</code> label.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-swift-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">macos-26-xlarge
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Build
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">swift build
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Run tests
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">swift test
-</span></code></pre>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-swift-version:
+    runs-on: macos-26-xlarge
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build
+        run: swift build
+      - name: Run tests
+        run: swift test
+</code></pre>
 </div>
-<h3 id="using-labels-and-groups-to-control-where-jobs-are-run">Using labels and groups to control where jobs are run<a href="#using-labels-and-groups-to-control-where-jobs-are-run" aria-label="Link to heading 'Using labels and groups to control where jobs are run'" data-heading-content="Using labels and groups to control where jobs are run" class="anchor"></a></h3>
+<h3>Using labels and groups to control where jobs are run</h3>
 <p>Use both labels and groups when a job must run only on runners in a specific group that also have a specific label. The runner must meet both requirements to be eligible to run the job.</p>
 <div class="ghd-tool linux">
 <p>When you combine groups and labels, the runner must meet both requirements to be eligible to run the job.</p>
 <p>In this example, the <code>runs-on</code> key combines <code>group</code> and <code>labels</code> so that the job is routed to any available runner within the group that also has a matching label:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-bats-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">group</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-runners
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">labels</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-24.04-16core
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">14</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm install -g bats
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bats -v
-</span></code></pre>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-bats-version:
+    runs-on:
+      group: ubuntu-runners
+      labels: ubuntu-24.04-16core
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '14'
+      - run: npm install -g bats
+      - run: bats -v
+</code></pre>
 </div>
 <div class="ghd-tool windows">
 <p>When you combine groups and labels, the runner must meet both requirements to be eligible to run the job.</p>
 <p>In this example, the <code>runs-on</code> key combines <code>group</code> and <code>labels</code> so that the job is routed to any available runner within the group that also has a matching label:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-bats-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">group</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-runners
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">labels</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-24.04-16core
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">14</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm install -g bats
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bats -v
-</span></code></pre>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-bats-version:
+    runs-on:
+      group: ubuntu-runners
+      labels: ubuntu-24.04-16core
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '14'
+      - run: npm install -g bats
+      - run: bats -v
+</code></pre>
 </div>
 <div class="ghd-tool mac">
 <p>In this example, the <code>runs-on</code> key combines <code>group</code> and <code>labels</code> so that the job is routed to any available runner within the group that also has a matching label:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">learn-github-actions
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: [</span><span style="color:#a3be8c;">push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">check-swift-version</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">group</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">macos-runners
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">labels</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">macos-26-xlarge
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Build
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">swift build
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Run tests
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">swift test
-</span></code></pre>
+<pre><code class="language-yaml">name: learn-github-actions
+on: [push]
+jobs:
+  check-swift-version:
+    runs-on:
+      group: macos-runners
+      labels: macos-26-xlarge
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build
+        run: swift build
+      - name: Run tests
+        run: swift test
+</code></pre>
 </div>
-<h2 id="further-reading" title="Further reading" data-entry-type="Section">Further reading<a href="#further-reading" aria-label="Link to heading 'Further reading'" data-heading-content="Further reading" class="anchor"></a></h2>
+<h2 title="Further reading" data-entry-type="Section">Further reading</h2>
 <p>For syntax details for the <code>runs-on</code> key, see <a href="../../../reference/workflows-and-actions/workflow-syntax.html#jobsjob_idruns-on">Workflow syntax for GitHub Actions</a>.</p>
 <p>For specifications, labels, limitations, and troubleshooting information, see <a href="../../../reference/runners/larger-runners.html">Larger runners reference</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

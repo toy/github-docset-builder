@@ -1,8 +1,8 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Configuring Dependabot version updates</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">Security and code quality</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Secure your supply chain</a> / <a href="index.html">Secure your dependencies</a> / </nav><h1 id="configuring-dependabot-version-updates">Configuring Dependabot version updates<a href="#configuring-dependabot-version-updates" aria-label="Link to heading 'Configuring Dependabot version updates'" data-heading-content="Configuring Dependabot version updates" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Configuring Dependabot version updates</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">Security and code quality</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Secure your supply chain</a> / <a href="index.html">Secure your dependencies</a> / </nav><h1>Configuring Dependabot version updates</h1>
 <p>You can configure your repository so that Dependabot automatically updates the packages you use.</p>
 <!--Marketing-LINK: From /features/security/software-supply-chain page "About version updates for dependencies".-->
-<h2 id="enabling-dependabot-version-updates" title="Enabling Dependabot version updates" data-entry-type="Section">Enabling Dependabot version updates<a href="#enabling-dependabot-version-updates" aria-label="Link to heading 'Enabling Dependabot version updates'" data-heading-content="Enabling Dependabot version updates" class="anchor"></a></h2>
-<p>You enable Dependabot version updates by committing a <code>dependabot.yml</code> configuration file to your repository.<br>
+<h2 title="Enabling Dependabot version updates" data-entry-type="Section">Enabling Dependabot version updates</h2>
+<p>You enable Dependabot version updates by committing a <code>dependabot.yml</code> configuration file to your repository.
 If you enable the feature in your settings page, GitHub creates a basic file which you can edit, otherwise you can create the file using any file editor.</p>
 <ol>
 <li>
@@ -17,16 +17,16 @@ If you enable the feature in your settings page, GitHub creates a basic file whi
 </li>
 <li>
 <p>Under "Dependabot," to the right of "Dependabot version updates", click <strong>Enable</strong> to open a basic <code>dependabot.yml</code> configuration file in the <code>.github</code> directory of your repository. For information about the options you can use to customize how Dependabot maintains your repositories, see <a href="../../../reference/supply-chain-security/dependabot-options-reference.html">Dependabot options reference</a>.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#65737e;"># To get started with Dependabot version updates, you'll need to specify which
-</span><span style="color:#65737e;"># package ecosystems to update and where the package manifests are located.
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "" </span><span style="color:#65737e;"># See documentation for possible values
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">" </span><span style="color:#65737e;"># Location of package manifests
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">weekly</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-yaml"># To get started with Dependabot version updates, you'll need to specify which
+# package ecosystems to update and where the package manifests are located.
+
+version: 2
+updates:
+- package-ecosystem: "" # See documentation for possible values
+  directory: "/" # Location of package manifests
+  schedule:
+    interval: "weekly"
+</code></pre>
 </li>
 <li>
 <p>Add a <code>version</code>. This key is mandatory. The file must start with <code>version: 2</code>.</p>
@@ -49,39 +49,39 @@ If you enable the feature in your settings page, GitHub creates a basic file whi
 <p>Check the <code>dependabot.yml</code> configuration file in to the <code>.github</code> directory of the repository.</p>
 </li>
 </ol>
-<h3 id="example-dependabotyml-file">Example <code>dependabot.yml</code> file<a href="#example-dependabotyml-file" aria-label="Link to heading 'Example dependabot.yml file'" data-heading-content="Example dependabot.yml file" class="anchor"></a></h3>
+<h3>Example <code>dependabot.yml</code> file</h3>
 <p>The example <code>dependabot.yml</code> file below configures version updates for three package managers: npm, Docker, and GitHub Actions. When this file is checked in, Dependabot checks the manifest files on the default branch for outdated dependencies. If it finds outdated dependencies, it will raise pull requests against the default branch to update the dependencies.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#65737e;"># Basic `dependabot.yml` file with
-</span><span style="color:#65737e;"># minimum configuration for three package managers
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#65737e;"># Enable version updates for npm
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">npm</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Look for `package.json` and `lock` files in the `root` directory
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Check the npm registry for updates every day (weekdays)
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">daily</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  </span><span style="color:#65737e;"># Enable version updates for Docker
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">docker</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Look for a `Dockerfile` in the `root` directory
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Check for updates once a week
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">weekly</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  </span><span style="color:#65737e;"># Enable version updates for GitHub Actions
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">github-actions</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># Workflow files stored in the default location of `.github/workflows`
-</span><span style="color:#c0c5ce;">    </span><span style="color:#65737e;"># You don't need to specify `/.github/workflows` for `directory`. You can use `directory: "/"`.
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">weekly</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-yaml"># Basic `dependabot.yml` file with
+# minimum configuration for three package managers
+
+version: 2
+updates:
+  # Enable version updates for npm
+  - package-ecosystem: "npm"
+    # Look for `package.json` and `lock` files in the `root` directory
+    directory: "/"
+    # Check the npm registry for updates every day (weekdays)
+    schedule:
+      interval: "daily"
+
+  # Enable version updates for Docker
+  - package-ecosystem: "docker"
+    # Look for a `Dockerfile` in the `root` directory
+    directory: "/"
+    # Check for updates once a week
+    schedule:
+      interval: "weekly"
+
+  # Enable version updates for GitHub Actions
+  - package-ecosystem: "github-actions"
+    # Workflow files stored in the default location of `.github/workflows`
+    # You don't need to specify `/.github/workflows` for `directory`. You can use `directory: "/"`.
+    directory: "/"
+    schedule:
+      interval: "weekly"
+</code></pre>
 <p>In the example above, if the Docker dependencies were very outdated, you might want to start with a <code>daily</code> schedule until the dependencies are up-to-date, and then drop back to a weekly schedule.</p>
-<h2 id="enabling-version-updates-on-forks" title="Enabling version updates on forks" data-entry-type="Section">Enabling version updates on forks<a href="#enabling-version-updates-on-forks" aria-label="Link to heading 'Enabling version updates on forks'" data-heading-content="Enabling version updates on forks" class="anchor"></a></h2>
+<h2 title="Enabling version updates on forks" data-entry-type="Section">Enabling version updates on forks</h2>
 <p>If you want to enable version updates on forks, there's an extra step. Version updates are not automatically enabled on forks when a <code>dependabot.yml</code> configuration file is present. This ensures that fork owners don't unintentionally enable version updates when they pull changes including a <code>dependabot.yml</code> configuration file from the original repository.</p>
 <p>On a fork, you also need to explicitly enable Dependabot.</p>
 <ol>
@@ -99,53 +99,53 @@ If you enable the feature in your settings page, GitHub creates a basic file whi
 <p>Under "Dependabot," to the right of "Dependabot version updates," click <strong>Enable</strong> to allow Dependabot to initiate version updates.</p>
 </li>
 </ol>
-<h2 id="receiving-updates-for-indirect-dependencies" title="Receiving updates for indirect dependencies" data-entry-type="Section">Receiving updates for indirect dependencies<a href="#receiving-updates-for-indirect-dependencies" aria-label="Link to heading 'Receiving updates for indirect dependencies'" data-heading-content="Receiving updates for indirect dependencies" class="anchor"></a></h2>
+<h2 title="Receiving updates for indirect dependencies" data-entry-type="Section">Receiving updates for indirect dependencies</h2>
 <p>By default, only direct dependencies that are explicitly defined in a manifest are kept up to date by Dependabot version updates. You can choose to receive updates for indirect dependencies defined in lock files. For more information, see <a href="../manage-your-dependency-security/controlling-dependencies-updated.html#allowing-specific-dependencies-to-be-updated">Controlling which dependencies are updated by Dependabot</a>.</p>
-<h2 id="enabling-access-to-private-dependencies" title="Enabling access to private dependencies" data-entry-type="Section">Enabling access to private dependencies<a href="#enabling-access-to-private-dependencies" aria-label="Link to heading 'Enabling access to private dependencies'" data-heading-content="Enabling access to private dependencies" class="anchor"></a></h2>
+<h2 title="Enabling access to private dependencies" data-entry-type="Section">Enabling access to private dependencies</h2>
 <p>When running security or version updates, some ecosystems must be able to resolve all dependencies from their source to verify that updates have been successful. If your manifest or lock files contain any private dependencies, Dependabot must be able to access the location at which those dependencies are hosted. Organization owners can grant Dependabot access to private repositories containing dependencies for a project within the same organization. For more information, see <a href="https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization#allowing-dependabot-to-access-private-dependencies" class="external">Managing security and analysis settings for your organization</a>. You can configure access to private registries in a repository's <code>dependabot.yml</code> configuration file. For more information, see <a href="../manage-your-dependency-security/configure-access-to-private-registries.html">Configuring access to private registries for Dependabot</a>.</p>
 <p>Additionally, Dependabot doesn't support private GitHub dependencies for all package managers. For more information, see <a href="../../../reference/supply-chain-security/supported-ecosystems-and-repositories.html">Dependabot supported ecosystems and repositories</a> and <a href="https://docs.github.com/en/get-started/learning-about-github/github-language-support" class="external">GitHub language support</a>.</p>
-<h2 id="checking-the-status-of-version-updates" title="Checking the status of version updates" data-entry-type="Section">Checking the status of version updates<a href="#checking-the-status-of-version-updates" aria-label="Link to heading 'Checking the status of version updates'" data-heading-content="Checking the status of version updates" class="anchor"></a></h2>
+<h2 title="Checking the status of version updates" data-entry-type="Section">Checking the status of version updates</h2>
 <p>After you enable version updates, the <strong>Dependabot</strong> tab in the dependency graph for the repository is populated. This tab shows which package managers Dependabot is configured to monitor and when Dependabot last checked for new versions.</p>
 <p><img src="../../../../..//assets/images/help/dependabot/dependabot-tab-view.png" alt="Screenshot of the Dependency graph page. A tab, titled &quot;Dependabot,&quot; is highlighted with an orange outline."></p>
 <p>For information, see <a href="../manage-your-dependency-security/list-configured-dependencies.html">Listing dependencies configured for version updates</a>.</p>
-<h2 id="disabling-dependabot-version-updates" title="Disabling Dependabot version updates" data-entry-type="Section">Disabling Dependabot version updates<a href="#disabling-dependabot-version-updates" aria-label="Link to heading 'Disabling Dependabot version updates'" data-heading-content="Disabling Dependabot version updates" class="anchor"></a></h2>
+<h2 title="Disabling Dependabot version updates" data-entry-type="Section">Disabling Dependabot version updates</h2>
 <p>You can disable version updates entirely by deleting the <code>dependabot.yml</code> file from your repository. More usually, you want to disable updates temporarily for one or more dependencies, or package managers.</p>
 <ul>
 <li>Package managers: disable by setting <code>open-pull-requests-limit: 0</code> or by commenting out the relevant <code>package-ecosystem</code> in the configuration file.</li>
 <li>Specific dependencies: disable by adding <code>ignore</code> attributes for packages or applications that you want to exclude from updates.</li>
 </ul>
 <p>When you disable dependencies, you can use wild cards to match a set of related libraries. You can also specify which versions to exclude. This is particularly useful if you need to block updates to a library, pending work to support a breaking change to its API, but want to get any security fixes to the version you use.</p>
-<h3 id="example-disabling-version-updates-for-some-dependencies">Example disabling version updates for some dependencies<a href="#example-disabling-version-updates-for-some-dependencies" aria-label="Link to heading 'Example disabling version updates for some dependencies'" data-heading-content="Example disabling version updates for some dependencies" class="anchor"></a></h3>
+<h3>Example disabling version updates for some dependencies</h3>
 <p>The example <code>dependabot.yml</code> file below includes examples of the different ways to disable updates to some dependencies, while allowing other updates to continue.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#65737e;"># `dependabot.yml` file with updates
-</span><span style="color:#65737e;"># disabled for Docker and limited for npm
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">version</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">2
-</span><span style="color:#bf616a;">updates</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#65737e;"># Configuration for Dockerfile
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">docker</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">weekly</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># Disable all pull requests for Docker dependencies
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">open-pull-requests-limit</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">0
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  </span><span style="color:#65737e;"># Configuration for npm
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">package-ecosystem</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">npm</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">directory</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">/</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">schedule</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">interval</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">weekly</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">ignore</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># Ignore updates to packages that start with 'aws'
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># Wildcards match zero or more arbitrary characters
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">aws*</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># Ignore some updates to the 'express' package
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">express</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#65737e;"># Ignore only new versions for 4.x and 5.x
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">versions</span><span style="color:#c0c5ce;">: ["</span><span style="color:#a3be8c;">4.x</span><span style="color:#c0c5ce;">", "</span><span style="color:#a3be8c;">5.x</span><span style="color:#c0c5ce;">"]
-</span><span style="color:#c0c5ce;">      </span><span style="color:#65737e;"># For all packages, ignore all patch updates
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">dependency-name</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">*</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">update-types</span><span style="color:#c0c5ce;">: ["</span><span style="color:#a3be8c;">version-update:semver-patch</span><span style="color:#c0c5ce;">"]
-</span></code></pre>
+<pre><code class="language-yaml"># `dependabot.yml` file with updates
+# disabled for Docker and limited for npm
+
+version: 2
+updates:
+  # Configuration for Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      # Disable all pull requests for Docker dependencies
+    open-pull-requests-limit: 0
+
+  # Configuration for npm
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # Ignore updates to packages that start with 'aws'
+      # Wildcards match zero or more arbitrary characters
+      - dependency-name: "aws*"
+      # Ignore some updates to the 'express' package
+      - dependency-name: "express"
+        # Ignore only new versions for 4.x and 5.x
+        versions: ["4.x", "5.x"]
+      # For all packages, ignore all patch updates
+      - dependency-name: "*"
+        update-types: ["version-update:semver-patch"]
+</code></pre>
 <p>For more information about checking for existing ignore preferences, see <a href="../../../reference/supply-chain-security/dependabot-options-reference.html#ignore--">Dependabot options reference</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

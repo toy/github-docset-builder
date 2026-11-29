@@ -1,904 +1,904 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using the GraphQL API for Discussions</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">GraphQL API</a> / <a href="index.html">Guides</a> / </nav><h1 id="using-the-graphql-api-for-discussions">Using the GraphQL API for Discussions<a href="#using-the-graphql-api-for-discussions" aria-label="Link to heading 'Using the GraphQL API for Discussions'" data-heading-content="Using the GraphQL API for Discussions" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Using the GraphQL API for Discussions</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">GraphQL API</a> / <a href="index.html">Guides</a> / </nav><h1>Using the GraphQL API for Discussions</h1>
 <p>Learn how to use the GitHub Discussions GraphQL API.</p>
 <p>The GitHub Discussions GraphQL API allows you to get, create, edit, and delete discussion posts. For more information about GitHub Discussions, see <a href="https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions" class="external">About discussions</a>.</p>
 <p>This API is available for authenticated users, OAuth apps, and GitHub Apps. Access tokens require the <code>repo</code> scope for private repositories and the <code>public_repo</code> scope for public repositories. For more information, see <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps" class="external">Scopes for OAuth apps</a>.</p>
-<h2 id="fields" title="Fields" data-entry-type="Section">Fields<a href="#fields" aria-label="Link to heading 'Fields'" data-heading-content="Fields" class="anchor"></a></h2>
-<h3 id="repositorydiscussions">Repository.discussions<a href="#repositorydiscussions" aria-label="Link to heading 'Repository.discussions'" data-heading-content="Repository.discussions" class="anchor"></a></h3>
+<h2 title="Fields" data-entry-type="Section">Fields</h2>
+<h3>Repository.discussions</h3>
 <p>List the discussions within a repository. If <code>categoryId</code> is specified, only results within that category will be returned. If <code>answered</code> is not specified, both answered and unanswered discussions will be returned.</p>
 <p><em>Signature:</em></p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">discussions(
-</span><span style="color:#c0c5ce;">  after: String,
-</span><span style="color:#c0c5ce;">  before: String,
-</span><span style="color:#c0c5ce;">  first: Int,
-</span><span style="color:#c0c5ce;">  last: Int,
-</span><span style="color:#c0c5ce;">  categoryId: ID = null,
-</span><span style="color:#c0c5ce;">  
-</span><span style="color:#c0c5ce;">  answered: Boolean = null,
-</span><span style="color:#c0c5ce;">  
-</span><span style="color:#c0c5ce;">  orderBy: DiscussionOrder = {field: UPDATED_AT, direction: DESC}
-</span><span style="color:#c0c5ce;">) : Discussion
-</span></code></pre>
-<h4 id="discussionorder">DiscussionOrder<a href="#discussionorder" aria-label="Link to heading 'DiscussionOrder'" data-heading-content="DiscussionOrder" class="anchor"></a></h4>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">Ways in which discussions can be ordered.
-</span><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">input DiscussionOrder {
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The field by which to order discussions.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  field: DiscussionOrderField!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The direction in which to order discussions by the specified field.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  direction: OrderDirection!
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">Properties by which discussion connections can be ordered.
-</span><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">enum DiscussionOrderField {
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Order discussions by creation time.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  CREATED_AT
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Order discussions by most recent modification time.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  UPDATED_AT
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<h3 id="repositorydiscussioncategories">Repository.discussionCategories<a href="#repositorydiscussioncategories" aria-label="Link to heading 'Repository.discussionCategories'" data-heading-content="Repository.discussionCategories" class="anchor"></a></h3>
+<pre><code class="language-graphql">discussions(
+  after: String,
+  before: String,
+  first: Int,
+  last: Int,
+  categoryId: ID = null,
+  
+  answered: Boolean = null,
+  
+  orderBy: DiscussionOrder = {field: UPDATED_AT, direction: DESC}
+) : Discussion
+</code></pre>
+<h4>DiscussionOrder</h4>
+<pre><code class="language-graphql">"""
+Ways in which discussions can be ordered.
+"""
+input DiscussionOrder {
+  """
+  The field by which to order discussions.
+  """
+  field: DiscussionOrderField!
+
+  """
+  The direction in which to order discussions by the specified field.
+  """
+  direction: OrderDirection!
+}
+</code></pre>
+<pre><code class="language-graphql">"""
+Properties by which discussion connections can be ordered.
+"""
+enum DiscussionOrderField {
+  """
+  Order discussions by creation time.
+  """
+  CREATED_AT
+
+  """
+  Order discussions by most recent modification time.
+  """
+  UPDATED_AT
+}
+</code></pre>
+<h3>Repository.discussionCategories</h3>
 <p>Return the available discussion categories defined within this repository. Each repository may have up to 25 categories. For more information about discussion categories, see <a href="https://docs.github.com/en/discussions/managing-discussions-for-your-community/managing-categories-for-discussions#about-categories-for-discussions" class="external">Managing categories for discussions</a>.</p>
 <p><em>Signature:</em></p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">discussionCategories(
-</span><span style="color:#c0c5ce;">  after: String,
-</span><span style="color:#c0c5ce;">  before: String,
-</span><span style="color:#c0c5ce;">  first: Int,
-</span><span style="color:#c0c5ce;">  last: Int,
-</span><span style="color:#c0c5ce;">) : DiscussionCategoryConnection!
-</span></code></pre>
-<h3 id="repositorydiscussion">Repository.discussion<a href="#repositorydiscussion" aria-label="Link to heading 'Repository.discussion'" data-heading-content="Repository.discussion" class="anchor"></a></h3>
+<pre><code class="language-graphql">discussionCategories(
+  after: String,
+  before: String,
+  first: Int,
+  last: Int,
+) : DiscussionCategoryConnection!
+</code></pre>
+<h3>Repository.discussion</h3>
 <p>Get a discussion. Returns <code>null</code> if discussion with the specified ID does not exist.</p>
 <p><em>Signature:</em></p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">discussion(number: Int!) : Discussion
-</span></code></pre>
-<h3 id="repositorypinneddiscussions">Repository.pinnedDiscussions<a href="#repositorypinneddiscussions" aria-label="Link to heading 'Repository.pinnedDiscussions'" data-heading-content="Repository.pinnedDiscussions" class="anchor"></a></h3>
+<pre><code class="language-graphql">discussion(number: Int!) : Discussion
+</code></pre>
+<h3>Repository.pinnedDiscussions</h3>
 <p>Return discussions pinned to this repository, ordered by pin position.</p>
 <p><em>Signature:</em></p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">pinnedDiscussions(
-</span><span style="color:#c0c5ce;">  after: String,
-</span><span style="color:#c0c5ce;">  before: String,
-</span><span style="color:#c0c5ce;">  first: Int,
-</span><span style="color:#c0c5ce;">  last: Int,
-</span><span style="color:#c0c5ce;">) : PinnedDiscussionConnection!
-</span></code></pre>
-<h2 id="objects" title="Objects" data-entry-type="Section">Objects<a href="#objects" aria-label="Link to heading 'Objects'" data-heading-content="Objects" class="anchor"></a></h2>
+<pre><code class="language-graphql">pinnedDiscussions(
+  after: String,
+  before: String,
+  first: Int,
+  last: Int,
+) : PinnedDiscussionConnection!
+</code></pre>
+<h2 title="Objects" data-entry-type="Section">Objects</h2>
 <p><strong>Note:</strong> For brevity, connection types are not expanded here. Each connection type mentioned in the schema follows the same pattern as other connections in the GraphQL API. For more information, see <a href="introduction-to-graphql.html#connection">Introduction to GraphQL</a>.</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">query {
-</span><span style="color:#c0c5ce;">  repository(owner: "github", name: "some-repo") {
-</span><span style="color:#c0c5ce;">    discussions(first: 10) {
-</span><span style="color:#c0c5ce;">      # type: DiscussionConnection
-</span><span style="color:#c0c5ce;">      totalCount # Int!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      pageInfo {
-</span><span style="color:#c0c5ce;">        # type: PageInfo (from the public schema)
-</span><span style="color:#c0c5ce;">        startCursor
-</span><span style="color:#c0c5ce;">        endCursor
-</span><span style="color:#c0c5ce;">        hasNextPage
-</span><span style="color:#c0c5ce;">        hasPreviousPage
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      edges {
-</span><span style="color:#c0c5ce;">        # type: DiscussionEdge
-</span><span style="color:#c0c5ce;">        cursor
-</span><span style="color:#c0c5ce;">        node {
-</span><span style="color:#c0c5ce;">          # type: Discussion
-</span><span style="color:#c0c5ce;">          id
-</span><span style="color:#c0c5ce;">        }
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      nodes {
-</span><span style="color:#c0c5ce;">        # type: Discussion
-</span><span style="color:#c0c5ce;">        id
-</span><span style="color:#c0c5ce;">      }
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<h3 id="discussion">Discussion<a href="#discussion" aria-label="Link to heading 'Discussion'" data-heading-content="Discussion" class="anchor"></a></h3>
+<pre><code class="language-graphql">query {
+  repository(owner: "github", name: "some-repo") {
+    discussions(first: 10) {
+      # type: DiscussionConnection
+      totalCount # Int!
+
+      pageInfo {
+        # type: PageInfo (from the public schema)
+        startCursor
+        endCursor
+        hasNextPage
+        hasPreviousPage
+      }
+
+      edges {
+        # type: DiscussionEdge
+        cursor
+        node {
+          # type: Discussion
+          id
+        }
+      }
+
+      nodes {
+        # type: Discussion
+        id
+      }
+    }
+  }
+}
+</code></pre>
+<h3>Discussion</h3>
 <details>
 <summary>Fields:</summary>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">A discussion in a repository.
-</span><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">type Discussion implements Comment &amp; Deletable &amp; Lockable &amp; Node &amp; Reactable &amp; RepositoryNode &amp; Subscribable &amp; Updatable {
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Reason that the conversation was locked.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  activeLockReason: LockReason
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if this discussion has been answered
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  isAnswered: Boolean!
-</span><span style="color:#c0c5ce;">  
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The comment chosen as this discussion's answer, if any.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  answer: DiscussionComment
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The time when a user chose this discussion's answer, if answered.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  answerChosenAt: DateTime
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The user who chose this discussion's answer, if answered.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  answerChosenBy: Actor
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The actor who authored the comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  author: Actor
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Author's association with the subject of the comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  authorAssociation: CommentAuthorAssociation!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The main text of the discussion post.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  body: String!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The body rendered to HTML.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  bodyHTML: HTML!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The body rendered to text.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  bodyText: String!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The category for this discussion.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  category: DiscussionCategory!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The replies to the discussion.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  comments(
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come after the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    after: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come before the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    before: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the first _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    first: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the last _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    last: Int
-</span><span style="color:#c0c5ce;">  ): DiscussionCommentConnection!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the date and time when the object was created.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  createdAt: DateTime!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if this comment was created via an email reply.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  createdViaEmail: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the primary key from the database.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  databaseId: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The actor who edited the comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  editor: Actor
-</span><span style="color:#c0c5ce;">  id: ID!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if this comment was edited and includes an edit with the creation data
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  includesCreatedEdit: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The moment the editor made the last edit
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  lastEditedAt: DateTime
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  `true` if the object is locked
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  locked: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The number identifying this discussion within the repository.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  number: Int!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies when the comment was published at.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  publishedAt: DateTime
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A list of reactions grouped by content left on the subject.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  reactionGroups: [ReactionGroup!]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A list of Reactions left on the Issue.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  reactions(
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come after the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    after: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come before the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    before: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Allows filtering Reactions by emoji.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    content: ReactionContent
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the first _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    first: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the last _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    last: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Allows specifying the order in which reactions are returned.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    orderBy: ReactionOrder
-</span><span style="color:#c0c5ce;">  ): ReactionConnection!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The repository associated with this node.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  repository: Repository!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The path for this discussion.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  resourcePath: URI!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The title of this discussion.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  title: String!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the date and time when the object was last updated.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  updatedAt: DateTime!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The URL for this discussion.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  url: URI!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A list of edits to this content.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  userContentEdits(
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come after the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    after: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come before the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    before: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the first _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    first: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the last _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    last: Int
-</span><span style="color:#c0c5ce;">  ): UserContentEditConnection
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if the current viewer can delete this object.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCanDelete: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Can user react to this subject
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCanReact: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if the viewer is able to change their subscription status for the repository.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCanSubscribe: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if the current viewer can update this object.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCanUpdate: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Did the viewer author this comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerDidAuthor: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies if the viewer is watching, not watching, or ignoring the subscribable entity.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerSubscription: SubscriptionState
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">"""
+A discussion in a repository.
+"""
+type Discussion implements Comment &amp; Deletable &amp; Lockable &amp; Node &amp; Reactable &amp; RepositoryNode &amp; Subscribable &amp; Updatable {
+  """
+  Reason that the conversation was locked.
+  """
+  activeLockReason: LockReason
+
+  
+  """
+  Check if this discussion has been answered
+  """
+  isAnswered: Boolean!
+  
+
+  """
+  The comment chosen as this discussion's answer, if any.
+  """
+  answer: DiscussionComment
+
+  """
+  The time when a user chose this discussion's answer, if answered.
+  """
+  answerChosenAt: DateTime
+
+  """
+  The user who chose this discussion's answer, if answered.
+  """
+  answerChosenBy: Actor
+
+  """
+  The actor who authored the comment.
+  """
+  author: Actor
+
+  """
+  Author's association with the subject of the comment.
+  """
+  authorAssociation: CommentAuthorAssociation!
+
+  """
+  The main text of the discussion post.
+  """
+  body: String!
+
+  """
+  The body rendered to HTML.
+  """
+  bodyHTML: HTML!
+
+  """
+  The body rendered to text.
+  """
+  bodyText: String!
+
+  """
+  The category for this discussion.
+  """
+  category: DiscussionCategory!
+
+  """
+  The replies to the discussion.
+  """
+  comments(
+    """
+    Returns the elements in the list that come after the specified cursor.
+    """
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """
+    Returns the first _n_ elements from the list.
+    """
+    first: Int
+
+    """
+    Returns the last _n_ elements from the list.
+    """
+    last: Int
+  ): DiscussionCommentConnection!
+
+  """
+  Identifies the date and time when the object was created.
+  """
+  createdAt: DateTime!
+
+  """
+  Check if this comment was created via an email reply.
+  """
+  createdViaEmail: Boolean!
+
+  """
+  Identifies the primary key from the database.
+  """
+  databaseId: Int
+
+  """
+  The actor who edited the comment.
+  """
+  editor: Actor
+  id: ID!
+
+  """
+  Check if this comment was edited and includes an edit with the creation data
+  """
+  includesCreatedEdit: Boolean!
+
+  """
+  The moment the editor made the last edit
+  """
+  lastEditedAt: DateTime
+
+  """
+  `true` if the object is locked
+  """
+  locked: Boolean!
+
+  """
+  The number identifying this discussion within the repository.
+  """
+  number: Int!
+
+  """
+  Identifies when the comment was published at.
+  """
+  publishedAt: DateTime
+
+  """
+  A list of reactions grouped by content left on the subject.
+  """
+  reactionGroups: [ReactionGroup!]
+
+  """
+  A list of Reactions left on the Issue.
+  """
+  reactions(
+    """
+    Returns the elements in the list that come after the specified cursor.
+    """
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """
+    Allows filtering Reactions by emoji.
+    """
+    content: ReactionContent
+
+    """
+    Returns the first _n_ elements from the list.
+    """
+    first: Int
+
+    """
+    Returns the last _n_ elements from the list.
+    """
+    last: Int
+
+    """
+    Allows specifying the order in which reactions are returned.
+    """
+    orderBy: ReactionOrder
+  ): ReactionConnection!
+
+  """
+  The repository associated with this node.
+  """
+  repository: Repository!
+
+  """
+  The path for this discussion.
+  """
+  resourcePath: URI!
+
+  """
+  The title of this discussion.
+  """
+  title: String!
+
+  """
+  Identifies the date and time when the object was last updated.
+  """
+  updatedAt: DateTime!
+
+  """
+  The URL for this discussion.
+  """
+  url: URI!
+
+  """
+  A list of edits to this content.
+  """
+  userContentEdits(
+    """
+    Returns the elements in the list that come after the specified cursor.
+    """
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """
+    Returns the first _n_ elements from the list.
+    """
+    first: Int
+
+    """
+    Returns the last _n_ elements from the list.
+    """
+    last: Int
+  ): UserContentEditConnection
+
+  """
+  Check if the current viewer can delete this object.
+  """
+  viewerCanDelete: Boolean!
+
+  """
+  Can user react to this subject
+  """
+  viewerCanReact: Boolean!
+
+  """
+  Check if the viewer is able to change their subscription status for the repository.
+  """
+  viewerCanSubscribe: Boolean!
+
+  """
+  Check if the current viewer can update this object.
+  """
+  viewerCanUpdate: Boolean!
+
+  """
+  Did the viewer author this comment.
+  """
+  viewerDidAuthor: Boolean!
+
+  """
+  Identifies if the viewer is watching, not watching, or ignoring the subscribable entity.
+  """
+  viewerSubscription: SubscriptionState
+}
+</code></pre>
 </details>
-<h3 id="discussioncomment">DiscussionComment<a href="#discussioncomment" aria-label="Link to heading 'DiscussionComment'" data-heading-content="DiscussionComment" class="anchor"></a></h3>
+<h3>DiscussionComment</h3>
 <details>
 <summary>Fields</summary>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">A comment on a discussion.
-</span><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">type DiscussionComment implements Comment &amp; Deletable &amp; Minimizable &amp; Node &amp; Reactable &amp; Updatable &amp; UpdatableComment {
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The actor who authored the comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  author: Actor
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Author's association with the subject of the comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  authorAssociation: CommentAuthorAssociation!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The body as Markdown.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  body: String!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The body rendered to HTML.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  bodyHTML: HTML!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The body rendered to text.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  bodyText: String!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the date and time when the object was created.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  createdAt: DateTime!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if this comment was created via an email reply.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  createdViaEmail: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the primary key from the database.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  databaseId: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The time when this replied-to comment was deleted
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  deletedAt: DateTime
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The discussion this comment was created in
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  discussion: Discussion
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The actor who edited the comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  editor: Actor
-</span><span style="color:#c0c5ce;">  id: ID!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if this comment was edited and includes an edit with the creation data
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  includesCreatedEdit: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Has this comment been chosen as the answer of its discussion?
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  isAnswer: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Returns whether or not a comment has been minimized.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  isMinimized: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The moment the editor made the last edit
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  lastEditedAt: DateTime
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Returns why the comment was minimized.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  minimizedReason: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies when the comment was published at.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  publishedAt: DateTime
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A list of reactions grouped by content left on the subject.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  reactionGroups: [ReactionGroup!]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A list of Reactions left on the Issue.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  reactions(
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come after the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    after: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come before the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    before: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Allows filtering Reactions by emoji.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    content: ReactionContent
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the first _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    first: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the last _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    last: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Allows specifying the order in which reactions are returned.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    orderBy: ReactionOrder
-</span><span style="color:#c0c5ce;">  ): ReactionConnection!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The threaded replies to this comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  replies(
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come after the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    after: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come before the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    before: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the first _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    first: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the last _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    last: Int
-</span><span style="color:#c0c5ce;">  ): DiscussionCommentConnection!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The discussion comment this comment is a reply to
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  replyTo: DiscussionComment
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The path for this discussion comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  resourcePath: URI!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the date and time when the object was last updated.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  updatedAt: DateTime!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The URL for this discussion comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  url: URI!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A list of edits to this content.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  userContentEdits(
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come after the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    after: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come before the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    before: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the first _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    first: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the last _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    last: Int
-</span><span style="color:#c0c5ce;">  ): UserContentEditConnection
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if the current viewer can delete this object.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCanDelete: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Can the current user mark this comment as an answer?
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCanMarkAsAnswer: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if the current viewer can minimize this object.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCanMinimize: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Can user react to this subject
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCanReact: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Can the current user unmark this comment as an answer?
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCanUnmarkAsAnswer: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Check if the current viewer can update this object.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCanUpdate: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Reasons why the current viewer can not update this comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerCannotUpdateReasons: [CommentCannotUpdateReason!]!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Did the viewer author this comment.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  viewerDidAuthor: Boolean!
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">"""
+A comment on a discussion.
+"""
+type DiscussionComment implements Comment &amp; Deletable &amp; Minimizable &amp; Node &amp; Reactable &amp; Updatable &amp; UpdatableComment {
+  """
+  The actor who authored the comment.
+  """
+  author: Actor
+
+  """
+  Author's association with the subject of the comment.
+  """
+  authorAssociation: CommentAuthorAssociation!
+
+  """
+  The body as Markdown.
+  """
+  body: String!
+
+  """
+  The body rendered to HTML.
+  """
+  bodyHTML: HTML!
+
+  """
+  The body rendered to text.
+  """
+  bodyText: String!
+
+  """
+  Identifies the date and time when the object was created.
+  """
+  createdAt: DateTime!
+
+  """
+  Check if this comment was created via an email reply.
+  """
+  createdViaEmail: Boolean!
+
+  """
+  Identifies the primary key from the database.
+  """
+  databaseId: Int
+
+  """
+  The time when this replied-to comment was deleted
+  """
+  deletedAt: DateTime
+
+  """
+  The discussion this comment was created in
+  """
+  discussion: Discussion
+
+  """
+  The actor who edited the comment.
+  """
+  editor: Actor
+  id: ID!
+
+  """
+  Check if this comment was edited and includes an edit with the creation data
+  """
+  includesCreatedEdit: Boolean!
+
+  """
+  Has this comment been chosen as the answer of its discussion?
+  """
+  isAnswer: Boolean!
+
+  """
+  Returns whether or not a comment has been minimized.
+  """
+  isMinimized: Boolean!
+
+  """
+  The moment the editor made the last edit
+  """
+  lastEditedAt: DateTime
+
+  """
+  Returns why the comment was minimized.
+  """
+  minimizedReason: String
+
+  """
+  Identifies when the comment was published at.
+  """
+  publishedAt: DateTime
+
+  """
+  A list of reactions grouped by content left on the subject.
+  """
+  reactionGroups: [ReactionGroup!]
+
+  """
+  A list of Reactions left on the Issue.
+  """
+  reactions(
+    """
+    Returns the elements in the list that come after the specified cursor.
+    """
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """
+    Allows filtering Reactions by emoji.
+    """
+    content: ReactionContent
+
+    """
+    Returns the first _n_ elements from the list.
+    """
+    first: Int
+
+    """
+    Returns the last _n_ elements from the list.
+    """
+    last: Int
+
+    """
+    Allows specifying the order in which reactions are returned.
+    """
+    orderBy: ReactionOrder
+  ): ReactionConnection!
+
+  """
+  The threaded replies to this comment.
+  """
+  replies(
+    """
+    Returns the elements in the list that come after the specified cursor.
+    """
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """
+    Returns the first _n_ elements from the list.
+    """
+    first: Int
+
+    """
+    Returns the last _n_ elements from the list.
+    """
+    last: Int
+  ): DiscussionCommentConnection!
+
+  """
+  The discussion comment this comment is a reply to
+  """
+  replyTo: DiscussionComment
+
+  """
+  The path for this discussion comment.
+  """
+  resourcePath: URI!
+
+  """
+  Identifies the date and time when the object was last updated.
+  """
+  updatedAt: DateTime!
+
+  """
+  The URL for this discussion comment.
+  """
+  url: URI!
+
+  """
+  A list of edits to this content.
+  """
+  userContentEdits(
+    """
+    Returns the elements in the list that come after the specified cursor.
+    """
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """
+    Returns the first _n_ elements from the list.
+    """
+    first: Int
+
+    """
+    Returns the last _n_ elements from the list.
+    """
+    last: Int
+  ): UserContentEditConnection
+
+  """
+  Check if the current viewer can delete this object.
+  """
+  viewerCanDelete: Boolean!
+
+  """
+  Can the current user mark this comment as an answer?
+  """
+  viewerCanMarkAsAnswer: Boolean!
+
+  """
+  Check if the current viewer can minimize this object.
+  """
+  viewerCanMinimize: Boolean!
+
+  """
+  Can user react to this subject
+  """
+  viewerCanReact: Boolean!
+
+  """
+  Can the current user unmark this comment as an answer?
+  """
+  viewerCanUnmarkAsAnswer: Boolean!
+
+  """
+  Check if the current viewer can update this object.
+  """
+  viewerCanUpdate: Boolean!
+
+  """
+  Reasons why the current viewer can not update this comment.
+  """
+  viewerCannotUpdateReasons: [CommentCannotUpdateReason!]!
+
+  """
+  Did the viewer author this comment.
+  """
+  viewerDidAuthor: Boolean!
+}
+</code></pre>
 </details>
-<h3 id="discussioncategory">DiscussionCategory<a href="#discussioncategory" aria-label="Link to heading 'DiscussionCategory'" data-heading-content="DiscussionCategory" class="anchor"></a></h3>
+<h3>DiscussionCategory</h3>
 <details>
 <summary>Fields</summary>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">A category for discussions in a repository.
-</span><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">type DiscussionCategory implements Node &amp; RepositoryNode {
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the date and time when the object was created.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  createdAt: DateTime!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A description of this category.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  description: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  An emoji representing this category.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  emoji: String!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  This category's emoji rendered as HTML.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  emojiHTML: HTML!
-</span><span style="color:#c0c5ce;">  id: ID!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Whether or not discussions in this category support choosing an answer with the markDiscussionCommentAsAnswer mutation.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  isAnswerable: Boolean!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The name of this category.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  name: String!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The repository associated with this node.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  repository: Repository!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the date and time when the object was last updated.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  updatedAt: DateTime!
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">"""
+A category for discussions in a repository.
+"""
+type DiscussionCategory implements Node &amp; RepositoryNode {
+  """
+  Identifies the date and time when the object was created.
+  """
+  createdAt: DateTime!
+
+  """
+  A description of this category.
+  """
+  description: String
+
+  """
+  An emoji representing this category.
+  """
+  emoji: String!
+
+  """
+  This category's emoji rendered as HTML.
+  """
+  emojiHTML: HTML!
+  id: ID!
+
+  """
+  Whether or not discussions in this category support choosing an answer with the markDiscussionCommentAsAnswer mutation.
+  """
+  isAnswerable: Boolean!
+
+  """
+  The name of this category.
+  """
+  name: String!
+
+  """
+  The repository associated with this node.
+  """
+  repository: Repository!
+
+  """
+  Identifies the date and time when the object was last updated.
+  """
+  updatedAt: DateTime!
+}
+</code></pre>
 </details>
-<h3 id="pinneddiscussion">PinnedDiscussion<a href="#pinneddiscussion" aria-label="Link to heading 'PinnedDiscussion'" data-heading-content="PinnedDiscussion" class="anchor"></a></h3>
+<h3>PinnedDiscussion</h3>
 <details>
 <summary>Fields:</summary>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">A Pinned discussion is a discussion pinned to a repository's index page.
-</span><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">type PinnedDiscussion implements Node &amp; RepositoryNode {
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the date and time when the object was created.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  createdAt: DateTime!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the primary key from the database.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  databaseId: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The discussion that was pinned.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  discussion: Discussion!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Color stops of the chosen gradient
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  gradientStopColors: [String!]!
-</span><span style="color:#c0c5ce;">  id: ID!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Background texture pattern
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  pattern: PinnedDiscussionPattern!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The actor that pinned this discussion.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  pinnedBy: Actor!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Preconfigured background gradient option
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  preconfiguredGradient: PinnedDiscussionGradient
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  The repository associated with this node.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  repository: Repository!
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Identifies the date and time when the object was last updated.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  updatedAt: DateTime!
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">"""
+A Pinned discussion is a discussion pinned to a repository's index page.
+"""
+type PinnedDiscussion implements Node &amp; RepositoryNode {
+  """
+  Identifies the date and time when the object was created.
+  """
+  createdAt: DateTime!
+
+  """
+  Identifies the primary key from the database.
+  """
+  databaseId: Int
+
+  """
+  The discussion that was pinned.
+  """
+  discussion: Discussion!
+
+  """
+  Color stops of the chosen gradient
+  """
+  gradientStopColors: [String!]!
+  id: ID!
+
+  """
+  Background texture pattern
+  """
+  pattern: PinnedDiscussionPattern!
+
+  """
+  The actor that pinned this discussion.
+  """
+  pinnedBy: Actor!
+
+  """
+  Preconfigured background gradient option
+  """
+  preconfiguredGradient: PinnedDiscussionGradient
+
+  """
+  The repository associated with this node.
+  """
+  repository: Repository!
+
+  """
+  Identifies the date and time when the object was last updated.
+  """
+  updatedAt: DateTime!
+}
+</code></pre>
 </details>
-<h4 id="pinneddiscussionpattern">PinnedDiscussionPattern<a href="#pinneddiscussionpattern" aria-label="Link to heading 'PinnedDiscussionPattern'" data-heading-content="PinnedDiscussionPattern" class="anchor"></a></h4>
+<h4>PinnedDiscussionPattern</h4>
 <details>
 <summary>Values</summary>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">Preconfigured background patterns that may be used to style discussions pinned within a repository.
-</span><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">enum PinnedDiscussionPattern {
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  An upward-facing chevron pattern
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  CHEVRON_UP
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A hollow dot pattern
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  DOT
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A solid dot pattern
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  DOT_FILL
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A heart pattern
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  HEART_FILL
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A friendly octocat face pattern
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  OCTOFACE
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A plus sign pattern
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  PLUS
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">"""
+Preconfigured background patterns that may be used to style discussions pinned within a repository.
+"""
+enum PinnedDiscussionPattern {
+  """
+  An upward-facing chevron pattern
+  """
+  CHEVRON_UP
+
+  """
+  A hollow dot pattern
+  """
+  DOT
+
+  """
+  A solid dot pattern
+  """
+  DOT_FILL
+
+  """
+  A heart pattern
+  """
+  HEART_FILL
+
+  """
+  A friendly octocat face pattern
+  """
+  OCTOFACE
+
+  """
+  A plus sign pattern
+  """
+  PLUS
+}
+</code></pre>
 </details>
-<h4 id="pinneddiscussiongradient">PinnedDiscussionGradient<a href="#pinneddiscussiongradient" aria-label="Link to heading 'PinnedDiscussionGradient'" data-heading-content="PinnedDiscussionGradient" class="anchor"></a></h4>
+<h4>PinnedDiscussionGradient</h4>
 <details>
 <summary>Values</summary>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">Preconfigured gradients that may be used to style discussions pinned within a repository.
-</span><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">enum PinnedDiscussionGradient {
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A gradient of blue to mint
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  BLUE_MINT
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A gradient of blue to purple
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  BLUE_PURPLE
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A gradient of pink to blue
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  PINK_BLUE
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A gradient of purple to coral
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  PURPLE_CORAL
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  A gradient of red to orange
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  RED_ORANGE
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">"""
+Preconfigured gradients that may be used to style discussions pinned within a repository.
+"""
+enum PinnedDiscussionGradient {
+  """
+  A gradient of blue to mint
+  """
+  BLUE_MINT
+
+  """
+  A gradient of blue to purple
+  """
+  BLUE_PURPLE
+
+  """
+  A gradient of pink to blue
+  """
+  PINK_BLUE
+
+  """
+  A gradient of purple to coral
+  """
+  PURPLE_CORAL
+
+  """
+  A gradient of red to orange
+  """
+  RED_ORANGE
+}
+</code></pre>
 </details>
-<h2 id="interfaces" title="Interfaces" data-entry-type="Section">Interfaces<a href="#interfaces" aria-label="Link to heading 'Interfaces'" data-heading-content="Interfaces" class="anchor"></a></h2>
-<h3 id="repositorydiscussionauthor">RepositoryDiscussionAuthor<a href="#repositorydiscussionauthor" aria-label="Link to heading 'RepositoryDiscussionAuthor'" data-heading-content="RepositoryDiscussionAuthor" class="anchor"></a></h3>
+<h2 title="Interfaces" data-entry-type="Section">Interfaces</h2>
+<h3>RepositoryDiscussionAuthor</h3>
 <p>Implemented by the <code>User</code> and <code>Organization</code> types. <strong>Note:</strong> An <code>Organization</code> will only have discussions associated with it if it was converted from a <code>User</code>.</p>
 <details>
 <summary>Fields</summary>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">Represents an author of discussions in repositories.
-</span><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">interface RepositoryDiscussionAuthor {
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Discussions this user has started.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  repositoryDiscussions(
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come after the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    after: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Filter discussions to only those that have been answered or not. Defaults to
-</span><span style="color:#c0c5ce;">    including both answered and unanswered discussions.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    answered: Boolean = null
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come before the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    before: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the first _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    first: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the last _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    last: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Ordering options for discussions returned from the connection.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    orderBy: DiscussionOrder = {field: CREATED_AT, direction: DESC}
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Filter discussions to only those in a specific repository.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    repositoryId: ID
-</span><span style="color:#c0c5ce;">  ): DiscussionConnection!
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">"""
+Represents an author of discussions in repositories.
+"""
+interface RepositoryDiscussionAuthor {
+  """
+  Discussions this user has started.
+  """
+  repositoryDiscussions(
+    """
+    Returns the elements in the list that come after the specified cursor.
+    """
+    after: String
+
+    """
+    Filter discussions to only those that have been answered or not. Defaults to
+    including both answered and unanswered discussions.
+    """
+    answered: Boolean = null
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """
+    Returns the first _n_ elements from the list.
+    """
+    first: Int
+
+    """
+    Returns the last _n_ elements from the list.
+    """
+    last: Int
+
+    """
+    Ordering options for discussions returned from the connection.
+    """
+    orderBy: DiscussionOrder = {field: CREATED_AT, direction: DESC}
+
+    """
+    Filter discussions to only those in a specific repository.
+    """
+    repositoryId: ID
+  ): DiscussionConnection!
+}
+</code></pre>
 </details>
-<h3 id="repositorydiscussioncommentauthor">RepositoryDiscussionCommentAuthor<a href="#repositorydiscussioncommentauthor" aria-label="Link to heading 'RepositoryDiscussionCommentAuthor'" data-heading-content="RepositoryDiscussionCommentAuthor" class="anchor"></a></h3>
+<h3>RepositoryDiscussionCommentAuthor</h3>
 <p>Also implemented by the <code>User</code> and <code>Organization</code> types.</p>
 <details>
 <summary>Fields</summary>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">Represents an author of discussion comments in repositories.
-</span><span style="color:#c0c5ce;">"""
-</span><span style="color:#c0c5ce;">interface RepositoryDiscussionCommentAuthor {
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  Discussion comments this user has authored.
-</span><span style="color:#c0c5ce;">  """
-</span><span style="color:#c0c5ce;">  repositoryDiscussionComments(
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come after the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    after: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the elements in the list that come before the specified cursor.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    before: String
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the first _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    first: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Returns the last _n_ elements from the list.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    last: Int
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Filter discussion comments to only those that were marked as the answer
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    onlyAnswers: Boolean = false
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    Filter discussion comments to only those in a specific repository.
-</span><span style="color:#c0c5ce;">    """
-</span><span style="color:#c0c5ce;">    repositoryId: ID
-</span><span style="color:#c0c5ce;">  ): DiscussionCommentConnection!
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-graphql">"""
+Represents an author of discussion comments in repositories.
+"""
+interface RepositoryDiscussionCommentAuthor {
+  """
+  Discussion comments this user has authored.
+  """
+  repositoryDiscussionComments(
+    """
+    Returns the elements in the list that come after the specified cursor.
+    """
+    after: String
+
+    """
+    Returns the elements in the list that come before the specified cursor.
+    """
+    before: String
+
+    """
+    Returns the first _n_ elements from the list.
+    """
+    first: Int
+
+    """
+    Returns the last _n_ elements from the list.
+    """
+    last: Int
+
+    """
+    Filter discussion comments to only those that were marked as the answer
+    """
+    onlyAnswers: Boolean = false
+
+    """
+    Filter discussion comments to only those in a specific repository.
+    """
+    repositoryId: ID
+  ): DiscussionCommentConnection!
+}
+</code></pre>
 </details>
-<h2 id="mutations" title="Mutations" data-entry-type="Section">Mutations<a href="#mutations" aria-label="Link to heading 'Mutations'" data-heading-content="Mutations" class="anchor"></a></h2>
+<h2 title="Mutations" data-entry-type="Section">Mutations</h2>
 <p>These mutations follow the same implementation pattern that other mutations in the GraphQL API. Each mutation accepts a single argument of an <code>Input</code> type, named after the mutation, and returns a <code>Payload</code> type containing the fields specified.</p>
 <p>For example, this is a basic <code>createDiscussion</code> mutation that will create a new discussion:</p>
-<pre lang="graphql" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">mutation {
-</span><span style="color:#c0c5ce;">  # input type: CreateDiscussionInput
-</span><span style="color:#c0c5ce;">  createDiscussion(input: {repositoryId: "1234", categoryId: "5678", body: "The body", title: "The title"}) {
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    # response type: CreateDiscussionPayload
-</span><span style="color:#c0c5ce;">    discussion {
-</span><span style="color:#c0c5ce;">      id
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  }
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<h3 id="creatediscussion">createDiscussion<a href="#creatediscussion" aria-label="Link to heading 'createDiscussion'" data-heading-content="createDiscussion" class="anchor"></a></h3>
+<pre><code class="language-graphql">mutation {
+  # input type: CreateDiscussionInput
+  createDiscussion(input: {repositoryId: "1234", categoryId: "5678", body: "The body", title: "The title"}) {
+
+    # response type: CreateDiscussionPayload
+    discussion {
+      id
+    }
+  }
+}
+</code></pre>
+<h3>createDiscussion</h3>
 <p>Input fields:</p>
 <ul>
 <li><code>body: String!</code> The body of the new discussion.</li>
@@ -912,7 +912,7 @@
 <li><code>clientMutationId: String</code> The unique identifier provided as an input.</li>
 <li><code>discussion: Discussion</code> The discussion that was created.</li>
 </ul>
-<h3 id="updatediscussion">updateDiscussion<a href="#updatediscussion" aria-label="Link to heading 'updateDiscussion'" data-heading-content="updateDiscussion" class="anchor"></a></h3>
+<h3>updateDiscussion</h3>
 <p>Input fields:</p>
 <ul>
 <li><code>discussionId: ID!</code> The node ID of the discussion to update.</li>
@@ -926,7 +926,7 @@
 <li><code>clientMutationId: String</code> The unique identifier provided as an input.</li>
 <li><code>discussion: Discussion</code> The discussion that was modified.</li>
 </ul>
-<h3 id="deletediscussion">deleteDiscussion<a href="#deletediscussion" aria-label="Link to heading 'deleteDiscussion'" data-heading-content="deleteDiscussion" class="anchor"></a></h3>
+<h3>deleteDiscussion</h3>
 <p>Input fields:</p>
 <ul>
 <li><code>id: ID!</code> The node ID of the discussion to delete.</li>
@@ -937,7 +937,7 @@
 <li><code>clientMutationId: String</code> The unique identifier provided as an input.</li>
 <li><code>discussion: Discussion</code> The discussion that was deleted.</li>
 </ul>
-<h3 id="adddiscussioncomment">addDiscussionComment<a href="#adddiscussioncomment" aria-label="Link to heading 'addDiscussionComment'" data-heading-content="addDiscussionComment" class="anchor"></a></h3>
+<h3>addDiscussionComment</h3>
 <p>Input fields:</p>
 <ul>
 <li><code>body: String!</code> The contents of the comment.</li>
@@ -950,7 +950,7 @@
 <li><code>clientMutationId: String</code> The unique identifier provided as an input.</li>
 <li><code>comment: DiscussionComment</code> The discussion comment that was created.</li>
 </ul>
-<h3 id="updatediscussioncomment">updateDiscussionComment<a href="#updatediscussioncomment" aria-label="Link to heading 'updateDiscussionComment'" data-heading-content="updateDiscussionComment" class="anchor"></a></h3>
+<h3>updateDiscussionComment</h3>
 <p>Input fields:</p>
 <ul>
 <li><code>body: String!</code> The new contents of the comment body.</li>
@@ -962,7 +962,7 @@
 <li><code>clientMutationId: String</code> The unique identifier provided as an input.</li>
 <li><code>comment: DiscussionComment</code> The discussion comment that was updated.</li>
 </ul>
-<h3 id="deletediscussioncomment">deleteDiscussionComment<a href="#deletediscussioncomment" aria-label="Link to heading 'deleteDiscussionComment'" data-heading-content="deleteDiscussionComment" class="anchor"></a></h3>
+<h3>deleteDiscussionComment</h3>
 <p>Input fields:</p>
 <ul>
 <li><code>id: ID!</code> The node ID of the discussion comment to delete.</li>
@@ -973,7 +973,7 @@
 <li><code>clientMutationId: String</code> The unique identifier provided as an input.</li>
 <li><code>comment: DiscussionComment</code> The discussion comment that was deleted.</li>
 </ul>
-<h3 id="markdiscussioncommentasanswer">markDiscussionCommentAsAnswer<a href="#markdiscussioncommentasanswer" aria-label="Link to heading 'markDiscussionCommentAsAnswer'" data-heading-content="markDiscussionCommentAsAnswer" class="anchor"></a></h3>
+<h3>markDiscussionCommentAsAnswer</h3>
 <p>Input fields:</p>
 <ul>
 <li><code>id: ID!</code> The node ID of the discussion comment to mark as an answer.</li>
@@ -984,7 +984,7 @@
 <li><code>clientMutationId: String</code> The unique identifier provided as an input.</li>
 <li><code>discussion: Discussion</code> The discussion that includes the chosen comment.</li>
 </ul>
-<h3 id="unmarkdiscussioncommentasanswer">unmarkDiscussionCommentAsAnswer<a href="#unmarkdiscussioncommentasanswer" aria-label="Link to heading 'unmarkDiscussionCommentAsAnswer'" data-heading-content="unmarkDiscussionCommentAsAnswer" class="anchor"></a></h3>
+<h3>unmarkDiscussionCommentAsAnswer</h3>
 <p>Input fields:</p>
 <ul>
 <li><code>id: ID!</code> The node ID of the discussion comment to unmark as an answer.</li>
@@ -995,6 +995,6 @@
 <li><code>clientMutationId: String</code> The unique identifier provided as an input.</li>
 <li><code>discussion: Discussion</code> The discussion that includes the unmarked comment.</li>
 </ul>
-<h2 id="search" title="Search" data-entry-type="Section">Search<a href="#search" aria-label="Link to heading 'Search'" data-heading-content="Search" class="anchor"></a></h2>
+<h2 title="Search" data-entry-type="Section">Search</h2>
 <p>Discussion may be returned from the top-level <code>search</code> field. To search for discussion, specify <code>type</code> as <code>DISCUSSION</code>. The <code>SearchResultItemConnection</code> type has a <code>discussionCount</code> field to report the number of returned discussions, and the <code>Discussion</code> type is added to the <code>SearchResultItem</code> union. For more information, see <a href="../reference/search.html#query-searchresultitemconnection">Search</a> and <a href="https://docs.github.com/en/search-github/searching-on-github/searching-discussions" class="external">Searching discussions</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

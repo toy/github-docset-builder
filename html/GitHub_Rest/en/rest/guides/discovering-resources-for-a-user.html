@@ -1,54 +1,54 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Discovering resources for a user</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Guides</a> / </nav><h1 id="discovering-resources-for-a-user">Discovering resources for a user<a href="#discovering-resources-for-a-user" aria-label="Link to heading 'Discovering resources for a user'" data-heading-content="Discovering resources for a user" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Discovering resources for a user</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Guides</a> / </nav><h1>Discovering resources for a user</h1>
 <p>Learn how to find the repositories and organizations that your app can access for a user in a reliable way for your authenticated requests to the REST API.</p>
 <p>When making authenticated requests to the GitHub API, applications often need to fetch the current user's repositories and organizations. In this guide, we'll explain how to reliably discover those resources.</p>
 <p>To interact with the GitHub API, we'll be using <a href="https://github.com/octokit/octokit.rb" class="external">Octokit.rb</a>. You can find the complete source code for this project in the <a href="https://github.com/github/platform-samples/tree/master/api/ruby/discovering-resources-for-a-user" class="external">platform-samples</a> repository.</p>
-<h2 id="getting-started" title="Getting started" data-entry-type="Section">Getting started<a href="#getting-started" aria-label="Link to heading 'Getting started'" data-heading-content="Getting started" class="anchor"></a></h2>
+<h2 title="Getting started" data-entry-type="Section">Getting started</h2>
 <p>If you haven't already, you should read the <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app" class="external">Basics of Authentication</a> guide before working through the examples below. The examples below assume that you have <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#registering-your-app" class="external">registered an OAuth app</a> and that your <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#making-authenticated-requests" class="external">application has an OAuth token for a user</a>.</p>
-<h2 id="discover-the-repositories-that-your-app-can-access-for-a-user" title="Discover the repositories that your app can access for a user" data-entry-type="Section">Discover the repositories that your app can access for a user<a href="#discover-the-repositories-that-your-app-can-access-for-a-user" aria-label="Link to heading 'Discover the repositories that your app can access for a user'" data-heading-content="Discover the repositories that your app can access for a user" class="anchor"></a></h2>
+<h2 title="Discover the repositories that your app can access for a user" data-entry-type="Section">Discover the repositories that your app can access for a user</h2>
 <p>In addition to having their own personal repositories, a user may be a collaborator on repositories owned by other users and organizations. Collectively, these are the repositories where the user has privileged access: either it's a private repository where the user has read or write access, or it's a public repository where the user has write access.</p>
 <p><a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps" class="external">OAuth scopes</a> and <a href="https://developer.github.com/changes/2015-01-19-an-integrators-guide-to-organization-application-policies/" class="external">organization application policies</a> determine which of those repositories your app can access for a user. Use the workflow below to discover those repositories.</p>
 <p>As always, first we'll require <a href="https://github.com/octokit/octokit.rb" class="external">GitHub's Octokit.rb</a> Ruby library. Then we'll configure Octokit.rb to automatically handle pagination for us. For more information about pagination, see <a href="../using-the-rest-api/using-pagination-in-the-rest-api.html">Using pagination in the REST API</a>.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">require </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">octokit</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">.auto_paginate = </span><span style="color:#d08770;">true
-</span></code></pre>
+<pre><code class="language-ruby">require 'octokit'
+
+Octokit.auto_paginate = true
+</code></pre>
 <p>Next, we'll pass in our application's <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#making-authenticated-requests" class="external">OAuth token for a given user</a>:</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#65737e;"># !!! DO NOT EVER USE HARD-CODED VALUES IN A REAL APP !!!
-</span><span style="color:#65737e;"># Instead, set and test environment variables, like below.
-</span><span style="color:#c0c5ce;">client = </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::</span><span style="color:#ebcb8b;">Client</span><span style="color:#c0c5ce;">.</span><span style="color:#8fa1b3;">new </span><span style="color:#a3be8c;">:access_token </span><span style="color:#c0c5ce;">=&gt; </span><span style="color:#bf616a;">ENV</span><span style="color:#c0c5ce;">["</span><span style="color:#a3be8c;">OAUTH_ACCESS_TOKEN</span><span style="color:#c0c5ce;">"]
-</span></code></pre>
+<pre><code class="language-ruby"># !!! DO NOT EVER USE HARD-CODED VALUES IN A REAL APP !!!
+# Instead, set and test environment variables, like below.
+client = Octokit::Client.new :access_token =&gt; ENV["OAUTH_ACCESS_TOKEN"]
+</code></pre>
 <p>Then, we're ready to fetch the <a href="../repos/repos.html#list-repositories-for-the-authenticated-user">repositories that our application can access for the user</a>:</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">client.repositories.each </span><span style="color:#b48ead;">do </span><span style="color:#c0c5ce;">|</span><span style="color:#bf616a;">repository</span><span style="color:#c0c5ce;">|
-</span><span style="color:#c0c5ce;">  full_name = repository[</span><span style="color:#a3be8c;">:full_name</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">  has_push_access = repository[</span><span style="color:#a3be8c;">:permissions</span><span style="color:#c0c5ce;">][</span><span style="color:#a3be8c;">:push</span><span style="color:#c0c5ce;">]
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  access_type = </span><span style="color:#b48ead;">if</span><span style="color:#c0c5ce;"> has_push_access
-</span><span style="color:#c0c5ce;">                  "</span><span style="color:#a3be8c;">write</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">                </span><span style="color:#b48ead;">else
-</span><span style="color:#c0c5ce;">                  "</span><span style="color:#a3be8c;">read-only</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">                </span><span style="color:#b48ead;">end
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  </span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">User has </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">access_type</span><span style="color:#ab7967;">}</span><span style="color:#a3be8c;"> access to </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">full_name</span><span style="color:#ab7967;">}</span><span style="color:#a3be8c;">.</span><span style="color:#c0c5ce;">"
-</span><span style="color:#b48ead;">end
-</span></code></pre>
-<h2 id="discover-the-organizations-that-your-app-can-access-for-a-user" title="Discover the organizations that your app can access for a user" data-entry-type="Section">Discover the organizations that your app can access for a user<a href="#discover-the-organizations-that-your-app-can-access-for-a-user" aria-label="Link to heading 'Discover the organizations that your app can access for a user'" data-heading-content="Discover the organizations that your app can access for a user" class="anchor"></a></h2>
+<pre><code class="language-ruby">client.repositories.each do |repository|
+  full_name = repository[:full_name]
+  has_push_access = repository[:permissions][:push]
+
+  access_type = if has_push_access
+                  "write"
+                else
+                  "read-only"
+                end
+
+  puts "User has #{access_type} access to #{full_name}."
+end
+</code></pre>
+<h2 title="Discover the organizations that your app can access for a user" data-entry-type="Section">Discover the organizations that your app can access for a user</h2>
 <p>Applications can perform all sorts of organization-related tasks for a user. To perform these tasks, the app needs an <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps" class="external">OAuth authorization</a> with sufficient permission. For example, the <code>read:org</code> scope allows you to <a href="../teams/teams.html#list-teams">list teams</a>, and the <code>user</code> scope lets you <a href="../orgs/members.html#set-public-organization-membership-for-the-authenticated-user">publicize the user’s organization membership</a>. Once a user has granted one or more of these scopes to your app, you're ready to fetch the user’s organizations.</p>
 <p>Just as we did when discovering repositories above, we'll start by requiring <a href="https://github.com/octokit/octokit.rb" class="external">GitHub's Octokit.rb</a> Ruby library and configuring it to take care of pagination for us. For more information about pagination, see <a href="../using-the-rest-api/using-pagination-in-the-rest-api.html">Using pagination in the REST API</a>.</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">require </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">octokit</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">.auto_paginate = </span><span style="color:#d08770;">true
-</span></code></pre>
+<pre><code class="language-ruby">require 'octokit'
+
+Octokit.auto_paginate = true
+</code></pre>
 <p>Next, we'll pass in our application's <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#making-authenticated-requests" class="external">OAuth token for a given user</a> to initialize our API client:</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#65737e;"># !!! DO NOT EVER USE HARD-CODED VALUES IN A REAL APP !!!
-</span><span style="color:#65737e;"># Instead, set and test environment variables, like below.
-</span><span style="color:#c0c5ce;">client = </span><span style="color:#ebcb8b;">Octokit</span><span style="color:#c0c5ce;">::</span><span style="color:#ebcb8b;">Client</span><span style="color:#c0c5ce;">.</span><span style="color:#8fa1b3;">new </span><span style="color:#a3be8c;">:access_token </span><span style="color:#c0c5ce;">=&gt; </span><span style="color:#bf616a;">ENV</span><span style="color:#c0c5ce;">["</span><span style="color:#a3be8c;">OAUTH_ACCESS_TOKEN</span><span style="color:#c0c5ce;">"]
-</span></code></pre>
+<pre><code class="language-ruby"># !!! DO NOT EVER USE HARD-CODED VALUES IN A REAL APP !!!
+# Instead, set and test environment variables, like below.
+client = Octokit::Client.new :access_token =&gt; ENV["OAUTH_ACCESS_TOKEN"]
+</code></pre>
 <p>Then, we can <a href="../orgs/orgs.html#list-organizations-for-the-authenticated-user">list the organizations that our application can access for the user</a>:</p>
-<pre lang="ruby" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">client.organizations.each </span><span style="color:#b48ead;">do </span><span style="color:#c0c5ce;">|</span><span style="color:#bf616a;">organization</span><span style="color:#c0c5ce;">|
-</span><span style="color:#c0c5ce;">  </span><span style="color:#96b5b4;">puts </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">User belongs to the </span><span style="color:#ab7967;">#{</span><span style="color:#a3be8c;">organization[:login]</span><span style="color:#ab7967;">}</span><span style="color:#a3be8c;"> organization.</span><span style="color:#c0c5ce;">"
-</span><span style="color:#b48ead;">end
-</span></code></pre>
-<h3 id="return-all-of-the-users-organization-memberships">Return all of the user's organization memberships<a href="#return-all-of-the-users-organization-memberships" aria-label="Link to heading 'Return all of the user's organization memberships'" data-heading-content="Return all of the user's organization memberships" class="anchor"></a></h3>
+<pre><code class="language-ruby">client.organizations.each do |organization|
+  puts "User belongs to the #{organization[:login]} organization."
+end
+</code></pre>
+<h3>Return all of the user's organization memberships</h3>
 <p>If you've read the docs from cover to cover, you may have noticed an <a href="../orgs/orgs.html#list-organizations-for-a-user">API method for listing a user's public organization memberships</a>. Most applications should avoid this API method. This method only returns the user's public organization memberships, not their private organization memberships.</p>
 <p>As an application, you typically want all of the user's organizations that your app is authorized to access. The workflow above will give you exactly that.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

@@ -1,38 +1,38 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for OAuth authorizations</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Apps</a> / </nav><h1 id="rest-api-endpoints-for-oauth-authorizations">REST API endpoints for OAuth authorizations<a href="#rest-api-endpoints-for-oauth-authorizations" aria-label="Link to heading 'REST API endpoints for OAuth authorizations'" data-heading-content="REST API endpoints for OAuth authorizations" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for OAuth authorizations</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Apps</a> / </nav><h1>REST API endpoints for OAuth authorizations</h1>
 <p>Use the REST API to interact with OAuth apps and OAuth authorizations of GitHub Apps</p>
-<h2 id="about-oauth-apps-and-oauth-authorizations-of-github-apps" title="About OAuth apps and OAuth authorizations of GitHub Apps" data-entry-type="Section">About OAuth apps and OAuth authorizations of GitHub Apps<a href="#about-oauth-apps-and-oauth-authorizations-of-github-apps" aria-label="Link to heading 'About OAuth apps and OAuth authorizations of GitHub Apps'" data-heading-content="About OAuth apps and OAuth authorizations of GitHub Apps" class="anchor"></a></h2>
+<h2 title="About OAuth apps and OAuth authorizations of GitHub Apps" data-entry-type="Section">About OAuth apps and OAuth authorizations of GitHub Apps</h2>
 <p>You can use these endpoints to manage the OAuth tokens that OAuth apps or GitHub Apps use to access people's accounts on GitHub.</p>
 <p>Tokens for OAuth apps have the prefix <code>gho_</code>, while OAuth tokens for GitHub Apps, used for authenticating on behalf of the user, have the prefix <code>ghu_</code>. You can use the following endpoints for both types of OAuth tokens.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="delete-an-app-authorization" title="DELETE /applications/{client_id}/grant (Delete an app authorization)" data-entry-type="Resource">Delete an app authorization<a href="#delete-an-app-authorization" aria-label="Link to heading 'Delete an app authorization'" data-heading-content="Delete an app authorization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /applications/{client_id}/grant
-</span></code></pre>
-<p>OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must provide a valid OAuth access<span data-escaped-char="">_</span>token as an input parameter and the grant for the token's owner will be deleted.<br>
+<h2 title="DELETE /applications/{client_id}/grant (Delete an app authorization)" data-entry-type="Resource">Delete an app authorization</h2>
+<pre><code>DELETE /applications/{client_id}/grant
+</code></pre>
+<p>OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must provide a valid OAuth access_token as an input parameter and the grant for the token's owner will be deleted.
 Deleting an application's grant will also delete all OAuth tokens associated with the application for the user. Once deleted, the application will have no access to the user's account and will no longer be listed on the application authorizations settings screen within GitHub.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>This endpoint requires <a href="../authentication/authenticating-to-the-rest-api.html#using-basic-authentication">Basic authentication</a>. Use the application's <code>client_id</code> as the username and the <code>client_secret</code> as the password. Do not send an <code>Authorization: Bearer</code> header with this request, because it replaces the Basic credentials.</p>
 </div>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>client_id</code></strong> (string) (required)<br>
+<li><strong><code>client_id</code></strong> (string) (required)
 The client ID of the GitHub app.</li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>access_token</code></strong> (string) (required)<br>
+<li><strong><code>access_token</code></strong> (string) (required)
 The OAuth access token used to authenticate to the GitHub API.</li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content</p>
@@ -41,43 +41,43 @@ The OAuth access token used to authenticate to the GitHub API.</li>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/applications/Iv1.8a61f9b3a7aba766/grant \
-</span><span style="color:#c0c5ce;">  -u "&lt;YOUR_CLIENT_ID&gt;:&lt;YOUR_CLIENT_SECRET&gt;" \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "access_token": "e72e16c7e42f292c6912e7710c838347ae178b4a"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/applications/Iv1.8a61f9b3a7aba766/grant \
+  -u "&lt;YOUR_CLIENT_ID&gt;:&lt;YOUR_CLIENT_SECRET&gt;" \
+  -d '{
+  "access_token": "e72e16c7e42f292c6912e7710c838347ae178b4a"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="check-a-token" title="POST /applications/{client_id}/token (Check a token)" data-entry-type="Resource">Check a token<a href="#check-a-token" aria-label="Link to heading 'Check a token'" data-heading-content="Check a token" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /applications/{client_id}/token
-</span></code></pre>
+<h2 title="POST /applications/{client_id}/token (Check a token)" data-entry-type="Resource">Check a token</h2>
+<pre><code>POST /applications/{client_id}/token
+</code></pre>
 <p>OAuth applications and GitHub applications with OAuth authorizations can use this API method for checking OAuth token validity without exceeding the normal rate limits for failed login attempts. Authentication works differently with this particular endpoint. Invalid tokens will return 404 NOT FOUND.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>This endpoint requires <a href="../authentication/authenticating-to-the-rest-api.html#using-basic-authentication">Basic authentication</a>. Use the application's <code>client_id</code> as the username and the <code>client_secret</code> as the password. Do not send an <code>Authorization: Bearer</code> header with this request, because it replaces the Basic credentials.</p>
 </div>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>client_id</code></strong> (string) (required)<br>
+<li><strong><code>client_id</code></strong> (string) (required)
 The client ID of the GitHub app.</li>
 </ul>
-<h4 id="body-parameters-1">Body parameters<a href="#body-parameters-1" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>access_token</code></strong> (string) (required)<br>
-The access<span data-escaped-char="">_</span>token of the OAuth or GitHub application.</li>
+<li><strong><code>access_token</code></strong> (string) (required)
+The access_token of the OAuth or GitHub application.</li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -89,17 +89,17 @@ The access<span data-escaped-char="">_</span>token of the OAuth or GitHub applic
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/applications/Iv1.8a61f9b3a7aba766/token \
-</span><span style="color:#c0c5ce;">  -u "&lt;YOUR_CLIENT_ID&gt;:&lt;YOUR_CLIENT_SECRET&gt;" \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "access_token": "e72e16c7e42f292c6912e7710c838347ae178b4a"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/applications/Iv1.8a61f9b3a7aba766/token \
+  -u "&lt;YOUR_CLIENT_ID&gt;:&lt;YOUR_CLIENT_SECRET&gt;" \
+  -d '{
+  "access_token": "e72e16c7e42f292c6912e7710c838347ae178b4a"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>id</code>: required, integer, format: int64</li>
@@ -229,31 +229,31 @@ The access<span data-escaped-char="">_</span>token of the OAuth or GitHub applic
 </li>
 <li><code>expires_at</code>: required, string or null, format: date-time</li>
 </ul>
-<h2 id="reset-a-token" title="PATCH /applications/{client_id}/token (Reset a token)" data-entry-type="Resource">Reset a token<a href="#reset-a-token" aria-label="Link to heading 'Reset a token'" data-heading-content="Reset a token" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PATCH /applications/{client_id}/token
-</span></code></pre>
+<h2 title="PATCH /applications/{client_id}/token (Reset a token)" data-entry-type="Resource">Reset a token</h2>
+<pre><code>PATCH /applications/{client_id}/token
+</code></pre>
 <p>OAuth applications and GitHub applications with OAuth authorizations can use this API method to reset a valid OAuth token without end-user involvement. Applications must save the "token" property in the response because changes take effect immediately. Invalid tokens will return 404 NOT FOUND.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>This endpoint requires <a href="../authentication/authenticating-to-the-rest-api.html#using-basic-authentication">Basic authentication</a>. Use the application's <code>client_id</code> as the username and the <code>client_secret</code> as the password. Do not send an <code>Authorization: Bearer</code> header with this request, because it replaces the Basic credentials.</p>
 </div>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>client_id</code></strong> (string) (required)<br>
+<li><strong><code>client_id</code></strong> (string) (required)
 The client ID of the GitHub app.</li>
 </ul>
-<h4 id="body-parameters-2">Body parameters<a href="#body-parameters-2" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>access_token</code></strong> (string) (required)<br>
-The access<span data-escaped-char="">_</span>token of the OAuth or GitHub application.</li>
+<li><strong><code>access_token</code></strong> (string) (required)
+The access_token of the OAuth or GitHub application.</li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -262,44 +262,44 @@ The access<span data-escaped-char="">_</span>token of the OAuth or GitHub applic
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PATCH \
-</span><span style="color:#c0c5ce;">  https://api.github.com/applications/Iv1.8a61f9b3a7aba766/token \
-</span><span style="color:#c0c5ce;">  -u "&lt;YOUR_CLIENT_ID&gt;:&lt;YOUR_CLIENT_SECRET&gt;" \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "access_token": "e72e16c7e42f292c6912e7710c838347ae178b4a"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PATCH \
+  https://api.github.com/applications/Iv1.8a61f9b3a7aba766/token \
+  -u "&lt;YOUR_CLIENT_ID&gt;:&lt;YOUR_CLIENT_SECRET&gt;" \
+  -d '{
+  "access_token": "e72e16c7e42f292c6912e7710c838347ae178b4a"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#check-a-token">Check a token</a>.</p>
-<h2 id="delete-an-app-token" title="DELETE /applications/{client_id}/token (Delete an app token)" data-entry-type="Resource">Delete an app token<a href="#delete-an-app-token" aria-label="Link to heading 'Delete an app token'" data-heading-content="Delete an app token" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /applications/{client_id}/token
-</span></code></pre>
+<h2 title="DELETE /applications/{client_id}/token (Delete an app token)" data-entry-type="Resource">Delete an app token</h2>
+<pre><code>DELETE /applications/{client_id}/token
+</code></pre>
 <p>OAuth  or GitHub application owners can revoke a single token for an OAuth application or a GitHub application with an OAuth authorization.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>This endpoint requires <a href="../authentication/authenticating-to-the-rest-api.html#using-basic-authentication">Basic authentication</a>. Use the application's <code>client_id</code> as the username and the <code>client_secret</code> as the password. Do not send an <code>Authorization: Bearer</code> header with this request, because it replaces the Basic credentials.</p>
 </div>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>client_id</code></strong> (string) (required)<br>
+<li><strong><code>client_id</code></strong> (string) (required)
 The client ID of the GitHub app.</li>
 </ul>
-<h4 id="body-parameters-3">Body parameters<a href="#body-parameters-3" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>access_token</code></strong> (string) (required)<br>
+<li><strong><code>access_token</code></strong> (string) (required)
 The OAuth access token used to authenticate to the GitHub API.</li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content</p>
@@ -308,16 +308,16 @@ The OAuth access token used to authenticate to the GitHub API.</li>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/applications/Iv1.8a61f9b3a7aba766/token \
-</span><span style="color:#c0c5ce;">  -u "&lt;YOUR_CLIENT_ID&gt;:&lt;YOUR_CLIENT_SECRET&gt;" \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "access_token": "e72e16c7e42f292c6912e7710c838347ae178b4a"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/applications/Iv1.8a61f9b3a7aba766/token \
+  -u "&lt;YOUR_CLIENT_ID&gt;:&lt;YOUR_CLIENT_SECRET&gt;" \
+  -d '{
+  "access_token": "e72e16c7e42f292c6912e7710c838347ae178b4a"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

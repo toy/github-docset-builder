@@ -1,34 +1,34 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Error: 403 "Resource not accessible by integration"</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">Security and code quality</a> / <a href="../../index.html">Reference</a> / <a href="../index.html">Code scanning</a> / <a href="index.html">Troubleshoot analysis errors</a> / </nav><h1 id="error-403-resource-not-accessible-by-integration">Error: 403 "Resource not accessible by integration"<a href="#error-403-resource-not-accessible-by-integration" aria-label="Link to heading 'Error: 403 &quot;Resource not accessible by integration&quot;'" data-heading-content="Error: 403 &quot;Resource not accessible by integration&quot;" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Error: 403 "Resource not accessible by integration"</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">Security and code quality</a> / <a href="../../index.html">Reference</a> / <a href="../index.html">Code scanning</a> / <a href="index.html">Troubleshoot analysis errors</a> / </nav><h1>Error: 403 "Resource not accessible by integration"</h1>
 <p>This error may be seen on pull requests created by Dependabot and can be resolved in a couple of different ways.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>This troubleshooting article is <em>only</em> relevant if you're seeing this error with Dependabot. If you see this error with other GitHub products and have difficulty troubleshooting it, you can contact GitHub Support. For more information, see <a href="https://docs.github.com/en/support/contacting-github-support" class="external">Contacting GitHub Support</a>.</p>
 </div>
-<h2 id="about-this-error" title="About this error" data-entry-type="Section">About this error<a href="#about-this-error" aria-label="Link to heading 'About this error'" data-heading-content="About this error" class="anchor"></a></h2>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">403: Resource not accessible by integration
-</span></code></pre>
+<h2 title="About this error" data-entry-type="Section">About this error</h2>
+<pre><code class="language-text">403: Resource not accessible by integration
+</code></pre>
 <p>Dependabot is considered untrusted when it triggers a workflow run, if the workflow will run with read-only scopes.</p>
-<h2 id="confirming-the-cause-of-the-error" title="Confirming the cause of the error" data-entry-type="Section">Confirming the cause of the error<a href="#confirming-the-cause-of-the-error" aria-label="Link to heading 'Confirming the cause of the error'" data-heading-content="Confirming the cause of the error" class="anchor"></a></h2>
+<h2 title="Confirming the cause of the error" data-entry-type="Section">Confirming the cause of the error</h2>
 <p>If you're using Dependabot in your code scanning workflow, investigate the scope it's using.</p>
 <p>Uploading code scanning results for a branch usually requires the <code>security-events: write</code> scope. However, code scanning always allows the uploading of results when the <code>pull_request</code> event triggers the action run. This is why, for Dependabot branches, we recommend you use the <code>pull_request</code> event instead of the <code>push</code> event.</p>
-<h2 id="fixing-the-problem" title="Fixing the problem" data-entry-type="Section">Fixing the problem<a href="#fixing-the-problem" aria-label="Link to heading 'Fixing the problem'" data-heading-content="Fixing the problem" class="anchor"></a></h2>
+<h2 title="Fixing the problem" data-entry-type="Section">Fixing the problem</h2>
 <p>You can run on pushes to the default branch and any other important long-running branches, as well as pull requests opened against this set of branches:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">push</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">branches</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#a3be8c;">main
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">pull_request</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">branches</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#a3be8c;">main
-</span></code></pre>
+<pre><code class="language-yaml">on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+</code></pre>
 <p>Alternatively, you can run on all pushes except for Dependabot branches:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">push</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">branches-ignore</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - '</span><span style="color:#a3be8c;">dependabot/**</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">pull_request</span><span style="color:#c0c5ce;">:
-</span></code></pre>
-<h3 id="analysis-still-failing-on-the-default-branch">Analysis still failing on the default branch<a href="#analysis-still-failing-on-the-default-branch" aria-label="Link to heading 'Analysis still failing on the default branch'" data-heading-content="Analysis still failing on the default branch" class="anchor"></a></h3>
+<pre><code class="language-yaml">on:
+  push:
+    branches-ignore:
+      - 'dependabot/**'
+  pull_request:
+</code></pre>
+<h3>Analysis still failing on the default branch</h3>
 <p>If the CodeQL analysis workflow still fails on a commit made on the default branch, you need to check:</p>
 <ul>
 <li>Whether Dependabot authored the commit</li>

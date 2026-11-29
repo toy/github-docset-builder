@@ -1,27 +1,27 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Verifying attestations offline</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Secure your work</a> / <a href="index.html">Use artifact attestations</a> / </nav><h1 id="verifying-attestations-offline">Verifying attestations offline<a href="#verifying-attestations-offline" aria-label="Link to heading 'Verifying attestations offline'" data-heading-content="Verifying attestations offline" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Verifying attestations offline</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Secure your work</a> / <a href="index.html">Use artifact attestations</a> / </nav><h1>Verifying attestations offline</h1>
 <p>Artifact attestations can be verified without an internet connection.</p>
-<h2 id="prerequisites" title="Prerequisites" data-entry-type="Section">Prerequisites<a href="#prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h2>
+<h2 title="Prerequisites" data-entry-type="Section">Prerequisites</h2>
 <p>Before starting this guide, you should be generating artifact attestations for your builds. See <a href="use-artifact-attestations.html">Using artifact attestations to establish provenance for builds</a>.</p>
-<h2 id="step-1-download-attestation-bundle" title="Step 1: Download attestation bundle" data-entry-type="Section">Step 1: Download attestation bundle<a href="#step-1-download-attestation-bundle" aria-label="Link to heading 'Step 1: Download attestation bundle'" data-heading-content="Step 1: Download attestation bundle" class="anchor"></a></h2>
+<h2 title="Step 1: Download attestation bundle" data-entry-type="Section">Step 1: Download attestation bundle</h2>
 <p>First, get the attestation bundle from the attestation API.</p>
 <p>You can do so with the following command from a machine that is online:</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">gh</span><span style="color:#c0c5ce;"> attestation download PATH/TO/YOUR/BUILD/ARTIFACT-BINARY</span><span style="color:#bf616a;"> -R</span><span style="color:#c0c5ce;"> ORGANIZATION_NAME/REPOSITORY_NAME
-</span></code></pre>
+<pre><code class="language-bash">gh attestation download PATH/TO/YOUR/BUILD/ARTIFACT-BINARY -R ORGANIZATION_NAME/REPOSITORY_NAME
+</code></pre>
 <p>Here is example output from that command:</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">Wrote</span><span style="color:#c0c5ce;"> attestations to file sha256:ae57936def59bc4c75edd3a837d89bcefc6d3a5e31d55a6fa7a71624f92c3c3b.jsonl.
-</span><span style="color:#8fa1b3;">Any</span><span style="color:#c0c5ce;"> previous content has been overwritten
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#8fa1b3;">The</span><span style="color:#c0c5ce;"> trusted metadata is now available at sha256:ae57936def59bc4c75edd3a837d89bcefc6d3a5e31d55a6fa7a71624f92c3c3b.jsonl
-</span></code></pre>
-<h2 id="step-2-download-trusted-roots" title="Step 2: Download trusted roots" data-entry-type="Section">Step 2: Download trusted roots<a href="#step-2-download-trusted-roots" aria-label="Link to heading 'Step 2: Download trusted roots'" data-heading-content="Step 2: Download trusted roots" class="anchor"></a></h2>
+<pre><code class="language-bash">Wrote attestations to file sha256:ae57936def59bc4c75edd3a837d89bcefc6d3a5e31d55a6fa7a71624f92c3c3b.jsonl.
+Any previous content has been overwritten
+
+The trusted metadata is now available at sha256:ae57936def59bc4c75edd3a837d89bcefc6d3a5e31d55a6fa7a71624f92c3c3b.jsonl
+</code></pre>
+<h2 title="Step 2: Download trusted roots" data-entry-type="Section">Step 2: Download trusted roots</h2>
 <p>Next, get the key material from the trusted roots.</p>
 <p>Artifact attestations uses the Sigstore public good instance for public repositories, and GitHub's Sigstore instance for private repositories. You can use one command to get both trusted roots:</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">gh</span><span style="color:#c0c5ce;"> attestation trusted-root &gt; trusted_root.jsonl
-</span></code></pre>
-<h3 id="updating-trusted-root-information-in-an-offline-environment">Updating trusted root information in an offline environment<a href="#updating-trusted-root-information-in-an-offline-environment" aria-label="Link to heading 'Updating trusted root information in an offline environment'" data-heading-content="Updating trusted root information in an offline environment" class="anchor"></a></h3>
+<pre><code class="language-bash">gh attestation trusted-root &gt; trusted_root.jsonl
+</code></pre>
+<h3>Updating trusted root information in an offline environment</h3>
 <p>It's best practice to generate a new <code>trusted_root.jsonl</code> file any time you are importing new signed material into your offline environment.</p>
 <p>The key material in <code>trusted_root.jsonl</code> does not have a built-in expiration date, so anything signed before you generate the trusted root file will continue to successfully verify. Anything signed after the file is generated will verify until that Sigstore instance rotates its key material, which typically happens a few times per year. You will not know if key material has been revoked since you last generated the trusted root file.</p>
-<h2 id="step-3-perform-offline-verification" title="Step 3: Perform offline verification" data-entry-type="Section">Step 3: Perform offline verification<a href="#step-3-perform-offline-verification" aria-label="Link to heading 'Step 3: Perform offline verification'" data-heading-content="Step 3: Perform offline verification" class="anchor"></a></h2>
+<h2 title="Step 3: Perform offline verification" data-entry-type="Section">Step 3: Perform offline verification</h2>
 <p>Now, you are ready to verify the artifact offline.</p>
 <p>You should import into your offline environment:</p>
 <ul>
@@ -31,28 +31,28 @@
 <li>The trusted root file</li>
 </ul>
 <p>You can then perform offline verification with the following command:</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">gh</span><span style="color:#c0c5ce;"> attestation verify PATH/TO/YOUR/BUILD/ARTIFACT-BINARY</span><span style="color:#bf616a;"> -R</span><span style="color:#c0c5ce;"> ORGANIZATION_NAME/REPOSITORY_NAME</span><span style="color:#bf616a;"> --bundle</span><span style="color:#c0c5ce;"> sha256:ae57936def59bc4c75edd3a837d89bcefc6d3a5e31d55a6fa7a71624f92c3c3b.jsonl</span><span style="color:#bf616a;"> --custom-trusted-root</span><span style="color:#c0c5ce;"> trusted_root.jsonl
-</span></code></pre>
-<h3 id="confirming-the-repository-in-an-offline-environment">Confirming the repository in an offline environment<a href="#confirming-the-repository-in-an-offline-environment" aria-label="Link to heading 'Confirming the repository in an offline environment'" data-heading-content="Confirming the repository in an offline environment" class="anchor"></a></h3>
+<pre><code class="language-bash">gh attestation verify PATH/TO/YOUR/BUILD/ARTIFACT-BINARY -R ORGANIZATION_NAME/REPOSITORY_NAME --bundle sha256:ae57936def59bc4c75edd3a837d89bcefc6d3a5e31d55a6fa7a71624f92c3c3b.jsonl --custom-trusted-root trusted_root.jsonl
+</code></pre>
+<h3>Confirming the repository in an offline environment</h3>
 <p>When you verify offline, <code>gh attestation verify</code> compares the <code>-R</code> value only with the repository and owner names recorded in the attestation's signing certificate. These are the names that the repository and owner had when the attestation was created. The command can't detect whether the repository or owner has since been renamed, or whether a different repository or owner now uses that name.</p>
 <p>To make sure an attestation comes from the repository that currently has the name, download its bundle from the attestation API, as described in Step 1. The attestation API returns only attestations from that repository.</p>
 <p>The signing certificate also records the repository's ID. A repository keeps its ID when it's renamed, and a new repository that takes the old name gets a different ID. If you verify a bundle from another source, such as a bundle published alongside the artifact, compare this ID with the ID of the repository you expect.</p>
 <ol>
 <li>
 <p>On a machine that is online, get the ID of the repository that you expect the artifact to come from.</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">gh</span><span style="color:#c0c5ce;"> api repos/ORGANIZATION_NAME/REPOSITORY_NAME</span><span style="color:#bf616a;"> --jq</span><span style="color:#c0c5ce;"> .id
-</span></code></pre>
+<pre><code class="language-bash">gh api repos/ORGANIZATION_NAME/REPOSITORY_NAME --jq .id
+</code></pre>
 </li>
 <li>
 <p>In your offline environment, add the <code>--format json</code> and <code>--jq</code> flags to the verification command to print the repository ID from each verified attestation.</p>
 <p>For <code>-R</code>, replace <code>ORGANIZATION_NAME/REPOSITORY_NAME</code> with the owner and repository names recorded in the signing certificate. If the repository or owner has been renamed, these differ from the current names used for the API lookup.</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">gh</span><span style="color:#c0c5ce;"> attestation verify PATH/TO/YOUR/BUILD/ARTIFACT-BINARY \
-</span><span style="color:#bf616a;">  -R</span><span style="color:#c0c5ce;"> ORGANIZATION_NAME/REPOSITORY_NAME \
-</span><span style="color:#bf616a;">  --bundle</span><span style="color:#c0c5ce;"> PATH/TO/YOUR/BUNDLE.jsonl \
-</span><span style="color:#bf616a;">  --custom-trusted-root</span><span style="color:#c0c5ce;"> trusted_root.jsonl \
-</span><span style="color:#bf616a;">  --format</span><span style="color:#c0c5ce;"> json \
-</span><span style="color:#bf616a;">  --jq </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">.[].verificationResult.signature.certificate.sourceRepositoryIdentifier</span><span style="color:#c0c5ce;">'
-</span></code></pre>
+<pre><code class="language-bash">gh attestation verify PATH/TO/YOUR/BUILD/ARTIFACT-BINARY \
+  -R ORGANIZATION_NAME/REPOSITORY_NAME \
+  --bundle PATH/TO/YOUR/BUNDLE.jsonl \
+  --custom-trusted-root trusted_root.jsonl \
+  --format json \
+  --jq '.[].verificationResult.signature.certificate.sourceRepositoryIdentifier'
+</code></pre>
 </li>
 <li>
 <p>Check that each ID in the output matches the ID from the first step. Don't trust an attestation whose ID doesn't match, because another repository that used the same name created it.</p>

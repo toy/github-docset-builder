@@ -1,60 +1,60 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for issues</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Issues</a> / </nav><h1 id="rest-api-endpoints-for-issues">REST API endpoints for issues<a href="#rest-api-endpoints-for-issues" aria-label="Link to heading 'REST API endpoints for issues'" data-heading-content="REST API endpoints for issues" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API endpoints for issues</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Issues</a> / </nav><h1>REST API endpoints for issues</h1>
 <p>Use the REST API to manage issues and pull requests.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-issues-assigned-to-the-authenticated-user" title="GET /issues (List issues assigned to the authenticated user)" data-entry-type="Resource">List issues assigned to the authenticated user<a href="#list-issues-assigned-to-the-authenticated-user" aria-label="Link to heading 'List issues assigned to the authenticated user'" data-heading-content="List issues assigned to the authenticated user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /issues
-</span></code></pre>
-<p>List issues assigned to the authenticated user across all visible repositories including owned repositories, member<br>
-repositories, and organization repositories. You can use the filter query parameter to fetch issues that are not<br>
-necessarily assigned to you.<br>
+<h2 title="GET /issues (List issues assigned to the authenticated user)" data-entry-type="Resource">List issues assigned to the authenticated user</h2>
+<pre><code>GET /issues
+</code></pre>
+<p>List issues assigned to the authenticated user across all visible repositories including owned repositories, member
+repositories, and organization repositories. You can use the filter query parameter to fetch issues that are not
+necessarily assigned to you.
 Note</p>
 <p>GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull requests by the pull_request key. Be aware that the id of a pull request returned from "Issues" endpoints will be an issue id. To find out the pull request id, use the "List pull requests" endpoint.</p>
 <p>This endpoint supports the following custom media types. For more information, see "Media types."</p>
-<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.<br>
-application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.<br>
-application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.<br>
+<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.
+application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.
+application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.
 application/vnd.github.full+json: Returns raw, text, and HTML representations. Response will include body, body_text, and body_html.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>filter</code></strong> (string)<br>
-Indicates which sorts of issues to return. assigned means issues assigned to you. created means issues created by you. mentioned means issues mentioning you. subscribed means issues you're subscribed to updates for. all or repos means all issues you can see, regardless of participation or creation.<br>
-Default: <code>assigned</code><br>
+<p><strong><code>filter</code></strong> (string)
+Indicates which sorts of issues to return. assigned means issues assigned to you. created means issues created by you. mentioned means issues mentioning you. subscribed means issues you're subscribed to updates for. all or repos means all issues you can see, regardless of participation or creation.
+Default: <code>assigned</code>
 Can be one of: <code>assigned</code>, <code>created</code>, <code>mentioned</code>, <code>subscribed</code>, <code>repos</code>, <code>all</code></p>
 </li>
 <li>
-<p><strong><code>state</code></strong> (string)<br>
-Indicates the state of the issues to return.<br>
-Default: <code>open</code><br>
+<p><strong><code>state</code></strong> (string)
+Indicates the state of the issues to return.
+Default: <code>open</code>
 Can be one of: <code>open</code>, <code>closed</code>, <code>all</code></p>
 </li>
 <li>
-<p><strong><code>labels</code></strong> (string)<br>
+<p><strong><code>labels</code></strong> (string)
 A list of comma separated label names. Example: bug,ui,@high</p>
 </li>
 <li>
-<p><strong><code>sort</code></strong> (string)<br>
-What to sort results by.<br>
-Default: <code>created</code><br>
+<p><strong><code>sort</code></strong> (string)
+What to sort results by.
+Default: <code>created</code>
 Can be one of: <code>created</code>, <code>updated</code>, <code>comments</code></p>
 </li>
 <li>
-<p><strong><code>direction</code></strong> (string)<br>
-The direction to sort the results by.<br>
-Default: <code>desc</code><br>
+<p><strong><code>direction</code></strong> (string)
+The direction to sort the results by.
+Default: <code>desc</code>
 Can be one of: <code>asc</code>, <code>desc</code></p>
 </li>
 <li>
-<p><strong><code>since</code></strong> (string)<br>
+<p><strong><code>since</code></strong> (string)
 Only show results that were last updated after the given time. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ.</p>
 </li>
 <li>
@@ -70,17 +70,17 @@ Only show results that were last updated after the given time. This is a timesta
 <p><strong><code>pulls</code></strong> (boolean)</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -95,13 +95,13 @@ Default: <code>1</code></p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/issues
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/issues
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Issue</code>:</p>
 <ul>
@@ -544,77 +544,77 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="list-organization-issues-assigned-to-the-authenticated-user" title="GET /orgs/{org}/issues (List organization issues assigned to the authenticated user)" data-entry-type="Resource">List organization issues assigned to the authenticated user<a href="#list-organization-issues-assigned-to-the-authenticated-user" aria-label="Link to heading 'List organization issues assigned to the authenticated user'" data-heading-content="List organization issues assigned to the authenticated user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/issues
-</span></code></pre>
-<p>List issues in an organization assigned to the authenticated user.<br>
+<h2 title="GET /orgs/{org}/issues (List organization issues assigned to the authenticated user)" data-entry-type="Resource">List organization issues assigned to the authenticated user</h2>
+<pre><code>GET /orgs/{org}/issues
+</code></pre>
+<p>List issues in an organization assigned to the authenticated user.
 Note</p>
 <p>GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull requests by the pull_request key. Be aware that the id of a pull request returned from "Issues" endpoints will be an issue id. To find out the pull request id, use the "List pull requests" endpoint.</p>
 <p>This endpoint supports the following custom media types. For more information, see "Media types."</p>
-<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.<br>
-application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.<br>
-application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.<br>
+<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.
+application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.
+application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.
 application/vnd.github.full+json: Returns raw, text, and HTML representations. Response will include body, body_text, and body_html.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>filter</code></strong> (string)<br>
-Indicates which sorts of issues to return. assigned means issues assigned to you. created means issues created by you. mentioned means issues mentioning you. subscribed means issues you're subscribed to updates for. all or repos means all issues you can see, regardless of participation or creation.<br>
-Default: <code>assigned</code><br>
+<p><strong><code>filter</code></strong> (string)
+Indicates which sorts of issues to return. assigned means issues assigned to you. created means issues created by you. mentioned means issues mentioning you. subscribed means issues you're subscribed to updates for. all or repos means all issues you can see, regardless of participation or creation.
+Default: <code>assigned</code>
 Can be one of: <code>assigned</code>, <code>created</code>, <code>mentioned</code>, <code>subscribed</code>, <code>repos</code>, <code>all</code></p>
 </li>
 <li>
-<p><strong><code>state</code></strong> (string)<br>
-Indicates the state of the issues to return.<br>
-Default: <code>open</code><br>
+<p><strong><code>state</code></strong> (string)
+Indicates the state of the issues to return.
+Default: <code>open</code>
 Can be one of: <code>open</code>, <code>closed</code>, <code>all</code></p>
 </li>
 <li>
-<p><strong><code>labels</code></strong> (string)<br>
+<p><strong><code>labels</code></strong> (string)
 A list of comma separated label names. Example: bug,ui,@high</p>
 </li>
 <li>
-<p><strong><code>type</code></strong> (string)<br>
+<p><strong><code>type</code></strong> (string)
 Can be the name of an issue type.</p>
 </li>
 <li>
-<p><strong><code>sort</code></strong> (string)<br>
-What to sort results by.<br>
-Default: <code>created</code><br>
+<p><strong><code>sort</code></strong> (string)
+What to sort results by.
+Default: <code>created</code>
 Can be one of: <code>created</code>, <code>updated</code>, <code>comments</code></p>
 </li>
 <li>
-<p><strong><code>direction</code></strong> (string)<br>
-The direction to sort the results by.<br>
-Default: <code>desc</code><br>
+<p><strong><code>direction</code></strong> (string)
+The direction to sort the results by.
+Default: <code>desc</code>
 Can be one of: <code>asc</code>, <code>desc</code></p>
 </li>
 <li>
-<p><strong><code>since</code></strong> (string)<br>
+<p><strong><code>since</code></strong> (string)
 Only show results that were last updated after the given time. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -623,111 +623,111 @@ Default: <code>1</code></p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/issues
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/issues
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-issues-assigned-to-the-authenticated-user">List issues assigned to the authenticated user</a>.</p>
-<h2 id="list-repository-issues" title="GET /repos/{owner}/{repo}/issues (List repository issues)" data-entry-type="Resource">List repository issues<a href="#list-repository-issues" aria-label="Link to heading 'List repository issues'" data-heading-content="List repository issues" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/issues
-</span></code></pre>
-<p>List issues in a repository. Only open issues will be listed.<br>
+<h2 title="GET /repos/{owner}/{repo}/issues (List repository issues)" data-entry-type="Resource">List repository issues</h2>
+<pre><code>GET /repos/{owner}/{repo}/issues
+</code></pre>
+<p>List issues in a repository. Only open issues will be listed.
 Note</p>
 <p>GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull requests by the pull_request key. Be aware that the id of a pull request returned from "Issues" endpoints will be an issue id. To find out the pull request id, use the "List pull requests" endpoint.</p>
 <p>This endpoint supports the following custom media types. For more information, see "Media types."</p>
-<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.<br>
-application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.<br>
-application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.<br>
+<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.
+application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.
+application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.
 application/vnd.github.full+json: Returns raw, text, and HTML representations. Response will include body, body_text, and body_html.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>milestone</code></strong> (string)<br>
+<p><strong><code>milestone</code></strong> (string)
 If an integer is passed, it should refer to a milestone by its number field. If the string * is passed, issues with any milestone are accepted. If the string none is passed, issues without milestones are returned.</p>
 </li>
 <li>
-<p><strong><code>state</code></strong> (string)<br>
-Indicates the state of the issues to return.<br>
-Default: <code>open</code><br>
+<p><strong><code>state</code></strong> (string)
+Indicates the state of the issues to return.
+Default: <code>open</code>
 Can be one of: <code>open</code>, <code>closed</code>, <code>all</code></p>
 </li>
 <li>
-<p><strong><code>assignee</code></strong> (string)<br>
+<p><strong><code>assignee</code></strong> (string)
 Can be the name of a user. Pass in none for issues with no assigned user, and * for issues assigned to any user.</p>
 </li>
 <li>
-<p><strong><code>type</code></strong> (string)<br>
+<p><strong><code>type</code></strong> (string)
 Can be the name of an issue type. If the string * is passed, issues with any type are accepted. If the string none is passed, issues without type are returned.</p>
 </li>
 <li>
-<p><strong><code>creator</code></strong> (string)<br>
+<p><strong><code>creator</code></strong> (string)
 The user that created the issue.</p>
 </li>
 <li>
-<p><strong><code>mentioned</code></strong> (string)<br>
+<p><strong><code>mentioned</code></strong> (string)
 A user that's mentioned in the issue.</p>
 </li>
 <li>
-<p><strong><code>issue_field_values</code></strong> (string)<br>
-A comma-separated list of issue field filters in field_slug:value format.<br>
-Only issues matching all specified field values are returned.<br>
-Requires issue fields to be enabled for the repository. Supports both<br>
-user-owned and organization-owned repositories. Field availability depends<br>
-on the owner's issue field visibility settings and the caller's access.<br>
-For example, priority:Urgent,severity:High filters<br>
-issues where the priority field is Urgent AND the severity field is<br>
+<p><strong><code>issue_field_values</code></strong> (string)
+A comma-separated list of issue field filters in field_slug:value format.
+Only issues matching all specified field values are returned.
+Requires issue fields to be enabled for the repository. Supports both
+user-owned and organization-owned repositories. Field availability depends
+on the owner's issue field visibility settings and the caller's access.
+For example, priority:Urgent,severity:High filters
+issues where the priority field is Urgent AND the severity field is
 High.</p>
 </li>
 <li>
-<p><strong><code>labels</code></strong> (string)<br>
+<p><strong><code>labels</code></strong> (string)
 A list of comma separated label names. Example: bug,ui,@high</p>
 </li>
 <li>
-<p><strong><code>sort</code></strong> (string)<br>
-What to sort results by.<br>
-Default: <code>created</code><br>
+<p><strong><code>sort</code></strong> (string)
+What to sort results by.
+Default: <code>created</code>
 Can be one of: <code>created</code>, <code>updated</code>, <code>comments</code></p>
 </li>
 <li>
-<p><strong><code>direction</code></strong> (string)<br>
-The direction to sort the results by.<br>
-Default: <code>desc</code><br>
+<p><strong><code>direction</code></strong> (string)
+The direction to sort the results by.
+Default: <code>desc</code>
 Can be one of: <code>asc</code>, <code>desc</code></p>
 </li>
 <li>
-<p><strong><code>since</code></strong> (string)<br>
+<p><strong><code>since</code></strong> (string)
 Only show results that were last updated after the given time. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -742,89 +742,89 @@ Default: <code>1</code></p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/issues
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-issues-assigned-to-the-authenticated-user">List issues assigned to the authenticated user</a>.</p>
-<h2 id="create-an-issue" title="POST /repos/{owner}/{repo}/issues (Create an issue)" data-entry-type="Resource">Create an issue<a href="#create-an-issue" aria-label="Link to heading 'Create an issue'" data-heading-content="Create an issue" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /repos/{owner}/{repo}/issues
-</span></code></pre>
-<p>Any user with pull access to a repository can create an issue. If issues are disabled in the repository, the API returns a 410 Gone status.<br>
-This endpoint triggers notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API"<br>
-and "Best practices for using the REST API."<br>
+<h2 title="POST /repos/{owner}/{repo}/issues (Create an issue)" data-entry-type="Resource">Create an issue</h2>
+<pre><code>POST /repos/{owner}/{repo}/issues
+</code></pre>
+<p>Any user with pull access to a repository can create an issue. If issues are disabled in the repository, the API returns a 410 Gone status.
+This endpoint triggers notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API"
+and "Best practices for using the REST API."
 This endpoint supports the following custom media types. For more information, see "Media types."</p>
-<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.<br>
-application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.<br>
-application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.<br>
+<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.
+application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.
+application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.
 application/vnd.github.full+json: Returns raw, text, and HTML representations. Response will include body, body_text, and body_html.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>title</code></strong> (string or integer) (required)<br>
+<p><strong><code>title</code></strong> (string or integer) (required)
 The title of the issue.</p>
 </li>
 <li>
-<p><strong><code>body</code></strong> (string)<br>
+<p><strong><code>body</code></strong> (string)
 The contents of the issue.</p>
 </li>
 <li>
-<p><strong><code>status</code></strong> (string)<br>
+<p><strong><code>status</code></strong> (string)
 The initial status of the issue. Can be Backlog, Todo, In progress, or In review. If omitted, the issue starts in Backlog. If you do not have permission to set the status, the supplied value is ignored and the issue starts in Backlog. Cannot be null or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>
 </li>
 <li>
-<p><strong><code>milestone</code></strong> (null or string or integer)<br>
+<p><strong><code>milestone</code></strong> (null or string or integer)
 The number of the milestone to associate this issue with. NOTE: Only users with push access can set the milestone for new issues. The milestone is silently dropped otherwise.</p>
 </li>
 <li>
-<p><strong><code>labels</code></strong> (array)<br>
+<p><strong><code>labels</code></strong> (array)
 Labels to associate with this issue. NOTE: Only users with push access can set labels for new issues. Labels are silently dropped otherwise.</p>
 </li>
 <li>
-<p><strong><code>assignees</code></strong> (array of strings)<br>
+<p><strong><code>assignees</code></strong> (array of strings)
 Logins for Users to assign to this issue. NOTE: Only users with push access can set assignees for new issues. Assignees are silently dropped otherwise.</p>
 </li>
 <li>
-<p><strong><code>issue_field_values</code></strong> (array of objects)<br>
+<p><strong><code>issue_field_values</code></strong> (array of objects)
 An array of issue field values to set on this issue. Each field value must include the field ID and the value to set. Issue fields must be enabled for the repository owner. Field values are silently dropped otherwise.</p>
 <ul>
-<li><strong><code>field_id</code></strong> (integer) (required)<br>
+<li><strong><code>field_id</code></strong> (integer) (required)
 The ID of the issue field to set</li>
-<li><strong><code>value</code></strong> (string or number or array) (required)<br>
+<li><strong><code>value</code></strong> (string or number or array) (required)
 The value to set for the field. For multi-select fields, provide an array of option names.</li>
 </ul>
 </li>
 <li>
-<p><strong><code>type</code></strong> (string or null)<br>
+<p><strong><code>type</code></strong> (string or null)
 The name of the issue type to associate with this issue. NOTE: Only users with push access can set the type for new issues. The type is silently dropped otherwise.</p>
 </li>
 <li>
-<p><strong><code>parent_issue_id</code></strong> (integer)<br>
+<p><strong><code>parent_issue_id</code></strong> (integer)
 The id of the parent issue to add this issue to as a sub-issue. NOTE: Only users with triage access to both the parent issue's repository and this repository can set the parent issue.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - Created</p>
@@ -848,24 +848,24 @@ The id of the parent issue to add this issue to as a sub-issue. NOTE: Only users
 <p><strong>503</strong> - Service unavailable</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "title": "Found a bug",
-</span><span style="color:#c0c5ce;">  "body": "I'\''m having a problem with this.",
-</span><span style="color:#c0c5ce;">  "assignees": [
-</span><span style="color:#c0c5ce;">    "octocat"
-</span><span style="color:#c0c5ce;">  ],
-</span><span style="color:#c0c5ce;">  "milestone": 1,
-</span><span style="color:#c0c5ce;">  "labels": [
-</span><span style="color:#c0c5ce;">    "bug"
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/repos/OWNER/REPO/issues \
+  -d '{
+  "title": "Found a bug",
+  "body": "I'\''m having a problem with this.",
+  "assignees": [
+    "octocat"
+  ],
+  "milestone": 1,
+  "labels": [
+    "bug"
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <ul>
 <li><code>id</code>: required, integer, format: int64</li>
@@ -1307,44 +1307,44 @@ The id of the parent issue to add this issue to as a sub-issue. NOTE: Only users
 </ul>
 </li>
 </ul>
-<h2 id="get-an-issue" title="GET /repos/{owner}/{repo}/issues/{issue_number} (Get an issue)" data-entry-type="Resource">Get an issue<a href="#get-an-issue" aria-label="Link to heading 'Get an issue'" data-heading-content="Get an issue" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/issues/{issue_number}
-</span></code></pre>
-<p>The API returns a 301 Moved Permanently status if the issue was<br>
-transferred to another repository. If<br>
-the issue was transferred to or deleted from a repository where the authenticated user lacks read access, the API<br>
-returns a 404 Not Found status. If the issue was deleted from a repository where the authenticated user has read<br>
-access, the API returns a 410 Gone status. To receive webhook events for transferred and deleted issues, subscribe<br>
-to the issues webhook.<br>
+<h2 title="GET /repos/{owner}/{repo}/issues/{issue_number} (Get an issue)" data-entry-type="Resource">Get an issue</h2>
+<pre><code>GET /repos/{owner}/{repo}/issues/{issue_number}
+</code></pre>
+<p>The API returns a 301 Moved Permanently status if the issue was
+transferred to another repository. If
+the issue was transferred to or deleted from a repository where the authenticated user lacks read access, the API
+returns a 404 Not Found status. If the issue was deleted from a repository where the authenticated user has read
+access, the API returns a 410 Gone status. To receive webhook events for transferred and deleted issues, subscribe
+to the issues webhook.
 Note</p>
 <p>GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull requests by the pull_request key. Be aware that the id of a pull request returned from "Issues" endpoints will be an issue id. To find out the pull request id, use the "List pull requests" endpoint.</p>
 <p>This endpoint supports the following custom media types. For more information, see "Media types."</p>
-<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.<br>
-application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.<br>
-application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.<br>
+<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.
+application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.
+application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.
 application/vnd.github.full+json: Returns raw, text, and HTML representations. Response will include body, body_text, and body_html.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>issue_number</code></strong> (integer) (required)<br>
+<p><strong><code>issue_number</code></strong> (integer) (required)
 The number that identifies the issue.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -1362,116 +1362,116 @@ The number that identifies the issue.</p>
 <p><strong>410</strong> - Gone</p>
 </li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1-status-code-200">Example 1: Status Code 200<a href="#example-1-status-code-200" aria-label="Link to heading 'Example 1: Status Code 200'" data-heading-content="Example 1: Status Code 200" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example 1: Status Code 200</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#create-an-issue">Create an issue</a>.</p>
-<h4 id="example-2-status-code-200">Example 2: Status Code 200<a href="#example-2-status-code-200" aria-label="Link to heading 'Example 2: Status Code 200'" data-heading-content="Example 2: Status Code 200" class="anchor"></a></h4>
+<h4>Example 2: Status Code 200</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#create-an-issue">Create an issue</a>.</p>
-<h2 id="update-an-issue" title="PATCH /repos/{owner}/{repo}/issues/{issue_number} (Update an issue)" data-entry-type="Resource">Update an issue<a href="#update-an-issue" aria-label="Link to heading 'Update an issue'" data-heading-content="Update an issue" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PATCH /repos/{owner}/{repo}/issues/{issue_number}
-</span></code></pre>
-<p>Issue owners and users with push access or Triage role can edit an issue.<br>
+<h2 title="PATCH /repos/{owner}/{repo}/issues/{issue_number} (Update an issue)" data-entry-type="Resource">Update an issue</h2>
+<pre><code>PATCH /repos/{owner}/{repo}/issues/{issue_number}
+</code></pre>
+<p>Issue owners and users with push access or Triage role can edit an issue.
 This endpoint supports the following custom media types. For more information, see "Media types."</p>
-<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.<br>
-application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.<br>
-application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.<br>
+<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.
+application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.
+application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.
 application/vnd.github.full+json: Returns raw, text, and HTML representations. Response will include body, body_text, and body_html.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>issue_number</code></strong> (integer) (required)<br>
+<p><strong><code>issue_number</code></strong> (integer) (required)
 The number that identifies the issue.</p>
 </li>
 </ul>
-<h4 id="body-parameters-1">Body parameters<a href="#body-parameters-1" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>title</code></strong> (null or string or integer)<br>
+<p><strong><code>title</code></strong> (null or string or integer)
 The title of the issue.</p>
 </li>
 <li>
-<p><strong><code>body</code></strong> (string or null)<br>
+<p><strong><code>body</code></strong> (string or null)
 The contents of the issue.</p>
 </li>
 <li>
-<p><strong><code>state</code></strong> (string)<br>
-The open or closed state of the issue.<br>
+<p><strong><code>state</code></strong> (string)
+The open or closed state of the issue.
 Can be one of: <code>open</code>, <code>closed</code></p>
 </li>
 <li>
-<p><strong><code>status</code></strong> (string)<br>
+<p><strong><code>status</code></strong> (string)
 The status to give the issue. Can be Backlog, Todo, In progress, In review, Done, Not planned, or Duplicate. If omitted, the current status is preserved unless state or state_reason changes. Setting a status also updates state and state_reason as needed. If provided, state and state_reason must be consistent with the requested status. Changing the status to Duplicate requires duplicate_issue_id. Cannot be null or an empty string. The status and other applied field changes are saved together. If the status cannot be saved, those field changes are rolled back. Ignored when issue statuses aren't available in the repository. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>
 </li>
 <li>
-<p><strong><code>state_reason</code></strong> (string or null)<br>
-The reason for the state change. Ignored unless state is changed.<br>
+<p><strong><code>state_reason</code></strong> (string or null)
+The reason for the state change. Ignored unless state is changed.
 Can be one of: <code>completed</code>, <code>not_planned</code>, <code>duplicate</code>, <code>reopened</code>, <code>null</code></p>
 </li>
 <li>
-<p><strong><code>duplicate_issue_id</code></strong> (integer)<br>
+<p><strong><code>duplicate_issue_id</code></strong> (integer)
 The ID of the issue that this issue duplicates, used when marking this issue as a duplicate with status: Duplicate or state_reason: duplicate. The issue must exist and be accessible to the authenticated user.</p>
 </li>
 <li>
-<p><strong><code>milestone</code></strong> (null or string or integer)<br>
+<p><strong><code>milestone</code></strong> (null or string or integer)
 The number of the milestone to associate this issue with or use null to remove the current milestone. Only users with push access can set the milestone for issues. Without push access to the repository, milestone changes are silently dropped.</p>
 </li>
 <li>
-<p><strong><code>labels</code></strong> (array)<br>
+<p><strong><code>labels</code></strong> (array)
 Labels to associate with this issue. Pass one or more labels to replace the set of labels on this issue. Send an empty array ([]) to clear all labels from the issue. Only users with push access can set labels for issues. Without push access to the repository, label changes are silently dropped.</p>
 </li>
 <li>
-<p><strong><code>assignees</code></strong> (array)<br>
+<p><strong><code>assignees</code></strong> (array)
 Usernames to assign to this issue. Pass one or more user logins to replace the set of assignees on this issue. Send an empty array ([]) to clear all assignees from the issue. Only users with push access can set assignees for new issues. Without push access to the repository, assignee changes are silently dropped.</p>
 </li>
 <li>
-<p><strong><code>issue_field_values</code></strong> (array of objects)<br>
+<p><strong><code>issue_field_values</code></strong> (array of objects)
 An array of issue field values to set on this issue. Each field value must include the field ID and the value to set. Only users with push access can set field values for issues</p>
 <ul>
-<li><strong><code>field_id</code></strong> (integer) (required)<br>
+<li><strong><code>field_id</code></strong> (integer) (required)
 The ID of the issue field to set</li>
-<li><strong><code>value</code></strong> (string or number or array) (required)<br>
+<li><strong><code>value</code></strong> (string or number or array) (required)
 The value to set for the field. For multi-select fields, provide an array of option names.</li>
-<li><strong><code>rationale</code></strong> (string)<br>
+<li><strong><code>rationale</code></strong> (string)
 Optional reasoning for setting this field value.</li>
-<li><strong><code>suggest</code></strong> (boolean)<br>
+<li><strong><code>suggest</code></strong> (boolean)
 If true, the change is stored as a pending suggestion for human review rather than applied directly.</li>
-<li><strong><code>confidence</code></strong> (string)<br>
-The confidence level for this field value choice.<br>
+<li><strong><code>confidence</code></strong> (string)
+The confidence level for this field value choice.
 Can be one of: <code>low</code>, <code>medium</code>, <code>high</code></li>
 </ul>
 </li>
 <li>
-<p><strong><code>type</code></strong> (null or string or object)<br>
+<p><strong><code>type</code></strong> (null or string or object)
 The issue type to associate with this issue. Only users with push access can set the type for issues. Without push access to the repository, type changes are silently dropped.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -1495,25 +1495,25 @@ The issue type to associate with this issue. Only users with push access can set
 <p><strong>503</strong> - Service unavailable</p>
 </li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-4">Example<a href="#example-4" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PATCH \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "title": "Found a bug",
-</span><span style="color:#c0c5ce;">  "body": "I'\''m having a problem with this.",
-</span><span style="color:#c0c5ce;">  "assignees": [
-</span><span style="color:#c0c5ce;">    "octocat"
-</span><span style="color:#c0c5ce;">  ],
-</span><span style="color:#c0c5ce;">  "milestone": 1,
-</span><span style="color:#c0c5ce;">  "state": "open",
-</span><span style="color:#c0c5ce;">  "labels": [
-</span><span style="color:#c0c5ce;">    "bug"
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PATCH \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER \
+  -d '{
+  "title": "Found a bug",
+  "body": "I'\''m having a problem with this.",
+  "assignees": [
+    "octocat"
+  ],
+  "milestone": 1,
+  "state": "open",
+  "labels": [
+    "bug"
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li>all of:
@@ -2030,45 +2030,45 @@ The issue type to associate with this issue. Only users with push access can set
 </ul>
 </li>
 </ul>
-<h2 id="lock-an-issue" title="PUT /repos/{owner}/{repo}/issues/{issue_number}/lock (Lock an issue)" data-entry-type="Resource">Lock an issue<a href="#lock-an-issue" aria-label="Link to heading 'Lock an issue'" data-heading-content="Lock an issue" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PUT /repos/{owner}/{repo}/issues/{issue_number}/lock
-</span></code></pre>
-<p>Users with push access can lock an issue or pull request's conversation.<br>
+<h2 title="PUT /repos/{owner}/{repo}/issues/{issue_number}/lock (Lock an issue)" data-entry-type="Resource">Lock an issue</h2>
+<pre><code>PUT /repos/{owner}/{repo}/issues/{issue_number}/lock
+</code></pre>
+<p>Users with push access can lock an issue or pull request's conversation.
 Note that, if you choose not to pass any parameters, you'll need to set Content-Length to zero when calling out to this endpoint. For more information, see "HTTP method."</p>
-<h3 id="parameters-6">Parameters<a href="#parameters-6" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-6">Headers<a href="#headers-6" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-6">Path and query parameters<a href="#path-and-query-parameters-6" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>issue_number</code></strong> (integer) (required)<br>
+<p><strong><code>issue_number</code></strong> (integer) (required)
 The number that identifies the issue.</p>
 </li>
 </ul>
-<h4 id="body-parameters-2">Body parameters<a href="#body-parameters-2" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>lock_reason</code></strong> (string)<br>
+<p><strong><code>lock_reason</code></strong> (string)
 The reason for locking the issue or pull request conversation. Lock will fail if you don't use one of these reasons:</p>
-<p>off-topic<br>
-too heated<br>
-resolved<br>
-spam<br>
+<p>off-topic
+too heated
+resolved
+spam
 Can be one of: <code>off-topic</code>, <code>too heated</code>, <code>resolved</code>, <code>spam</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-6">HTTP response status codes<a href="#http-response-status-codes-6" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content</p>
@@ -2086,43 +2086,43 @@ Can be one of: <code>off-topic</code>, <code>too heated</code>, <code>resolved</
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-6">Code examples<a href="#code-examples-6" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-of-locking-an-issue-as-off-topic">Example of locking an issue as off-topic<a href="#example-of-locking-an-issue-as-off-topic" aria-label="Link to heading 'Example of locking an issue as off-topic'" data-heading-content="Example of locking an issue as off-topic" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example of locking an issue as off-topic</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PUT \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/lock \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "lock_reason": "off-topic"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/lock \
+  -d '{
+  "lock_reason": "off-topic"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="unlock-an-issue" title="DELETE /repos/{owner}/{repo}/issues/{issue_number}/lock (Unlock an issue)" data-entry-type="Resource">Unlock an issue<a href="#unlock-an-issue" aria-label="Link to heading 'Unlock an issue'" data-heading-content="Unlock an issue" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /repos/{owner}/{repo}/issues/{issue_number}/lock
-</span></code></pre>
+<h2 title="DELETE /repos/{owner}/{repo}/issues/{issue_number}/lock (Unlock an issue)" data-entry-type="Resource">Unlock an issue</h2>
+<pre><code>DELETE /repos/{owner}/{repo}/issues/{issue_number}/lock
+</code></pre>
 <p>Users with push access can unlock an issue's conversation.</p>
-<h3 id="parameters-7">Parameters<a href="#parameters-7" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-7">Headers<a href="#headers-7" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-7">Path and query parameters<a href="#path-and-query-parameters-7" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>issue_number</code></strong> (integer) (required)<br>
+<p><strong><code>issue_number</code></strong> (integer) (required)
 The number that identifies the issue.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-7">HTTP response status codes<a href="#http-response-status-codes-7" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content</p>
@@ -2134,55 +2134,55 @@ The number that identifies the issue.</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-7">Code examples<a href="#code-examples-7" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-5">Example<a href="#example-5" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/lock
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/lock
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="list-issues-related-to-an-issue" title="GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to (List issues related to an issue)" data-entry-type="Resource">List issues related to an issue<a href="#list-issues-related-to-an-issue" aria-label="Link to heading 'List issues related to an issue'" data-heading-content="List issues related to an issue" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to
-</span></code></pre>
-<p>You can use the REST API to list the issues that are related to an issue.<br>
+<h2 title="GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to (List issues related to an issue)" data-entry-type="Resource">List issues related to an issue</h2>
+<pre><code>GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to
+</code></pre>
+<p>You can use the REST API to list the issues that are related to an issue.
 This endpoint supports the following custom media types. For more information, see Media types.</p>
-<p>application/vnd.github.raw+json: Returns the raw Markdown body. Response will include body. This is the default if you do not pass any specific media type.<br>
-application/vnd.github.text+json: Returns a text only representation of the Markdown body. Response will include body_text.<br>
-application/vnd.github.html+json: Returns HTML rendered from the body's Markdown. Response will include body_html.<br>
+<p>application/vnd.github.raw+json: Returns the raw Markdown body. Response will include body. This is the default if you do not pass any specific media type.
+application/vnd.github.text+json: Returns a text only representation of the Markdown body. Response will include body_text.
+application/vnd.github.html+json: Returns HTML rendered from the body's Markdown. Response will include body_html.
 application/vnd.github.full+json: Returns raw, text, and HTML representations. Response will include body, body_text, and body_html.</p>
-<h3 id="parameters-8">Parameters<a href="#parameters-8" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-8">Headers<a href="#headers-8" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-8">Path and query parameters<a href="#path-and-query-parameters-8" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>issue_number</code></strong> (integer) (required)<br>
+<p><strong><code>issue_number</code></strong> (integer) (required)
 The number that identifies the issue.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-8">HTTP response status codes<a href="#http-response-status-codes-8" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -2197,54 +2197,54 @@ Default: <code>1</code></p>
 <p><strong>410</strong> - Gone</p>
 </li>
 </ul>
-<h3 id="code-examples-8">Code examples<a href="#code-examples-8" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-6">Example<a href="#example-6" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/relates_to
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/relates_to
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-issues-assigned-to-the-authenticated-user">List issues assigned to the authenticated user</a>.</p>
-<h2 id="add-a-related-issue" title="POST /repos/{owner}/{repo}/issues/{issue_number}/relates_to (Add a related issue)" data-entry-type="Resource">Add a related issue<a href="#add-a-related-issue" aria-label="Link to heading 'Add a related issue'" data-heading-content="Add a related issue" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /repos/{owner}/{repo}/issues/{issue_number}/relates_to
-</span></code></pre>
-<p>You can use the REST API to mark an issue as related to another issue.<br>
-Creating content too quickly using this endpoint may result in secondary rate limiting.<br>
-For more information, see Rate limits for the API<br>
-and Best practices for using the REST API.<br>
+<h2 title="POST /repos/{owner}/{repo}/issues/{issue_number}/relates_to (Add a related issue)" data-entry-type="Resource">Add a related issue</h2>
+<pre><code>POST /repos/{owner}/{repo}/issues/{issue_number}/relates_to
+</code></pre>
+<p>You can use the REST API to mark an issue as related to another issue.
+Creating content too quickly using this endpoint may result in secondary rate limiting.
+For more information, see Rate limits for the API
+and Best practices for using the REST API.
 This endpoint supports the following custom media types. For more information, see Media types.</p>
-<p>application/vnd.github.raw+json: Returns the raw Markdown body. Response will include body. This is the default if you do not pass any specific media type.<br>
-application/vnd.github.text+json: Returns a text only representation of the Markdown body. Response will include body_text.<br>
-application/vnd.github.html+json: Returns HTML rendered from the body's Markdown. Response will include body_html.<br>
+<p>application/vnd.github.raw+json: Returns the raw Markdown body. Response will include body. This is the default if you do not pass any specific media type.
+application/vnd.github.text+json: Returns a text only representation of the Markdown body. Response will include body_text.
+application/vnd.github.html+json: Returns HTML rendered from the body's Markdown. Response will include body_html.
 application/vnd.github.full+json: Returns raw, text, and HTML representations. Response will include body, body_text, and body_html.</p>
-<h3 id="parameters-9">Parameters<a href="#parameters-9" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-9">Headers<a href="#headers-9" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-9">Path and query parameters<a href="#path-and-query-parameters-9" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>issue_number</code></strong> (integer) (required)<br>
+<p><strong><code>issue_number</code></strong> (integer) (required)
 The number that identifies the issue.</p>
 </li>
 </ul>
-<h4 id="body-parameters-3">Body parameters<a href="#body-parameters-3" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
-<li><strong><code>issue_id</code></strong> (integer) (required)<br>
+<li><strong><code>issue_id</code></strong> (integer) (required)
 The id of the issue to mark as related to the current issue</li>
 </ul>
-<h3 id="http-response-status-codes-9">HTTP response status codes<a href="#http-response-status-codes-9" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - Created</p>
@@ -2265,56 +2265,56 @@ The id of the issue to mark as related to the current issue</li>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-9">Code examples<a href="#code-examples-9" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-7">Example<a href="#example-7" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/relates_to \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "issue_id": 1
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/relates_to \
+  -d '{
+  "issue_id": 1
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <p>Same response schema as <a href="#create-an-issue">Create an issue</a>.</p>
-<h2 id="remove-a-related-issue" title="DELETE /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id} (Remove a related issue)" data-entry-type="Resource">Remove a related issue<a href="#remove-a-related-issue" aria-label="Link to heading 'Remove a related issue'" data-heading-content="Remove a related issue" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}
-</span></code></pre>
-<p>You can use the REST API to remove a 'relates to' relationship between two issues.<br>
-Removing content too quickly using this endpoint may result in secondary rate limiting.<br>
-For more information, see Rate limits for the API<br>
-and Best practices for using the REST API.<br>
+<h2 title="DELETE /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id} (Remove a related issue)" data-entry-type="Resource">Remove a related issue</h2>
+<pre><code>DELETE /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}
+</code></pre>
+<p>You can use the REST API to remove a 'relates to' relationship between two issues.
+Removing content too quickly using this endpoint may result in secondary rate limiting.
+For more information, see Rate limits for the API
+and Best practices for using the REST API.
 This endpoint supports the following custom media types. For more information, see Media types.</p>
-<p>application/vnd.github.raw+json: Returns the raw Markdown body. Response will include body. This is the default if you do not pass any specific media type.<br>
-application/vnd.github.text+json: Returns a text only representation of the Markdown body. Response will include body_text.<br>
-application/vnd.github.html+json: Returns HTML rendered from the body's Markdown. Response will include body_html.<br>
+<p>application/vnd.github.raw+json: Returns the raw Markdown body. Response will include body. This is the default if you do not pass any specific media type.
+application/vnd.github.text+json: Returns a text only representation of the Markdown body. Response will include body_text.
+application/vnd.github.html+json: Returns HTML rendered from the body's Markdown. Response will include body_html.
 application/vnd.github.full+json: Returns raw, text, and HTML representations. Response will include body, body_text, and body_html.</p>
-<h3 id="parameters-10">Parameters<a href="#parameters-10" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-10">Headers<a href="#headers-10" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-10">Path and query parameters<a href="#path-and-query-parameters-10" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>issue_number</code></strong> (integer) (required)<br>
+<p><strong><code>issue_number</code></strong> (integer) (required)
 The number that identifies the issue.</p>
 </li>
 <li>
-<p><strong><code>issue_id</code></strong> (integer) (required)<br>
+<p><strong><code>issue_id</code></strong> (integer) (required)
 The id of the related issue to remove</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-10">HTTP response status codes<a href="#http-response-status-codes-10" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -2335,65 +2335,65 @@ The id of the related issue to remove</p>
 <p><strong>410</strong> - Gone</p>
 </li>
 </ul>
-<h3 id="code-examples-10">Code examples<a href="#code-examples-10" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-8">Example<a href="#example-8" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/relates_to/ISSUE_ID
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/relates_to/ISSUE_ID
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#create-an-issue">Create an issue</a>.</p>
-<h2 id="list-issue-suggestions" title="GET /repos/{owner}/{repo}/issues/{issue_number}/suggestions (List issue suggestions)" data-entry-type="Resource">List issue suggestions<a href="#list-issue-suggestions" aria-label="Link to heading 'List issue suggestions'" data-heading-content="List issue suggestions" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /repos/{owner}/{repo}/issues/{issue_number}/suggestions
-</span></code></pre>
-<p>Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields, assignees, or closed state that a maintainer can approve or dismiss.<br>
-By default only pending suggestions are returned. Use state=all to return suggestions in every state, or state=<state> to filter to a single state. Use action=<action> to return only suggestions for a specific change.<br>
-This endpoint is only available while the issue suggestions feature is enabled for the repository, and only supports issues, not pull requests.<br>
+<h2 title="GET /repos/{owner}/{repo}/issues/{issue_number}/suggestions (List issue suggestions)" data-entry-type="Resource">List issue suggestions</h2>
+<pre><code>GET /repos/{owner}/{repo}/issues/{issue_number}/suggestions
+</code></pre>
+<p>Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields, assignees, or closed state that a maintainer can approve or dismiss.
+By default only pending suggestions are returned. Use state=all to return suggestions in every state, or state=<state> to filter to a single state. Use action=<action> to return only suggestions for a specific change.
+This endpoint is only available while the issue suggestions feature is enabled for the repository, and only supports issues, not pull requests.
 Requires triage access to the repository.</action></state></p>
-<h3 id="parameters-11">Parameters<a href="#parameters-11" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-11">Headers<a href="#headers-11" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-11">Path and query parameters<a href="#path-and-query-parameters-11" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>issue_number</code></strong> (integer) (required)<br>
+<p><strong><code>issue_number</code></strong> (integer) (required)
 The number that identifies the issue.</p>
 </li>
 <li>
-<p><strong><code>state</code></strong> (string)<br>
-Filter suggestions by their state.<br>
-Default: <code>pending</code><br>
+<p><strong><code>state</code></strong> (string)
+Filter suggestions by their state.
+Default: <code>pending</code>
 Can be one of: <code>pending</code>, <code>applied</code>, <code>approved</code>, <code>dismissed</code>, <code>replaced</code>, <code>invalidated</code>, <code>all</code></p>
 </li>
 <li>
-<p><strong><code>action</code></strong> (string)<br>
-Filter suggestions by the change they propose.<br>
+<p><strong><code>action</code></strong> (string)
+Filter suggestions by the change they propose.
 Can be one of: <code>set_type</code>, <code>add_label</code>, <code>add_field</code>, <code>add_assignee</code>, <code>close_issue</code></p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-11">HTTP response status codes<a href="#http-response-status-codes-11" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -2405,13 +2405,13 @@ Default: <code>1</code></p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-11">Code examples<a href="#code-examples-11" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-9">Example<a href="#example-9" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/suggestions
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/suggestions
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Array of <code>Issue Suggestion</code>:</p>
 <ul>
@@ -2436,37 +2436,37 @@ Default: <code>1</code></p>
 <li><code>created_at</code>: required, string, format: date-time</li>
 <li><code>updated_at</code>: required, string, format: date-time</li>
 </ul>
-<h2 id="approve-an-issue-suggestion" title="POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/approve (Approve an issue suggestion)" data-entry-type="Resource">Approve an issue suggestion<a href="#approve-an-issue-suggestion" aria-label="Link to heading 'Approve an issue suggestion'" data-heading-content="Approve an issue suggestion" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/approve
-</span></code></pre>
-<p>Approves a pending suggestion on an issue. Applies the proposed change (creating the corresponding timeline event), transitions the suggestion to approved, and dismisses any competing pending suggestions for the same change.<br>
+<h2 title="POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/approve (Approve an issue suggestion)" data-entry-type="Resource">Approve an issue suggestion</h2>
+<pre><code>POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/approve
+</code></pre>
+<p>Approves a pending suggestion on an issue. Applies the proposed change (creating the corresponding timeline event), transitions the suggestion to approved, and dismisses any competing pending suggestions for the same change.
 Requires triage access to the repository. Approving a suggestion also requires permission to perform the change it applies (for example, setting the issue type, adding a label or assignee, or closing the issue); this only affects fine-grained access tokens and GitHub Apps whose permissions are narrower than the triage role. This endpoint only supports issues, not pull requests.</p>
-<h3 id="parameters-12">Parameters<a href="#parameters-12" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-12">Headers<a href="#headers-12" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-12">Path and query parameters<a href="#path-and-query-parameters-12" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>issue_number</code></strong> (integer) (required)<br>
+<p><strong><code>issue_number</code></strong> (integer) (required)
 The number that identifies the issue.</p>
 </li>
 <li>
-<p><strong><code>suggestion_id</code></strong> (integer) (required)<br>
+<p><strong><code>suggestion_id</code></strong> (integer) (required)
 The unique identifier of the suggestion.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-12">HTTP response status codes<a href="#http-response-status-codes-12" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -2481,13 +2481,13 @@ The unique identifier of the suggestion.</p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-12">Code examples<a href="#code-examples-12" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-10">Example<a href="#example-10" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/suggestions/SUGGESTION_ID/approve
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/suggestions/SUGGESTION_ID/approve
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>id</code>: required, integer</li>
@@ -2511,37 +2511,37 @@ The unique identifier of the suggestion.</p>
 <li><code>created_at</code>: required, string, format: date-time</li>
 <li><code>updated_at</code>: required, string, format: date-time</li>
 </ul>
-<h2 id="dismiss-an-issue-suggestion" title="POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/dismiss (Dismiss an issue suggestion)" data-entry-type="Resource">Dismiss an issue suggestion<a href="#dismiss-an-issue-suggestion" aria-label="Link to heading 'Dismiss an issue suggestion'" data-heading-content="Dismiss an issue suggestion" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/dismiss
-</span></code></pre>
-<p>Dismisses a pending suggestion on an issue. Transitions the suggestion to dismissed without applying any change or creating a timeline event.<br>
+<h2 title="POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/dismiss (Dismiss an issue suggestion)" data-entry-type="Resource">Dismiss an issue suggestion</h2>
+<pre><code>POST /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/dismiss
+</code></pre>
+<p>Dismisses a pending suggestion on an issue. Transitions the suggestion to dismissed without applying any change or creating a timeline event.
 Requires triage access to the repository. This endpoint only supports issues, not pull requests.</p>
-<h3 id="parameters-13">Parameters<a href="#parameters-13" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-13">Headers<a href="#headers-13" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-13">Path and query parameters<a href="#path-and-query-parameters-13" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>owner</code></strong> (string) (required)<br>
+<p><strong><code>owner</code></strong> (string) (required)
 The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>repo</code></strong> (string) (required)<br>
+<p><strong><code>repo</code></strong> (string) (required)
 The name of the repository without the .git extension. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>issue_number</code></strong> (integer) (required)<br>
+<p><strong><code>issue_number</code></strong> (integer) (required)
 The number that identifies the issue.</p>
 </li>
 <li>
-<p><strong><code>suggestion_id</code></strong> (integer) (required)<br>
+<p><strong><code>suggestion_id</code></strong> (integer) (required)
 The unique identifier of the suggestion.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-13">HTTP response status codes<a href="#http-response-status-codes-13" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -2556,78 +2556,78 @@ The unique identifier of the suggestion.</p>
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-13">Code examples<a href="#code-examples-13" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-11">Example<a href="#example-11" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/suggestions/SUGGESTION_ID/dismiss
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/repos/OWNER/REPO/issues/ISSUE_NUMBER/suggestions/SUGGESTION_ID/dismiss
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#approve-an-issue-suggestion">Approve an issue suggestion</a>.</p>
-<h2 id="list-user-account-issues-assigned-to-the-authenticated-user" title="GET /user/issues (List user account issues assigned to the authenticated user)" data-entry-type="Resource">List user account issues assigned to the authenticated user<a href="#list-user-account-issues-assigned-to-the-authenticated-user" aria-label="Link to heading 'List user account issues assigned to the authenticated user'" data-heading-content="List user account issues assigned to the authenticated user" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /user/issues
-</span></code></pre>
-<p>List issues across owned and member repositories assigned to the authenticated user.<br>
+<h2 title="GET /user/issues (List user account issues assigned to the authenticated user)" data-entry-type="Resource">List user account issues assigned to the authenticated user</h2>
+<pre><code>GET /user/issues
+</code></pre>
+<p>List issues across owned and member repositories assigned to the authenticated user.
 Note</p>
 <p>GitHub's REST API considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both issues and pull requests in the response. You can identify pull requests by the pull_request key. Be aware that the id of a pull request returned from "Issues" endpoints will be an issue id. To find out the pull request id, use the "List pull requests" endpoint.</p>
 <p>This endpoint supports the following custom media types. For more information, see "Media types."</p>
-<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.<br>
-application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.<br>
-application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.<br>
+<p>application/vnd.github.raw+json: Returns the raw markdown body. Response will include body. This is the default if you do not pass any specific media type.
+application/vnd.github.text+json: Returns a text only representation of the markdown body. Response will include body_text.
+application/vnd.github.html+json: Returns HTML rendered from the body's markdown. Response will include body_html.
 application/vnd.github.full+json: Returns raw, text, and HTML representations. Response will include body, body_text, and body_html.</p>
-<h3 id="parameters-14">Parameters<a href="#parameters-14" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-14">Headers<a href="#headers-14" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-14">Path and query parameters<a href="#path-and-query-parameters-14" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>filter</code></strong> (string)<br>
-Indicates which sorts of issues to return. assigned means issues assigned to you. created means issues created by you. mentioned means issues mentioning you. subscribed means issues you're subscribed to updates for. all or repos means all issues you can see, regardless of participation or creation.<br>
-Default: <code>assigned</code><br>
+<p><strong><code>filter</code></strong> (string)
+Indicates which sorts of issues to return. assigned means issues assigned to you. created means issues created by you. mentioned means issues mentioning you. subscribed means issues you're subscribed to updates for. all or repos means all issues you can see, regardless of participation or creation.
+Default: <code>assigned</code>
 Can be one of: <code>assigned</code>, <code>created</code>, <code>mentioned</code>, <code>subscribed</code>, <code>repos</code>, <code>all</code></p>
 </li>
 <li>
-<p><strong><code>state</code></strong> (string)<br>
-Indicates the state of the issues to return.<br>
-Default: <code>open</code><br>
+<p><strong><code>state</code></strong> (string)
+Indicates the state of the issues to return.
+Default: <code>open</code>
 Can be one of: <code>open</code>, <code>closed</code>, <code>all</code></p>
 </li>
 <li>
-<p><strong><code>labels</code></strong> (string)<br>
+<p><strong><code>labels</code></strong> (string)
 A list of comma separated label names. Example: bug,ui,@high</p>
 </li>
 <li>
-<p><strong><code>sort</code></strong> (string)<br>
-What to sort results by.<br>
-Default: <code>created</code><br>
+<p><strong><code>sort</code></strong> (string)
+What to sort results by.
+Default: <code>created</code>
 Can be one of: <code>created</code>, <code>updated</code>, <code>comments</code></p>
 </li>
 <li>
-<p><strong><code>direction</code></strong> (string)<br>
-The direction to sort the results by.<br>
-Default: <code>desc</code><br>
+<p><strong><code>direction</code></strong> (string)
+The direction to sort the results by.
+Default: <code>desc</code>
 Can be one of: <code>asc</code>, <code>desc</code></p>
 </li>
 <li>
-<p><strong><code>since</code></strong> (string)<br>
+<p><strong><code>since</code></strong> (string)
 Only show results that were last updated after the given time. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-14">HTTP response status codes<a href="#http-response-status-codes-14" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -2639,13 +2639,13 @@ Default: <code>1</code></p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-14">Code examples<a href="#code-examples-14" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-12">Example<a href="#example-12" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/user/issues
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/user/issues
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <p>Same response schema as <a href="#list-issues-assigned-to-the-authenticated-user">List issues assigned to the authenticated user</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

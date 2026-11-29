@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dependabot on GitHub Actions</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">Security and code quality</a> / <a href="../index.html">Reference</a> / <a href="index.html">Supply chain security</a> / </nav><h1 id="dependabot-on-github-actions">Dependabot on GitHub Actions<a href="#dependabot-on-github-actions" aria-label="Link to heading 'Dependabot on GitHub Actions'" data-heading-content="Dependabot on GitHub Actions" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dependabot on GitHub Actions</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">Security and code quality</a> / <a href="../index.html">Reference</a> / <a href="index.html">Supply chain security</a> / </nav><h1>Dependabot on GitHub Actions</h1>
 <p>Detailed information on using Dependabot with GitHub Actions.</p>
-<h2 id="restrictions-when-dependabot-triggers-events" title="Restrictions when Dependabot triggers events" data-entry-type="Section">Restrictions when Dependabot triggers events<a href="#restrictions-when-dependabot-triggers-events" aria-label="Link to heading 'Restrictions when Dependabot triggers events'" data-heading-content="Restrictions when Dependabot triggers events" class="anchor"></a></h2>
+<h2 title="Restrictions when Dependabot triggers events" data-entry-type="Section">Restrictions when Dependabot triggers events</h2>
 <p>Dependabot is able to trigger GitHub Actions workflows on its pull requests and comments; however, certain events are treated differently.</p>
 <p>For workflows initiated by Dependabot (<code>github.actor == 'dependabot[bot]'</code>) using the <code>pull_request</code>, <code>pull_request_review</code>, <code>pull_request_review_comment</code>, <code>push</code>, <code>create</code>, <code>deployment</code>, and <code>deployment_status</code> events, these restrictions apply:</p>
 <ul>
@@ -10,9 +10,9 @@
 <p>For workflows initiated by Dependabot (<code>github.actor == 'dependabot[bot]'</code>) using the <code>pull_request_target</code> event, if the base ref of the pull request was created by Dependabot, the <code>GITHUB_TOKEN</code> will be read-only and secrets are not available.</p>
 <p>These restrictions apply even if the workflow is re-run by a different actor.</p>
 <p>For more information, see <a href="https://securitylab.github.com/research/github-actions-preventing-pwn-requests/" class="external">Keeping your GitHub Actions and workflows secure: Preventing pwn requests</a>.</p>
-<h2 id="requirements-for-using-dependabot-with-self-hosted-runners" title="Requirements for using Dependabot with self-hosted runners" data-entry-type="Section">Requirements for using Dependabot with self-hosted runners<a href="#requirements-for-using-dependabot-with-self-hosted-runners" aria-label="Link to heading 'Requirements for using Dependabot with self-hosted runners'" data-heading-content="Requirements for using Dependabot with self-hosted runners" class="anchor"></a></h2>
+<h2 title="Requirements for using Dependabot with self-hosted runners" data-entry-type="Section">Requirements for using Dependabot with self-hosted runners</h2>
 <p>To generate Dependabot updates using self-hosted runners, you need to properly configure your system, network, and certificates.</p>
-<h3 id="system-requirements">System requirements<a href="#system-requirements" aria-label="Link to heading 'System requirements'" data-heading-content="System requirements" class="anchor"></a></h3>
+<h3>System requirements</h3>
 <p>Any virtual machine (VM) that you use for Dependabot runners must meet the requirements for self-hosted runners. In addition, they must meet the following requirements.</p>
 <ul>
 <li>
@@ -31,15 +31,15 @@
 </ul>
 <p>The CPU and memory requirements will depend on the number of concurrent runners you deploy on a given VM. As guidance, we have successfully set up 20 runners on a single 2 CPU 8GB machine, but ultimately, your CPU and memory requirements will heavily depend on the repositories being updated. Some ecosystems will require more resources than others.</p>
 <p>If you specify more than 14 concurrent runners on a VM, you must also update the Docker <code>/etc/docker/daemon.json</code> configuration to increase the default number of networks Docker can create.</p>
-<pre lang="json" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">{
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">default-address-pools</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">    {"</span><span style="color:#a3be8c;">base</span><span style="color:#c0c5ce;">":"</span><span style="color:#a3be8c;">10.10.0.0/16</span><span style="color:#c0c5ce;">","</span><span style="color:#a3be8c;">size</span><span style="color:#c0c5ce;">":</span><span style="color:#d08770;">24</span><span style="color:#c0c5ce;">}
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
-<h3 id="network-requirements">Network requirements<a href="#network-requirements" aria-label="Link to heading 'Network requirements'" data-heading-content="Network requirements" class="anchor"></a></h3>
+<pre><code class="language-json">{
+  "default-address-pools": [
+    {"base":"10.10.0.0/16","size":24}
+  ]
+}
+</code></pre>
+<h3>Network requirements</h3>
 <p>Dependabot runners require access to the public internet, GitHub.com, and any internal registries that will be used in Dependabot updates. To minimize the risk to your internal network, you should limit access from the Virtual Machine (VM) to your internal network. This reduces the potential for damage to internal systems if a runner were to download a hijacked dependency.</p>
 <p>You must also allow outbound traffic to <code>dependabot-actions.githubapp.com</code> to prevent the jobs for Dependabot security updates from failing. For more information, see <a href="https://docs.github.com/en/actions/reference/runners/self-hosted-runners" class="external">Self-hosted runners reference</a>.</p>
-<h3 id="certificate-configuration">Certificate configuration<a href="#certificate-configuration" aria-label="Link to heading 'Certificate configuration'" data-heading-content="Certificate configuration" class="anchor"></a></h3>
+<h3>Certificate configuration</h3>
 <p>If Dependabot needs to interact with registries that use self-signed certificates, those certificates must also be installed on the self-hosted runners that run Dependabot jobs. This security hardens the connection. You must also configure Node.js to use the certificate, because most actions are written in JavaScript and run using Node.js, which does not use the operating system certificate store.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

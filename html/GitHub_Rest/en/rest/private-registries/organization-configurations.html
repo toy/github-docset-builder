@@ -1,39 +1,39 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Organization configurations</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Private registries</a> / </nav><h1 id="organization-configurations">Organization configurations<a href="#organization-configurations" aria-label="Link to heading 'Organization configurations'" data-heading-content="Organization configurations" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Organization configurations</title><link rel="stylesheet" href="../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../index.html">REST API</a> / <a href="index.html">Private registries</a> / </nav><h1>Organization configurations</h1>
 <p>Use the REST API to manage private registry configurations for organizations.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Most endpoints use <code>Authorization: Bearer &lt;YOUR-TOKEN&gt;</code> and <code>Accept: application/vnd.github+json</code> headers, plus <code>X-GitHub-Api-Version: 2026-03-10</code>. Curl examples below omit these standard headers for brevity.</p>
 </div>
-<h2 id="list-private-registries-for-an-organization" title="GET /orgs/{org}/private-registries (List private registries for an organization)" data-entry-type="Resource">List private registries for an organization<a href="#list-private-registries-for-an-organization" aria-label="Link to heading 'List private registries for an organization'" data-heading-content="List private registries for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/private-registries
-</span></code></pre>
-<p>Lists all private registry configurations available at the organization-level without revealing their encrypted<br>
-values.<br>
+<h2 title="GET /orgs/{org}/private-registries (List private registries for an organization)" data-entry-type="Resource">List private registries for an organization</h2>
+<pre><code>GET /orgs/{org}/private-registries
+</code></pre>
+<p>Lists all private registry configurations available at the organization-level without revealing their encrypted
+values.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters">Parameters<a href="#parameters" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers">Headers<a href="#headers" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters">Path and query parameters<a href="#path-and-query-parameters" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>per_page</code></strong> (integer)<br>
-The number of results per page (max 100). For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>per_page</code></strong> (integer)
+The number of results per page (max 100). For more information, see "Using pagination in the REST API."
 Default: <code>30</code></p>
 </li>
 <li>
-<p><strong><code>page</code></strong> (integer)<br>
-The page number of the results to fetch. For more information, see "Using pagination in the REST API."<br>
+<p><strong><code>page</code></strong> (integer)
+The page number of the results to fetch. For more information, see "Using pagination in the REST API."
 Default: <code>1</code></p>
 </li>
 </ul>
-<h3 id="http-response-status-codes">HTTP response status codes<a href="#http-response-status-codes" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -45,13 +45,13 @@ Default: <code>1</code></p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples">Code examples<a href="#code-examples" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example">Example<a href="#example" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/private-registries
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/private-registries
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>total_count</code>: required, integer</li>
@@ -84,128 +84,128 @@ Default: <code>1</code></p>
 </ul>
 </li>
 </ul>
-<h2 id="create-a-private-registry-for-an-organization" title="POST /orgs/{org}/private-registries (Create a private registry for an organization)" data-entry-type="Resource">Create a private registry for an organization<a href="#create-a-private-registry-for-an-organization" aria-label="Link to heading 'Create a private registry for an organization'" data-heading-content="Create a private registry for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">POST /orgs/{org}/private-registries
-</span></code></pre>
-<p>Creates a private registry configuration with an encrypted value for an organization. Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for the REST API."<br>
-For OIDC-based registries (oidc_azure, oidc_aws, oidc_jfrog, oidc_cloudsmith, or oidc_gcp), the encrypted_value and key_id fields should be omitted.<br>
-For anonymous registries (anonymous), the username, encrypted_value, and key_id fields must be omitted.<br>
+<h2 title="POST /orgs/{org}/private-registries (Create a private registry for an organization)" data-entry-type="Resource">Create a private registry for an organization</h2>
+<pre><code>POST /orgs/{org}/private-registries
+</code></pre>
+<p>Creates a private registry configuration with an encrypted value for an organization. Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for the REST API."
+For OIDC-based registries (oidc_azure, oidc_aws, oidc_jfrog, oidc_cloudsmith, or oidc_gcp), the encrypted_value and key_id fields should be omitted.
+For anonymous registries (anonymous), the username, encrypted_value, and key_id fields must be omitted.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-1">Parameters<a href="#parameters-1" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-1">Headers<a href="#headers-1" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-1">Path and query parameters<a href="#path-and-query-parameters-1" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h4 id="body-parameters">Body parameters<a href="#body-parameters" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>registry_type</code></strong> (string) (required)<br>
-The registry type.<br>
+<p><strong><code>registry_type</code></strong> (string) (required)
+The registry type.
 Can be one of: <code>maven_repository</code>, <code>nuget_feed</code>, <code>goproxy_server</code>, <code>npm_registry</code>, <code>rubygems_server</code>, <code>cargo_registry</code>, <code>composer_repository</code>, <code>docker_registry</code>, <code>git_source</code>, <code>helm_registry</code>, <code>hex_organization</code>, <code>hex_repository</code>, <code>pub_repository</code>, <code>python_index</code>, <code>terraform_registry</code></p>
 </li>
 <li>
-<p><strong><code>url</code></strong> (string) (required)<br>
+<p><strong><code>url</code></strong> (string) (required)
 The URL of the private registry.</p>
 </li>
 <li>
-<p><strong><code>username</code></strong> (string or null)<br>
+<p><strong><code>username</code></strong> (string or null)
 The username to use when authenticating with the private registry. This field should be omitted if the private registry does not require a username for authentication.</p>
 </li>
 <li>
-<p><strong><code>replaces_base</code></strong> (boolean)<br>
-Whether this private registry should replace the base registry (e.g., npmjs.org for npm, rubygems.org for rubygems). When set to true, Dependabot will only use this registry and will not fall back to the public registry. When set to false (default), Dependabot will use this registry for scoped packages but may fall back to the public registry for other packages.<br>
+<p><strong><code>replaces_base</code></strong> (boolean)
+Whether this private registry should replace the base registry (e.g., npmjs.org for npm, rubygems.org for rubygems). When set to true, Dependabot will only use this registry and will not fall back to the public registry. When set to false (default), Dependabot will use this registry for scoped packages but may fall back to the public registry for other packages.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>encrypted_value</code></strong> (string)<br>
+<p><strong><code>encrypted_value</code></strong> (string)
 The value for your secret, encrypted with LibSodium using the public key retrieved from the Get private registries public key for an organization endpoint. Required when auth_type is token or username_password. Should be omitted for OIDC auth types.</p>
 </li>
 <li>
-<p><strong><code>key_id</code></strong> (string)<br>
+<p><strong><code>key_id</code></strong> (string)
 The ID of the key you used to encrypt the secret. Required when auth_type is token or username_password. Should be omitted for OIDC auth types.</p>
 </li>
 <li>
-<p><strong><code>visibility</code></strong> (string) (required)<br>
-Which type of organization repositories have access to the private registry. selected means only the repositories specified by selected_repository_ids can access the private registry.<br>
+<p><strong><code>visibility</code></strong> (string) (required)
+Which type of organization repositories have access to the private registry. selected means only the repositories specified by selected_repository_ids can access the private registry.
 Can be one of: <code>all</code>, <code>private</code>, <code>selected</code></p>
 </li>
 <li>
-<p><strong><code>selected_repository_ids</code></strong> (array of integers)<br>
+<p><strong><code>selected_repository_ids</code></strong> (array of integers)
 An array of repository IDs that can access the organization private registry. You can only provide a list of repository IDs when visibility is set to selected. You can manage the list of selected repositories using the Update a private registry for an organization endpoint. This field should be omitted if visibility is set to all or private.</p>
 </li>
 <li>
-<p><strong><code>auth_type</code></strong> (string)<br>
-The authentication type for the private registry. Defaults to token if not specified. Use oidc_azure, oidc_aws, oidc_jfrog, oidc_cloudsmith, or oidc_gcp for OIDC authentication. Use anonymous for registries that do not require authentication; username, encrypted_value, and key_id must be omitted.<br>
+<p><strong><code>auth_type</code></strong> (string)
+The authentication type for the private registry. Defaults to token if not specified. Use oidc_azure, oidc_aws, oidc_jfrog, oidc_cloudsmith, or oidc_gcp for OIDC authentication. Use anonymous for registries that do not require authentication; username, encrypted_value, and key_id must be omitted.
 Can be one of: <code>token</code>, <code>username_password</code>, <code>oidc_azure</code>, <code>oidc_aws</code>, <code>oidc_jfrog</code>, <code>oidc_cloudsmith</code>, <code>oidc_gcp</code>, <code>anonymous</code></p>
 </li>
 <li>
-<p><strong><code>tenant_id</code></strong> (string)<br>
+<p><strong><code>tenant_id</code></strong> (string)
 The tenant ID of the Azure AD application. Required when auth_type is oidc_azure.</p>
 </li>
 <li>
-<p><strong><code>client_id</code></strong> (string)<br>
+<p><strong><code>client_id</code></strong> (string)
 The client ID of the Azure AD application. Required when auth_type is oidc_azure.</p>
 </li>
 <li>
-<p><strong><code>aws_region</code></strong> (string)<br>
+<p><strong><code>aws_region</code></strong> (string)
 The AWS region. Required when auth_type is oidc_aws.</p>
 </li>
 <li>
-<p><strong><code>account_id</code></strong> (string)<br>
+<p><strong><code>account_id</code></strong> (string)
 The AWS account ID. Required when auth_type is oidc_aws.</p>
 </li>
 <li>
-<p><strong><code>role_name</code></strong> (string)<br>
+<p><strong><code>role_name</code></strong> (string)
 The AWS IAM role name. Required when auth_type is oidc_aws.</p>
 </li>
 <li>
-<p><strong><code>domain</code></strong> (string)<br>
+<p><strong><code>domain</code></strong> (string)
 The CodeArtifact domain. Required when auth_type is oidc_aws.</p>
 </li>
 <li>
-<p><strong><code>domain_owner</code></strong> (string)<br>
+<p><strong><code>domain_owner</code></strong> (string)
 The CodeArtifact domain owner (AWS account ID). Required when auth_type is oidc_aws.</p>
 </li>
 <li>
-<p><strong><code>jfrog_oidc_provider_name</code></strong> (string)<br>
+<p><strong><code>jfrog_oidc_provider_name</code></strong> (string)
 The JFrog OIDC provider name. Required when auth_type is oidc_jfrog.</p>
 </li>
 <li>
-<p><strong><code>audience</code></strong> (string)<br>
+<p><strong><code>audience</code></strong> (string)
 The OIDC audience. Optional for oidc_aws, oidc_jfrog, and oidc_gcp, and required for oidc_cloudsmith auth types.</p>
 </li>
 <li>
-<p><strong><code>identity_mapping_name</code></strong> (string)<br>
+<p><strong><code>identity_mapping_name</code></strong> (string)
 The JFrog identity mapping name. Optional for oidc_jfrog auth type.</p>
 </li>
 <li>
-<p><strong><code>namespace</code></strong> (string)<br>
+<p><strong><code>namespace</code></strong> (string)
 The Cloudsmith organization namespace. Required when auth_type is oidc_cloudsmith.</p>
 </li>
 <li>
-<p><strong><code>service_slug</code></strong> (string)<br>
+<p><strong><code>service_slug</code></strong> (string)
 The Cloudsmith service account slug. Required when auth_type is oidc_cloudsmith.</p>
 </li>
 <li>
-<p><strong><code>api_host</code></strong> (string)<br>
+<p><strong><code>api_host</code></strong> (string)
 The Cloudsmith API host. Optional for oidc_cloudsmith auth type. If omitted, api.cloudsmith.io is used by default.</p>
 </li>
 <li>
-<p><strong><code>workload_identity_provider</code></strong> (string)<br>
+<p><strong><code>workload_identity_provider</code></strong> (string)
 The full resource name of the GCP Workload Identity Provider (e.g. projects/<num>/locations/global/workloadIdentityPools/<pool>/providers/<provider>). Required when auth_type is oidc_gcp.</provider></pool></num></p>
 </li>
 <li>
-<p><strong><code>service_account</code></strong> (string)<br>
+<p><strong><code>service_account</code></strong> (string)
 The GCP service account email to impersonate. Optional for oidc_gcp auth type. If omitted, the federated token is used directly (direct WIF).</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-1">HTTP response status codes<a href="#http-response-status-codes-1" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>201</strong> - The organization private registry configuration</p>
@@ -217,22 +217,22 @@ The GCP service account email to impersonate. Optional for oidc_gcp auth type. I
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-1">Code examples<a href="#code-examples-1" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-of-a-private-registry-configuration-with-private-visibility">Example of a private registry configuration with private visibility<a href="#example-of-a-private-registry-configuration-with-private-visibility" aria-label="Link to heading 'Example of a private registry configuration with private visibility'" data-heading-content="Example of a private registry configuration with private visibility" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example of a private registry configuration with private visibility</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/private-registries \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "registry_type": "maven_repository",
-</span><span style="color:#c0c5ce;">  "url": "https://maven.pkg.github.com/organization/",
-</span><span style="color:#c0c5ce;">  "username": "monalisa",
-</span><span style="color:#c0c5ce;">  "replaces_base": true,
-</span><span style="color:#c0c5ce;">  "encrypted_value": "c2VjcmV0",
-</span><span style="color:#c0c5ce;">  "key_id": "012345678912345678",
-</span><span style="color:#c0c5ce;">  "visibility": "private"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/private-registries \
+  -d '{
+  "registry_type": "maven_repository",
+  "url": "https://maven.pkg.github.com/organization/",
+  "username": "monalisa",
+  "replaces_base": true,
+  "encrypted_value": "c2VjcmV0",
+  "key_id": "012345678912345678",
+  "visibility": "private"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <ul>
 <li><code>name</code>: required, string</li>
@@ -261,24 +261,24 @@ The GCP service account email to impersonate. Optional for oidc_gcp auth type. I
 <li><code>created_at</code>: required, string, format: date-time</li>
 <li><code>updated_at</code>: required, string, format: date-time</li>
 </ul>
-<h4 id="example-of-a-private-registry-configuration-with-selected-visibility">Example of a private registry configuration with selected visibility<a href="#example-of-a-private-registry-configuration-with-selected-visibility" aria-label="Link to heading 'Example of a private registry configuration with selected visibility'" data-heading-content="Example of a private registry configuration with selected visibility" class="anchor"></a></h4>
+<h4>Example of a private registry configuration with selected visibility</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X POST \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/private-registries \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "registry_type": "maven_repository",
-</span><span style="color:#c0c5ce;">  "url": "https://maven.pkg.github.com/organization/",
-</span><span style="color:#c0c5ce;">  "username": "monalisa",
-</span><span style="color:#c0c5ce;">  "encrypted_value": "c2VjcmV0",
-</span><span style="color:#c0c5ce;">  "key_id": "012345678912345678",
-</span><span style="color:#c0c5ce;">  "visibility": "selected",
-</span><span style="color:#c0c5ce;">  "selected_repository_ids": [
-</span><span style="color:#c0c5ce;">    1296269,
-</span><span style="color:#c0c5ce;">    1296280
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/private-registries \
+  -d '{
+  "registry_type": "maven_repository",
+  "url": "https://maven.pkg.github.com/organization/",
+  "username": "monalisa",
+  "encrypted_value": "c2VjcmV0",
+  "key_id": "012345678912345678",
+  "visibility": "selected",
+  "selected_repository_ids": [
+    1296269,
+    1296280
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 201):</strong></p>
 <ul>
 <li><code>name</code>: required, string</li>
@@ -307,23 +307,23 @@ The GCP service account email to impersonate. Optional for oidc_gcp auth type. I
 <li><code>created_at</code>: required, string, format: date-time</li>
 <li><code>updated_at</code>: required, string, format: date-time</li>
 </ul>
-<h2 id="get-private-registries-public-key-for-an-organization" title="GET /orgs/{org}/private-registries/public-key (Get private registries public key for an organization)" data-entry-type="Resource">Get private registries public key for an organization<a href="#get-private-registries-public-key-for-an-organization" aria-label="Link to heading 'Get private registries public key for an organization'" data-heading-content="Get private registries public key for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/private-registries/public-key
-</span></code></pre>
-<p>Gets the org public key, which is needed to encrypt private registry secrets. You need to encrypt a secret before you can create or update secrets.<br>
+<h2 title="GET /orgs/{org}/private-registries/public-key (Get private registries public key for an organization)" data-entry-type="Resource">Get private registries public key for an organization</h2>
+<pre><code>GET /orgs/{org}/private-registries/public-key
+</code></pre>
+<p>Gets the org public key, which is needed to encrypt private registry secrets. You need to encrypt a secret before you can create or update secrets.
 OAuth tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-2">Parameters<a href="#parameters-2" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-2">Headers<a href="#headers-2" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-2">Path and query parameters<a href="#path-and-query-parameters-2" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
-<li><strong><code>org</code></strong> (string) (required)<br>
+<li><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</li>
 </ul>
-<h3 id="http-response-status-codes-2">HTTP response status codes<a href="#http-response-status-codes-2" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - OK</p>
@@ -332,41 +332,41 @@ The organization name. The name is not case sensitive.</li>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-2">Code examples<a href="#code-examples-2" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-1">Example<a href="#example-1" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/private-registries/public-key
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/private-registries/public-key
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>key_id</code>: required, string</li>
 <li><code>key</code>: required, string</li>
 </ul>
-<h2 id="get-a-private-registry-for-an-organization" title="GET /orgs/{org}/private-registries/{secret_name} (Get a private registry for an organization)" data-entry-type="Resource">Get a private registry for an organization<a href="#get-a-private-registry-for-an-organization" aria-label="Link to heading 'Get a private registry for an organization'" data-heading-content="Get a private registry for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">GET /orgs/{org}/private-registries/{secret_name}
-</span></code></pre>
-<p>Get the configuration of a single private registry defined for an organization, omitting its encrypted value.<br>
+<h2 title="GET /orgs/{org}/private-registries/{secret_name} (Get a private registry for an organization)" data-entry-type="Resource">Get a private registry for an organization</h2>
+<pre><code>GET /orgs/{org}/private-registries/{secret_name}
+</code></pre>
+<p>Get the configuration of a single private registry defined for an organization, omitting its encrypted value.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-3">Parameters<a href="#parameters-3" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-3">Headers<a href="#headers-3" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-3">Path and query parameters<a href="#path-and-query-parameters-3" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>secret_name</code></strong> (string) (required)<br>
+<p><strong><code>secret_name</code></strong> (string) (required)
 The name of the secret.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-3">HTTP response status codes<a href="#http-response-status-codes-3" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>200</strong> - The specified private registry configuration for the organization</p>
@@ -375,13 +375,13 @@ The name of the secret.</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-3">Code examples<a href="#code-examples-3" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-2">Example<a href="#example-2" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X GET \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/private-registries/SECRET_NAME
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/private-registries/SECRET_NAME
+</code></pre>
 <p><strong>Response schema (Status: 200):</strong></p>
 <ul>
 <li><code>name</code>: required, string</li>
@@ -409,134 +409,134 @@ The name of the secret.</p>
 <li><code>created_at</code>: required, string, format: date-time</li>
 <li><code>updated_at</code>: required, string, format: date-time</li>
 </ul>
-<h2 id="update-a-private-registry-for-an-organization" title="PATCH /orgs/{org}/private-registries/{secret_name} (Update a private registry for an organization)" data-entry-type="Resource">Update a private registry for an organization<a href="#update-a-private-registry-for-an-organization" aria-label="Link to heading 'Update a private registry for an organization'" data-heading-content="Update a private registry for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PATCH /orgs/{org}/private-registries/{secret_name}
-</span></code></pre>
-<p>Updates a private registry configuration with an encrypted value for an organization. Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for the REST API."<br>
-For OIDC-based registries (oidc_azure, oidc_aws, oidc_jfrog, oidc_cloudsmith, or oidc_gcp), the encrypted_value and key_id fields should be omitted.<br>
-For anonymous registries (anonymous), the username, encrypted_value, and key_id fields must be omitted, and auth_type cannot be changed to or from anonymous.<br>
+<h2 title="PATCH /orgs/{org}/private-registries/{secret_name} (Update a private registry for an organization)" data-entry-type="Resource">Update a private registry for an organization</h2>
+<pre><code>PATCH /orgs/{org}/private-registries/{secret_name}
+</code></pre>
+<p>Updates a private registry configuration with an encrypted value for an organization. Encrypt your secret using LibSodium. For more information, see "Encrypting secrets for the REST API."
+For OIDC-based registries (oidc_azure, oidc_aws, oidc_jfrog, oidc_cloudsmith, or oidc_gcp), the encrypted_value and key_id fields should be omitted.
+For anonymous registries (anonymous), the username, encrypted_value, and key_id fields must be omitted, and auth_type cannot be changed to or from anonymous.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-4">Parameters<a href="#parameters-4" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-4">Headers<a href="#headers-4" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-4">Path and query parameters<a href="#path-and-query-parameters-4" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>secret_name</code></strong> (string) (required)<br>
+<p><strong><code>secret_name</code></strong> (string) (required)
 The name of the secret.</p>
 </li>
 </ul>
-<h4 id="body-parameters-1">Body parameters<a href="#body-parameters-1" aria-label="Link to heading 'Body parameters'" data-heading-content="Body parameters" class="anchor"></a></h4>
+<h4>Body parameters</h4>
 <ul>
 <li>
-<p><strong><code>registry_type</code></strong> (string)<br>
-The registry type.<br>
+<p><strong><code>registry_type</code></strong> (string)
+The registry type.
 Can be one of: <code>maven_repository</code>, <code>nuget_feed</code>, <code>goproxy_server</code>, <code>npm_registry</code>, <code>rubygems_server</code>, <code>cargo_registry</code>, <code>composer_repository</code>, <code>docker_registry</code>, <code>git_source</code>, <code>helm_registry</code>, <code>hex_organization</code>, <code>hex_repository</code>, <code>pub_repository</code>, <code>python_index</code>, <code>terraform_registry</code></p>
 </li>
 <li>
-<p><strong><code>url</code></strong> (string)<br>
+<p><strong><code>url</code></strong> (string)
 The URL of the private registry.</p>
 </li>
 <li>
-<p><strong><code>username</code></strong> (string or null)<br>
+<p><strong><code>username</code></strong> (string or null)
 The username to use when authenticating with the private registry. This field should be omitted if the private registry does not require a username for authentication.</p>
 </li>
 <li>
-<p><strong><code>replaces_base</code></strong> (boolean)<br>
-Whether this private registry should replace the base registry (e.g., npmjs.org for npm, rubygems.org for rubygems). When set to true, Dependabot will only use this registry and will not fall back to the public registry. When set to false (default), Dependabot will use this registry for scoped packages but may fall back to the public registry for other packages.<br>
+<p><strong><code>replaces_base</code></strong> (boolean)
+Whether this private registry should replace the base registry (e.g., npmjs.org for npm, rubygems.org for rubygems). When set to true, Dependabot will only use this registry and will not fall back to the public registry. When set to false (default), Dependabot will use this registry for scoped packages but may fall back to the public registry for other packages.
 Default: <code>false</code></p>
 </li>
 <li>
-<p><strong><code>encrypted_value</code></strong> (string)<br>
+<p><strong><code>encrypted_value</code></strong> (string)
 The value for your secret, encrypted with LibSodium using the public key retrieved from the Get private registries public key for an organization endpoint.</p>
 </li>
 <li>
-<p><strong><code>key_id</code></strong> (string)<br>
+<p><strong><code>key_id</code></strong> (string)
 The ID of the key you used to encrypt the secret.</p>
 </li>
 <li>
-<p><strong><code>visibility</code></strong> (string)<br>
-Which type of organization repositories have access to the private registry. selected means only the repositories specified by selected_repository_ids can access the private registry.<br>
+<p><strong><code>visibility</code></strong> (string)
+Which type of organization repositories have access to the private registry. selected means only the repositories specified by selected_repository_ids can access the private registry.
 Can be one of: <code>all</code>, <code>private</code>, <code>selected</code></p>
 </li>
 <li>
-<p><strong><code>selected_repository_ids</code></strong> (array of integers)<br>
+<p><strong><code>selected_repository_ids</code></strong> (array of integers)
 An array of repository IDs that can access the organization private registry. You can only provide a list of repository IDs when visibility is set to selected. This field should be omitted if visibility is set to all or private.</p>
 </li>
 <li>
-<p><strong><code>auth_type</code></strong> (string)<br>
-The authentication type for the private registry. This field cannot be changed after creation. If provided, it must match the existing auth_type of the configuration. To change the authentication type, delete and recreate the configuration.<br>
+<p><strong><code>auth_type</code></strong> (string)
+The authentication type for the private registry. This field cannot be changed after creation. If provided, it must match the existing auth_type of the configuration. To change the authentication type, delete and recreate the configuration.
 Can be one of: <code>token</code>, <code>username_password</code>, <code>oidc_azure</code>, <code>oidc_aws</code>, <code>oidc_jfrog</code>, <code>oidc_cloudsmith</code>, <code>oidc_gcp</code>, <code>anonymous</code></p>
 </li>
 <li>
-<p><strong><code>tenant_id</code></strong> (string)<br>
+<p><strong><code>tenant_id</code></strong> (string)
 The tenant ID of the Azure AD application. Required when auth_type is oidc_azure.</p>
 </li>
 <li>
-<p><strong><code>client_id</code></strong> (string)<br>
+<p><strong><code>client_id</code></strong> (string)
 The client ID of the Azure AD application. Required when auth_type is oidc_azure.</p>
 </li>
 <li>
-<p><strong><code>aws_region</code></strong> (string)<br>
+<p><strong><code>aws_region</code></strong> (string)
 The AWS region. Required when auth_type is oidc_aws.</p>
 </li>
 <li>
-<p><strong><code>account_id</code></strong> (string)<br>
+<p><strong><code>account_id</code></strong> (string)
 The AWS account ID. Required when auth_type is oidc_aws.</p>
 </li>
 <li>
-<p><strong><code>role_name</code></strong> (string)<br>
+<p><strong><code>role_name</code></strong> (string)
 The AWS IAM role name. Required when auth_type is oidc_aws.</p>
 </li>
 <li>
-<p><strong><code>domain</code></strong> (string)<br>
+<p><strong><code>domain</code></strong> (string)
 The CodeArtifact domain. Required when auth_type is oidc_aws.</p>
 </li>
 <li>
-<p><strong><code>domain_owner</code></strong> (string)<br>
+<p><strong><code>domain_owner</code></strong> (string)
 The CodeArtifact domain owner (AWS account ID). Required when auth_type is oidc_aws.</p>
 </li>
 <li>
-<p><strong><code>jfrog_oidc_provider_name</code></strong> (string)<br>
+<p><strong><code>jfrog_oidc_provider_name</code></strong> (string)
 The JFrog OIDC provider name. Required when auth_type is oidc_jfrog.</p>
 </li>
 <li>
-<p><strong><code>audience</code></strong> (string)<br>
+<p><strong><code>audience</code></strong> (string)
 The OIDC audience. Optional for oidc_aws, oidc_jfrog, and oidc_gcp, and required for oidc_cloudsmith auth types.</p>
 </li>
 <li>
-<p><strong><code>identity_mapping_name</code></strong> (string)<br>
+<p><strong><code>identity_mapping_name</code></strong> (string)
 The JFrog identity mapping name. Optional for oidc_jfrog auth type.</p>
 </li>
 <li>
-<p><strong><code>namespace</code></strong> (string)<br>
+<p><strong><code>namespace</code></strong> (string)
 The Cloudsmith organization namespace. Required when auth_type is oidc_cloudsmith.</p>
 </li>
 <li>
-<p><strong><code>service_slug</code></strong> (string)<br>
+<p><strong><code>service_slug</code></strong> (string)
 The Cloudsmith service account slug. Required when auth_type is oidc_cloudsmith.</p>
 </li>
 <li>
-<p><strong><code>api_host</code></strong> (string)<br>
+<p><strong><code>api_host</code></strong> (string)
 The Cloudsmith API host. Optional for oidc_cloudsmith auth type. If omitted, api.cloudsmith.io is used by default.</p>
 </li>
 <li>
-<p><strong><code>workload_identity_provider</code></strong> (string)<br>
+<p><strong><code>workload_identity_provider</code></strong> (string)
 The full resource name of the GCP Workload Identity Provider (e.g. projects/<num>/locations/global/workloadIdentityPools/<pool>/providers/<provider>). Required when auth_type is oidc_gcp.</provider></pool></num></p>
 </li>
 <li>
-<p><strong><code>service_account</code></strong> (string)<br>
+<p><strong><code>service_account</code></strong> (string)
 The GCP service account email to impersonate. Optional for oidc_gcp auth type. If omitted, the federated token is used directly (direct WIF).</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-4">HTTP response status codes<a href="#http-response-status-codes-4" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content</p>
@@ -548,57 +548,57 @@ The GCP service account email to impersonate. Optional for oidc_gcp auth type. I
 <p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
 </li>
 </ul>
-<h3 id="code-examples-4">Code examples<a href="#code-examples-4" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="update-a-secret-based-private-registry">Update a secret-based private registry<a href="#update-a-secret-based-private-registry" aria-label="Link to heading 'Update a secret-based private registry'" data-heading-content="Update a secret-based private registry" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Update a secret-based private registry</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PATCH \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/private-registries/SECRET_NAME \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "username": "monalisa",
-</span><span style="color:#c0c5ce;">  "encrypted_value": "c2VjcmV0",
-</span><span style="color:#c0c5ce;">  "key_id": "012345678912345678"
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PATCH \
+  https://api.github.com/orgs/ORG/private-registries/SECRET_NAME \
+  -d '{
+  "username": "monalisa",
+  "encrypted_value": "c2VjcmV0",
+  "key_id": "012345678912345678"
+}'
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h4 id="update-an-oidc-private-registry-azure">Update an OIDC private registry (Azure)<a href="#update-an-oidc-private-registry-azure" aria-label="Link to heading 'Update an OIDC private registry (Azure)'" data-heading-content="Update an OIDC private registry (Azure)" class="anchor"></a></h4>
+<h4>Update an OIDC private registry (Azure)</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X PATCH \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/private-registries/SECRET_NAME \
-</span><span style="color:#c0c5ce;">  -d '{
-</span><span style="color:#c0c5ce;">  "tenant_id": "12345678-1234-1234-1234-123456789012",
-</span><span style="color:#c0c5ce;">  "visibility": "selected",
-</span><span style="color:#c0c5ce;">  "selected_repository_ids": [
-</span><span style="color:#c0c5ce;">    1296269,
-</span><span style="color:#c0c5ce;">    1296280
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}'
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X PATCH \
+  https://api.github.com/orgs/ORG/private-registries/SECRET_NAME \
+  -d '{
+  "tenant_id": "12345678-1234-1234-1234-123456789012",
+  "visibility": "selected",
+  "selected_repository_ids": [
+    1296269,
+    1296280
+  ]
+}'
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
-<h2 id="delete-a-private-registry-for-an-organization" title="DELETE /orgs/{org}/private-registries/{secret_name} (Delete a private registry for an organization)" data-entry-type="Resource">Delete a private registry for an organization<a href="#delete-a-private-registry-for-an-organization" aria-label="Link to heading 'Delete a private registry for an organization'" data-heading-content="Delete a private registry for an organization" class="anchor"></a></h2>
-<pre style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">DELETE /orgs/{org}/private-registries/{secret_name}
-</span></code></pre>
-<p>Delete a private registry configuration at the organization-level.<br>
+<h2 title="DELETE /orgs/{org}/private-registries/{secret_name} (Delete a private registry for an organization)" data-entry-type="Resource">Delete a private registry for an organization</h2>
+<pre><code>DELETE /orgs/{org}/private-registries/{secret_name}
+</code></pre>
+<p>Delete a private registry configuration at the organization-level.
 OAuth app tokens and personal access tokens (classic) need the admin:org scope to use this endpoint.</p>
-<h3 id="parameters-5">Parameters<a href="#parameters-5" aria-label="Link to heading 'Parameters'" data-heading-content="Parameters" class="anchor"></a></h3>
-<h4 id="headers-5">Headers<a href="#headers-5" aria-label="Link to heading 'Headers'" data-heading-content="Headers" class="anchor"></a></h4>
+<h3>Parameters</h3>
+<h4>Headers</h4>
 <ul>
-<li><strong><code>accept</code></strong> (string)<br>
+<li><strong><code>accept</code></strong> (string)
 Setting to <code>application/vnd.github+json</code> is recommended.</li>
 </ul>
-<h4 id="path-and-query-parameters-5">Path and query parameters<a href="#path-and-query-parameters-5" aria-label="Link to heading 'Path and query parameters'" data-heading-content="Path and query parameters" class="anchor"></a></h4>
+<h4>Path and query parameters</h4>
 <ul>
 <li>
-<p><strong><code>org</code></strong> (string) (required)<br>
+<p><strong><code>org</code></strong> (string) (required)
 The organization name. The name is not case sensitive.</p>
 </li>
 <li>
-<p><strong><code>secret_name</code></strong> (string) (required)<br>
+<p><strong><code>secret_name</code></strong> (string) (required)
 The name of the secret.</p>
 </li>
 </ul>
-<h3 id="http-response-status-codes-5">HTTP response status codes<a href="#http-response-status-codes-5" aria-label="Link to heading 'HTTP response status codes'" data-heading-content="HTTP response status codes" class="anchor"></a></h3>
+<h3>HTTP response status codes</h3>
 <ul>
 <li>
 <p><strong>204</strong> - No Content</p>
@@ -610,12 +610,12 @@ The name of the secret.</p>
 <p><strong>404</strong> - Resource not found</p>
 </li>
 </ul>
-<h3 id="code-examples-5">Code examples<a href="#code-examples-5" aria-label="Link to heading 'Code examples'" data-heading-content="Code examples" class="anchor"></a></h3>
-<h4 id="example-3">Example<a href="#example-3" aria-label="Link to heading 'Example'" data-heading-content="Example" class="anchor"></a></h4>
+<h3>Code examples</h3>
+<h4>Example</h4>
 <p><strong>Request:</strong></p>
-<pre lang="curl" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">curl -L \
-</span><span style="color:#c0c5ce;">  -X DELETE \
-</span><span style="color:#c0c5ce;">  https://api.github.com/orgs/ORG/private-registries/SECRET_NAME
-</span></code></pre>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/private-registries/SECRET_NAME
+</code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

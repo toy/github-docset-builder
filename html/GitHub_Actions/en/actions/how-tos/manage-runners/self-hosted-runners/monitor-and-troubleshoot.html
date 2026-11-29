@@ -1,10 +1,10 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Monitoring and troubleshooting self-hosted runners</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Manage runners</a> / <a href="index.html">Self-hosted runners</a> / </nav><h1 id="monitoring-and-troubleshooting-self-hosted-runners">Monitoring and troubleshooting self-hosted runners<a href="#monitoring-and-troubleshooting-self-hosted-runners" aria-label="Link to heading 'Monitoring and troubleshooting self-hosted runners'" data-heading-content="Monitoring and troubleshooting self-hosted runners" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Monitoring and troubleshooting self-hosted runners</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Manage runners</a> / <a href="index.html">Self-hosted runners</a> / </nav><h1>Monitoring and troubleshooting self-hosted runners</h1>
 <p>You can monitor your self-hosted runners to view their activity and diagnose common issues.</p>
-<h2 id="checking-access-levels" title="Checking access levels" data-entry-type="Section">Checking access levels<a href="#checking-access-levels" aria-label="Link to heading 'Checking access levels'" data-heading-content="Checking access levels" class="anchor"></a></h2>
+<h2 title="Checking access levels" data-entry-type="Section">Checking access levels</h2>
 <p>You may not be able to create a self-hosted runner for an organization-owned repository.</p>
 <p>Organization owners can choose which repositories are allowed to create repository-level self-hosted runners.</p>
 <p>For more information, see <a href="https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#limiting-the-use-of-self-hosted-runners" class="external">Disabling or limiting GitHub Actions for your organization</a>.</p>
-<h2 id="checking-the-status-of-a-self-hosted-runner" title="Checking the status of a self-hosted runner" data-entry-type="Section">Checking the status of a self-hosted runner<a href="#checking-the-status-of-a-self-hosted-runner" aria-label="Link to heading 'Checking the status of a self-hosted runner'" data-heading-content="Checking the status of a self-hosted runner" class="anchor"></a></h2>
+<h2 title="Checking the status of a self-hosted runner" data-entry-type="Section">Checking the status of a self-hosted runner</h2>
 <p>A self-hosted runner can be located in either your repository, organization, or enterprise account settings on GitHub. To manage a self-hosted runner, you must have the following permissions, depending on where the self-hosted runner was added:</p>
 <ul>
 <li><strong>User repository:</strong> You must be the repository owner.</li>
@@ -28,8 +28,8 @@
 </ul>
 </li>
 </ol>
-<h2 id="troubleshooting-network-connectivity" title="Troubleshooting network connectivity" data-entry-type="Section">Troubleshooting network connectivity<a href="#troubleshooting-network-connectivity" aria-label="Link to heading 'Troubleshooting network connectivity'" data-heading-content="Troubleshooting network connectivity" class="anchor"></a></h2>
-<h3 id="checking-self-hosted-runner-network-connectivity">Checking self-hosted runner network connectivity<a href="#checking-self-hosted-runner-network-connectivity" aria-label="Link to heading 'Checking self-hosted runner network connectivity'" data-heading-content="Checking self-hosted runner network connectivity" class="anchor"></a></h3>
+<h2 title="Troubleshooting network connectivity" data-entry-type="Section">Troubleshooting network connectivity</h2>
+<h3>Checking self-hosted runner network connectivity</h3>
 <p>You can use the self-hosted runner application's <code>config</code> script with the <code>--check</code> parameter to check that a self-hosted runner can access all required network services on GitHub.</p>
 <p>In addition to <code>--check</code>, you must provide two arguments to the script:</p>
 <ul>
@@ -38,39 +38,39 @@
 </ul>
 <p>For example:</p>
 <div class="ghd-tool mac">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">./config.sh --check --url URL --pat ghp_abcd1234
-</span></code></pre>
+<pre><code class="language-shell">./config.sh --check --url URL --pat ghp_abcd1234
+</code></pre>
 </div>
 <div class="ghd-tool linux">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">./config.sh --check --url URL --pat ghp_abcd1234
-</span></code></pre>
+<pre><code class="language-shell">./config.sh --check --url URL --pat ghp_abcd1234
+</code></pre>
 </div>
 <div class="ghd-tool windows">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">config.cmd --check --url https://github.com/YOUR-ORG/YOUR-REPO --pat GHP_ABCD1234
-</span></code></pre>
+<pre><code class="language-powershell">config.cmd --check --url https://github.com/YOUR-ORG/YOUR-REPO --pat GHP_ABCD1234
+</code></pre>
 </div>
 <p>The script tests each service, and outputs either a <code>PASS</code> or <code>FAIL</code> for each one. If you have any failing checks, you can see more details on the problem in the log file for the check. The log files are located in the <code>_diag</code> directory where you installed the runner application, and the path of the log file for each check is shown in the console output of the script.</p>
 <p>If you have any failing checks, you should also verify that your self-hosted runner machine meets all the communication requirements. For more information, see <a href="../../../reference/runners/self-hosted-runners.html">Self-hosted runners reference</a>.</p>
-<h3 id="disabling-tls-certificate-verification">Disabling TLS certificate verification<a href="#disabling-tls-certificate-verification" aria-label="Link to heading 'Disabling TLS certificate verification'" data-heading-content="Disabling TLS certificate verification" class="anchor"></a></h3>
+<h3>Disabling TLS certificate verification</h3>
 <p>By default, the self-hosted runner application verifies the TLS certificate for GitHub. If you encounter network problems, you may wish to disable TLS certificate verification for testing purposes.</p>
 <p>To disable TLS certification verification in the self-hosted runner application, set the <code>GITHUB_ACTIONS_RUNNER_TLS_NO_VERIFY</code> environment variable to <code>1</code> before configuring and running the self-hosted runner application.</p>
 <div class="ghd-tool linux">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">export GITHUB_ACTIONS_RUNNER_TLS_NO_VERIFY=1
-</span><span style="color:#c0c5ce;">./config.sh --url https://github.com/YOUR-ORG/YOUR-REPO --token
-</span><span style="color:#c0c5ce;">./run.sh
-</span></code></pre>
+<pre><code class="language-shell">export GITHUB_ACTIONS_RUNNER_TLS_NO_VERIFY=1
+./config.sh --url https://github.com/YOUR-ORG/YOUR-REPO --token
+./run.sh
+</code></pre>
 </div>
 <div class="ghd-tool mac">
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">export GITHUB_ACTIONS_RUNNER_TLS_NO_VERIFY=1
-</span><span style="color:#c0c5ce;">./config.sh --url https://github.com/YOUR-ORG/YOUR-REPO --token
-</span><span style="color:#c0c5ce;">./run.sh
-</span></code></pre>
+<pre><code class="language-shell">export GITHUB_ACTIONS_RUNNER_TLS_NO_VERIFY=1
+./config.sh --url https://github.com/YOUR-ORG/YOUR-REPO --token
+./run.sh
+</code></pre>
 </div>
 <div class="ghd-tool windows">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">[Environment]::SetEnvironmentVariable('GITHUB_ACTIONS_RUNNER_TLS_NO_VERIFY', '1')
-</span><span style="color:#c0c5ce;">./config.cmd --url https://github.com/YOUR-ORG/YOUR-REPO --token
-</span><span style="color:#c0c5ce;">./run.cmd
-</span></code></pre>
+<pre><code class="language-powershell">[Environment]::SetEnvironmentVariable('GITHUB_ACTIONS_RUNNER_TLS_NO_VERIFY', '1')
+./config.cmd --url https://github.com/YOUR-ORG/YOUR-REPO --token
+./run.cmd
+</code></pre>
 </div>
 <div class="markdown-alert markdown-alert-warning">
 <p class="markdown-alert-title">Warning</p>
@@ -80,119 +80,119 @@
 <p class="markdown-alert-title">Note</p>
 <p>For GitHub-hosted larger runners using Azure private networking, see the TLS interception requirements in <a href="https://docs.github.com/en/organizations/managing-organization-settings/configuring-private-networking-for-github-hosted-runners-in-your-organization#prerequisites" class="external">Configuring private networking for GitHub-hosted runners in your organization</a>.</p>
 </div>
-<h2 id="reviewing-the-self-hosted-runner-application-log-files" title="Reviewing the self-hosted runner application log files" data-entry-type="Section">Reviewing the self-hosted runner application log files<a href="#reviewing-the-self-hosted-runner-application-log-files" aria-label="Link to heading 'Reviewing the self-hosted runner application log files'" data-heading-content="Reviewing the self-hosted runner application log files" class="anchor"></a></h2>
+<h2 title="Reviewing the self-hosted runner application log files" data-entry-type="Section">Reviewing the self-hosted runner application log files</h2>
 <p>You can monitor the status of the self-hosted runner application and its activities. Log files are kept in the <code>_diag</code> directory where you installed the runner application, and a new log is generated each time the application is started. The filename begins with <code>Runner_</code>, and is followed by a UTC timestamp of when the application was started.</p>
 <div class="markdown-alert markdown-alert-warning">
 <p class="markdown-alert-title">Warning</p>
 <p>Runner application log files for ephemeral runners must be forwarded and preserved externally for troubleshooting and diagnostic purposes. For more information about ephemeral runners and autoscaling self-hosted runners, see <a href="../../../reference/runners/self-hosted-runners.html#ephemeral-runners-for-autoscaling">Self-hosted runners reference</a>.</p>
 </div>
 <p>For detailed logs on workflow job executions, see the next section describing the <code>Worker_</code> files.</p>
-<h2 id="reviewing-a-jobs-log-file" title="Reviewing a job's log file" data-entry-type="Section">Reviewing a job's log file<a href="#reviewing-a-jobs-log-file" aria-label="Link to heading 'Reviewing a job's log file'" data-heading-content="Reviewing a job's log file" class="anchor"></a></h2>
+<h2 title="Reviewing a job's log file" data-entry-type="Section">Reviewing a job's log file</h2>
 <p>The self-hosted runner application creates a detailed log file for each job that it processes. These files are stored in the <code>_diag</code> directory where you installed the runner application, and the filename begins with <code>Worker_</code>.</p>
 <div class="ghd-tool linux">
-<h2 id="using-journalctl-to-check-the-self-hosted-runner-application-service" title="Using journalctl to check the self-hosted runner application service" data-entry-type="Section">Using journalctl to check the self-hosted runner application service<a href="#using-journalctl-to-check-the-self-hosted-runner-application-service" aria-label="Link to heading 'Using journalctl to check the self-hosted runner application service'" data-heading-content="Using journalctl to check the self-hosted runner application service" class="anchor"></a></h2>
+<h2 title="Using journalctl to check the self-hosted runner application service" data-entry-type="Section">Using journalctl to check the self-hosted runner application service</h2>
 <p>For Linux-based self-hosted runners running the application using a service, you can use <code>journalctl</code> to monitor their real-time activity. The default systemd-based service uses the following naming convention: <code>actions.runner.&lt;org&gt;-&lt;repo&gt;.&lt;runnerName&gt;.service</code>. This name is truncated if it exceeds 80 characters, so the preferred way of finding the service's name is by checking the <em>.service</em> file. For example:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">$ cat ~/actions-runner/.service
-</span><span style="color:#c0c5ce;">actions.runner.octo-org-octo-repo.runner01.service
-</span></code></pre>
+<pre><code class="language-shell">$ cat ~/actions-runner/.service
+actions.runner.octo-org-octo-repo.runner01.service
+</code></pre>
 <p>If this fails due to the service being installed elsewhere, you can find the service name in the list of running services. For example, on most Linux systems you can use the <code>systemctl</code> command:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">$ systemctl --type=service | grep actions.runner
-</span><span style="color:#c0c5ce;">actions.runner.octo-org-octo-repo.hostname.service loaded active running GitHub Actions Runner (octo-org-octo-repo.hostname)
-</span></code></pre>
+<pre><code class="language-shell">$ systemctl --type=service | grep actions.runner
+actions.runner.octo-org-octo-repo.hostname.service loaded active running GitHub Actions Runner (octo-org-octo-repo.hostname)
+</code></pre>
 <p>You can use <code>journalctl</code> to monitor the real-time activity of the self-hosted runner:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">sudo journalctl -u actions.runner.octo-org-octo-repo.runner01.service -f
-</span></code></pre>
+<pre><code class="language-shell">sudo journalctl -u actions.runner.octo-org-octo-repo.runner01.service -f
+</code></pre>
 <p>In this example output, you can see <code>runner01</code> start, receive a job named <code>testAction</code>, and then display the resulting status:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">Feb 11 14:57:07 runner01 runsvc.sh[962]: Starting Runner listener with startup type: service
-</span><span style="color:#c0c5ce;">Feb 11 14:57:07 runner01 runsvc.sh[962]: Started listener process
-</span><span style="color:#c0c5ce;">Feb 11 14:57:07 runner01 runsvc.sh[962]: Started running service
-</span><span style="color:#c0c5ce;">Feb 11 14:57:16 runner01 runsvc.sh[962]: √ Connected to GitHub
-</span><span style="color:#c0c5ce;">Feb 11 14:57:17 runner01 runsvc.sh[962]: 2020-02-11 14:57:17Z: Listening for Jobs
-</span><span style="color:#c0c5ce;">Feb 11 16:06:54 runner01 runsvc.sh[962]: 2020-02-11 16:06:54Z: Running job: testAction
-</span><span style="color:#c0c5ce;">Feb 11 16:07:10 runner01 runsvc.sh[962]: 2020-02-11 16:07:10Z: Job testAction completed with result: Succeeded
-</span></code></pre>
-<p>To view the <code>systemd</code> configuration, you can locate the service file here: <code>/etc/systemd/system/actions.runner.&lt;org&gt;-&lt;repo&gt;.&lt;runnerName&gt;.service</code>.<br>
+<pre><code class="language-shell">Feb 11 14:57:07 runner01 runsvc.sh[962]: Starting Runner listener with startup type: service
+Feb 11 14:57:07 runner01 runsvc.sh[962]: Started listener process
+Feb 11 14:57:07 runner01 runsvc.sh[962]: Started running service
+Feb 11 14:57:16 runner01 runsvc.sh[962]: √ Connected to GitHub
+Feb 11 14:57:17 runner01 runsvc.sh[962]: 2020-02-11 14:57:17Z: Listening for Jobs
+Feb 11 16:06:54 runner01 runsvc.sh[962]: 2020-02-11 16:06:54Z: Running job: testAction
+Feb 11 16:07:10 runner01 runsvc.sh[962]: 2020-02-11 16:07:10Z: Job testAction completed with result: Succeeded
+</code></pre>
+<p>To view the <code>systemd</code> configuration, you can locate the service file here: <code>/etc/systemd/system/actions.runner.&lt;org&gt;-&lt;repo&gt;.&lt;runnerName&gt;.service</code>.
 If you want to customize the self-hosted runner application service, do not directly modify this file. Follow the instructions described in <a href="configure-the-application.html#customizing-the-self-hosted-runner-service">Configuring the self-hosted runner application as a service</a>.</p>
 </div>
 <div class="ghd-tool mac">
-<h2 id="using-launchd-to-check-the-self-hosted-runner-application-service" title="Using launchd to check the self-hosted runner application service" data-entry-type="Section">Using <code>launchd</code> to check the self-hosted runner application service<a href="#using-launchd-to-check-the-self-hosted-runner-application-service" aria-label="Link to heading 'Using launchd to check the self-hosted runner application service'" data-heading-content="Using launchd to check the self-hosted runner application service" class="anchor"></a></h2>
+<h2 title="Using launchd to check the self-hosted runner application service" data-entry-type="Section">Using <code>launchd</code> to check the self-hosted runner application service</h2>
 <p>For macOS-based self-hosted runners running the application as a service, you can use <code>launchctl</code> to monitor their real-time activity. The default launchd-based service uses the following naming convention: <code>actions.runner.&lt;org&gt;-&lt;repo&gt;.&lt;runnerName&gt;</code>. This name is truncated if it exceeds 80 characters, so the preferred way of finding the service's name is by checking the <em>.service</em> file in the runner directory:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">% cat ~/actions-runner/.service
-</span><span style="color:#c0c5ce;">/Users/exampleUsername/Library/LaunchAgents/actions.runner.octo-org-octo-repo.runner01.plist
-</span></code></pre>
+<pre><code class="language-shell">% cat ~/actions-runner/.service
+/Users/exampleUsername/Library/LaunchAgents/actions.runner.octo-org-octo-repo.runner01.plist
+</code></pre>
 <p>The <code>svc.sh</code> script uses <code>launchctl</code> to check whether the application is running. For example:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">$ ./svc.sh status
-</span><span style="color:#c0c5ce;">status actions.runner.example.runner01:
-</span><span style="color:#c0c5ce;">/Users/exampleUsername/Library/LaunchAgents/actions.runner.example.runner01.plist
-</span><span style="color:#c0c5ce;">Started:
-</span><span style="color:#c0c5ce;">379 0 actions.runner.example.runner01
-</span></code></pre>
+<pre><code class="language-shell">$ ./svc.sh status
+status actions.runner.example.runner01:
+/Users/exampleUsername/Library/LaunchAgents/actions.runner.example.runner01.plist
+Started:
+379 0 actions.runner.example.runner01
+</code></pre>
 <p>The resulting output includes the process ID and the name of the application’s <code>launchd</code> service.</p>
-<p>To view the <code>launchd</code> configuration, you can locate the service file here: <code>/Users/exampleUsername/Library/LaunchAgents/actions.runner.&lt;repoName&gt;.&lt;runnerName&gt;.service</code>.<br>
+<p>To view the <code>launchd</code> configuration, you can locate the service file here: <code>/Users/exampleUsername/Library/LaunchAgents/actions.runner.&lt;repoName&gt;.&lt;runnerName&gt;.service</code>.
 If you want to customize the self-hosted runner application service, do not directly modify this file. Follow the instructions described in <a href="configure-the-application.html#customizing-the-self-hosted-runner-service">Configuring the self-hosted runner application as a service</a>.</p>
 </div>
 <div class="ghd-tool windows">
-<h2 id="using-powershell-to-check-the-self-hosted-runner-application-service" title="Using PowerShell to check the self-hosted runner application service" data-entry-type="Section">Using PowerShell to check the self-hosted runner application service<a href="#using-powershell-to-check-the-self-hosted-runner-application-service" aria-label="Link to heading 'Using PowerShell to check the self-hosted runner application service'" data-heading-content="Using PowerShell to check the self-hosted runner application service" class="anchor"></a></h2>
+<h2 title="Using PowerShell to check the self-hosted runner application service" data-entry-type="Section">Using PowerShell to check the self-hosted runner application service</h2>
 <p>For Windows-based self-hosted runners running the application as a service, you can use PowerShell to monitor their real-time activity. The service uses the naming convention <code>GitHub Actions Runner (&lt;org&gt;-&lt;repo&gt;.&lt;runnerName&gt;)</code>. You can also find the service's name by checking the <em>.service</em> file in the runner directory:</p>
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PS C:\actions-runner&gt; Get-Content .service
-</span><span style="color:#c0c5ce;">actions.runner.octo-org-octo-repo.runner01.service
-</span></code></pre>
+<pre><code class="language-powershell">PS C:\actions-runner&gt; Get-Content .service
+actions.runner.octo-org-octo-repo.runner01.service
+</code></pre>
 <p>You can view the status of the runner in the Windows <em>Services</em> application (<code>services.msc</code>). You can also use PowerShell to check whether the service is running:</p>
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PS C:\actions-runner&gt; Get-Service "actions.runner.octo-org-octo-repo.runner01.service" | Select-Object Name, Status
-</span><span style="color:#c0c5ce;">Name                                                  Status
-</span><span style="color:#c0c5ce;">----                                                  ------
-</span><span style="color:#c0c5ce;">actions.runner.octo-org-octo-repo.runner01.service    Running
-</span></code></pre>
+<pre><code class="language-powershell">PS C:\actions-runner&gt; Get-Service "actions.runner.octo-org-octo-repo.runner01.service" | Select-Object Name, Status
+Name                                                  Status
+----                                                  ------
+actions.runner.octo-org-octo-repo.runner01.service    Running
+</code></pre>
 <p>You can use PowerShell to check the recent activity of the self-hosted runner. In this example output, you can see the application start, receive a job named <code>testAction</code>, and then display the resulting status:</p>
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">PS C:\actions-runner&gt; Get-EventLog -LogName Application -Source ActionsRunnerService
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">   Index Time          EntryType   Source                 InstanceID Message
-</span><span style="color:#c0c5ce;">   ----- ----          ---------   ------                 ---------- -------
-</span><span style="color:#c0c5ce;">     136 Mar 17 13:45  Information ActionsRunnerService          100 2020-03-17 13:45:48Z: Job Greeting completed with result: Succeeded
-</span><span style="color:#c0c5ce;">     135 Mar 17 13:45  Information ActionsRunnerService          100 2020-03-17 13:45:34Z: Running job: testAction
-</span><span style="color:#c0c5ce;">     134 Mar 17 13:41  Information ActionsRunnerService          100 2020-03-17 13:41:54Z: Listening for Jobs
-</span><span style="color:#c0c5ce;">     133 Mar 17 13:41  Information ActionsRunnerService          100 û Connected to GitHub
-</span><span style="color:#c0c5ce;">     132 Mar 17 13:41  Information ActionsRunnerService            0 Service started successfully.
-</span><span style="color:#c0c5ce;">     131 Mar 17 13:41  Information ActionsRunnerService          100 Starting Actions Runner listener
-</span><span style="color:#c0c5ce;">     130 Mar 17 13:41  Information ActionsRunnerService          100 Starting Actions Runner Service
-</span><span style="color:#c0c5ce;">     129 Mar 17 13:41  Information ActionsRunnerService          100 create event log trace source for actions-runner service
-</span></code></pre>
+<pre><code class="language-powershell">PS C:\actions-runner&gt; Get-EventLog -LogName Application -Source ActionsRunnerService
+
+   Index Time          EntryType   Source                 InstanceID Message
+   ----- ----          ---------   ------                 ---------- -------
+     136 Mar 17 13:45  Information ActionsRunnerService          100 2020-03-17 13:45:48Z: Job Greeting completed with result: Succeeded
+     135 Mar 17 13:45  Information ActionsRunnerService          100 2020-03-17 13:45:34Z: Running job: testAction
+     134 Mar 17 13:41  Information ActionsRunnerService          100 2020-03-17 13:41:54Z: Listening for Jobs
+     133 Mar 17 13:41  Information ActionsRunnerService          100 û Connected to GitHub
+     132 Mar 17 13:41  Information ActionsRunnerService            0 Service started successfully.
+     131 Mar 17 13:41  Information ActionsRunnerService          100 Starting Actions Runner listener
+     130 Mar 17 13:41  Information ActionsRunnerService          100 Starting Actions Runner Service
+     129 Mar 17 13:41  Information ActionsRunnerService          100 create event log trace source for actions-runner service
+</code></pre>
 </div>
-<h2 id="monitoring-the-automatic-update-process" title="Monitoring the automatic update process" data-entry-type="Section">Monitoring the automatic update process<a href="#monitoring-the-automatic-update-process" aria-label="Link to heading 'Monitoring the automatic update process'" data-heading-content="Monitoring the automatic update process" class="anchor"></a></h2>
+<h2 title="Monitoring the automatic update process" data-entry-type="Section">Monitoring the automatic update process</h2>
 <p>We recommend that you regularly check the automatic update process, as the self-hosted runner will not be able to process jobs if it falls below a certain version threshold. The self-hosted runner application automatically updates itself, but note that this process does not include any updates to the operating system or other software; you will need to separately manage these updates.</p>
 <p>You can view the update activities in the <code>Runner_</code> log files. For example:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">[Feb 12 12:37:07 INFO SelfUpdater] An update is available.
-</span></code></pre>
+<pre><code class="language-shell">[Feb 12 12:37:07 INFO SelfUpdater] An update is available.
+</code></pre>
 <p>In addition, you can find more information in the <em>SelfUpdate</em> log files located in the <code>_diag</code> directory where you installed the runner application.</p>
 <div class="ghd-tool linux">
-<h2 id="troubleshooting-containers-in-self-hosted-runners" title="Troubleshooting containers in self-hosted runners" data-entry-type="Section">Troubleshooting containers in self-hosted runners<a href="#troubleshooting-containers-in-self-hosted-runners" aria-label="Link to heading 'Troubleshooting containers in self-hosted runners'" data-heading-content="Troubleshooting containers in self-hosted runners" class="anchor"></a></h2>
-<h3 id="checking-that-docker-is-installed">Checking that Docker is installed<a href="#checking-that-docker-is-installed" aria-label="Link to heading 'Checking that Docker is installed'" data-heading-content="Checking that Docker is installed" class="anchor"></a></h3>
+<h2 title="Troubleshooting containers in self-hosted runners" data-entry-type="Section">Troubleshooting containers in self-hosted runners</h2>
+<h3>Checking that Docker is installed</h3>
 <p>If your jobs require containers, then the self-hosted runner must be Linux-based and needs to have Docker installed. Check that your self-hosted runner has Docker installed and that the service is running.</p>
 <p>You can use <code>systemctl</code> to check the service status:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">$ sudo systemctl is-active docker.service
-</span><span style="color:#c0c5ce;">active
-</span></code></pre>
+<pre><code class="language-shell">$ sudo systemctl is-active docker.service
+active
+</code></pre>
 <p>If Docker is not installed, then dependent actions will fail with the following errors:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">[2020-02-13 16:56:10Z INFO DockerCommandManager] Which: 'docker'
-</span><span style="color:#c0c5ce;">[2020-02-13 16:56:10Z INFO DockerCommandManager] Not found.
-</span><span style="color:#c0c5ce;">[2020-02-13 16:56:10Z ERR  StepsRunner] Caught exception from step: System.IO.FileNotFoundException: File not found: 'docker'
-</span></code></pre>
-<h3 id="checking-the-docker-permissions">Checking the Docker permissions<a href="#checking-the-docker-permissions" aria-label="Link to heading 'Checking the Docker permissions'" data-heading-content="Checking the Docker permissions" class="anchor"></a></h3>
+<pre><code class="language-shell">[2020-02-13 16:56:10Z INFO DockerCommandManager] Which: 'docker'
+[2020-02-13 16:56:10Z INFO DockerCommandManager] Not found.
+[2020-02-13 16:56:10Z ERR  StepsRunner] Caught exception from step: System.IO.FileNotFoundException: File not found: 'docker'
+</code></pre>
+<h3>Checking the Docker permissions</h3>
 <p>If your job fails with the following error:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">dial unix /var/run/docker.sock: connect: permission denied
-</span></code></pre>
+<pre><code class="language-shell">dial unix /var/run/docker.sock: connect: permission denied
+</code></pre>
 <p>Check that the self-hosted runner's service account has permission to use the Docker service. You can identify this account by checking the configuration of the self-hosted runner in <code>systemd</code>. For example:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">$ sudo systemctl show -p User actions.runner.octo-org-octo-repo.runner01.service
-</span><span style="color:#c0c5ce;">User=runner-user
-</span></code></pre>
+<pre><code class="language-shell">$ sudo systemctl show -p User actions.runner.octo-org-octo-repo.runner01.service
+User=runner-user
+</code></pre>
 </div>
-<h3 id="checking-which-docker-engine-is-installed-on-the-runner">Checking which Docker engine is installed on the runner<a href="#checking-which-docker-engine-is-installed-on-the-runner" aria-label="Link to heading 'Checking which Docker engine is installed on the runner'" data-heading-content="Checking which Docker engine is installed on the runner" class="anchor"></a></h3>
+<h3>Checking which Docker engine is installed on the runner</h3>
 <p>If your build fails with the following error:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">Error: Input required and not supplied: java-version
-</span></code></pre>
+<pre><code class="language-shell">Error: Input required and not supplied: java-version
+</code></pre>
 <p>Check which Docker engine is installed on your self-hosted runner. To pass the inputs of an action into the Docker container, the runner uses environment variables that might contain dashes as part of their names. The action may not be able to get the inputs if the Docker engine is not a binary executable, but is instead a shell wrapper or a link (for example, a Docker engine installed on Linux using <code>snap</code>). To address this error, configure your self-hosted runner to use a different Docker engine.</p>
 <p>To check if your Docker engine was installed using <code>snap</code>, use the <code>which</code> command. In the following example, the Docker engine was installed using <code>snap</code>:</p>
-<pre lang="shell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">$ which docker
-</span><span style="color:#c0c5ce;">/snap/bin/docker
-</span></code></pre>
+<pre><code class="language-shell">$ which docker
+/snap/bin/docker
+</code></pre>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

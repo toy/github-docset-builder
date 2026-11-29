@@ -1,16 +1,16 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Workflow commands for GitHub Actions</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Reference</a> / <a href="index.html">Workflows and actions</a> / </nav><h1 id="workflow-commands-for-github-actions">Workflow commands for GitHub Actions<a href="#workflow-commands-for-github-actions" aria-label="Link to heading 'Workflow commands for GitHub Actions'" data-heading-content="Workflow commands for GitHub Actions" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Workflow commands for GitHub Actions</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Reference</a> / <a href="index.html">Workflows and actions</a> / </nav><h1>Workflow commands for GitHub Actions</h1>
 <p>You can use workflow commands when running shell commands in a workflow or in an action's code.</p>
-<h2 id="about-workflow-commands" title="About workflow commands" data-entry-type="Section">About workflow commands<a href="#about-workflow-commands" aria-label="Link to heading 'About workflow commands'" data-heading-content="About workflow commands" class="anchor"></a></h2>
+<h2 title="About workflow commands" data-entry-type="Section">About workflow commands</h2>
 <p>Actions can communicate with the runner machine to set environment variables, output values used by other actions, add debug messages to the output logs, and other tasks.</p>
 <p>Most workflow commands use the <code>echo</code> command in a specific format, while others are invoked by writing to a file. For more information, see <a href="#environment-files">Environment files</a>.</p>
-<h3 id="example-of-a-workflow-command">Example of a workflow command<a href="#example-of-a-workflow-command" aria-label="Link to heading 'Example of a workflow command'" data-heading-content="Example of a workflow command" class="anchor"></a></h3>
+<h3>Example of a workflow command</h3>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">::workflow-command parameter1={data},parameter2={data}::{command value}</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "::workflow-command parameter1={data},parameter2={data}::{command value}"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">Write-Output "::workflow-command parameter1={data},parameter2={data}::{command value}"
-</span></code></pre>
+<pre><code class="language-powershell">Write-Output "::workflow-command parameter1={data},parameter2={data}::{command value}"
+</code></pre>
 </div>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
@@ -20,372 +20,193 @@
 <p class="markdown-alert-title">Warning</p>
 <p>If you are using Command Prompt, omit double quote characters (<code>"</code>) when using workflow commands.</p>
 </div>
-<h2 id="using-workflow-commands-to-access-toolkit-functions" title="Using workflow commands to access toolkit functions" data-entry-type="Section">Using workflow commands to access toolkit functions<a href="#using-workflow-commands-to-access-toolkit-functions" aria-label="Link to heading 'Using workflow commands to access toolkit functions'" data-heading-content="Using workflow commands to access toolkit functions" class="anchor"></a></h2>
+<h2 title="Using workflow commands to access toolkit functions" data-entry-type="Section">Using workflow commands to access toolkit functions</h2>
 <p>The <a href="https://github.com/actions/toolkit" class="external">actions/toolkit</a> includes a number of functions that can be executed as workflow commands. Use the <code>::</code> syntax to run the workflow commands within your YAML file; these commands are then sent to the runner over <code>stdout</code>.</p>
 <p>For example, instead of using code to create an error annotation, as below:</p>
-<pre lang="javascript" style="background-color:#2b303b;"><code><span style="color:#bf616a;">core</span><span style="color:#c0c5ce;">.</span><span style="color:#8fa1b3;">error</span><span style="color:#c0c5ce;">('</span><span style="color:#a3be8c;">Missing semicolon</span><span style="color:#c0c5ce;">', {file: '</span><span style="color:#a3be8c;">app.js</span><span style="color:#c0c5ce;">', startLine: </span><span style="color:#d08770;">1</span><span style="color:#c0c5ce;">})
-</span></code></pre>
-<h3 id="example-creating-an-annotation-for-an-error">Example: Creating an annotation for an error<a href="#example-creating-an-annotation-for-an-error" aria-label="Link to heading 'Example: Creating an annotation for an error'" data-heading-content="Example: Creating an annotation for an error" class="anchor"></a></h3>
+<pre><code class="language-javascript">core.error('Missing semicolon', {file: 'app.js', startLine: 1})
+</code></pre>
+<h3>Example: Creating an annotation for an error</h3>
 <p>You can use the <code>error</code> command in your workflow to create the same error annotation:</p>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Create annotation for build error
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "::error file=app.js,line=1::Missing semicolon"
-</span></code></pre>
+<pre><code class="language-yaml">      - name: Create annotation for build error
+        run: echo "::error file=app.js,line=1::Missing semicolon"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Create annotation for build error
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Write-Output "::error file=app.js,line=1::Missing semicolon"
-</span></code></pre>
+<pre><code class="language-yaml">      - name: Create annotation for build error
+        run: Write-Output "::error file=app.js,line=1::Missing semicolon"
+</code></pre>
 </div>
 <p>The following table shows which toolkit functions are available within a workflow:</p>
-<table>
-<thead>
-<tr>
-<th>Toolkit function</th>
-<th>Equivalent workflow command</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>core.addPath</code></td>
-<td>Accessible using environment file <code>GITHUB_PATH</code></td>
-</tr>
-<tr>
-<td><code>core.debug</code></td>
-<td><code>debug</code></td>
-</tr>
-<tr>
-<td><code>core.notice</code></td>
-<td><code>notice</code></td>
-</tr>
-<tr>
-<td><code>core.error</code></td>
-<td><code>error</code></td>
-</tr>
-<tr>
-<td><code>core.endGroup</code></td>
-<td><code>endgroup</code></td>
-</tr>
-<tr>
-<td><code>core.exportVariable</code></td>
-<td>Accessible using environment file <code>GITHUB_ENV</code></td>
-</tr>
-<tr>
-<td><code>core.getInput</code></td>
-<td>Accessible using environment variable <code>INPUT_{NAME}</code></td>
-</tr>
-<tr>
-<td><code>core.getState</code></td>
-<td>Accessible using environment variable <code>STATE_{NAME}</code></td>
-</tr>
-<tr>
-<td><code>core.isDebug</code></td>
-<td>Accessible using environment variable <code>RUNNER_DEBUG</code></td>
-</tr>
-<tr>
-<td><code>core.summary</code></td>
-<td>Accessible using environment file <code>GITHUB_STEP_SUMMARY</code></td>
-</tr>
-<tr>
-<td><code>core.saveState</code></td>
-<td>Accessible using environment file <code>GITHUB_STATE</code></td>
-</tr>
-<tr>
-<td><code>core.setCommandEcho</code></td>
-<td><code>echo</code></td>
-</tr>
-<tr>
-<td><code>core.setFailed</code></td>
-<td>Used as a shortcut for <code>::error</code> and <code>exit 1</code></td>
-</tr>
-<tr>
-<td><code>core.setOutput</code></td>
-<td>Accessible using environment file <code>GITHUB_OUTPUT</code></td>
-</tr>
-<tr>
-<td><code>core.setSecret</code></td>
-<td><code>add-mask</code></td>
-</tr>
-<tr>
-<td><code>core.startGroup</code></td>
-<td><code>group</code></td>
-</tr>
-<tr>
-<td><code>core.warning</code></td>
-<td><code>warning</code></td>
-</tr>
-</tbody>
-</table>
-<h2 id="setting-a-debug-message" title="Setting a debug message" data-entry-type="Section">Setting a debug message<a href="#setting-a-debug-message" aria-label="Link to heading 'Setting a debug message'" data-heading-content="Setting a debug message" class="anchor"></a></h2>
+<p>| Toolkit function      | Equivalent workflow command                             |
+| --------------------- | ------------------------------------------------------- |
+| <code>core.addPath</code>        | Accessible using environment file <code>GITHUB_PATH</code>         |
+| <code>core.debug</code>          | <code>debug</code>                                                 |
+| <code>core.notice</code>         | <code>notice</code>                                                |
+| <code>core.error</code>          | <code>error</code>                                                 |
+| <code>core.endGroup</code>       | <code>endgroup</code>                                              |
+| <code>core.exportVariable</code> | Accessible using environment file <code>GITHUB_ENV</code>          |
+| <code>core.getInput</code>       | Accessible using environment variable <code>INPUT_{NAME}</code>    |
+| <code>core.getState</code>       | Accessible using environment variable <code>STATE_{NAME}</code>    |
+| <code>core.isDebug</code>        | Accessible using environment variable <code>RUNNER_DEBUG</code>    |
+| <code>core.summary</code>        | Accessible using environment file <code>GITHUB_STEP_SUMMARY</code> |
+| <code>core.saveState</code>      | Accessible using environment file <code>GITHUB_STATE</code>        |
+| <code>core.setCommandEcho</code> | <code>echo</code>                                                  |
+| <code>core.setFailed</code>      | Used as a shortcut for <code>::error</code> and <code>exit 1</code>           |
+| <code>core.setOutput</code>      | Accessible using environment file <code>GITHUB_OUTPUT</code>       |
+| <code>core.setSecret</code>      | <code>add-mask</code>                                              |
+| <code>core.startGroup</code>     | <code>group</code>                                                 |
+| <code>core.warning</code>        | <code>warning</code>                                               |</p>
+<h2 title="Setting a debug message" data-entry-type="Section">Setting a debug message</h2>
 <p>Prints a debug message to the log. You must create a secret named <code>ACTIONS_STEP_DEBUG</code> with the value <code>true</code> to see the debug messages set by this command in the log. For more information, see <a href="../../how-tos/monitor-workflows/enable-debug-logging.html">Enabling debug logging</a>.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">::debug::{message}
-</span></code></pre>
-<h3 id="example-setting-a-debug-message">Example: Setting a debug message<a href="#example-setting-a-debug-message" aria-label="Link to heading 'Example: Setting a debug message'" data-heading-content="Example: Setting a debug message" class="anchor"></a></h3>
+<pre><code class="language-text">::debug::{message}
+</code></pre>
+<h3>Example: Setting a debug message</h3>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">::debug::Set the Octocat variable</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "::debug::Set the Octocat variable"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">Write-Output "::debug::Set the Octocat variable"
-</span></code></pre>
+<pre><code class="language-powershell">Write-Output "::debug::Set the Octocat variable"
+</code></pre>
 </div>
-<h2 id="setting-a-notice-message" title="Setting a notice message" data-entry-type="Section">Setting a notice message<a href="#setting-a-notice-message" aria-label="Link to heading 'Setting a notice message'" data-heading-content="Setting a notice message" class="anchor"></a></h2>
+<h2 title="Setting a notice message" data-entry-type="Section">Setting a notice message</h2>
 <p>Creates a notice message and prints the message to the log. This message will create an annotation, which can associate the message with a particular file in your repository. Optionally, your message can specify a position within the file.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">::notice file={name},line={line},endLine={endLine},title={title}::{message}
-</span></code></pre>
-<table>
-<thead>
-<tr>
-<th align="left">Parameter</th>
-<th align="left">Value</th>
-<th align="left">Required</th>
-<th align="left">Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><code>title</code></td>
-<td align="left">Custom title</td>
-<td align="left">No</td>
-<td align="left">None</td>
-</tr>
-<tr>
-<td align="left"><code>file</code></td>
-<td align="left">Filename</td>
-<td align="left">No</td>
-<td align="left"><code>.github</code></td>
-</tr>
-<tr>
-<td align="left"><code>col</code></td>
-<td align="left">Column number, starting at 1</td>
-<td align="left">No</td>
-<td align="left">None</td>
-</tr>
-<tr>
-<td align="left"><code>endColumn</code></td>
-<td align="left">End column number</td>
-<td align="left">No</td>
-<td align="left">None</td>
-</tr>
-<tr>
-<td align="left"><code>line</code></td>
-<td align="left">Line number, starting at 1</td>
-<td align="left">No</td>
-<td align="left"><code>1</code></td>
-</tr>
-<tr>
-<td align="left"><code>endLine</code></td>
-<td align="left">End line number</td>
-<td align="left">No</td>
-<td align="left"><code>1</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="example-setting-a-notice-message">Example: Setting a notice message<a href="#example-setting-a-notice-message" aria-label="Link to heading 'Example: Setting a notice message'" data-heading-content="Example: Setting a notice message" class="anchor"></a></h3>
+<pre><code class="language-text">::notice file={name},line={line},endLine={endLine},title={title}::{message}
+</code></pre>
+<p>| Parameter   | Value                        | Required | Default   |
+| :---------- | :--------------------------- | :------- | :-------- |
+| <code>title</code>     | Custom title                 | No       | None      |
+| <code>file</code>      | Filename                     | No       | <code>.github</code> |
+| <code>col</code>       | Column number, starting at 1 | No       | None      |
+| <code>endColumn</code> | End column number            | No       | None      |
+| <code>line</code>      | Line number, starting at 1   | No       | <code>1</code>       |
+| <code>endLine</code>   | End line number              | No       | <code>1</code>       |</p>
+<h3>Example: Setting a notice message</h3>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">::notice file=app.js,line=1,col=5,endColumn=7::Missing semicolon</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "::notice file=app.js,line=1,col=5,endColumn=7::Missing semicolon"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">Write-Output "::notice file=app.js,line=1,col=5,endColumn=7,title=YOUR-TITLE::Missing semicolon"
-</span></code></pre>
+<pre><code class="language-powershell">Write-Output "::notice file=app.js,line=1,col=5,endColumn=7,title=YOUR-TITLE::Missing semicolon"
+</code></pre>
 </div>
-<h2 id="setting-a-warning-message" title="Setting a warning message" data-entry-type="Section">Setting a warning message<a href="#setting-a-warning-message" aria-label="Link to heading 'Setting a warning message'" data-heading-content="Setting a warning message" class="anchor"></a></h2>
+<h2 title="Setting a warning message" data-entry-type="Section">Setting a warning message</h2>
 <p>Creates a warning message and prints the message to the log. This message will create an annotation, which can associate the message with a particular file in your repository. Optionally, your message can specify a position within the file.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">::warning file={name},line={line},endLine={endLine},title={title}::{message}
-</span></code></pre>
-<table>
-<thead>
-<tr>
-<th align="left">Parameter</th>
-<th align="left">Value</th>
-<th align="left">Required</th>
-<th align="left">Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><code>title</code></td>
-<td align="left">Custom title</td>
-<td align="left">No</td>
-<td align="left">None</td>
-</tr>
-<tr>
-<td align="left"><code>file</code></td>
-<td align="left">Filename</td>
-<td align="left">No</td>
-<td align="left"><code>.github</code></td>
-</tr>
-<tr>
-<td align="left"><code>col</code></td>
-<td align="left">Column number, starting at 1</td>
-<td align="left">No</td>
-<td align="left">None</td>
-</tr>
-<tr>
-<td align="left"><code>endColumn</code></td>
-<td align="left">End column number</td>
-<td align="left">No</td>
-<td align="left">None</td>
-</tr>
-<tr>
-<td align="left"><code>line</code></td>
-<td align="left">Line number, starting at 1</td>
-<td align="left">No</td>
-<td align="left"><code>1</code></td>
-</tr>
-<tr>
-<td align="left"><code>endLine</code></td>
-<td align="left">End line number</td>
-<td align="left">No</td>
-<td align="left"><code>1</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="example-setting-a-warning-message">Example: Setting a warning message<a href="#example-setting-a-warning-message" aria-label="Link to heading 'Example: Setting a warning message'" data-heading-content="Example: Setting a warning message" class="anchor"></a></h3>
+<pre><code class="language-text">::warning file={name},line={line},endLine={endLine},title={title}::{message}
+</code></pre>
+<p>| Parameter   | Value                        | Required | Default   |
+| :---------- | :--------------------------- | :------- | :-------- |
+| <code>title</code>     | Custom title                 | No       | None      |
+| <code>file</code>      | Filename                     | No       | <code>.github</code> |
+| <code>col</code>       | Column number, starting at 1 | No       | None      |
+| <code>endColumn</code> | End column number            | No       | None      |
+| <code>line</code>      | Line number, starting at 1   | No       | <code>1</code>       |
+| <code>endLine</code>   | End line number              | No       | <code>1</code>       |</p>
+<h3>Example: Setting a warning message</h3>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">::warning file=app.js,line=1,col=5,endColumn=7,title=YOUR-TITLE::Missing semicolon</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "::warning file=app.js,line=1,col=5,endColumn=7,title=YOUR-TITLE::Missing semicolon"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">Write-Output "::warning file=app.js,line=1,col=5,endColumn=7,title=YOUR-TITLE::Missing semicolon"
-</span></code></pre>
+<pre><code class="language-powershell">Write-Output "::warning file=app.js,line=1,col=5,endColumn=7,title=YOUR-TITLE::Missing semicolon"
+</code></pre>
 </div>
-<h2 id="setting-an-error-message" title="Setting an error message" data-entry-type="Section">Setting an error message<a href="#setting-an-error-message" aria-label="Link to heading 'Setting an error message'" data-heading-content="Setting an error message" class="anchor"></a></h2>
+<h2 title="Setting an error message" data-entry-type="Section">Setting an error message</h2>
 <p>Creates an error message and prints the message to the log. This message will create an annotation, which can associate the message with a particular file in your repository. Optionally, your message can specify a position within the file.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">::error file={name},line={line},endLine={endLine},title={title}::{message}
-</span></code></pre>
-<table>
-<thead>
-<tr>
-<th align="left">Parameter</th>
-<th align="left">Value</th>
-<th align="left">Required</th>
-<th align="left">Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><code>title</code></td>
-<td align="left">Custom title</td>
-<td align="left">No</td>
-<td align="left">None</td>
-</tr>
-<tr>
-<td align="left"><code>file</code></td>
-<td align="left">Filename</td>
-<td align="left">No</td>
-<td align="left"><code>.github</code></td>
-</tr>
-<tr>
-<td align="left"><code>col</code></td>
-<td align="left">Column number, starting at 1</td>
-<td align="left">No</td>
-<td align="left">None</td>
-</tr>
-<tr>
-<td align="left"><code>endColumn</code></td>
-<td align="left">End column number</td>
-<td align="left">No</td>
-<td align="left">None</td>
-</tr>
-<tr>
-<td align="left"><code>line</code></td>
-<td align="left">Line number, starting at 1</td>
-<td align="left">No</td>
-<td align="left"><code>1</code></td>
-</tr>
-<tr>
-<td align="left"><code>endLine</code></td>
-<td align="left">End line number</td>
-<td align="left">No</td>
-<td align="left"><code>1</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="example-setting-an-error-message">Example: Setting an error message<a href="#example-setting-an-error-message" aria-label="Link to heading 'Example: Setting an error message'" data-heading-content="Example: Setting an error message" class="anchor"></a></h3>
+<pre><code class="language-text">::error file={name},line={line},endLine={endLine},title={title}::{message}
+</code></pre>
+<p>| Parameter   | Value                        | Required | Default   |
+| :---------- | :--------------------------- | :------- | :-------- |
+| <code>title</code>     | Custom title                 | No       | None      |
+| <code>file</code>      | Filename                     | No       | <code>.github</code> |
+| <code>col</code>       | Column number, starting at 1 | No       | None      |
+| <code>endColumn</code> | End column number            | No       | None      |
+| <code>line</code>      | Line number, starting at 1   | No       | <code>1</code>       |
+| <code>endLine</code>   | End line number              | No       | <code>1</code>       |</p>
+<h3>Example: Setting an error message</h3>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">::error file=app.js,line=1,col=5,endColumn=7,title=YOUR-TITLE::Missing semicolon</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "::error file=app.js,line=1,col=5,endColumn=7,title=YOUR-TITLE::Missing semicolon"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">Write-Output "::error file=app.js,line=1,col=5,endColumn=7,title=YOUR-TITLE::Missing semicolon"
-</span></code></pre>
+<pre><code class="language-powershell">Write-Output "::error file=app.js,line=1,col=5,endColumn=7,title=YOUR-TITLE::Missing semicolon"
+</code></pre>
 </div>
-<h2 id="grouping-log-lines" title="Grouping log lines" data-entry-type="Section">Grouping log lines<a href="#grouping-log-lines" aria-label="Link to heading 'Grouping log lines'" data-heading-content="Grouping log lines" class="anchor"></a></h2>
+<h2 title="Grouping log lines" data-entry-type="Section">Grouping log lines</h2>
 <p>Creates an expandable group in the log. To create a group, use the <code>group</code> command and specify a <code>title</code>. Anything you print to the log between the <code>group</code> and <code>endgroup</code> commands is nested inside an expandable entry in the log.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">::group::{title}
-</span><span style="color:#c0c5ce;">::endgroup::
-</span></code></pre>
-<h3 id="example-grouping-log-lines">Example: Grouping log lines<a href="#example-grouping-log-lines" aria-label="Link to heading 'Example: Grouping log lines'" data-heading-content="Example: Grouping log lines" class="anchor"></a></h3>
+<pre><code class="language-text">::group::{title}
+::endgroup::
+</code></pre>
+<h3>Example: Grouping log lines</h3>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">bash-example</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Group of log lines
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">            echo "::group::My title"
-</span><span style="color:#a3be8c;">            echo "Inside group"
-</span><span style="color:#a3be8c;">            echo "::endgroup::"
-</span></code></pre>
+<pre><code class="language-yaml">jobs:
+  bash-example:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Group of log lines
+        run: |
+            echo "::group::My title"
+            echo "Inside group"
+            echo "::endgroup::"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">powershell-example</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">windows-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Group of log lines
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">            Write-Output "::group::My title"
-</span><span style="color:#a3be8c;">            Write-Output "Inside group"
-</span><span style="color:#a3be8c;">            Write-Output "::endgroup::"
-</span></code></pre>
+<pre><code class="language-yaml">jobs:
+  powershell-example:
+    runs-on: windows-latest
+    steps:
+      - name: Group of log lines
+        run: |
+            Write-Output "::group::My title"
+            Write-Output "Inside group"
+            Write-Output "::endgroup::"
+</code></pre>
 </div>
 <p><img src="../../../..//assets/images/help/actions/actions-log-group.png" alt="Screenshot of the log for the workflow step. The second line, &quot;My title&quot;, is an expanded group. The next line, &quot;Inside group&quot;, is indented below."></p>
-<h2 id="masking-a-value-in-a-log" title="Masking a value in a log" data-entry-type="Section">Masking a value in a log<a href="#masking-a-value-in-a-log" aria-label="Link to heading 'Masking a value in a log'" data-heading-content="Masking a value in a log" class="anchor"></a></h2>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">::add-mask::{value}
-</span></code></pre>
+<h2 title="Masking a value in a log" data-entry-type="Section">Masking a value in a log</h2>
+<pre><code class="language-text">::add-mask::{value}
+</code></pre>
 <p>Masking a value prevents a string or variable from being printed in the log. Each masked word separated by whitespace is replaced with the <code>*</code> character. You can use an environment variable or string for the mask's <code>value</code>. This must be done once per value per job. When you mask a value, it is treated as a secret and will be redacted on the runner. For example, after you mask a value, you won't be able to set that value as an output.</p>
-<h3 id="example-masking-a-string">Example: Masking a string<a href="#example-masking-a-string" aria-label="Link to heading 'Example: Masking a string'" data-heading-content="Example: Masking a string" class="anchor"></a></h3>
+<h3>Example: Masking a string</h3>
 <p>When you print <code>"Mona The Octocat"</code> in the log, you'll see <code>"***"</code>.</p>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">::add-mask::Mona The Octocat</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "::add-mask::Mona The Octocat"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">Write-Output "::add-mask::Mona The Octocat"
-</span></code></pre>
+<pre><code class="language-powershell">Write-Output "::add-mask::Mona The Octocat"
+</code></pre>
 </div>
 <div class="markdown-alert markdown-alert-warning">
 <p class="markdown-alert-title">Warning</p>
 <p>Make sure you register the secret with 'add-mask' before outputting it in the build logs or using it in any other workflow commands.</p>
 </div>
-<h3 id="example-masking-an-environment-variable">Example: Masking an environment variable<a href="#example-masking-an-environment-variable" aria-label="Link to heading 'Example: Masking an environment variable'" data-heading-content="Example: Masking an environment variable" class="anchor"></a></h3>
+<h3>Example: Masking an environment variable</h3>
 <p>When you print the variable <code>MY_NAME</code> or the value <code>"Mona The Octocat"</code> in the log, you'll see <code>"***"</code> instead of <code>"Mona The Octocat"</code>.</p>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">bash-example</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">MY_NAME</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">Mona The Octocat</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bash-version
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "::add-mask::$MY_NAME"
-</span></code></pre>
+<pre><code class="language-yaml">jobs:
+  bash-example:
+    runs-on: ubuntu-latest
+    env:
+      MY_NAME: "Mona The Octocat"
+    steps:
+      - name: bash-version
+        run: echo "::add-mask::$MY_NAME"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">powershell-example</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">windows-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">MY_NAME</span><span style="color:#c0c5ce;">: "</span><span style="color:#a3be8c;">Mona The Octocat</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">powershell-version
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Write-Output "::add-mask::$env:MY_NAME"
-</span></code></pre>
+<pre><code class="language-yaml">jobs:
+  powershell-example:
+    runs-on: windows-latest
+    env:
+      MY_NAME: "Mona The Octocat"
+    steps:
+      - name: powershell-version
+        run: Write-Output "::add-mask::$env:MY_NAME"
+</code></pre>
 </div>
-<h3 id="example-masking-a-generated-output-within-a-single-job">Example: Masking a generated output within a single job<a href="#example-masking-a-generated-output-within-a-single-job" aria-label="Link to heading 'Example: Masking a generated output within a single job'" data-heading-content="Example: Masking a generated output within a single job" class="anchor"></a></h3>
+<h3>Example: Masking a generated output within a single job</h3>
 <p>If you do not need to pass your secret from one job to another job, you can:</p>
 <ol>
 <li>Generate the secret (without outputting it).</li>
@@ -393,254 +214,254 @@
 <li>Use <code>GITHUB_OUTPUT</code> to make the secret available to other steps within the job.</li>
 </ol>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">push
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">generate-a-secret-output</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">sets-a-secret
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Generate, mask, and output a secret
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          the_secret=$((RANDOM))
-</span><span style="color:#a3be8c;">          echo "::add-mask::$the_secret"
-</span><span style="color:#a3be8c;">          echo "secret-number=$the_secret" &gt;&gt; "$GITHUB_OUTPUT"
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Use that secret output (protected by a mask)
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          echo "the secret number is ${{ steps.sets-a-secret.outputs.secret-number }}"
-</span></code></pre>
+<pre><code class="language-yaml">on: push
+jobs:
+  generate-a-secret-output:
+    runs-on: ubuntu-latest
+    steps:
+      - id: sets-a-secret
+        name: Generate, mask, and output a secret
+        run: |
+          the_secret=$((RANDOM))
+          echo "::add-mask::$the_secret"
+          echo "secret-number=$the_secret" &gt;&gt; "$GITHUB_OUTPUT"
+      - name: Use that secret output (protected by a mask)
+        run: |
+          echo "the secret number is ${{ steps.sets-a-secret.outputs.secret-number }}"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">push
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">generate-a-secret-output</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">sets-a-secret
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Generate, mask, and output a secret
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">pwsh
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          Set-Variable -Name TheSecret -Value (Get-Random)
-</span><span style="color:#a3be8c;">          Write-Output "::add-mask::$TheSecret"
-</span><span style="color:#a3be8c;">          "secret-number=$TheSecret" &gt;&gt; $env:GITHUB_OUTPUT
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Use that secret output (protected by a mask)
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">pwsh
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          Write-Output "the secret number is ${{ steps.sets-a-secret.outputs.secret-number }}"
-</span></code></pre>
+<pre><code class="language-yaml">on: push
+jobs:
+  generate-a-secret-output:
+    runs-on: ubuntu-latest
+    steps:
+      - id: sets-a-secret
+        name: Generate, mask, and output a secret
+        shell: pwsh
+        run: |
+          Set-Variable -Name TheSecret -Value (Get-Random)
+          Write-Output "::add-mask::$TheSecret"
+          "secret-number=$TheSecret" &gt;&gt; $env:GITHUB_OUTPUT
+      - name: Use that secret output (protected by a mask)
+        shell: pwsh
+        run: |
+          Write-Output "the secret number is ${{ steps.sets-a-secret.outputs.secret-number }}"
+</code></pre>
 </div>
-<h3 id="example-masking-and-passing-a-secret-between-jobs-or-workflows">Example: Masking and passing a secret between jobs or workflows<a href="#example-masking-and-passing-a-secret-between-jobs-or-workflows" aria-label="Link to heading 'Example: Masking and passing a secret between jobs or workflows'" data-heading-content="Example: Masking and passing a secret between jobs or workflows" class="anchor"></a></h3>
+<h3>Example: Masking and passing a secret between jobs or workflows</h3>
 <p>If you want to pass a masked secret between jobs or workflows, you should store the secret in a store and then retrieve it in the subsequent job or workflow.</p>
-<h4 id="setup">Setup<a href="#setup" aria-label="Link to heading 'Setup'" data-heading-content="Setup" class="anchor"></a></h4>
+<h4>Setup</h4>
 <ol>
 <li>Set up a secret store to store the secret that you will generate during your workflow. For example, Vault.</li>
 <li>Generate a key for reading and writing to that secret store. Store the key as a repository secret. In the following example workflow, the secret name is <code>SECRET_STORE_CREDENTIALS</code>. For more information, see <a href="../../how-tos/write-workflows/choose-what-workflows-do/use-secrets.html">Using secrets in GitHub Actions</a>.</li>
 </ol>
-<h4 id="workflow">Workflow<a href="#workflow" aria-label="Link to heading 'Workflow'" data-heading-content="Workflow" class="anchor"></a></h4>
+<h4>Workflow</h4>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>This workflow uses an imaginary secret store, <code>secret-store</code>, which has imaginary commands <code>store-secret</code> and <code>retrieve-secret</code>. <code>some/secret-store@ 27b31702a0e7fc50959f5ad993c78deac1bdfc29</code> is an imaginary action that installs the <code>secret-store</code> application and configures it to connect to an <code>instance</code> with <code>credentials</code>.</p>
 </div>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">push
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">secret-generator</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">outputs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">handle</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ steps.generate-secret.outputs.handle }}
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">some/secret-store@27b31702a0e7fc50959f5ad993c78deac1bdfc29
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">credentials</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.SECRET_STORE_CREDENTIALS }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">instance</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.SECRET_STORE_INSTANCE }}
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">generate secret
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">generate-secret
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bash
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">        GENERATED_SECRET=$((RANDOM))
-</span><span style="color:#a3be8c;">        echo "::add-mask::$GENERATED_SECRET"
-</span><span style="color:#a3be8c;">        SECRET_HANDLE=$(secret-store store-secret "$GENERATED_SECRET")
-</span><span style="color:#a3be8c;">        echo "handle=$SECRET_HANDLE" &gt;&gt; "$GITHUB_OUTPUT"
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">secret-consumer</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">macos-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">needs</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">secret-generator
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">some/secret-store@27b31702a0e7fc50959f5ad993c78deac1bdfc29
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">credentials</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.SECRET_STORE_CREDENTIALS }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">instance</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.SECRET_STORE_INSTANCE }}
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">use secret
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">bash
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">        SECRET_HANDLE="${{ needs.secret-generator.outputs.handle }}"
-</span><span style="color:#a3be8c;">        RETRIEVED_SECRET=$(secret-store retrieve-secret "$SECRET_HANDLE")
-</span><span style="color:#a3be8c;">        echo "::add-mask::$RETRIEVED_SECRET"
-</span><span style="color:#a3be8c;">        echo "We retrieved our masked secret: $RETRIEVED_SECRET"
-</span></code></pre>
+<pre><code class="language-yaml">on: push
+
+jobs:
+  secret-generator:
+    runs-on: ubuntu-latest
+    outputs:
+      handle: ${{ steps.generate-secret.outputs.handle }}
+    steps:
+    - uses: some/secret-store@27b31702a0e7fc50959f5ad993c78deac1bdfc29
+      with:
+        credentials: ${{ secrets.SECRET_STORE_CREDENTIALS }}
+        instance: ${{ secrets.SECRET_STORE_INSTANCE }}
+    - name: generate secret
+      id: generate-secret
+      shell: bash
+      run: |
+        GENERATED_SECRET=$((RANDOM))
+        echo "::add-mask::$GENERATED_SECRET"
+        SECRET_HANDLE=$(secret-store store-secret "$GENERATED_SECRET")
+        echo "handle=$SECRET_HANDLE" &gt;&gt; "$GITHUB_OUTPUT"
+  secret-consumer:
+    runs-on: macos-latest
+    needs: secret-generator
+    steps:
+    - uses: some/secret-store@27b31702a0e7fc50959f5ad993c78deac1bdfc29
+      with:
+        credentials: ${{ secrets.SECRET_STORE_CREDENTIALS }}
+        instance: ${{ secrets.SECRET_STORE_INSTANCE }}
+    - name: use secret
+      shell: bash
+      run: |
+        SECRET_HANDLE="${{ needs.secret-generator.outputs.handle }}"
+        RETRIEVED_SECRET=$(secret-store retrieve-secret "$SECRET_HANDLE")
+        echo "::add-mask::$RETRIEVED_SECRET"
+        echo "We retrieved our masked secret: $RETRIEVED_SECRET"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">push
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">secret-generator</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">some/secret-store@27b31702a0e7fc50959f5ad993c78deac1bdfc29
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">credentials</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.SECRET_STORE_CREDENTIALS }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">instance</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.SECRET_STORE_INSTANCE }}
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">generate secret
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">pwsh
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">        Set-Variable -Name Generated_Secret -Value (Get-Random)
-</span><span style="color:#a3be8c;">        Write-Output "::add-mask::$Generated_Secret"
-</span><span style="color:#a3be8c;">        Set-Variable -Name Secret_Handle -Value (Store-Secret "$Generated_Secret")
-</span><span style="color:#a3be8c;">        "handle=$Secret_Handle" &gt;&gt; $env:GITHUB_OUTPUT
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">secret-consumer</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">macos-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">needs</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">secret-generator
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">some/secret-store@27b31702a0e7fc50959f5ad993c78deac1bdfc29
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">credentials</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.SECRET_STORE_CREDENTIALS }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">instance</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.SECRET_STORE_INSTANCE }}
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">use secret
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">pwsh
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">        Set-Variable -Name Secret_Handle -Value "${{ needs.secret-generator.outputs.handle }}"
-</span><span style="color:#a3be8c;">        Set-Variable -Name Retrieved_Secret -Value (Retrieve-Secret "$Secret_Handle")
-</span><span style="color:#a3be8c;">        echo "::add-mask::$Retrieved_Secret"
-</span><span style="color:#a3be8c;">        echo "We retrieved our masked secret: $Retrieved_Secret"
-</span></code></pre>
+<pre><code class="language-yaml">on: push
+
+jobs:
+  secret-generator:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: some/secret-store@27b31702a0e7fc50959f5ad993c78deac1bdfc29
+      with:
+        credentials: ${{ secrets.SECRET_STORE_CREDENTIALS }}
+        instance: ${{ secrets.SECRET_STORE_INSTANCE }}
+    - name: generate secret
+      shell: pwsh
+      run: |
+        Set-Variable -Name Generated_Secret -Value (Get-Random)
+        Write-Output "::add-mask::$Generated_Secret"
+        Set-Variable -Name Secret_Handle -Value (Store-Secret "$Generated_Secret")
+        "handle=$Secret_Handle" &gt;&gt; $env:GITHUB_OUTPUT
+  secret-consumer:
+    runs-on: macos-latest
+    needs: secret-generator
+    steps:
+    - uses: some/secret-store@27b31702a0e7fc50959f5ad993c78deac1bdfc29
+      with:
+        credentials: ${{ secrets.SECRET_STORE_CREDENTIALS }}
+        instance: ${{ secrets.SECRET_STORE_INSTANCE }}
+    - name: use secret
+      shell: pwsh
+      run: |
+        Set-Variable -Name Secret_Handle -Value "${{ needs.secret-generator.outputs.handle }}"
+        Set-Variable -Name Retrieved_Secret -Value (Retrieve-Secret "$Secret_Handle")
+        echo "::add-mask::$Retrieved_Secret"
+        echo "We retrieved our masked secret: $Retrieved_Secret"
+</code></pre>
 </div>
-<h2 id="stopping-and-starting-workflow-commands" title="Stopping and starting workflow commands" data-entry-type="Section">Stopping and starting workflow commands<a href="#stopping-and-starting-workflow-commands" aria-label="Link to heading 'Stopping and starting workflow commands'" data-heading-content="Stopping and starting workflow commands" class="anchor"></a></h2>
+<h2 title="Stopping and starting workflow commands" data-entry-type="Section">Stopping and starting workflow commands</h2>
 <p>Stops processing any workflow commands. This special command allows you to log anything without accidentally running a workflow command. For example, you could stop logging to output an entire script that has comments.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">::stop-commands::{endtoken}
-</span></code></pre>
+<pre><code class="language-text">::stop-commands::{endtoken}
+</code></pre>
 <p>To stop the processing of workflow commands, pass a unique token to <code>stop-commands</code>. To resume processing workflow commands, pass the same token that you used to stop workflow commands.</p>
 <div class="markdown-alert markdown-alert-warning">
 <p class="markdown-alert-title">Warning</p>
 <p>Make sure the token you're using is randomly generated and unique for each run.</p>
 </div>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">::{endtoken}::
-</span></code></pre>
-<h3 id="example-stopping-and-starting-workflow-commands">Example: Stopping and starting workflow commands<a href="#example-stopping-and-starting-workflow-commands" aria-label="Link to heading 'Example: Stopping and starting workflow commands'" data-heading-content="Example: Stopping and starting workflow commands" class="anchor"></a></h3>
+<pre><code class="language-text">::{endtoken}::
+</code></pre>
+<h3>Example: Stopping and starting workflow commands</h3>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">workflow-command-job</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Disable workflow commands
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          echo '::warning:: This is a warning message, to demonstrate that commands are being processed.'
-</span><span style="color:#a3be8c;">          stopMarker=$(uuidgen)
-</span><span style="color:#a3be8c;">          echo "::stop-commands::$stopMarker"
-</span><span style="color:#a3be8c;">          echo '::warning:: This will NOT be rendered as a warning, because stop-commands has been invoked.'
-</span><span style="color:#a3be8c;">          echo "::$stopMarker::"
-</span><span style="color:#a3be8c;">          echo '::warning:: This is a warning again, because stop-commands has been turned off.'
-</span></code></pre>
+<pre><code class="language-yaml">jobs:
+  workflow-command-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disable workflow commands
+        run: |
+          echo '::warning:: This is a warning message, to demonstrate that commands are being processed.'
+          stopMarker=$(uuidgen)
+          echo "::stop-commands::$stopMarker"
+          echo '::warning:: This will NOT be rendered as a warning, because stop-commands has been invoked.'
+          echo "::$stopMarker::"
+          echo '::warning:: This is a warning again, because stop-commands has been turned off.'
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">workflow-command-job</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">windows-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Disable workflow commands
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          Write-Output '::warning:: This is a warning message, to demonstrate that commands are being processed.'
-</span><span style="color:#a3be8c;">          $stopMarker = New-Guid
-</span><span style="color:#a3be8c;">          Write-Output "::stop-commands::$stopMarker"
-</span><span style="color:#a3be8c;">          Write-Output '::warning:: This will NOT be rendered as a warning, because stop-commands has been invoked.'
-</span><span style="color:#a3be8c;">          Write-Output "::$stopMarker::"
-</span><span style="color:#a3be8c;">          Write-Output '::warning:: This is a warning again, because stop-commands has been turned off.'
-</span></code></pre>
+<pre><code class="language-yaml">jobs:
+  workflow-command-job:
+    runs-on: windows-latest
+    steps:
+      - name: Disable workflow commands
+        run: |
+          Write-Output '::warning:: This is a warning message, to demonstrate that commands are being processed.'
+          $stopMarker = New-Guid
+          Write-Output "::stop-commands::$stopMarker"
+          Write-Output '::warning:: This will NOT be rendered as a warning, because stop-commands has been invoked.'
+          Write-Output "::$stopMarker::"
+          Write-Output '::warning:: This is a warning again, because stop-commands has been turned off.'
+</code></pre>
 </div>
-<h2 id="sending-values-to-the-pre-and-post-actions" title="Sending values to the pre and post actions" data-entry-type="Section">Sending values to the pre and post actions<a href="#sending-values-to-the-pre-and-post-actions" aria-label="Link to heading 'Sending values to the pre and post actions'" data-heading-content="Sending values to the pre and post actions" class="anchor"></a></h2>
+<h2 title="Sending values to the pre and post actions" data-entry-type="Section">Sending values to the pre and post actions</h2>
 <p>You can create environment variables for sharing with your workflow's <code>pre:</code> or <code>post:</code> actions by writing to the file located at <code>GITHUB_STATE</code>. For example, you can create a file with the <code>pre:</code> action, pass the file location to the <code>main:</code> action, and then use the <code>post:</code> action to delete the file. Alternatively, you could create a file with the <code>main:</code> action, pass the file location to the <code>post:</code> action, and also use the <code>post:</code> action to delete the file.</p>
 <p>If you have multiple <code>pre:</code> or <code>post:</code> actions, you can only access the saved value in the action where it was written to <code>GITHUB_STATE</code>. For more information on the <code>post:</code> action, see <a href="metadata-syntax.html#runspost">Metadata syntax reference</a>.</p>
 <p>The <code>GITHUB_STATE</code> file is only available within an action. The saved value is stored as an environment value with the <code>STATE_</code> prefix.</p>
 <p>This example uses JavaScript to write to the <code>GITHUB_STATE</code> file. The resulting environment variable is named <code>STATE_processID</code> with the value of <code>12345</code>:</p>
-<pre lang="javascript" style="background-color:#2b303b;"><code><span style="color:#b48ead;">import </span><span style="color:#d08770;">* </span><span style="color:#b48ead;">as </span><span style="color:#bf616a;">fs </span><span style="color:#b48ead;">from </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">fs</span><span style="color:#c0c5ce;">'
-</span><span style="color:#b48ead;">import </span><span style="color:#d08770;">* </span><span style="color:#b48ead;">as </span><span style="color:#bf616a;">os </span><span style="color:#b48ead;">from </span><span style="color:#c0c5ce;">'</span><span style="color:#a3be8c;">os</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">fs</span><span style="color:#c0c5ce;">.</span><span style="color:#8fa1b3;">appendFileSync</span><span style="color:#c0c5ce;">(process.env.GITHUB_STATE, `</span><span style="color:#a3be8c;">processID=12345</span><span style="color:#c0c5ce;">${os.EOL}`, {
-</span><span style="color:#c0c5ce;">  encoding: '</span><span style="color:#a3be8c;">utf8</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">})
-</span></code></pre>
+<pre><code class="language-javascript">import * as fs from 'fs'
+import * as os from 'os'
+
+fs.appendFileSync(process.env.GITHUB_STATE, `processID=12345${os.EOL}`, {
+  encoding: 'utf8'
+})
+</code></pre>
 <p>The <code>STATE_processID</code> variable is then exclusively available to the cleanup script running under the <code>main</code> action. This example runs in <code>main</code> and uses JavaScript to display the value assigned to the <code>STATE_processID</code> environment variable:</p>
-<pre lang="javascript" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">console.</span><span style="color:#96b5b4;">log</span><span style="color:#c0c5ce;">("</span><span style="color:#a3be8c;">The running PID from the main action is: </span><span style="color:#c0c5ce;">" + process.env.STATE_processID);
-</span></code></pre>
-<h2 id="environment-files" title="Environment files" data-entry-type="Section">Environment files<a href="#environment-files" aria-label="Link to heading 'Environment files'" data-heading-content="Environment files" class="anchor"></a></h2>
-<p>During the execution of a workflow, the runner generates temporary files that can be used to perform certain actions. The path to these files can be accessed and edited using GitHub's default environment variables. See <a href="variables.html#default-environment-variables">Variables reference</a>. You will need to use UTF-8 encoding when writing to these files to ensure proper processing of the commands. Multiple commands can be written to the same file, separated by newlines.<br>
+<pre><code class="language-javascript">console.log("The running PID from the main action is: " + process.env.STATE_processID);
+</code></pre>
+<h2 title="Environment files" data-entry-type="Section">Environment files</h2>
+<p>During the execution of a workflow, the runner generates temporary files that can be used to perform certain actions. The path to these files can be accessed and edited using GitHub's default environment variables. See <a href="variables.html#default-environment-variables">Variables reference</a>. You will need to use UTF-8 encoding when writing to these files to ensure proper processing of the commands. Multiple commands can be written to the same file, separated by newlines.
 To use environment variables in a GitHub Action, you create or modify <code>.env</code> files using specific GitHub Actions commands.</p>
 <p>Here's how:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Example Workflow for Environment Files
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">push
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">set_and_use_env_vars</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Set environment variable
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "MY_ENV_VAR=myValue" &gt;&gt; $GITHUB_ENV
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Use environment variable
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          echo "The value of MY_ENV_VAR is $MY_ENV_VAR"
-</span><span style="color:#a3be8c;">
-</span></code></pre>
+<pre><code class="language-yaml">name: Example Workflow for Environment Files
+
+on: push
+
+jobs:
+  set_and_use_env_vars:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set environment variable
+        run: echo "MY_ENV_VAR=myValue" &gt;&gt; $GITHUB_ENV
+
+      - name: Use environment variable
+        run: |
+          echo "The value of MY_ENV_VAR is $MY_ENV_VAR"
+
+</code></pre>
 <p>Another example would be to use it to store metadata like build timestamps, commit SHAs, or artifact names:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Store build timestamp
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "BUILD_TIME=$(date +'%T')" &gt;&gt; $GITHUB_ENV
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Deploy using stored timestamp
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "Deploying at $BUILD_TIME"
-</span></code></pre>
+<pre><code class="language-yaml">steps:
+  - name: Store build timestamp
+    run: echo "BUILD_TIME=$(date +'%T')" &gt;&gt; $GITHUB_ENV
+
+  - name: Deploy using stored timestamp
+    run: echo "Deploying at $BUILD_TIME"
+</code></pre>
 <div class="ghd-tool powershell">
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>PowerShell versions 5.1 and below (<code>shell: powershell</code>) do not use UTF-8 by default, so you must specify the UTF-8 encoding. For example:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">legacy-powershell-example</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">windows-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">powershell
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          "mypath" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-</span></code></pre>
+<pre><code class="language-yaml">jobs:
+  legacy-powershell-example:
+    runs-on: windows-latest
+    steps:
+      - shell: powershell
+        run: |
+          "mypath" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+</code></pre>
 <p>PowerShell Core versions 6 and higher (<code>shell: pwsh</code>) use UTF-8 by default. For example:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">powershell-core-example</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">windows-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">pwsh
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">          "mypath" &gt;&gt; $env:GITHUB_PATH
-</span></code></pre>
+<pre><code class="language-yaml">jobs:
+  powershell-core-example:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: |
+          "mypath" &gt;&gt; $env:GITHUB_PATH
+</code></pre>
 </div>
 </div>
-<h2 id="setting-an-environment-variable" title="Setting an environment variable" data-entry-type="Section">Setting an environment variable<a href="#setting-an-environment-variable" aria-label="Link to heading 'Setting an environment variable'" data-heading-content="Setting an environment variable" class="anchor"></a></h2>
+<h2 title="Setting an environment variable" data-entry-type="Section">Setting an environment variable</h2>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>To avoid issues, it's good practice to treat environment variables as case sensitive, irrespective of the behavior of the operating system and shell you are using.</p>
 </div>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">{environment_variable_name}={value}</span><span style="color:#c0c5ce;">" &gt;&gt; "$</span><span style="color:#bf616a;">GITHUB_ENV</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "{environment_variable_name}={value}" &gt;&gt; "$GITHUB_ENV"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
 <ul>
 <li>
 <p>Using PowerShell version 6 and higher:</p>
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"{environment_variable_name}={value}" &gt;&gt; $env:GITHUB_ENV
-</span></code></pre>
+<pre><code class="language-powershell">"{environment_variable_name}={value}" &gt;&gt; $env:GITHUB_ENV
+</code></pre>
 </li>
 <li>
 <p>Using PowerShell version 5.1 and below:</p>
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"{environment_variable_name}={value}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-</span></code></pre>
+<pre><code class="language-powershell">"{environment_variable_name}={value}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+</code></pre>
 </li>
 </ul>
 </div>
@@ -650,197 +471,197 @@ To use environment variables in a GitHub Action, you create or modify <code>.env
 <p class="markdown-alert-title">Note</p>
 <p>Due to security restrictions, <code>GITHUB_ENV</code> cannot be used to set the <code>NODE_OPTIONS</code> environment variable.</p>
 </div>
-<h3 id="example-of-writing-an-environment-variable-to-github_env">Example of writing an environment variable to <code>GITHUB_ENV</code><a href="#example-of-writing-an-environment-variable-to-github_env" aria-label="Link to heading 'Example of writing an environment variable to GITHUB_ENV'" data-heading-content="Example of writing an environment variable to GITHUB_ENV" class="anchor"></a></h3>
+<h3>Example of writing an environment variable to <code>GITHUB_ENV</code></h3>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Set the value
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">step_one
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">      echo "action_state=yellow" &gt;&gt; "$GITHUB_ENV"
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Use the value
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">step_two
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">      printf '%s\n' "$action_state" # This will output 'yellow'
-</span></code></pre>
+<pre><code class="language-yaml">steps:
+  - name: Set the value
+    id: step_one
+    run: |
+      echo "action_state=yellow" &gt;&gt; "$GITHUB_ENV"
+  - name: Use the value
+    id: step_two
+    run: |
+      printf '%s\n' "$action_state" # This will output 'yellow'
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Set the value
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">step_one
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">      "action_state=yellow" &gt;&gt; $env:GITHUB_ENV
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Use the value
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">step_two
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">      Write-Output "$env:action_state" # This will output 'yellow'
-</span></code></pre>
+<pre><code class="language-yaml">steps:
+  - name: Set the value
+    id: step_one
+    run: |
+      "action_state=yellow" &gt;&gt; $env:GITHUB_ENV
+  - name: Use the value
+    id: step_two
+    run: |
+      Write-Output "$env:action_state" # This will output 'yellow'
+</code></pre>
 </div>
-<h3 id="multiline-strings">Multiline strings<a href="#multiline-strings" aria-label="Link to heading 'Multiline strings'" data-heading-content="Multiline strings" class="anchor"></a></h3>
+<h3>Multiline strings</h3>
 <p>For multiline strings, you may use a delimiter with the following syntax.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">{name}&lt;&lt;{delimiter}
-</span><span style="color:#c0c5ce;">{value}
-</span><span style="color:#c0c5ce;">{delimiter}
-</span></code></pre>
+<pre><code class="language-text">{name}&lt;&lt;{delimiter}
+{value}
+{delimiter}
+</code></pre>
 <div class="markdown-alert markdown-alert-warning">
 <p class="markdown-alert-title">Warning</p>
 <p>Make sure the delimiter you're using won't occur on a line of its own within the value. If the value is completely arbitrary then you shouldn't use this format. Write the value to a file instead.</p>
 </div>
-<h4 id="example-of-a-multiline-string">Example of a multiline string<a href="#example-of-a-multiline-string" aria-label="Link to heading 'Example of a multiline string'" data-heading-content="Example of a multiline string" class="anchor"></a></h4>
+<h4>Example of a multiline string</h4>
 <p>This example uses <code>EOF</code> as the delimiter, and sets the <code>JSON_RESPONSE</code> environment variable to the value of the <code>curl</code> response.</p>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Set the value in bash
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">step_one
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">      {
-</span><span style="color:#a3be8c;">        echo 'JSON_RESPONSE&lt;&lt;EOF'
-</span><span style="color:#a3be8c;">        curl https://example.com
-</span><span style="color:#a3be8c;">        echo EOF
-</span><span style="color:#a3be8c;">      } &gt;&gt; "$GITHUB_ENV"
-</span></code></pre>
+<pre><code class="language-yaml">steps:
+  - name: Set the value in bash
+    id: step_one
+    run: |
+      {
+        echo 'JSON_RESPONSE&lt;&lt;EOF'
+        curl https://example.com
+        echo EOF
+      } &gt;&gt; "$GITHUB_ENV"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Set the value in pwsh
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">step_one
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">      $EOF = (New-Guid).Guid
-</span><span style="color:#a3be8c;">      "JSON_RESPONSE&lt;&lt;$EOF" &gt;&gt; $env:GITHUB_ENV
-</span><span style="color:#a3be8c;">      (Invoke-WebRequest -Uri "https://example.com").Content &gt;&gt; $env:GITHUB_ENV
-</span><span style="color:#a3be8c;">      "$EOF" &gt;&gt; $env:GITHUB_ENV
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">shell</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">pwsh
-</span></code></pre>
+<pre><code class="language-yaml">steps:
+  - name: Set the value in pwsh
+    id: step_one
+    run: |
+      $EOF = (New-Guid).Guid
+      "JSON_RESPONSE&lt;&lt;$EOF" &gt;&gt; $env:GITHUB_ENV
+      (Invoke-WebRequest -Uri "https://example.com").Content &gt;&gt; $env:GITHUB_ENV
+      "$EOF" &gt;&gt; $env:GITHUB_ENV
+    shell: pwsh
+</code></pre>
 </div>
-<h2 id="setting-an-output-parameter" title="Setting an output parameter" data-entry-type="Section">Setting an output parameter<a href="#setting-an-output-parameter" aria-label="Link to heading 'Setting an output parameter'" data-heading-content="Setting an output parameter" class="anchor"></a></h2>
+<h2 title="Setting an output parameter" data-entry-type="Section">Setting an output parameter</h2>
 <p>Sets a step's output parameter. Note that the step will need an <code>id</code> to be defined to later retrieve the output value. You can set multi-line output values with the same technique used in the <a href="#multiline-strings">Multiline strings</a> section to define multi-line environment variables.</p>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">{name}={value}</span><span style="color:#c0c5ce;">" &gt;&gt; "$</span><span style="color:#bf616a;">GITHUB_OUTPUT</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "{name}={value}" &gt;&gt; "$GITHUB_OUTPUT"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"{name}=value" &gt;&gt; $env:GITHUB_OUTPUT
-</span></code></pre>
+<pre><code class="language-powershell">"{name}=value" &gt;&gt; $env:GITHUB_OUTPUT
+</code></pre>
 </div>
-<h3 id="example-of-setting-an-output-parameter">Example of setting an output parameter<a href="#example-of-setting-an-output-parameter" aria-label="Link to heading 'Example of setting an output parameter'" data-heading-content="Example of setting an output parameter" class="anchor"></a></h3>
+<h3>Example of setting an output parameter</h3>
 <div class="ghd-tool bash">
 <p>This example demonstrates how to set the <code>SELECTED_COLOR</code> output parameter and later retrieve it:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Set color
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">color-selector
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "SELECTED_COLOR=green" &gt;&gt; "$GITHUB_OUTPUT"
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Get color
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">SELECTED_COLOR</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ steps.color-selector.outputs.SELECTED_COLOR }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">echo "The selected color is $SELECTED_COLOR"
-</span></code></pre>
+<pre><code class="language-yaml">      - name: Set color
+        id: color-selector
+        run: echo "SELECTED_COLOR=green" &gt;&gt; "$GITHUB_OUTPUT"
+      - name: Get color
+        env:
+          SELECTED_COLOR: ${{ steps.color-selector.outputs.SELECTED_COLOR }}
+        run: echo "The selected color is $SELECTED_COLOR"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
 <p>This example demonstrates how to set the <code>SELECTED_COLOR</code> output parameter and later retrieve it:</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Set color
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">color-selector
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">            "SELECTED_COLOR=green" &gt;&gt; $env:GITHUB_OUTPUT
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Get color
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">          </span><span style="color:#bf616a;">SELECTED_COLOR</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ steps.color-selector.outputs.SELECTED_COLOR }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Write-Output "The selected color is $env:SELECTED_COLOR"
-</span></code></pre>
+<pre><code class="language-yaml">      - name: Set color
+        id: color-selector
+        run: |
+            "SELECTED_COLOR=green" &gt;&gt; $env:GITHUB_OUTPUT
+      - name: Get color
+        env:
+          SELECTED_COLOR: ${{ steps.color-selector.outputs.SELECTED_COLOR }}
+        run: Write-Output "The selected color is $env:SELECTED_COLOR"
+</code></pre>
 </div>
-<h2 id="adding-a-job-summary" title="Adding a job summary" data-entry-type="Section">Adding a job summary<a href="#adding-a-job-summary" aria-label="Link to heading 'Adding a job summary'" data-heading-content="Adding a job summary" class="anchor"></a></h2>
+<h2 title="Adding a job summary" data-entry-type="Section">Adding a job summary</h2>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">{markdown content}</span><span style="color:#c0c5ce;">" &gt;&gt; $</span><span style="color:#bf616a;">GITHUB_STEP_SUMMARY
-</span></code></pre>
+<pre><code class="language-bash">echo "{markdown content}" &gt;&gt; $GITHUB_STEP_SUMMARY
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"{markdown content}" &gt;&gt; $env:GITHUB_STEP_SUMMARY
-</span></code></pre>
+<pre><code class="language-powershell">"{markdown content}" &gt;&gt; $env:GITHUB_STEP_SUMMARY
+</code></pre>
 </div>
 <p>You can set some custom Markdown for each job so that it will be displayed on the summary page of a workflow run. You can use job summaries to display and group unique content, such as test result summaries, so that someone viewing the result of a workflow run doesn't need to go into the logs to see important information related to the run, such as failures.</p>
 <p>Job summaries support <a href="https://github.github.com/gfm/" class="external">GitHub flavored Markdown</a>, and you can add your Markdown content for a step to the <code>GITHUB_STEP_SUMMARY</code> environment file. <code>GITHUB_STEP_SUMMARY</code> is unique for each step in a job. For more information about the per-step file that <code>GITHUB_STEP_SUMMARY</code> references, see <a href="#environment-files">Environment files</a>.</p>
 <p>When a job finishes, the summaries for all steps in a job are grouped together into a single job summary and are shown on the workflow run summary page. If multiple jobs generate summaries, the job summaries are ordered by job completion time.</p>
-<h3 id="example-of-adding-a-job-summary">Example of adding a job summary<a href="#example-of-adding-a-job-summary" aria-label="Link to heading 'Example of adding a job summary'" data-heading-content="Example of adding a job summary" class="anchor"></a></h3>
+<h3>Example of adding a job summary</h3>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">### Hello world! :rocket:</span><span style="color:#c0c5ce;">" &gt;&gt; $</span><span style="color:#bf616a;">GITHUB_STEP_SUMMARY
-</span></code></pre>
+<pre><code class="language-bash">echo "### Hello world! :rocket:" &gt;&gt; $GITHUB_STEP_SUMMARY
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"### Hello world! :rocket:" &gt;&gt; $env:GITHUB_STEP_SUMMARY
-</span></code></pre>
+<pre><code class="language-powershell">"### Hello world! :rocket:" &gt;&gt; $env:GITHUB_STEP_SUMMARY
+</code></pre>
 </div>
 <p><img src="../../../..//assets/images/help/actions/actions-job-summary-simple-example.png" alt="Screenshot of the summary page of a workflow run. Under &quot;example summary&quot; is &quot;Hello world!&quot; and a rocket emoji."></p>
-<h3 id="multiline-markdown-content">Multiline Markdown content<a href="#multiline-markdown-content" aria-label="Link to heading 'Multiline Markdown content'" data-heading-content="Multiline Markdown content" class="anchor"></a></h3>
+<h3>Multiline Markdown content</h3>
 <p>For multiline Markdown content, you can use <code>&gt;&gt;</code> to continuously append content for the current step. With every append operation, a newline character is automatically added.</p>
-<h4 id="example-of-multiline-markdown-content">Example of multiline Markdown content<a href="#example-of-multiline-markdown-content" aria-label="Link to heading 'Example of multiline Markdown content'" data-heading-content="Example of multiline Markdown content" class="anchor"></a></h4>
+<h4>Example of multiline Markdown content</h4>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Generate list using Markdown
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">    echo "This is the lead in sentence for the list" &gt;&gt; $GITHUB_STEP_SUMMARY
-</span><span style="color:#a3be8c;">    echo "" &gt;&gt; $GITHUB_STEP_SUMMARY # this is a blank line
-</span><span style="color:#a3be8c;">    echo "- Lets add a bullet point" &gt;&gt; $GITHUB_STEP_SUMMARY
-</span><span style="color:#a3be8c;">    echo "- Lets add a second bullet point" &gt;&gt; $GITHUB_STEP_SUMMARY
-</span><span style="color:#a3be8c;">    echo "- How about a third one?" &gt;&gt; $GITHUB_STEP_SUMMARY
-</span></code></pre>
+<pre><code class="language-yaml">- name: Generate list using Markdown
+  run: |
+    echo "This is the lead in sentence for the list" &gt;&gt; $GITHUB_STEP_SUMMARY
+    echo "" &gt;&gt; $GITHUB_STEP_SUMMARY # this is a blank line
+    echo "- Lets add a bullet point" &gt;&gt; $GITHUB_STEP_SUMMARY
+    echo "- Lets add a second bullet point" &gt;&gt; $GITHUB_STEP_SUMMARY
+    echo "- How about a third one?" &gt;&gt; $GITHUB_STEP_SUMMARY
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Generate list using Markdown
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">    "This is the lead in sentence for the list" &gt;&gt; $env:GITHUB_STEP_SUMMARY
-</span><span style="color:#a3be8c;">    "" &gt;&gt; $env:GITHUB_STEP_SUMMARY # this is a blank line
-</span><span style="color:#a3be8c;">    "- Lets add a bullet point" &gt;&gt; $env:GITHUB_STEP_SUMMARY
-</span><span style="color:#a3be8c;">    "- Lets add a second bullet point" &gt;&gt; $env:GITHUB_STEP_SUMMARY
-</span><span style="color:#a3be8c;">    "- How about a third one?" &gt;&gt; $env:GITHUB_STEP_SUMMARY
-</span></code></pre>
+<pre><code class="language-yaml">- name: Generate list using Markdown
+  run: |
+    "This is the lead in sentence for the list" &gt;&gt; $env:GITHUB_STEP_SUMMARY
+    "" &gt;&gt; $env:GITHUB_STEP_SUMMARY # this is a blank line
+    "- Lets add a bullet point" &gt;&gt; $env:GITHUB_STEP_SUMMARY
+    "- Lets add a second bullet point" &gt;&gt; $env:GITHUB_STEP_SUMMARY
+    "- How about a third one?" &gt;&gt; $env:GITHUB_STEP_SUMMARY
+</code></pre>
 </div>
-<h3 id="overwriting-job-summaries">Overwriting job summaries<a href="#overwriting-job-summaries" aria-label="Link to heading 'Overwriting job summaries'" data-heading-content="Overwriting job summaries" class="anchor"></a></h3>
+<h3>Overwriting job summaries</h3>
 <p>To clear all content for the current step, you can use <code>&gt;</code> to overwrite any previously added content in Bash, or remove <code>-Append</code> in PowerShell</p>
-<h4 id="example-of-overwriting-job-summaries">Example of overwriting job summaries<a href="#example-of-overwriting-job-summaries" aria-label="Link to heading 'Example of overwriting job summaries'" data-heading-content="Example of overwriting job summaries" class="anchor"></a></h4>
+<h4>Example of overwriting job summaries</h4>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Overwrite Markdown
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">    echo "Adding some Markdown content" &gt;&gt; $GITHUB_STEP_SUMMARY
-</span><span style="color:#a3be8c;">    echo "There was an error, we need to clear the previous Markdown with some new content." &gt; $GITHUB_STEP_SUMMARY
-</span></code></pre>
+<pre><code class="language-yaml">- name: Overwrite Markdown
+  run: |
+    echo "Adding some Markdown content" &gt;&gt; $GITHUB_STEP_SUMMARY
+    echo "There was an error, we need to clear the previous Markdown with some new content." &gt; $GITHUB_STEP_SUMMARY
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Overwrite Markdown
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">    "Adding some Markdown content" &gt;&gt; $env:GITHUB_STEP_SUMMARY
-</span><span style="color:#a3be8c;">    "There was an error, we need to clear the previous Markdown with some new content." &gt;&gt; $env:GITHUB_STEP_SUMMARY
-</span></code></pre>
+<pre><code class="language-yaml">- name: Overwrite Markdown
+  run: |
+    "Adding some Markdown content" &gt;&gt; $env:GITHUB_STEP_SUMMARY
+    "There was an error, we need to clear the previous Markdown with some new content." &gt;&gt; $env:GITHUB_STEP_SUMMARY
+</code></pre>
 </div>
-<h3 id="removing-job-summaries">Removing job summaries<a href="#removing-job-summaries" aria-label="Link to heading 'Removing job summaries'" data-heading-content="Removing job summaries" class="anchor"></a></h3>
+<h3>Removing job summaries</h3>
 <p>To completely remove a summary for the current step, the file that <code>GITHUB_STEP_SUMMARY</code> references can be deleted.</p>
-<h4 id="example-of-removing-job-summaries">Example of removing job summaries<a href="#example-of-removing-job-summaries" aria-label="Link to heading 'Example of removing job summaries'" data-heading-content="Example of removing job summaries" class="anchor"></a></h4>
+<h4>Example of removing job summaries</h4>
 <div class="ghd-tool bash">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Delete all summary content
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">    echo "Adding Markdown content that we want to remove before the step ends" &gt;&gt; $GITHUB_STEP_SUMMARY
-</span><span style="color:#a3be8c;">    rm $GITHUB_STEP_SUMMARY
-</span></code></pre>
+<pre><code class="language-yaml">- name: Delete all summary content
+  run: |
+    echo "Adding Markdown content that we want to remove before the step ends" &gt;&gt; $GITHUB_STEP_SUMMARY
+    rm $GITHUB_STEP_SUMMARY
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">- </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Delete all summary content
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">    "Adding Markdown content that we want to remove before the step ends" &gt;&gt; $env:GITHUB_STEP_SUMMARY
-</span><span style="color:#a3be8c;">    Remove-Item $env:GITHUB_STEP_SUMMARY
-</span></code></pre>
+<pre><code class="language-yaml">- name: Delete all summary content
+  run: |
+    "Adding Markdown content that we want to remove before the step ends" &gt;&gt; $env:GITHUB_STEP_SUMMARY
+    Remove-Item $env:GITHUB_STEP_SUMMARY
+</code></pre>
 </div>
 <p>After a step has completed, job summaries are uploaded and subsequent steps cannot modify previously uploaded Markdown content. Summaries automatically mask any secrets that might have been added accidentally. If a job summary contains sensitive information that must be deleted, you can delete the entire workflow run to remove all its job summaries. For more information, see <a href="../../how-tos/manage-workflow-runs/delete-a-workflow-run.html">Deleting a workflow run</a>.</p>
-<h3 id="step-isolation-and-limits">Step isolation and limits<a href="#step-isolation-and-limits" aria-label="Link to heading 'Step isolation and limits'" data-heading-content="Step isolation and limits" class="anchor"></a></h3>
+<h3>Step isolation and limits</h3>
 <p>Job summaries are isolated between steps and each step is restricted to a maximum size of 1MiB. Isolation is enforced between steps so that potentially malformed Markdown from a single step cannot break Markdown rendering for subsequent steps. If more than 1MiB of content is added for a step, then the upload for the step will fail and an error annotation will be created. Upload failures for job summaries do not affect the overall status of a step or a job. A maximum of 20 job summaries from steps are displayed per job.</p>
-<h2 id="adding-a-system-path" title="Adding a system path" data-entry-type="Section">Adding a system path<a href="#adding-a-system-path" aria-label="Link to heading 'Adding a system path'" data-heading-content="Adding a system path" class="anchor"></a></h2>
+<h2 title="Adding a system path" data-entry-type="Section">Adding a system path</h2>
 <p>Prepends a directory to the system <code>PATH</code> variable and automatically makes it available to all subsequent actions in the current job; the currently running action cannot access the updated path variable. To see the currently defined paths for your job, you can use <code>echo "$PATH"</code> in a step or an action.</p>
-<h3 id="example-of-adding-a-system-path">Example of adding a system path<a href="#example-of-adding-a-system-path" aria-label="Link to heading 'Example of adding a system path'" data-heading-content="Example of adding a system path" class="anchor"></a></h3>
+<h3>Example of adding a system path</h3>
 <div class="ghd-tool bash">
 <p>This example demonstrates how to add the user <code>$HOME/.local/bin</code> directory to <code>PATH</code>:</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"$</span><span style="color:#bf616a;">HOME</span><span style="color:#a3be8c;">/.local/bin</span><span style="color:#c0c5ce;">" &gt;&gt; "$</span><span style="color:#bf616a;">GITHUB_PATH</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "$HOME/.local/bin" &gt;&gt; "$GITHUB_PATH"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
 <p>This example demonstrates how to add the user <code>$env:HOMEPATH/.local/bin</code> directory to <code>PATH</code>:</p>
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"$env:HOMEPATH/.local/bin" | Out-File -FilePath "$env:GITHUB_PATH" -Append
-</span></code></pre>
+<pre><code class="language-powershell">"$env:HOMEPATH/.local/bin" | Out-File -FilePath "$env:GITHUB_PATH" -Append
+</code></pre>
 </div>
-<h2 id="declaring-workflow-artifacts" title="Declaring workflow artifacts" data-entry-type="Section">Declaring workflow artifacts<a href="#declaring-workflow-artifacts" aria-label="Link to heading 'Declaring workflow artifacts'" data-heading-content="Declaring workflow artifacts" class="anchor"></a></h2>
+<h2 title="Declaring workflow artifacts" data-entry-type="Section">Declaring workflow artifacts</h2>
 <p>Declare files or OCI references as workflow artifacts by writing one declaration per line to the <code>GITHUB_ARTIFACTS</code> environment file. Each step writes to a fresh, per-step file; the path is unique to that step.</p>
 <p>Metadata about declared artifacts is collected across all steps in a job and exposed through the <code>GITHUB_ARTIFACTS_LIST</code> file.</p>
 <p>Each line must be one of the following formats. Blank lines and lines starting with <code>#</code> are ignored.</p>
@@ -855,37 +676,37 @@ To use environment variables in a GitHub Action, you create or modify <code>.env
 <li>If the same artifact is declared more than once with identical name and digest, it is deduplicated. Conflicting declarations (same name, different digest) produce an error.</li>
 </ul>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">dist/my-binary</span><span style="color:#c0c5ce;">" &gt;&gt; "$</span><span style="color:#bf616a;">GITHUB_ARTIFACTS</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "dist/my-binary" &gt;&gt; "$GITHUB_ARTIFACTS"
+</code></pre>
 <p>To declare an OCI reference:</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#96b5b4;">echo </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">oci://ghcr.io/octocat/myapp:1.0.0@sha256:914b38d45a65e4263a179d9c2b09cc04dcbcaa8257fa85100cf42f9a3b408cfb</span><span style="color:#c0c5ce;">" &gt;&gt; "$</span><span style="color:#bf616a;">GITHUB_ARTIFACTS</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">echo "oci://ghcr.io/octocat/myapp:1.0.0@sha256:914b38d45a65e4263a179d9c2b09cc04dcbcaa8257fa85100cf42f9a3b408cfb" &gt;&gt; "$GITHUB_ARTIFACTS"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"dist/my-binary" &gt;&gt; $env:GITHUB_ARTIFACTS
-</span></code></pre>
+<pre><code class="language-powershell">"dist/my-binary" &gt;&gt; $env:GITHUB_ARTIFACTS
+</code></pre>
 <p>To declare an OCI reference:</p>
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">"oci://ghcr.io/octocat/myapp:1.0.0@sha256:914b38d45a65e4263a179d9c2b09cc04dcbcaa8257fa85100cf42f9a3b408cfb" &gt;&gt; $env:GITHUB_ARTIFACTS
-</span></code></pre>
+<pre><code class="language-powershell">"oci://ghcr.io/octocat/myapp:1.0.0@sha256:914b38d45a65e4263a179d9c2b09cc04dcbcaa8257fa85100cf42f9a3b408cfb" &gt;&gt; $env:GITHUB_ARTIFACTS
+</code></pre>
 </div>
-<h2 id="reading-workflow-artifacts" title="Reading workflow artifacts" data-entry-type="Section">Reading workflow artifacts<a href="#reading-workflow-artifacts" aria-label="Link to heading 'Reading workflow artifacts'" data-heading-content="Reading workflow artifacts" class="anchor"></a></h2>
+<h2 title="Reading workflow artifacts" data-entry-type="Section">Reading workflow artifacts</h2>
 <p>Read the aggregated workflow artifact metadata declared by earlier steps in the current job from the <code>GITHUB_ARTIFACTS_LIST</code> environment file. This file is read-only and is updated by the runner after each step completes. It contains a UTF-8-encoded JSON object with the following structure:</p>
-<pre lang="json" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">{
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">version</span><span style="color:#c0c5ce;">": </span><span style="color:#d08770;">1</span><span style="color:#c0c5ce;">,
-</span><span style="color:#c0c5ce;">  "</span><span style="color:#a3be8c;">subjects</span><span style="color:#c0c5ce;">": [
-</span><span style="color:#c0c5ce;">    {
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">name</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">my-binary</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">digest</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">sha256:abc123...</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">kind</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">file</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    },
-</span><span style="color:#c0c5ce;">    {
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">name</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">ghcr.io/octocat/myapp:1.0.0</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">digest</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">sha256:a1b2c3d4...</span><span style="color:#c0c5ce;">",
-</span><span style="color:#c0c5ce;">      "</span><span style="color:#a3be8c;">kind</span><span style="color:#c0c5ce;">": "</span><span style="color:#a3be8c;">oci</span><span style="color:#c0c5ce;">"
-</span><span style="color:#c0c5ce;">    }
-</span><span style="color:#c0c5ce;">  ]
-</span><span style="color:#c0c5ce;">}
-</span></code></pre>
+<pre><code class="language-json">{
+  "version": 1,
+  "subjects": [
+    {
+      "name": "my-binary",
+      "digest": "sha256:abc123...",
+      "kind": "file"
+    },
+    {
+      "name": "ghcr.io/octocat/myapp:1.0.0",
+      "digest": "sha256:a1b2c3d4...",
+      "kind": "oci"
+    }
+  ]
+}
+</code></pre>
 <p>Each entry in the <code>subjects</code> array contains:</p>
 <ul>
 <li><code>name</code>: The base name of the file or the OCI reference name (without the digest).</li>
@@ -894,11 +715,11 @@ To use environment variables in a GitHub Action, you create or modify <code>.env
 </ul>
 <p>Artifacts are sorted alphabetically by <code>name</code>.</p>
 <div class="ghd-tool bash">
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">cat </span><span style="color:#c0c5ce;">"$</span><span style="color:#bf616a;">GITHUB_ARTIFACTS_LIST</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">cat "$GITHUB_ARTIFACTS_LIST"
+</code></pre>
 </div>
 <div class="ghd-tool powershell">
-<pre lang="powershell" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">Get-Content $env:GITHUB_ARTIFACTS_LIST
-</span></code></pre>
+<pre><code class="language-powershell">Get-Content $env:GITHUB_ARTIFACTS_LIST
+</code></pre>
 </div>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

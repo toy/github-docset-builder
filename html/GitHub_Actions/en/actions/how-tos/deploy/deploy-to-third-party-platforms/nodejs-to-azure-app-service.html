@@ -1,16 +1,16 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Deploying Node.js to Azure App Service</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Deploy</a> / <a href="index.html">Deploy to third-party platforms</a> / </nav><h1 id="deploying-nodejs-to-azure-app-service">Deploying Node.js to Azure App Service<a href="#deploying-nodejs-to-azure-app-service" aria-label="Link to heading 'Deploying Node.js to Azure App Service'" data-heading-content="Deploying Node.js to Azure App Service" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Deploying Node.js to Azure App Service</title><link rel="stylesheet" href="../../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../../index.html">GitHub Actions</a> / <a href="../../index.html">How-tos</a> / <a href="../index.html">Deploy</a> / <a href="index.html">Deploy to third-party platforms</a> / </nav><h1>Deploying Node.js to Azure App Service</h1>
 <p>Learn how to deploy a Node.js project to Azure App Service as part of your continuous deployment (CD) workflows.</p>
-<h2 id="prerequisites" title="Prerequisites" data-entry-type="Section">Prerequisites<a href="#prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h2>
+<h2 title="Prerequisites" data-entry-type="Section">Prerequisites</h2>
 <p>Before creating your GitHub Actions workflow, you will first need to complete the following setup steps:</p>
 <ol>
 <li>
 <p>Create an Azure App Service plan.</p>
 <p>For example, you can use the Azure CLI to create a new App Service plan:</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">az</span><span style="color:#c0c5ce;"> appservice plan create \
-</span><span style="color:#bf616a;">   --resource-group</span><span style="color:#c0c5ce;"> MY_RESOURCE_GROUP \
-</span><span style="color:#bf616a;">   --name</span><span style="color:#c0c5ce;"> MY_APP_SERVICE_PLAN \
-</span><span style="color:#bf616a;">   --is-linux
-</span></code></pre>
+<pre><code class="language-bash">az appservice plan create \
+   --resource-group MY_RESOURCE_GROUP \
+   --name MY_APP_SERVICE_PLAN \
+   --is-linux
+</code></pre>
 <p>In the command above, replace <code>MY_RESOURCE_GROUP</code> with your pre-existing Azure Resource Group, and <code>MY_APP_SERVICE_PLAN</code> with a new name for the App Service plan.</p>
 <p>See the Azure documentation for more information on using the <a href="https://docs.microsoft.com/cli/azure/" class="external">Azure CLI</a>:</p>
 <ul>
@@ -21,12 +21,12 @@
 <li>
 <p>Create a web app.</p>
 <p>For example, you can use the Azure CLI to create an Azure App Service web app with a Node.js runtime:</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">az</span><span style="color:#c0c5ce;"> webapp create \
-</span><span style="color:#bf616a;">    --name</span><span style="color:#c0c5ce;"> MY_WEBAPP_NAME \
-</span><span style="color:#bf616a;">    --plan</span><span style="color:#c0c5ce;"> MY_APP_SERVICE_PLAN \
-</span><span style="color:#bf616a;">    --resource-group</span><span style="color:#c0c5ce;"> MY_RESOURCE_GROUP \
-</span><span style="color:#bf616a;">    --runtime </span><span style="color:#c0c5ce;">"</span><span style="color:#a3be8c;">NODE|14-lts</span><span style="color:#c0c5ce;">"
-</span></code></pre>
+<pre><code class="language-bash">az webapp create \
+    --name MY_WEBAPP_NAME \
+    --plan MY_APP_SERVICE_PLAN \
+    --resource-group MY_RESOURCE_GROUP \
+    --runtime "NODE|14-lts"
+</code></pre>
 <p>In the command above, replace the parameters with your own values, where <code>MY_WEBAPP_NAME</code> is a new name for the web app.</p>
 </li>
 <li>
@@ -38,75 +38,75 @@
 <p>Optionally, configure a deployment environment. Environments are used to describe a general deployment target like <code>production</code>, <code>staging</code>, or <code>development</code>. When a GitHub Actions workflow deploys to an environment, the environment is displayed on the main page of the repository. You can use environments to require approval for a job to proceed, restrict which branches can trigger a workflow, gate deployments with custom deployment protection rules, or limit access to secrets. For more information about creating environments, see <a href="../configure-and-manage-deployments/manage-environments.html">Managing environments for deployment</a>.</p>
 </li>
 </ol>
-<h2 id="creating-the-workflow" title="Creating the workflow" data-entry-type="Section">Creating the workflow<a href="#creating-the-workflow" aria-label="Link to heading 'Creating the workflow'" data-heading-content="Creating the workflow" class="anchor"></a></h2>
+<h2 title="Creating the workflow" data-entry-type="Section">Creating the workflow</h2>
 <p>Once you've completed the prerequisites, you can proceed with creating the workflow.</p>
 <p>The following example workflow demonstrates how to build, test, and deploy the Node.js project to Azure App Service when there is a push to the <code>main</code> branch.</p>
 <p>Ensure that you set <code>AZURE_WEBAPP_NAME</code> in the workflow <code>env</code> key to the name of the web app you created. If the path to your project is not the repository root, change <code>AZURE_WEBAPP_PACKAGE_PATH</code> to your project path. If you use a version of Node.js other than <code>10.x</code>, change <code>NODE_VERSION</code> to the version that you use.</p>
 <p>If you configured a deployment environment, change the value of <code>environment</code> to be the name of your environment. If you did not configure an environment or if your workflow is in a private repository and you do not use GitHub Enterprise Cloud, delete the <code>environment</code> key.</p>
-<pre lang="yaml" style="background-color:#2b303b;"><code><span style="color:#65737e;"># This workflow uses actions that are not certified by GitHub.
-</span><span style="color:#65737e;"># They are provided by a third-party and are governed by
-</span><span style="color:#65737e;"># separate terms of service, privacy policy, and support
-</span><span style="color:#65737e;"># documentation.
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#65737e;"># GitHub recommends pinning actions to a commit SHA.
-</span><span style="color:#65737e;"># To get a newer version, you will need to update the SHA.
-</span><span style="color:#65737e;"># You can also reference a tag or branch, but the action may change without warning.
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#d08770;">on</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">push</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">branches</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      - </span><span style="color:#a3be8c;">main
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">env</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">AZURE_WEBAPP_NAME</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">MY_WEBAPP_NAME   </span><span style="color:#65737e;"># set this to your application's name
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">AZURE_WEBAPP_PACKAGE_PATH</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">.</span><span style="color:#c0c5ce;">'      </span><span style="color:#65737e;"># set this to the path to your web app project, defaults to the repository root
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">NODE_VERSION</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">14.x</span><span style="color:#c0c5ce;">'                </span><span style="color:#65737e;"># set this to the node version to use
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#bf616a;">jobs</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">build</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/checkout@v6
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Set up Node.js
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/setup-node@v7
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">node-version</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ env.NODE_VERSION }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">cache</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">npm</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">npm install, build, and test
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">run</span><span style="color:#c0c5ce;">: </span><span style="color:#b48ead;">|
-</span><span style="color:#a3be8c;">        npm install
-</span><span style="color:#a3be8c;">        npm run build --if-present
-</span><span style="color:#a3be8c;">        npm run test --if-present
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Upload artifact for deployment job
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/upload-artifact@v4
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">node-app
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">path</span><span style="color:#c0c5ce;">: </span><span style="color:#d08770;">.
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">  </span><span style="color:#bf616a;">deploy</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">runs-on</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">ubuntu-latest
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">needs</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">build
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">environment</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">production</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">url</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ steps.deploy-to-webapp.outputs.webapp-url }}
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    </span><span style="color:#bf616a;">steps</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">Download artifact from build job
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">actions/download-artifact@v5
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">node-app
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">    - </span><span style="color:#bf616a;">name</span><span style="color:#c0c5ce;">: '</span><span style="color:#a3be8c;">Deploy to Azure WebApp</span><span style="color:#c0c5ce;">'
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">id</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">deploy-to-webapp
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">uses</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">azure/webapps-deploy@85270a1854658d167ab239bce43949edb336fa7c
-</span><span style="color:#c0c5ce;">      </span><span style="color:#bf616a;">with</span><span style="color:#c0c5ce;">:
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">app-name</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ env.AZURE_WEBAPP_NAME }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">publish-profile</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
-</span><span style="color:#c0c5ce;">        </span><span style="color:#bf616a;">package</span><span style="color:#c0c5ce;">: </span><span style="color:#a3be8c;">${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
-</span></code></pre>
-<h2 id="further-reading" title="Further reading" data-entry-type="Section">Further reading<a href="#further-reading" aria-label="Link to heading 'Further reading'" data-heading-content="Further reading" class="anchor"></a></h2>
+<pre><code class="language-yaml"># This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+# GitHub recommends pinning actions to a commit SHA.
+# To get a newer version, you will need to update the SHA.
+# You can also reference a tag or branch, but the action may change without warning.
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  AZURE_WEBAPP_NAME: MY_WEBAPP_NAME   # set this to your application's name
+  AZURE_WEBAPP_PACKAGE_PATH: '.'      # set this to the path to your web app project, defaults to the repository root
+  NODE_VERSION: '14.x'                # set this to the node version to use
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+
+    - name: npm install, build, and test
+      run: |
+        npm install
+        npm run build --if-present
+        npm run test --if-present
+    - name: Upload artifact for deployment job
+      uses: actions/upload-artifact@v4
+      with:
+        name: node-app
+        path: .
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: 'production'
+      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+
+    steps:
+    - name: Download artifact from build job
+      uses: actions/download-artifact@v5
+      with:
+        name: node-app
+
+    - name: 'Deploy to Azure WebApp'
+      id: deploy-to-webapp
+      uses: azure/webapps-deploy@85270a1854658d167ab239bce43949edb336fa7c
+      with:
+        app-name: ${{ env.AZURE_WEBAPP_NAME }}
+        publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+        package: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
+</code></pre>
+<h2 title="Further reading" data-entry-type="Section">Further reading</h2>
 <ul>
 <li>For the original workflow template, see <a href="https://github.com/actions/starter-workflows/blob/main/deployments/azure-webapps-node.yml" class="external"><code>azure-webapps-node.yml</code></a> in the GitHub Actions <code>starter-workflows</code> repository.</li>
 <li>The action used to deploy the web app is the official Azure <a href="https://github.com/Azure/webapps-deploy" class="external"><code>Azure/webapps-deploy</code></a> action.</li>

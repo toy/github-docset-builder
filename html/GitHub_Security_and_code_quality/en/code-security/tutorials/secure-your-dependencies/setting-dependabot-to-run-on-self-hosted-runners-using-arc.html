@@ -1,17 +1,17 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Setting up Dependabot to run on self-hosted action runners using the Actions Runner Controller</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">Security and code quality</a> / <a href="../index.html">Tutorials</a> / <a href="index.html">Secure your dependencies</a> / </nav><h1 id="setting-up-dependabot-to-run-on-self-hosted-action-runners-using-the-actions-runner-controller">Setting up Dependabot to run on self-hosted action runners using the Actions Runner Controller<a href="#setting-up-dependabot-to-run-on-self-hosted-action-runners-using-the-actions-runner-controller" aria-label="Link to heading 'Setting up Dependabot to run on self-hosted action runners using the Actions Runner Controller'" data-heading-content="Setting up Dependabot to run on self-hosted action runners using the Actions Runner Controller" class="anchor"></a></h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Setting up Dependabot to run on self-hosted action runners using the Actions Runner Controller</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">Security and code quality</a> / <a href="../index.html">Tutorials</a> / <a href="index.html">Secure your dependencies</a> / </nav><h1>Setting up Dependabot to run on self-hosted action runners using the Actions Runner Controller</h1>
 <p>You can configure the Actions Runner Controller to run Dependabot on self-hosted runners.</p>
-<h2 id="working-with-the-actions-runner-controller-arc" title="Working with the Actions Runner Controller (ARC)" data-entry-type="Section">Working with the Actions Runner Controller (ARC)<a href="#working-with-the-actions-runner-controller-arc" aria-label="Link to heading 'Working with the Actions Runner Controller (ARC)'" data-heading-content="Working with the Actions Runner Controller (ARC)" class="anchor"></a></h2>
+<h2 title="Working with the Actions Runner Controller (ARC)" data-entry-type="Section">Working with the Actions Runner Controller (ARC)</h2>
 <p>This article provides step-by-step instructions for setting up ARC on a Kubernetes cluster and configuring Dependabot to run on self-hosted action runners. The article:</p>
 <ul>
 <li>Contains an overview of the ARC and Dependabot integration.</li>
 <li>Provides detailed installation and configuration steps using helm scripts.</li>
 </ul>
-<h2 id="what-is-arc" title="What is ARC?" data-entry-type="Section">What is ARC?<a href="#what-is-arc" aria-label="Link to heading 'What is ARC?'" data-heading-content="What is ARC?" class="anchor"></a></h2>
+<h2 title="What is ARC?" data-entry-type="Section">What is ARC?</h2>
 <p>The Actions Runner Controller is a Kubernetes controller that manages self-hosted GitHub Actions as Kubernetes pods. It allows you to dynamically scale and orchestrate runners based on your workflows, providing better resource utilization and integration with Kubernetes environments. See <a href="https://docs.github.com/en/actions/concepts/runners/actions-runner-controller" class="external">Actions Runner Controller</a>.</p>
-<h2 id="dependabot-on-arc" title="Dependabot on ARC" data-entry-type="Section">Dependabot on ARC<a href="#dependabot-on-arc" aria-label="Link to heading 'Dependabot on ARC'" data-heading-content="Dependabot on ARC" class="anchor"></a></h2>
+<h2 title="Dependabot on ARC" data-entry-type="Section">Dependabot on ARC</h2>
 <p>You can run Dependabot on self-hosted GitHub Actions runners managed within a Kubernetes cluster via ARC. This enables auto-scaling, workload isolation, and better resource management for Dependabot jobs, ensuring that dependency updates can run efficiently within an organization's controlled infrastructure while integrating seamlessly with GitHub Actions.</p>
-<h2 id="setting-up-arc-for-dependabot-on-your-local-environment" title="Setting up ARC for Dependabot on your Local environment" data-entry-type="Section">Setting up ARC for Dependabot on your Local environment<a href="#setting-up-arc-for-dependabot-on-your-local-environment" aria-label="Link to heading 'Setting up ARC for Dependabot on your Local environment'" data-heading-content="Setting up ARC for Dependabot on your Local environment" class="anchor"></a></h2>
-<h3 id="prerequisites">Prerequisites<a href="#prerequisites" aria-label="Link to heading 'Prerequisites'" data-heading-content="Prerequisites" class="anchor"></a></h3>
+<h2 title="Setting up ARC for Dependabot on your Local environment" data-entry-type="Section">Setting up ARC for Dependabot on your Local environment</h2>
+<h3>Prerequisites</h3>
 <ul>
 <li>A Kubernetes cluster
 <ul>
@@ -25,54 +25,54 @@
 </ul>
 </li>
 </ul>
-<h3 id="setting-up-arc">Setting up ARC<a href="#setting-up-arc" aria-label="Link to heading 'Setting up ARC'" data-heading-content="Setting up ARC" class="anchor"></a></h3>
+<h3>Setting up ARC</h3>
 <ol>
 <li>
 <p>Install ARC. For more information, see <a href="https://docs.github.com/en/actions/tutorials/use-actions-runner-controller/get-started" class="external">Get started with Actions Runner Controller</a>.</p>
 </li>
 <li>
 <p>Create a work directory for the ARC setup and create a shell script file (for example, <code>helm_install_arc.sh</code>) to install the latest ARC version.</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">    </span><span style="color:#8fa1b3;">mkdir</span><span style="color:#c0c5ce;"> ARC
-</span><span style="color:#c0c5ce;">    </span><span style="color:#8fa1b3;">touch</span><span style="color:#c0c5ce;"> helm_install_arc.sh
-</span><span style="color:#c0c5ce;">    </span><span style="color:#8fa1b3;">chmod</span><span style="color:#c0c5ce;"> 755 helm_install_arc.sh
-</span></code></pre>
+<pre><code class="language-bash">    mkdir ARC
+    touch helm_install_arc.sh
+    chmod 755 helm_install_arc.sh
+</code></pre>
 </li>
 <li>
 <p>Edit <code>helm_install_arc.sh</code> with this bash script for installing ARC.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">NAMESPACE="arc-systems"
-</span><span style="color:#c0c5ce;">helm install arc \
-</span><span style="color:#c0c5ce;">    --namespace "${NAMESPACE}" \
-</span><span style="color:#c0c5ce;">    --create-namespace \
-</span><span style="color:#c0c5ce;">    oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller
-</span></code></pre>
+<pre><code class="language-text">NAMESPACE="arc-systems"
+helm install arc \
+    --namespace "${NAMESPACE}" \
+    --create-namespace \
+    oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller
+</code></pre>
 </li>
 <li>
 <p>Execute the <code>helm_install_arc.sh</code> script file.</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">./helm_install_arc.sh
-</span></code></pre>
+<pre><code class="language-bash">./helm_install_arc.sh
+</code></pre>
 </li>
 <li>
 <p>Now, you need to configure the runner scale set. For this, let's start by creating and editing a file with the following bash script.</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">touch</span><span style="color:#c0c5ce;"> arc-runner-set.sh
-</span><span style="color:#8fa1b3;">chmod</span><span style="color:#c0c5ce;"> 755 arc-runner-set.sh
-</span></code></pre>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">INSTALLATION_NAME="dependabot"
-</span><span style="color:#c0c5ce;">NAMESPACE="arc-runners"
-</span><span style="color:#c0c5ce;">GITHUB_CONFIG_URL=REPO_URL
-</span><span style="color:#c0c5ce;">GITHUB_PAT=PAT
-</span><span style="color:#c0c5ce;">helm install "${INSTALLATION_NAME}" \
-</span><span style="color:#c0c5ce;">    --namespace "${NAMESPACE}" \
-</span><span style="color:#c0c5ce;">    --create-namespace \
-</span><span style="color:#c0c5ce;">    --set githubConfigUrl="${GITHUB_CONFIG_URL}" \
-</span><span style="color:#c0c5ce;">    --set githubConfigSecret.github_token="${GITHUB_PAT}" \
-</span><span style="color:#c0c5ce;">    --set containerMode.type="dind" \
-</span><span style="color:#c0c5ce;">    oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set
-</span></code></pre>
+<pre><code class="language-bash">touch arc-runner-set.sh
+chmod 755 arc-runner-set.sh
+</code></pre>
+<pre><code class="language-text">INSTALLATION_NAME="dependabot"
+NAMESPACE="arc-runners"
+GITHUB_CONFIG_URL=REPO_URL
+GITHUB_PAT=PAT
+helm install "${INSTALLATION_NAME}" \
+    --namespace "${NAMESPACE}" \
+    --create-namespace \
+    --set githubConfigUrl="${GITHUB_CONFIG_URL}" \
+    --set githubConfigSecret.github_token="${GITHUB_PAT}" \
+    --set containerMode.type="dind" \
+    oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set
+</code></pre>
 </li>
 <li>
 <p>Execute the <code>arc-runner-set.sh</code> script file.</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">./arc-runner-set.sh
-</span></code></pre>
+<pre><code class="language-bash">./arc-runner-set.sh
+</code></pre>
 </li>
 </ol>
 <div class="markdown-alert markdown-alert-note">
@@ -91,41 +91,41 @@ For information about creating a personal access token (classic), see <a href="h
 </li>
 </ul>
 </div>
-<h3 id="adding-runner-groups">Adding runner groups<a href="#adding-runner-groups" aria-label="Link to heading 'Adding runner groups'" data-heading-content="Adding runner groups" class="anchor"></a></h3>
+<h3>Adding runner groups</h3>
 <p>Runner groups are used to control which organizations or repositories have access to runner scale sets. To add a runner scale set to a runner group, you must already have a runner group created.</p>
 <p>For information about creating runner groups, see <a href="https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access#creating-a-self-hosted-runner-group-for-an-organization" class="external">Managing access to self-hosted runners using groups</a>.</p>
 <p>Don't forget to add the following setting to the runner scale set configuration in the helm chart.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">--set runnerGroup="&lt;Runner group name&gt;" \
-</span></code></pre>
-<h3 id="checking-your-installation">Checking your installation<a href="#checking-your-installation" aria-label="Link to heading 'Checking your installation'" data-heading-content="Checking your installation" class="anchor"></a></h3>
+<pre><code class="language-text">--set runnerGroup="&lt;Runner group name&gt;" \
+</code></pre>
+<h3>Checking your installation</h3>
 <ol>
 <li>
 <p>Check your installation.</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">helm</span><span style="color:#c0c5ce;"> list</span><span style="color:#bf616a;"> -A
-</span></code></pre>
+<pre><code class="language-bash">helm list -A
+</code></pre>
 <p>Output:</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">➜  ARC git:(master) ✗ helm list -A
-</span><span style="color:#c0c5ce;">    NAME           NAMESPACE   REVISION UPDATED                              STATUS   CHART                                  APP VERSION
-</span><span style="color:#c0c5ce;">    arc            arc-systems 1        2025-04-11 14:41:53.70893 -0500 CDT  deployed gha-runner-scale-set-controller-0.11.0 0.11.0
-</span><span style="color:#c0c5ce;">    arc-runner-set arc-runners 1        2025-04-11 15:08:12.58119 -0500 CDT  deployed gha-runner-scale-set-0.11.0            0.11.0
-</span><span style="color:#c0c5ce;">    dependabot     arc-runners 1        2025-04-16 21:53:40.080772 -0500 CDT deployed gha-runner-scale-set-0.11.0
-</span></code></pre>
+<pre><code class="language-text">➜  ARC git:(master) ✗ helm list -A
+    NAME           NAMESPACE   REVISION UPDATED                              STATUS   CHART                                  APP VERSION
+    arc            arc-systems 1        2025-04-11 14:41:53.70893 -0500 CDT  deployed gha-runner-scale-set-controller-0.11.0 0.11.0
+    arc-runner-set arc-runners 1        2025-04-11 15:08:12.58119 -0500 CDT  deployed gha-runner-scale-set-0.11.0            0.11.0
+    dependabot     arc-runners 1        2025-04-16 21:53:40.080772 -0500 CDT deployed gha-runner-scale-set-0.11.0
+</code></pre>
 </li>
 <li>
 <p>Check the manager pod using this command.</p>
-<pre lang="bash" style="background-color:#2b303b;"><code><span style="color:#8fa1b3;">kubectl</span><span style="color:#c0c5ce;"> get pods</span><span style="color:#bf616a;"> -n</span><span style="color:#c0c5ce;"> arc-systems
-</span></code></pre>
+<pre><code class="language-bash">kubectl get pods -n arc-systems
+</code></pre>
 <p>Output:</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">➜  ARC git:(master) ✗ kubectl get pods -n arc-systems
-</span><span style="color:#c0c5ce;">
-</span><span style="color:#c0c5ce;">NAME                                    READY   STATUS    RESTARTS      AGE
-</span><span style="color:#c0c5ce;">arc-gha-rs-controller-57c67d4c7-zjmw2   1/1     Running   8 (36h ago)   6d9h
-</span><span style="color:#c0c5ce;">arc-runner-set-754b578d-listener        1/1     Running   0             11h
-</span><span style="color:#c0c5ce;">dependabot-754b578d-listener            1/1     Running   0             14h
-</span></code></pre>
+<pre><code class="language-text">➜  ARC git:(master) ✗ kubectl get pods -n arc-systems
+
+NAME                                    READY   STATUS    RESTARTS      AGE
+arc-gha-rs-controller-57c67d4c7-zjmw2   1/1     Running   8 (36h ago)   6d9h
+arc-runner-set-754b578d-listener        1/1     Running   0             11h
+dependabot-754b578d-listener            1/1     Running   0             14h
+</code></pre>
 </li>
 </ol>
-<h3 id="setting-up-dependabot">Setting up Dependabot<a href="#setting-up-dependabot" aria-label="Link to heading 'Setting up Dependabot'" data-heading-content="Setting up Dependabot" class="anchor"></a></h3>
+<h3>Setting up Dependabot</h3>
 <ol>
 <li>
 <p>On GitHub, navigate to the main page of the repository.</p>
@@ -141,7 +141,7 @@ For information about creating a personal access token (classic), see <a href="h
 <p>Under "Dependabot", scroll to "Dependabot on Action Runners", and select <strong>Enable</strong> for "Dependabot on self-hosted runners".</p>
 </li>
 </ol>
-<h2 id="triggering-a-dependabot-run" title="Triggering a Dependabot run" data-entry-type="Section">Triggering a Dependabot run<a href="#triggering-a-dependabot-run" aria-label="Link to heading 'Triggering a Dependabot run'" data-heading-content="Triggering a Dependabot run" class="anchor"></a></h2>
+<h2 title="Triggering a Dependabot run" data-entry-type="Section">Triggering a Dependabot run</h2>
 <p>Now that you've set up ARC, you can start a Dependabot run.</p>
 <ol>
 <li>
@@ -151,7 +151,7 @@ For information about creating a personal access token (classic), see <a href="h
 <p>Under your repository name, click the <strong><svg version="1.1" width="16" height="16" viewBox="0 0 16 16" class="octicon octicon-graph" aria-label="graph" role="img"><path d="M1.5 1.75V13.5h13.75a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75V1.75a.75.75 0 0 1 1.5 0Zm14.28 2.53-5.25 5.25a.75.75 0 0 1-1.06 0L7 7.06 4.28 9.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.25-3.25a.75.75 0 0 1 1.06 0L10 7.94l4.72-4.72a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"></path></svg> Insights</strong> tab.</p>
 </li>
 <li>
-<p>In the left sidebar, click <strong>Dependency graph</strong>.<br>
+<p>In the left sidebar, click <strong>Dependency graph</strong>.
 <img src="../../../..//assets/images/help/graphs/graphs-sidebar-dependency-graph.png" alt="Screenshot of the &quot;Dependency graph&quot; tab. The tab is highlighted with an orange outline."></p>
 </li>
 <li>
@@ -164,7 +164,7 @@ For information about creating a personal access token (classic), see <a href="h
 <p>If there are no recent update jobs for the manifest file, click <strong>Check for updates</strong> to re-run a Dependabot version updates'job and check for new updates to dependencies for that ecosystem.</p>
 </li>
 </ol>
-<h2 id="viewing-the-generated-arc-runners" title="Viewing the generated ARC runners" data-entry-type="Section">Viewing the generated ARC runners<a href="#viewing-the-generated-arc-runners" aria-label="Link to heading 'Viewing the generated ARC runners'" data-heading-content="Viewing the generated ARC runners" class="anchor"></a></h2>
+<h2 title="Viewing the generated ARC runners" data-entry-type="Section">Viewing the generated ARC runners</h2>
 <p>You can view the ARC runners that have been created for the Dependabot job.</p>
 <ol>
 <li>
@@ -178,13 +178,13 @@ For information about creating a personal access token (classic), see <a href="h
 <p>On the left sidebar, click <strong>Runners</strong>.</p>
 </li>
 <li>
-<p>Under "Runners", click <strong>Self-hosted runners</strong> to view the list of all the runners available in the repository. You can see the ephemeral dependabot runner that has been created.<br>
+<p>Under "Runners", click <strong>Self-hosted runners</strong> to view the list of all the runners available in the repository. You can see the ephemeral dependabot runner that has been created.
 <img src="../../../..//assets/images/help/dependabot/dependabot-self-hosted-runner.png" alt="Screenshot showing a dependabot runner in the list of available runners. The runner is highlighted with an orange outline."></p>
 <p>You can also view the same dependabot runner pod created in your kubernetes cluster from the terminal by executing this command.</p>
-<pre lang="text" style="background-color:#2b303b;"><code><span style="color:#c0c5ce;">➜  ARC git:(master) ✗ kubectl get pods -n arc-runners
-</span><span style="color:#c0c5ce;">    NAME                            READY   STATUS    RESTARTS   AGE
-</span><span style="color:#c0c5ce;">    dependabot-sw8zn-runner-4mbc7   2/2     Running   0          46s
-</span></code></pre>
+<pre><code class="language-text">➜  ARC git:(master) ✗ kubectl get pods -n arc-runners
+    NAME                            READY   STATUS    RESTARTS   AGE
+    dependabot-sw8zn-runner-4mbc7   2/2     Running   0          46s
+</code></pre>
 </li>
 </ol>
 <p>Additionally, you can verify:</p>
