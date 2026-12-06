@@ -1,37 +1,22 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>GitHub Code Quality</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">Security and code quality</a> / <a href="../index.html">Concepts</a> / <a href="index.html">Code quality</a> / </nav><h1>GitHub Code Quality</h1>
 <p>GitHub Code Quality catches quality issues before merge, delivers one-click Copilot-powered fixes inline, and checks your code coverage.</p>
-<p>GitHub Code Quality analyzes your code for quality and coverage issues and delivers Copilot-powered fixes you can apply in one click. It runs in two places:</p>
+<p>GitHub Code Quality helps you keep your codebase healthy in two ways:</p>
 <ul>
-<li><strong>On pull requests</strong>, Code Quality uses deterministic CodeQL rules to detect known anti-patterns and posts findings as inline comments before code is merged. If you upload a Cobertura XML coverage report, line coverage metrics show whether a change maintains or reduces coverage. You can enforce quality and coverage thresholds with rulesets to block pull requests that don't meet your criteria, so new quality debt doesn't accumulate.</li>
-<li><strong>On the default branch</strong>, rules-based scans identify existing quality debt across your codebase, with autofixes you can apply directly or assign to Copilot cloud agent to resolve on your behalf. AI-powered analysis also runs on recently changed files, flagging issues that fall outside existing rule sets, including languages not yet covered by CodeQL queries.</li>
+<li><strong>Code Quality findings</strong> identify reliability and maintainability issues in your code, with Copilot-powered fixes you can apply in one click.</li>
+<li><strong>Code coverage</strong> shows how much of your code your tests run, so you can find untested code and track whether coverage is improving over time.</li>
 </ul>
+<h2 title="Code Quality findings" data-entry-type="Section">Code Quality findings</h2>
+<p>Code Quality analyzes your code with deterministic CodeQL rules and AI-powered analysis. Findings appear in two places:</p>
+<ul>
+<li><strong>On pull requests</strong>, CodeQL rules detect known anti-patterns and post findings as inline comments with one-click fixes, before code is merged. You can enforce quality thresholds with rulesets to block pull requests that don't meet your criteria, so new quality debt doesn't accumulate.</li>
+<li><strong>On the default branch</strong>, rules-based scans identify existing quality debt across your codebase, with autofixes you can apply directly or assign to Copilot cloud agent to resolve on your behalf. AI-powered analysis also runs on recently changed files. It flags issues that fall outside existing rule sets, including in languages not yet covered by CodeQL queries. This helps you hold AI-generated code to the same bar as hand-written code.</li>
+</ul>
+<p>Administrators can also review findings across repositories in security overview. They can see current quality posture across the organization, review how open findings have changed over time, and identify which repositories need attention. See <a href="../../how-tos/maintain-quality-code/explore-code-quality.html">Exploring GitHub Code Quality results in your organization</a>.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>On pull requests, Code Quality posts rules-based CodeQL findings only. If you also want AI-powered reviews of your pull requests, you can enable GitHub Copilot code review separately. See <a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review" class="external">GitHub Copilot code review</a>.</p>
 </div>
-<h2 title="Use cases" data-entry-type="Section">Use cases</h2>
-<p>Here's what GitHub Code Quality looks like in practice.</p>
-<p>For developers and teams:</p>
-<ul>
-<li><strong>A developer opens a pull request</strong> that introduces a reliability or maintainability issue. Code Quality posts a comment explaining the issue and offers a one-click fix before the code is merged. The developer also sees a report of line coverage metrics, and can tell at a glance whether the pull request improves or reduces coverage compared to the default branch.</li>
-<li><strong>A team inherits a large codebase</strong> with years of accumulated quality debt. Code Quality scans the default branch, surfaces findings with autofixes on a dashboard, and the team assigns remediation work to Copilot cloud agent to open fix pull requests automatically.</li>
-<li><strong>A team adopts AI coding assistants</strong> and needs assurance that generated code meets the same bar as hand-written code. AI-powered analysis catches issues in recently changed files that rule-based queries weren't written for, while CodeQL rules cover well-defined anti-patterns.</li>
-</ul>
-<p>For administrators and leads:</p>
-<ul>
-<li><strong>An engineering lead sets coverage and quality thresholds</strong> using rulesets. Pull requests that don't meet the criteria are blocked from merging, so no new quality or coverage debt accumulates.</li>
-<li><strong>An administrator needs visibility across repositories</strong> for audits or compliance reporting. Code Quality reports through the security overview alongside security tools, so they can see current quality posture across the organization, review how open findings have changed over time, and identify which repositories need attention. See <a href="../../how-tos/maintain-quality-code/explore-code-quality.html">Exploring GitHub Code Quality results in your organization</a>.</li>
-</ul>
-<h2 title="Availability and billing" data-entry-type="Section">Availability and billing</h2>
-<p>Usage costs are determined by:</p>
-<ul>
-<li>A per-seat license fee based on active committers.</li>
-<li>Copilot-powered autofixes for findings in pull requests and on the default branch, alongside AI-powered detections on recently merged code, which consume GitHub AI Credits (no Copilot license required).</li>
-<li>GitHub Actions minutes for deterministic CodeQL scans, if you don't use self-hosted runners.</li>
-</ul>
-<p>Optional features, such as delegating code quality remediation work to Copilot, require a Copilot license.</p>
-<p>For more information, see <a href="https://docs.github.com/en/billing/concepts/product-billing/github-code-quality" class="external">GitHub Code Quality billing</a>.</p>
-<h2 title="Supported languages" data-entry-type="Section">Supported languages</h2>
+<h3>Supported languages</h3>
 <p>Code Quality performs rule-based analysis of the following languages using CodeQL:</p>
 <ul>
 <li>C#</li>
@@ -43,6 +28,46 @@
 <li>TypeScript</li>
 </ul>
 <p>Code Quality also performs AI-powered analysis on your repository's recently changed code, including languages beyond those supported by rule-based queries.</p>
+<h2 title="Code coverage" data-entry-type="Section">Code coverage</h2>
+<p>Code coverage measures what percentage of your code runs when your tests run. Code that your tests never run can hide bugs that only appear in production.</p>
+<p>Code Quality measures <strong>line coverage</strong>: the percentage of executable lines that at least one test runs.</p>
+<h3>How code coverage works</h3>
+<p>To provide coverage data, a workflow runs your tests and uploads a Cobertura XML coverage report to GitHub. You can set this up in two ways:</p>
+<ul>
+<li><strong>Automatic setup:</strong> An AI-powered agent analyzes your repository and opens a pull request with a coverage workflow.</li>
+<li><strong>Manual setup:</strong> You add steps to your own workflow that generate and upload the coverage report.</li>
+</ul>
+<p>For instructions, see <a href="../../how-tos/maintain-quality-code/set-up-code-coverage.html">Setting up code coverage for your repository</a>.</p>
+<h3>Where coverage results appear</h3>
+<p>After you set up code coverage, results appear in two places:</p>
+<ul>
+<li><strong>On pull requests:</strong> A comment compares the pull request's line coverage with the default branch and breaks down the change for each file. You can enforce coverage thresholds with rulesets to block pull requests that reduce coverage.</li>
+<li><strong>In the repository coverage overview (public preview):</strong> A dashboard shows total line coverage as a percentage for your default branch and how it compares with your coverage goal. A graph shows whether coverage has improved or regressed over the last 14, 30, or 90 days.</li>
+</ul>
+<p>For details about how line coverage is calculated, see <a href="../../reference/code-quality/code-coverage.html">Code coverage reference</a>.</p>
+<h2 title="Availability and billing" data-entry-type="Section">Availability and billing</h2>
+<p>Usage costs for GitHub Code Quality are determined by:</p>
+<ul>
+<li>A per-seat license fee based on active committers.</li>
+<li>Copilot-powered autofixes for findings in pull requests and on the default branch, alongside AI-powered detections on recently merged code, which consume GitHub AI Credits (no Copilot license required).</li>
+<li>GitHub Actions minutes for deterministic CodeQL scans, if you don't use self-hosted runners.</li>
+</ul>
+<p>Optional features, such as delegating code quality remediation work to Copilot, require a Copilot license.</p>
+<p>For more information, see <a href="https://docs.github.com/en/billing/concepts/product-billing/github-code-quality" class="external">GitHub Code Quality billing</a>.</p>
+<h2 title="Use cases" data-entry-type="Section">Use cases</h2>
+<p>Here's what GitHub Code Quality looks like in practice.</p>
+<p>For developers and teams:</p>
+<ul>
+<li><strong>A developer opens a pull request</strong> that introduces a reliability or maintainability issue. Code Quality posts a comment explaining the issue and offers a one-click fix before the code is merged. The developer also sees a report of line coverage metrics, and can tell at a glance whether the pull request improves or reduces coverage compared to the default branch.</li>
+<li><strong>A team inherits a large codebase</strong> with years of accumulated quality debt. Code Quality scans the default branch, surfaces findings with autofixes on a dashboard, and the team assigns remediation work to Copilot to open fix pull requests automatically.</li>
+<li><strong>A team adopts AI coding assistants</strong> and needs assurance that generated code meets the same bar as hand-written code. AI-powered analysis catches issues in recently changed files that rule-based queries weren't written for, while CodeQL rules cover well-defined anti-patterns.</li>
+</ul>
+<p>For administrators and leads:</p>
+<ul>
+<li><strong>An engineering lead sets coverage and quality thresholds</strong> using rulesets. Pull requests that don't meet the criteria are blocked from merging, so no new quality or coverage debt accumulates.</li>
+<li><strong>An administrator needs visibility across repositories</strong> for audits or compliance reporting. Code Quality reports through the security overview alongside security tools, so they can see current quality posture across the organization, review how open findings have changed over time, and identify which repositories need attention. See <a href="../../how-tos/maintain-quality-code/explore-code-quality.html">Exploring GitHub Code Quality results in your organization</a>.</li>
+<li><strong>A maintainer reports on code coverage</strong>. The repository coverage overview shows current coverage on the default branch and whether it has improved or regressed over the last 14, 30, or 90 days. See <a href="/en/code-security/how-tos/maintain-quality-code/view-repository-coverage">Viewing code coverage for your repository</a>.</li>
+</ul>
 <h2 title="Next steps" data-entry-type="Section">Next steps</h2>
 <ul>
 <li>Learn how to fix code quality findings on your pull request. See <a href="/en/code-security/tutorials/improve-code-quality/catch-issues-before-merge?utm_campaign=code-quality-ga-july-2026&amp;utm_medium=docs&amp;utm_source=docs-cq-intro-fix-on-pr">Preventing code quality issues from reaching your default branch</a>.</li>

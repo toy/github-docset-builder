@@ -1,18 +1,49 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Code coverage reference</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">Security and code quality</a> / <a href="../index.html">Reference</a> / <a href="index.html">Code quality</a> / </nav><h1>Code coverage reference</h1>
 <p>Code Quality shows what percentage of the lines of your code your tests actually exercise, so you can find untested code before you merge.</p>
-<p>Code coverage measures what percentage of the lines in your source code are executed when your test suite runs. Code Quality displays a line coverage percentage on pull requests after you upload a Cobertura XML coverage report.</p>
+<p>Code coverage measures what percentage of the lines in your source code are executed when your test suite runs. Code Quality displays line coverage on pull requests after you set up code coverage. The repository coverage overview also shows current line coverage for the default branch and how it changes over time.</p>
 <div class="markdown-alert markdown-alert-note">
 <p class="markdown-alert-title">Note</p>
 <p>Code Quality reports <strong>line coverage</strong> only. Coverage tools often also report function, branch, or statement coverage. Code Quality does not currently use these metrics, even if your Cobertura XML report includes them, and they are not shown on pull requests or evaluated by coverage threshold rules.</p>
 </div>
 <h2 title="How line coverage is calculated" data-entry-type="Section">How line coverage is calculated</h2>
-<p>The line coverage percentage represents the number of lines covered by tests divided by the total number of lines, expressed as a percentage. Code Quality stores the latest upload for each branch (including the default branch) and compares the pull request branch line coverage to the default branch line coverage.</p>
-<p>For example, if your default branch has 44% line coverage and your pull request branch has 65% line coverage, the pull request gained 21 percentage points of line coverage.</p>
-<h2 title="Per-file delta" data-entry-type="Section">Per-file delta</h2>
+<p>The line coverage percentage represents the number of lines covered by tests divided by the total number of executable lines, expressed as a percentage.</p>
+<h2 title="Line coverage on pull requests" data-entry-type="Section">Line coverage on pull requests</h2>
+<p>On pull requests, Code Quality stores the latest upload for each branch (including the default branch) and compares the pull request branch line coverage to the default branch line coverage. For example, if your default branch has 44% line coverage and your pull request branch has 65% line coverage, the pull request gained 21 percentage points of line coverage.</p>
+<h3>Per-file delta</h3>
 <p>The per-file breakdown on pull requests shows how line coverage changed for each modified file. A positive delta means the file gained line coverage on the pull request branch compared to the default branch.</p>
-<p>To set up code coverage for your repository, see <a href="../../how-tos/maintain-quality-code/set-up-code-coverage.html">Setting up code coverage for your repository</a>.</p>
+<h2 title="Total line coverage in the repository coverage overview" data-entry-type="Section">Total line coverage in the repository coverage overview</h2>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title">Note</p>
+<p>The repository coverage overview is in public preview and subject to change.</p>
+</div>
+<p>The repository coverage overview shows total line coverage for your default branch and how it has changed over time.</p>
+<h3>How total line coverage is calculated</h3>
+<p>You can upload more than one coverage report for a repository. For example, you might upload separate reports for unit tests and integration tests. The repository coverage overview combines these reports to calculate total line coverage:</p>
+<ul>
+<li>Each line is counted once in the total, even if it appears in multiple reports.</li>
+<li>A line is covered if any report shows that at least one test ran it.</li>
+<li>A line is identified by its file path, as written in the report, and its line number.</li>
+</ul>
+<h3>Example</h3>
+<p>Suppose your repository contains JavaScript and Go code. The JavaScript code has unit tests, and the Go code has both unit tests and integration tests. You upload one report for each test suite.</p>
+<p>| Report (<code>language</code> / <code>label</code>) | Executable lines | Covered lines |
+| ----------------------------- | ---------------: | ------------: |
+| <code>javascript</code> / <code>unit</code>         |              200 |           120 |
+| <code>go</code> / <code>unit</code>                 |              300 |           180 |
+| <code>go</code> / <code>integration</code>          |              300 |           150 |</p>
+<p>Both Go reports describe the same 300 lines of code. Of the 150 lines covered by integration tests, 90 are also covered by unit tests. Together, the Go reports cover 240 distinct lines.</p>
+<p>| Code       | Executable lines | Covered lines |
+| ---------- | ---------------: | ------------: |
+| JavaScript |              200 |           120 |
+| Go         |              300 |           240 |
+| <strong>Total</strong>  |          <strong>500</strong> |       <strong>360</strong> |</p>
+<p>The total line coverage is 360 / 500, or 72%.</p>
+<h3>Coverage for a single report</h3>
+<p>To see coverage for a single report, filter the overview by both its language and its label. For example, filtering by <code>language:go</code> and <code>label:integration</code> shows 150 / 300, or 50%.</p>
 <h2 title="Further reading" data-entry-type="Section">Further reading</h2>
 <ul>
+<li><a href="../../how-tos/maintain-quality-code/set-up-code-coverage.html">Setting up code coverage for your repository</a></li>
+<li><a href="/en/code-security/how-tos/maintain-quality-code/view-repository-coverage">Viewing code coverage for your repository</a></li>
 <li><a href="metrics-and-ratings.html">Metrics and scores reference</a></li>
 </ul>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>
