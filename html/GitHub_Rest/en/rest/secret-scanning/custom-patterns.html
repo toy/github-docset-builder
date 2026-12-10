@@ -32,6 +32,11 @@ Filter custom patterns by whether push protection is enabled. When absent, retur
 Can be one of: <code>enabled</code>, <code>disabled</code></p>
 </li>
 <li>
+<p><strong><code>dry_run_status</code></strong> (string)
+Filter custom patterns by the status of their dry run. When absent, returns patterns regardless of dry run status.
+Can be one of: <code>pending</code>, <code>in_progress</code>, <code>completed</code>, <code>failed</code>, <code>cancelled</code></p>
+</li>
+<li>
 <p><strong><code>sort</code></strong> (string)
 The property to sort the results by.
 Default: <code>created</code>
@@ -87,6 +92,15 @@ A cursor, as given in the Link header. If specified, the query only searches for
 <li><code>custom_pattern_version</code>: string or null</li>
 <li><code>created_at</code>: string, format: date-time</li>
 <li><code>updated_at</code>: string, format: date-time</li>
+<li><code>dry_run</code>: object or null:
+<ul>
+<li><code>dry_run_id</code>: required, integer or null</li>
+<li><code>status</code>: required, string, enum: <code>pending</code>, <code>in_progress</code>, <code>completed</code>, <code>failed</code>, <code>cancelled</code></li>
+<li><code>match_count</code>: required, integer</li>
+<li><code>started_at</code>: required, string or null, format: date-time</li>
+<li><code>finished_at</code>: required, string or null, format: date-time</li>
+</ul>
+</li>
 </ul>
 <h2 title="POST /orgs/{org}/secret-scanning/custom-patterns (Bulk create organization custom patterns)" data-entry-type="Resource">Bulk create organization custom patterns</h2>
 <pre><code>POST /orgs/{org}/secret-scanning/custom-patterns
@@ -115,11 +129,11 @@ The name of the custom pattern.</li>
 The regular expression of the custom pattern.</li>
 <li><strong><code>start_delimiter</code></strong> (string)
 The start delimiter regex for the custom pattern.
-Defaults to \A|[^0-9A-Za-z] when not specified.
+Defaults to <code>\A|[^0-9A-Za-z]</code> when not specified.
 Default: <code>\A|[^0-9A-Za-z]</code></li>
 <li><strong><code>end_delimiter</code></strong> (string)
 The end delimiter regex for the custom pattern.
-Defaults to \z|[^0-9A-Za-z] when not specified.
+Defaults to <code>\z|[^0-9A-Za-z]</code> when not specified.
 Default: <code>\z|[^0-9A-Za-z]</code></li>
 <li><strong><code>must_match</code></strong> (array of strings)
 List of regexes that the secret must match.</li>
@@ -224,9 +238,9 @@ The version of the entity. This is used to confirm you're updating the current v
 <li>
 <p><strong><code>post_delete_action</code></strong> (string)
 What to do with alerts associated with the deleted patterns.
-delete_alerts permanently removes the alerts.
-resolve_alerts resolves the alerts as "pattern deleted".
-Defaults to delete_alerts when not specified.
+<code>delete_alerts</code> permanently removes the alerts.
+<code>resolve_alerts</code> resolves the alerts as "pattern deleted".
+Defaults to <code>delete_alerts</code> when not specified.
 Default: <code>delete_alerts</code>
 Can be one of: <code>delete_alerts</code>, <code>resolve_alerts</code></p>
 </li>
@@ -265,6 +279,208 @@ Can be one of: <code>delete_alerts</code>, <code>resolve_alerts</code></p>
 }'
 </code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
+<h2 title="POST /orgs/{org}/secret-scanning/custom-patterns/dry-runs (Bulk dry run organization custom patterns)" data-entry-type="Resource">Bulk dry run organization custom patterns</h2>
+<pre><code>POST /orgs/{org}/secret-scanning/custom-patterns/dry-runs
+</code></pre>
+<p>Starts a dry run for several unpublished secret scanning custom patterns in an organization.
+The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+If selected_repository_ids is omitted, the dry run covers all repositories in the organization.
+Repositories that do not belong to the organization, or that do not have secret scanning
+enabled, are ignored.
+Personal access tokens (classic) need the write:org scope to use this endpoint.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
+<ul>
+<li><strong><code>accept</code></strong> (string)
+Setting to <code>application/vnd.github+json</code> is recommended.</li>
+</ul>
+<h4>Path and query parameters</h4>
+<ul>
+<li><strong><code>org</code></strong> (string) (required)
+The organization name. The name is not case sensitive.</li>
+</ul>
+<h4>Body parameters</h4>
+<ul>
+<li>
+<p><strong><code>patterns</code></strong> (array of objects) (required)
+The list of custom patterns to dry run (maximum 100).</p>
+<ul>
+<li><strong><code>pattern_id</code></strong> (integer) (required)
+The ID of the custom pattern to dry run.</li>
+<li><strong><code>custom_pattern_version</code></strong> (string or null) (required)
+The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update.</li>
+</ul>
+</li>
+<li>
+<p><strong><code>selected_repository_ids</code></strong> (array of integers)
+The IDs of the repositories to dry run the patterns against (minimum 1, maximum 10).
+If omitted, the dry run covers all repositories in the organization.</p>
+</li>
+</ul>
+<h3>HTTP response status codes</h3>
+<ul>
+<li>
+<p><strong>202</strong> - The dry run was started.</p>
+</li>
+<li>
+<p><strong>400</strong> - Bad Request</p>
+</li>
+<li>
+<p><strong>403</strong> - Forbidden</p>
+</li>
+<li>
+<p><strong>404</strong> - Resource not found</p>
+</li>
+<li>
+<p><strong>412</strong> - Precondition Failed</p>
+</li>
+<li>
+<p><strong>422</strong> - Validation failed for the request or for one or more patterns.</p>
+</li>
+</ul>
+<h3>Code examples</h3>
+<h4>Example</h4>
+<p><strong>Request:</strong></p>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/orgs/ORG/secret-scanning/custom-patterns/dry-runs \
+  -d '{
+  "patterns": [
+    {
+      "pattern_id": 2,
+      "custom_pattern_version": "0ujsswThIGTUYm2K8FjOOfXtY1K"
+    },
+    {
+      "pattern_id": 3,
+      "custom_pattern_version": "3F2PN72dQwZYnXZ3THOXf7DzR6k"
+    }
+  ],
+  "selected_repository_ids": [
+    1296269,
+    1296280
+  ]
+}'
+</code></pre>
+<p><strong>Response schema (Status: 202):</strong></p>
+<ul>
+<li><code>dry_run_id</code>: required, integer</li>
+</ul>
+<h2 title="GET /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id} (Get bulk dry run status for organization custom patterns)" data-entry-type="Resource">Get bulk dry run status for organization custom patterns</h2>
+<pre><code>GET /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+</code></pre>
+<p>Gets the status of a bulk dry run of secret scanning custom patterns in an organization, as well as the dry run result for each custom pattern in the run.
+Personal access tokens (classic) need the read:org scope to use this endpoint.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
+<ul>
+<li><strong><code>accept</code></strong> (string)
+Setting to <code>application/vnd.github+json</code> is recommended.</li>
+</ul>
+<h4>Path and query parameters</h4>
+<ul>
+<li>
+<p><strong><code>org</code></strong> (string) (required)
+The organization name. The name is not case sensitive.</p>
+</li>
+<li>
+<p><strong><code>dry_run_id</code></strong> (integer) (required)
+The ID of the dry run, as returned when the dry run was started.</p>
+</li>
+</ul>
+<h3>HTTP response status codes</h3>
+<ul>
+<li>
+<p><strong>200</strong> - OK</p>
+</li>
+<li>
+<p><strong>403</strong> - Forbidden</p>
+</li>
+<li>
+<p><strong>404</strong> - Resource not found</p>
+</li>
+<li>
+<p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
+</li>
+</ul>
+<h3>Code examples</h3>
+<h4>Example</h4>
+<p><strong>Request:</strong></p>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/orgs/ORG/secret-scanning/custom-patterns/dry-runs/DRY_RUN_ID
+</code></pre>
+<p><strong>Response schema (Status: 200):</strong></p>
+<ul>
+<li><code>dry_run_id</code>: required, integer</li>
+<li><code>status</code>: required, string, enum: <code>pending</code>, <code>in_progress</code>, <code>completed</code>, <code>failed</code>, <code>cancelled</code></li>
+<li><code>total_repos</code>: required, integer</li>
+<li><code>started_at</code>: required, string or null, format: date-time</li>
+<li><code>finished_at</code>: required, string or null, format: date-time</li>
+<li><code>patterns</code>: required, array of <code>Secret Scanning Custom Pattern Dry Run Result</code>:
+<ul>
+<li><code>id</code>: required, integer</li>
+<li><code>name</code>: required, string</li>
+<li><code>custom_pattern_version</code>: required, string or null</li>
+<li><code>status</code>: required, string, enum: <code>pending</code>, <code>in_progress</code>, <code>completed</code>, <code>failed</code>, <code>cancelled</code></li>
+<li><code>match_count</code>: required, integer</li>
+<li><code>reason</code>: required, string or null</li>
+</ul>
+</li>
+</ul>
+<h2 title="DELETE /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id} (Cancel bulk dry run for organization custom patterns)" data-entry-type="Resource">Cancel bulk dry run for organization custom patterns</h2>
+<pre><code>DELETE /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+</code></pre>
+<p>Cancels a bulk dry run of secret scanning custom patterns in an organization.
+Cancellation is asynchronous: the response has a status of cancelling while the dry run is being stopped.
+A dry run that has already completed or been cancelled cannot be cancelled.
+Personal access tokens (classic) need the write:org scope to use this endpoint.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
+<ul>
+<li><strong><code>accept</code></strong> (string)
+Setting to <code>application/vnd.github+json</code> is recommended.</li>
+</ul>
+<h4>Path and query parameters</h4>
+<ul>
+<li>
+<p><strong><code>org</code></strong> (string) (required)
+The organization name. The name is not case sensitive.</p>
+</li>
+<li>
+<p><strong><code>dry_run_id</code></strong> (integer) (required)
+The ID of the dry run, as returned when the dry run was started.</p>
+</li>
+</ul>
+<h3>HTTP response status codes</h3>
+<ul>
+<li>
+<p><strong>202</strong> - The dry run is being cancelled.</p>
+</li>
+<li>
+<p><strong>403</strong> - Forbidden</p>
+</li>
+<li>
+<p><strong>404</strong> - Resource not found</p>
+</li>
+<li>
+<p><strong>409</strong> - Conflict</p>
+</li>
+<li>
+<p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
+</li>
+</ul>
+<h3>Code examples</h3>
+<h4>Example</h4>
+<p><strong>Request:</strong></p>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/orgs/ORG/secret-scanning/custom-patterns/dry-runs/DRY_RUN_ID
+</code></pre>
+<p><strong>Response schema (Status: 202):</strong></p>
+<ul>
+<li><code>dry_run_id</code>: required, integer</li>
+<li><code>status</code>: required, string, enum: <code>cancelling</code></li>
+</ul>
 <h2 title="PATCH /orgs/{org}/secret-scanning/custom-patterns/{pattern_id} (Update an organization custom pattern)" data-entry-type="Resource">Update an organization custom pattern</h2>
 <pre><code>PATCH /orgs/{org}/secret-scanning/custom-patterns/{pattern_id}
 </code></pre>
@@ -390,7 +606,7 @@ The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
 <p><strong><code>repo</code></strong> (string) (required)
-The name of the repository without the .git extension. The name is not case sensitive.</p>
+The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>
 </li>
 <li>
 <p><strong><code>state</code></strong> (string)
@@ -401,6 +617,11 @@ Can be one of: <code>published</code>, <code>unpublished</code></p>
 <p><strong><code>push_protection</code></strong> (string)
 Filter custom patterns by whether push protection is enabled. When absent, returns patterns regardless of push protection status.
 Can be one of: <code>enabled</code>, <code>disabled</code></p>
+</li>
+<li>
+<p><strong><code>dry_run_status</code></strong> (string)
+Filter custom patterns by the status of their dry run. When absent, returns patterns regardless of dry run status.
+Can be one of: <code>pending</code>, <code>in_progress</code>, <code>completed</code>, <code>failed</code>, <code>cancelled</code></p>
 </li>
 <li>
 <p><strong><code>sort</code></strong> (string)
@@ -464,7 +685,7 @@ The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
 <p><strong><code>repo</code></strong> (string) (required)
-The name of the repository without the .git extension. The name is not case sensitive.</p>
+The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>
 </li>
 </ul>
 <h4>Body parameters</h4>
@@ -478,11 +699,11 @@ The name of the custom pattern.</li>
 The regular expression of the custom pattern.</li>
 <li><strong><code>start_delimiter</code></strong> (string)
 The start delimiter regex for the custom pattern.
-Defaults to \A|[^0-9A-Za-z] when not specified.
+Defaults to <code>\A|[^0-9A-Za-z]</code> when not specified.
 Default: <code>\A|[^0-9A-Za-z]</code></li>
 <li><strong><code>end_delimiter</code></strong> (string)
 The end delimiter regex for the custom pattern.
-Defaults to \z|[^0-9A-Za-z] when not specified.
+Defaults to <code>\z|[^0-9A-Za-z]</code> when not specified.
 Default: <code>\z|[^0-9A-Za-z]</code></li>
 <li><strong><code>must_match</code></strong> (array of strings)
 List of regexes that the secret must match.</li>
@@ -558,7 +779,7 @@ The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
 <p><strong><code>repo</code></strong> (string) (required)
-The name of the repository without the .git extension. The name is not case sensitive.</p>
+The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>
 </li>
 </ul>
 <h4>Body parameters</h4>
@@ -576,9 +797,9 @@ The version of the entity. This is used to confirm you're updating the current v
 <li>
 <p><strong><code>post_delete_action</code></strong> (string)
 What to do with alerts associated with the deleted patterns.
-delete_alerts permanently removes the alerts.
-resolve_alerts resolves the alerts as "pattern deleted".
-Defaults to delete_alerts when not specified.
+<code>delete_alerts</code> permanently removes the alerts.
+<code>resolve_alerts</code> resolves the alerts as "pattern deleted".
+Defaults to <code>delete_alerts</code> when not specified.
 Default: <code>delete_alerts</code>
 Can be one of: <code>delete_alerts</code>, <code>resolve_alerts</code></p>
 </li>
@@ -617,6 +838,188 @@ Can be one of: <code>delete_alerts</code>, <code>resolve_alerts</code></p>
 }'
 </code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
+<h2 title="POST /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs (Bulk dry run repository custom patterns)" data-entry-type="Resource">Bulk dry run repository custom patterns</h2>
+<pre><code>POST /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs
+</code></pre>
+<p>Starts a dry run for several unpublished secret scanning custom patterns in a repository.
+The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+OAuth app tokens and personal access tokens (classic) need the repo scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the public_repo scope instead.
+Fine-grained access tokens require the administration:write repository permission.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
+<ul>
+<li><strong><code>accept</code></strong> (string)
+Setting to <code>application/vnd.github+json</code> is recommended.</li>
+</ul>
+<h4>Path and query parameters</h4>
+<ul>
+<li>
+<p><strong><code>owner</code></strong> (string) (required)
+The account owner of the repository. The name is not case sensitive.</p>
+</li>
+<li>
+<p><strong><code>repo</code></strong> (string) (required)
+The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>
+</li>
+</ul>
+<h4>Body parameters</h4>
+<ul>
+<li><strong><code>patterns</code></strong> (array of objects) (required)
+The list of custom patterns to dry run (maximum 100).
+<ul>
+<li><strong><code>pattern_id</code></strong> (integer) (required)
+The ID of the custom pattern to dry run.</li>
+<li><strong><code>custom_pattern_version</code></strong> (string or null) (required)
+The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update.</li>
+</ul>
+</li>
+</ul>
+<h3>HTTP response status codes</h3>
+<ul>
+<li>
+<p><strong>202</strong> - The dry run was started.</p>
+</li>
+<li>
+<p><strong>400</strong> - Bad Request</p>
+</li>
+<li>
+<p><strong>403</strong> - Forbidden</p>
+</li>
+<li>
+<p><strong>404</strong> - Resource not found</p>
+</li>
+<li>
+<p><strong>422</strong> - Validation failed for the request or for one or more patterns.</p>
+</li>
+</ul>
+<h3>Code examples</h3>
+<h4>Example</h4>
+<p><strong>Request:</strong></p>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/repos/OWNER/REPO/secret-scanning/custom-patterns/dry-runs \
+  -d '{
+  "patterns": [
+    {
+      "pattern_id": 2,
+      "custom_pattern_version": "0ujsswThIGTUYm2K8FjOOfXtY1K"
+    },
+    {
+      "pattern_id": 3,
+      "custom_pattern_version": "3F2PN72dQwZYnXZ3THOXf7DzR6k"
+    }
+  ]
+}'
+</code></pre>
+<p><strong>Response schema (Status: 202):</strong></p>
+<p>Same response schema as <a href="#bulk-dry-run-organization-custom-patterns">Bulk dry run organization custom patterns</a>.</p>
+<h2 title="GET /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id} (Get bulk dry run status for repository custom patterns)" data-entry-type="Resource">Get bulk dry run status for repository custom patterns</h2>
+<pre><code>GET /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+</code></pre>
+<p>Gets the status of a bulk dry run of secret scanning custom patterns in a repository, as well as the dry run result for each custom pattern in the run.
+OAuth app tokens and personal access tokens (classic) need the repo scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the public_repo scope instead.
+Fine-grained access tokens require the administration:write repository permission.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
+<ul>
+<li><strong><code>accept</code></strong> (string)
+Setting to <code>application/vnd.github+json</code> is recommended.</li>
+</ul>
+<h4>Path and query parameters</h4>
+<ul>
+<li>
+<p><strong><code>owner</code></strong> (string) (required)
+The account owner of the repository. The name is not case sensitive.</p>
+</li>
+<li>
+<p><strong><code>repo</code></strong> (string) (required)
+The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>
+</li>
+<li>
+<p><strong><code>dry_run_id</code></strong> (integer) (required)
+The ID of the dry run, as returned when the dry run was started.</p>
+</li>
+</ul>
+<h3>HTTP response status codes</h3>
+<ul>
+<li>
+<p><strong>200</strong> - OK</p>
+</li>
+<li>
+<p><strong>403</strong> - Forbidden</p>
+</li>
+<li>
+<p><strong>404</strong> - Resource not found</p>
+</li>
+<li>
+<p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
+</li>
+</ul>
+<h3>Code examples</h3>
+<h4>Example</h4>
+<p><strong>Request:</strong></p>
+<pre><code class="language-curl">curl -L \
+  -X GET \
+  https://api.github.com/repos/OWNER/REPO/secret-scanning/custom-patterns/dry-runs/DRY_RUN_ID
+</code></pre>
+<p><strong>Response schema (Status: 200):</strong></p>
+<p>Same response schema as <a href="#get-bulk-dry-run-status-for-organization-custom-patterns">Get bulk dry run status for organization custom patterns</a>.</p>
+<h2 title="DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id} (Cancel bulk dry run for repository custom patterns)" data-entry-type="Resource">Cancel bulk dry run for repository custom patterns</h2>
+<pre><code>DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+</code></pre>
+<p>Cancels a bulk dry run of secret scanning custom patterns in a repository.
+Cancellation is asynchronous: the response has a status of cancelling while the dry run is being stopped.
+A dry run that has already completed or been cancelled cannot be cancelled.
+OAuth app tokens and personal access tokens (classic) need the repo scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the public_repo scope instead.
+Fine-grained access tokens require the administration:write repository permission.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
+<ul>
+<li><strong><code>accept</code></strong> (string)
+Setting to <code>application/vnd.github+json</code> is recommended.</li>
+</ul>
+<h4>Path and query parameters</h4>
+<ul>
+<li>
+<p><strong><code>owner</code></strong> (string) (required)
+The account owner of the repository. The name is not case sensitive.</p>
+</li>
+<li>
+<p><strong><code>repo</code></strong> (string) (required)
+The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>
+</li>
+<li>
+<p><strong><code>dry_run_id</code></strong> (integer) (required)
+The ID of the dry run, as returned when the dry run was started.</p>
+</li>
+</ul>
+<h3>HTTP response status codes</h3>
+<ul>
+<li>
+<p><strong>202</strong> - The dry run is being cancelled.</p>
+</li>
+<li>
+<p><strong>403</strong> - Forbidden</p>
+</li>
+<li>
+<p><strong>404</strong> - Resource not found</p>
+</li>
+<li>
+<p><strong>409</strong> - Conflict</p>
+</li>
+<li>
+<p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
+</li>
+</ul>
+<h3>Code examples</h3>
+<h4>Example</h4>
+<p><strong>Request:</strong></p>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/repos/OWNER/REPO/secret-scanning/custom-patterns/dry-runs/DRY_RUN_ID
+</code></pre>
+<p><strong>Response schema (Status: 202):</strong></p>
+<p>Same response schema as <a href="#cancel-bulk-dry-run-for-organization-custom-patterns">Cancel bulk dry run for organization custom patterns</a>.</p>
 <h2 title="PATCH /repos/{owner}/{repo}/secret-scanning/custom-patterns/{pattern_id} (Update a repository custom pattern)" data-entry-type="Resource">Update a repository custom pattern</h2>
 <pre><code>PATCH /repos/{owner}/{repo}/secret-scanning/custom-patterns/{pattern_id}
 </code></pre>
@@ -637,7 +1040,7 @@ The account owner of the repository. The name is not case sensitive.</p>
 </li>
 <li>
 <p><strong><code>repo</code></strong> (string) (required)
-The name of the repository without the .git extension. The name is not case sensitive.</p>
+The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>
 </li>
 <li>
 <p><strong><code>pattern_id</code></strong> (integer) (required)

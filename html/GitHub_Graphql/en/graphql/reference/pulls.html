@@ -168,6 +168,16 @@ threads. The end of the line range for multi-line comments.</li>
 <li><code>pullRequestReviewId</code> (ID): The Node ID of the pending review to which the reply will belong.</li>
 <li><code>pullRequestReviewThreadId</code> (ID!): The Node ID of the thread to which this reply is being written.</li>
 </ul>
+<h2 title="ArchivedEvent - object" data-entry-type="Section">ArchivedEvent - object</h2>
+<p>Represents an archived event on a given pull request.</p>
+<p><strong>Implements:</strong> Node</p>
+<h3>Fields for <code>ArchivedEvent</code></h3>
+<ul>
+<li><code>actor</code> (Actor): Identifies the actor who performed the event.</li>
+<li><code>createdAt</code> (DateTime!): Identifies the date and time when the object was created.</li>
+<li><code>id</code> (ID!): The Node ID of the ArchivedEvent object.</li>
+<li><code>pullRequest</code> (PullRequest): PullRequest referenced by event.</li>
+</ul>
 <h2 title="archivePullRequest - mutation" data-entry-type="Section">archivePullRequest - mutation</h2>
 <p>Archive a pull request. Closes and marks the pull request as archived. Users
 with the triage role or higher can archive pull requests.</p>
@@ -396,19 +406,32 @@ has access to Copilot code review and AI credits.</p>
 <p>A validated source reported as contributing to a Copilot code review comment.</p>
 <h3>Fields for <code>CopilotCodeReviewSource</code></h3>
 <ul>
+<li><code>contributorId</code> (String): The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.</li>
 <li><code>kind</code> (CopilotCodeReviewSourceKind!): The kind of contributing source.</li>
 <li><code>name</code> (String!): The reported source name, or "custom instructions" for CUSTOM_INSTRUCTIONS.
 Copilot Dreaming's reviewer agent and checks skill are reported as one SKILL
 source named "Copilot dreaming".</li>
 <li><code>path</code> (String): The validated repository-relative source path, if available. Commit OIDs are not exposed.</li>
+<li><code>pluginName</code> (String): The display name of the plugin that supplied the custom agent, if known.</li>
+<li><code>scope</code> (CopilotCodeReviewSourceScope): Where the custom agent comes from, if known.</li>
 </ul>
 <h2 title="CopilotCodeReviewSourceKind - enum" data-entry-type="Section">CopilotCodeReviewSourceKind - enum</h2>
 <p>The kind of source reported as contributing to a Copilot code review comment.</p>
 <h3>Values for <code>CopilotCodeReviewSourceKind</code></h3>
 <ul>
+<li><code>CUSTOM_AGENT</code>: A custom agent.</li>
 <li><code>CUSTOM_INSTRUCTIONS</code>: Custom instructions.</li>
 <li><code>MCP</code>: An MCP server.</li>
 <li><code>SKILL</code>: A skill.</li>
+</ul>
+<h2 title="CopilotCodeReviewSourceScope - enum" data-entry-type="Section">CopilotCodeReviewSourceScope - enum</h2>
+<p>Where a contributing custom agent comes from.</p>
+<h3>Values for <code>CopilotCodeReviewSourceScope</code></h3>
+<ul>
+<li><code>ENTERPRISE</code>: An enterprise custom agent.</li>
+<li><code>ORGANIZATION</code>: An organization custom agent.</li>
+<li><code>PLUGIN</code>: A custom agent supplied by a plugin.</li>
+<li><code>REPOSITORY</code>: A repository custom agent.</li>
 </ul>
 <h2 title="createPullRequest - mutation" data-entry-type="Section">createPullRequest - mutation</h2>
 <p>Create a new pull request.</p>
@@ -1051,6 +1074,9 @@ group size will be ignored and a smaller group will be merged.</li>
 </li>
 <li>
 <p><code>includesCreatedEdit</code> (Boolean!): Check if this comment was edited and includes an edit with the creation data.</p>
+</li>
+<li>
+<p><code>isArchived</code> (Boolean!): Indicates whether the pull request is archived.</p>
 </li>
 <li>
 <p><code>isCrossRepository</code> (Boolean!): The head and base repositories are different.</p>
@@ -2241,6 +2267,7 @@ MinimizeComment mutation.</p>
 <li>AddedToProjectEvent</li>
 <li>AddedToProjectV2Event</li>
 <li>AddedToStackEvent</li>
+<li>ArchivedEvent</li>
 <li>AssignedEvent</li>
 <li>AutoMergeDisabledEvent</li>
 <li>AutoMergeEnabledEvent</li>
@@ -2310,6 +2337,7 @@ MinimizeComment mutation.</p>
 <li>SubIssueRemovedEvent</li>
 <li>SubscribedEvent</li>
 <li>TransferredEvent</li>
+<li>UnarchivedEvent</li>
 <li>UnassignedEvent</li>
 <li>UnlabeledEvent</li>
 <li>UnlockedEvent</li>
@@ -2839,6 +2867,16 @@ request.</p>
 <ul>
 <li><code>cursor</code> (String!): A cursor for use in pagination.</li>
 <li><code>node</code> (SuggestedReviewerActor): The item at the end of the edge.</li>
+</ul>
+<h2 title="UnarchivedEvent - object" data-entry-type="Section">UnarchivedEvent - object</h2>
+<p>Represents an unarchived event on a given pull request.</p>
+<p><strong>Implements:</strong> Node</p>
+<h3>Fields for <code>UnarchivedEvent</code></h3>
+<ul>
+<li><code>actor</code> (Actor): Identifies the actor who performed the event.</li>
+<li><code>createdAt</code> (DateTime!): Identifies the date and time when the object was created.</li>
+<li><code>id</code> (ID!): The Node ID of the UnarchivedEvent object.</li>
+<li><code>pullRequest</code> (PullRequest): PullRequest referenced by event.</li>
 </ul>
 <h2 title="unarchivePullRequest - mutation" data-entry-type="Section">unarchivePullRequest - mutation</h2>
 <p>Unarchive a pull request. Removes the archived flag from the pull request.
