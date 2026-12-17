@@ -6,26 +6,38 @@
 </div>
 <h2 title="A package still installs after a policy change" data-entry-type="Section">A package still installs after a policy change</h2>
 <p>Package managers and registry proxies can reuse previously downloaded packages from their local caches. If no new request reaches GitHub package firewall, the firewall cannot evaluate the package against your updated policy. This can let a package install after you change a policy or remove an exception.</p>
-<h3>Check the local npm cache</h3>
-<p><strong>Check:</strong> Does the package still install with an empty npm cache, in a separate test environment, through the same firewall endpoint?</p>
+<h3>Check the local package cache</h3>
+<p><strong>Check:</strong> Does the package still download with an empty or disabled cache, in a separate test environment, through the same firewall endpoint?</p>
 <ol>
 <li>
-<p>Note the exact package name, version, and scope, if applicable. Check whether the enterprise's policy or an exception allows that version.</p>
+<p>Note the exact package name and version, including the scope for scoped npm packages. Check whether the enterprise's policy or an exception allows that version.</p>
 </li>
 <li>
-<p>In a temporary project outside the original one, configure npm to use the same enterprise's GitHub package firewall endpoint and authentication, including default and scope-specific registry settings. Keep the original project and lockfile unchanged, and do not clear a shared npm cache. See <a href="../../how-tos/secure-your-supply-chain/secure-your-dependencies/protecting-endpoints-with-package-firewall.html#configuring-npm">Protecting endpoints with GitHub package firewall</a>.</p>
+<p>In a temporary project outside the original one, configure your package manager to use the same enterprise's GitHub package firewall endpoint and authentication. For npm, include default and scope-specific registry settings. Keep the original project and lockfile unchanged, and do not clear a shared cache. See <a href="../../how-tos/secure-your-supply-chain/secure-your-dependencies/protecting-endpoints-with-package-firewall.html#configuring-endpoints-to-use-the-package-firewall">Protecting endpoints with GitHub package firewall</a>.</p>
 </li>
 <li>
-<p>Install the exact version using a new, empty cache directory. Replace <code>PACKAGE-NAME</code>, <code>EXACT-VERSION</code>, and <code>EMPTY-CACHE-DIRECTORY</code> with the package name, version, and cache directory path. The <code>--ignore-scripts</code> option prevents package lifecycle scripts from running.</p>
+<p>Download the exact version without using the existing cache. Replace <code>PACKAGE-NAME</code> and <code>EXACT-VERSION</code> with the package name and version, and <code>EMPTY-DIRECTORY</code> with the path to a new, empty directory.</p>
+<p>For npm, use the empty directory as the cache. The <code>--ignore-scripts</code> option prevents package lifecycle scripts from running.</p>
 <pre><code class="language-shell">npm install PACKAGE-NAME@EXACT-VERSION \
-  --cache EMPTY-CACHE-DIRECTORY --ignore-scripts
+  --cache EMPTY-DIRECTORY --ignore-scripts
 </code></pre>
+<p>For pip:</p>
+<pre><code class="language-shell">pip download PACKAGE-NAME==EXACT-VERSION \
+  --no-deps --no-cache-dir --only-binary=:all: \
+  --dest EMPTY-DIRECTORY
+</code></pre>
+<p>For uv:</p>
+<pre><code class="language-shell">uv pip install PACKAGE-NAME==EXACT-VERSION \
+  --no-deps --no-cache --no-build --target EMPTY-DIRECTORY
+</code></pre>
+<p>For Poetry, add the <code>--no-cache</code> option to Poetry commands.</p>
+<p>If no compatible wheel is available, pip and uv fail even when the firewall allows the package.</p>
 </li>
 <li>
 <p>Compare the result with the original project:</p>
 <ul>
-<li>If the firewall blocks the test, check the original project's installed packages, cache, registry configuration, and lockfile for differences. The blocked test alone does not identify which difference allowed the original installation.</li>
-<li>If the test succeeds, verify that requests for that version reached the same enterprise's firewall endpoint, then recheck the policy and exceptions. Do not assume npm used cached content.</li>
+<li>If the firewall blocks the test, check the original project's installed packages, cache, package sources, and lockfile for differences. The blocked test alone does not identify which difference allowed the original installation.</li>
+<li>If the test succeeds, verify that requests for that version reached the same enterprise's firewall endpoint, then recheck the policy and exceptions. Do not assume the package manager used cached content.</li>
 </ul>
 </li>
 </ol>

@@ -4,7 +4,7 @@
 <p class="markdown-alert-title">Note</p>
 <p>AI Scan for repositories is in public preview and subject to change.</p>
 </div>
-<p>AI Scan for repositories uses a proprietary harness that leverages multiple models, when available, to find security vulnerabilities on your repository's default branch. It supports all languages, extending coverage beyond CodeQL-supported languages and finding additional vulnerabilities in languages CodeQL already analyzes. You run scans on demand, independently of CodeQL.</p>
+<p>AI Scan for repositories uses a proprietary harness and, when available, multiple models to find security vulnerabilities on your repository's default branch. It supports all languages. This extends coverage beyond CodeQL-supported languages and can find additional vulnerabilities in languages CodeQL already analyzes. You can run scans on demand or opt in to weekly scans for individual repositories.</p>
 <p>AI Scan for repositories adds findings to your code scanning backlog alongside CodeQL alerts. You can use existing workflows to assign alerts, apply agentic autofix, include alerts in security campaigns, and link them to issues.</p>
 <h2 title="Availability" data-entry-type="Section">Availability</h2>
 <p>Availability depends on who owns the repository and its visibility.</p>
@@ -16,25 +16,29 @@
 | Personal account | Private             | Not available                                                   |</p>
 <p>You do not need a GitHub Copilot license.</p>
 <h2 title="Billing" data-entry-type="Section">Billing</h2>
-<p>You run AI Scan for repositories on demand, and each scan consumes <strong>Code Security AI credits</strong>. This usage is separate from active-committer licensing.</p>
+<p>Each scan, whether scheduled or started on demand, is separate from active-committer licensing and has two cost components:</p>
+<ul>
+<li><strong>Code Security AI credits</strong> for the AI-based analysis.</li>
+<li><strong>GitHub Actions minutes.</strong> Like CodeQL, AI Scan for repositories uses GitHub Actions, with each scan consuming GitHub Actions minutes on GitHub-hosted runners. For more information, see <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions" class="external">GitHub Actions billing</a>.</li>
+</ul>
 <p>Usage is billed to the account responsible for the organization's billing.</p>
 <p>For public repositories owned by a personal account, usage is billed to that personal account unless the repository owner has a GitHub Copilot license provided by an organization or enterprise. In that case, usage is billed to the organization or enterprise that provides the license.</p>
 <p>If the billing account receives included AI credits through a GitHub Copilot entitlement, AI Scan uses those credits first. After the included credits are exhausted, or if the account has no included credits, usage is metered and governed by the applicable budgets. If a hard budget leaves no Code Security AI credits available, AI Scan cannot produce findings. Scanning resumes when an administrator increases the limiting budget or a new billing cycle begins.</p>
 <p>AI Scan for repositories has some limits to prevent it from consuming very high amounts of budget. Detection steps are limited to 30 minutes and 150,000 AI credits.</p>
 <p>For more information, see <a href="https://docs.github.com/en/billing/concepts/product-billing/github-advanced-security#how-ai-feature-usage-is-billed" class="external">GitHub Advanced Security license billing</a>.</p>
 <h2 title="How AI Scan for repositories works" data-entry-type="Section">How AI Scan for repositories works</h2>
-<p>Users with <strong>write access</strong> to a repository manually trigger a scan of the repository's default branch. The AI agent searches across the repository to identify files and functions to examine. It selects code for further analysis rather than reading every file in full. The agent runs within a time budget. When that budget is exhausted, it stops searching and reports its findings.</p>
+<p>People with <strong>write access</strong> can start an on-demand scan. Repository administrators and security managers can turn on weekly scans for a repository after enabling AI Scan for repositories. Weekly scans are off by default.</p>
+<p>The AI agent searches across the repository to identify files and functions to examine. It selects code for further analysis rather than reading every file in full. The agent runs within a time budget. When that budget is exhausted, it stops searching and reports its findings.</p>
 <p>AI Scan for repositories runs independently of CodeQL. If the repository already has CodeQL alerts, AI Scan uses those alerts to suppress matching findings.</p>
 <h2 title="How AI Scan findings appear in the code scanning backlog" data-entry-type="Section">How AI Scan findings appear in the code scanning backlog</h2>
 <p>When a scan finishes, its findings appear as alerts in the repository's code scanning alert list, under the <strong>Security and quality</strong> tab, alongside alerts from CodeQL. You can filter the list by the <strong>AI Scan</strong> tool to focus on these findings.</p>
 <p>Use the existing alert severity filters to prioritize findings for assessment. You can assign alerts, link them to issues, include them in security campaigns, or use agentic autofix to help remediate them. See <a href="../../how-tos/manage-security-alerts/manage-code-scanning-alerts/assess-alerts.html">Assessing code scanning alerts for your repository</a>.</p>
-<p>During public preview, merging a potential fix does not automatically trigger another AI Scan. You must manually trigger a new scan to check for resolved alerts.</p>
-<p>The alert will only close automatically if the applied fix changes the exact line of code that triggered the alert. Otherwise, you must manually close the alert.</p>
+<p>Merging a potential fix does not trigger a scan. To check whether a fix resolves an alert, wait for the next weekly scan if one is scheduled, or start a scan on demand.</p>
+<p>An alert closes automatically only if the applied fix changes the exact line of code that triggered it. Otherwise, you must close the alert manually.</p>
 <h2 title="Limitations" data-entry-type="Section">Limitations</h2>
 <ul>
 <li>Scans analyze the default branch only.</li>
 <li>Self-hosted runners are not supported.</li>
-<li>Scans are manually triggered. Scheduled scans and automatic scans on push are not supported.</li>
 <li>The agent selects which code to examine within a time budget. A scan does not exhaustively analyze every file or guarantee that it finds every vulnerability.</li>
 <li>Matching against existing CodeQL alerts is best effort, so duplicate alerts can occur.</li>
 <li>AI-generated findings can be inaccurate. Review each finding before deciding how to address it.</li>
@@ -61,8 +65,9 @@
 <li>If your enterprise policy does not allow AI Scan, requests to enable the setting fail with a <code>422</code> response.</li>
 </ul>
 <p>You can update <code>repository_scan</code> and <code>pr_scan</code> (AI Scan for pull requests) in the same request. If either change cannot be applied, the request fails and neither setting changes.</p>
-<p>Enabling the setting does not start a scan. Users with write access still run scans on demand.</p>
+<p>For a repository, you can also set <code>scheduled_repository_scan</code> to <code>enabled</code> or <code>disabled</code> to turn weekly scans on or off. There is no organization-level setting for weekly scans.</p>
+<p>Enabling the setting does not start a scan.</p>
 <p>For more information, see <a href="https://docs.github.com/en/rest/code-scanning/code-scanning#update-the-ai-scan-setting-for-an-organization" class="external">REST API endpoints for code scanning</a> and <a href="https://docs.github.com/en/rest/code-scanning/code-scanning#update-ai-scan-enablement-for-a-repository" class="external">REST API endpoints for code scanning</a>.</p>
 <h2 title="Next steps" data-entry-type="Section">Next steps</h2>
-<p>To run a scan and manage the resulting alerts, see <a href="../../how-tos/manage-security-alerts/manage-code-scanning-alerts/viewing-and-managing-ai-scan-alerts.html">Viewing and managing AI Scan alerts on your repository's default branch</a>.</p>
+<p>To schedule weekly scans, start a scan on demand, or manage the resulting alerts, see <a href="../../how-tos/manage-security-alerts/manage-code-scanning-alerts/viewing-and-managing-ai-scan-alerts.html">Viewing and managing AI Scan alerts on your repository's default branch</a>.</p>
 <footer>Documentation is licensed under Creative Commons Attribution 4.0 (see <a href="../../../../GitHub documentation LICENSE.txt">GitHub documentation LICENSE</a>)</footer></body></html>

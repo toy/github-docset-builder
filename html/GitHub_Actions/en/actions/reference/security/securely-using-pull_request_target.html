@@ -30,33 +30,14 @@ jobs:
 </ul>
 <p>Pwn requests are also not unique to <code>pull_request_target</code>. Any event that runs with secrets can introduce a pwn request if it checks out or downloads and executes untrusted code. For example, an <code>issue_comment</code> or <code>workflow_run</code> workflow that fetches and runs a fork's pull request code is vulnerable in the same way. A <code>workflow_run</code> workflow should treat artifacts uploaded by other workflows as untrusted data, since their contents can come from a fork.</p>
 <h2 title="Default policy for pull_request_target" data-entry-type="Section">Default policy for <code>pull_request_target</code></h2>
-<p>To help protect your workflows from untrusted pull requests, GitHub provides a default event policy that blocks the <code>pull_request_target</code> event in public repositories.</p>
-<h3>How the default policy works</h3>
-<p>For public repositories that do not already have an applicable Actions event policy, GitHub adds a default policy that blocks workflows triggered by <code>pull_request_target</code>. For more information about policies, see <a href="../../concepts/about-actions-policies.html">About Actions policies</a>.</p>
-<!-- expires 2026-12-02 -->
-<!-- default policy flips to active -->
-<p>The default policy:</p>
-<ul>
-<li>Does not apply to private or internal repositories.</li>
-<li>Does not replace an applicable event policy that you have already configured.</li>
-<li>Currently runs in <strong>evaluate</strong> mode. In this mode, workflow runs continue, but you can use policy insights to identify runs that would be blocked after enforcement.</li>
-</ul>
-<p>On December 2, 2026, GitHub will enforce the default policy for affected repositories that were using the default <code>pull_request_target</code> policy before general availability.</p>
-<!-- end expires 2026-12-02 -->
-<h3>Reviewing the impact before enforcement</h3>
-<p>While the policy is in evaluate mode, review your policy insights to identify workflows that use <code>pull_request_target</code> and would be blocked when the policy is enforced.</p>
-<p>For each affected workflow, decide whether <code>pull_request_target</code> is still required:</p>
-<ul>
-<li>If the workflow does not need <code>pull_request_target</code>, update it to use a safer event where appropriate, such as <code>pull_request</code>.</li>
-<li>If the workflow must continue to use <code>pull_request_target</code>, create or update an applicable Actions event policy that explicitly allows <code>pull_request_target</code>.</li>
-<li>If you do not want to allow <code>pull_request_target</code>, leave the default policy in place. After enforcement, GitHub will block workflows triggered by that event.</li>
-</ul>
+<p>To help protect your workflows from untrusted pull requests, GitHub provides a default event policy that blocks the <code>pull_request_target</code> event in public repositories. For more information about policies, see <a href="../../concepts/about-actions-policies.html">About Actions policies</a>.</p>
+<p>The default policy does not apply to private or internal repositories and does not replace an applicable event policy that you have already configured.</p>
+<p>For more information about configuring event policies and viewing insights, see <a href="../../how-tos/administer/control-workflow-execution.html">Governing execution of GitHub Actions workflows</a>. To manage policies programmatically, see <a href="https://docs.github.com/en/rest/actions/policies" class="external">REST API endpoints for GitHub Actions policies</a>.</p>
+<h2 title="Deciding whether to use pull_request_target" data-entry-type="Section">Deciding whether to use <code>pull_request_target</code></h2>
 <div class="markdown-alert markdown-alert-warning">
 <p class="markdown-alert-title">Warning</p>
 <p>Only allow <code>pull_request_target</code> when it is necessary. Workflows triggered by this event should not check out, build, or run code from an untrusted pull request with access to repository secrets or a privileged <code>GITHUB_TOKEN</code>.</p>
 </div>
-<p>For more information about configuring event policies and viewing insights, see <a href="../../how-tos/administer/control-workflow-execution.html">Governing execution of GitHub Actions workflows</a>. To manage policies programmatically, see <a href="https://docs.github.com/en/rest/actions/policies" class="external">REST API endpoints for GitHub Actions policies</a>.</p>
-<h2 title="Deciding whether to use pull_request_target" data-entry-type="Section">Deciding whether to use <code>pull_request_target</code></h2>
 <p>Some workflows need to check out fork pull request code with elevated trust, and this is why <code>pull_request_target</code> was created in the first place. For example, generating coverage reports that require a private artifact registry or producing and running authenticated checks against the changes introduced from the pull request. Consider the questions below before using <code>pull_request_target</code> or opting into the <code>allow-unsafe-pr-checkout</code> flag in <code>actions/checkout</code>.</p>
 <ul>
 <li>

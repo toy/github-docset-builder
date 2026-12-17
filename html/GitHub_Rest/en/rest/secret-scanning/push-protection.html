@@ -53,7 +53,7 @@ The organization name. The name is not case sensitive.</li>
 <li><code>false_positives</code>: integer</li>
 <li><code>false_positive_rate</code>: integer</li>
 <li><code>bypass_rate</code>: integer</li>
-<li><code>default_setting</code>: string, enum: <code>disabled</code>, <code>enabled</code></li>
+<li><code>default_setting</code>: string, enum: <code>not-set</code>, <code>disabled</code>, <code>enabled</code></li>
 <li><code>enterprise_setting</code>: string or null, enum: <code>not-set</code>, <code>disabled</code>, <code>enabled</code>, <code>null</code></li>
 <li><code>setting</code>: string, enum: <code>not-set</code>, <code>disabled</code>, <code>enabled</code></li>
 </ul>
@@ -69,7 +69,7 @@ The organization name. The name is not case sensitive.</li>
 <li><code>false_positives</code>: integer</li>
 <li><code>false_positive_rate</code>: integer</li>
 <li><code>bypass_rate</code>: integer</li>
-<li><code>default_setting</code>: string, enum: <code>disabled</code>, <code>enabled</code></li>
+<li><code>default_setting</code>: string, enum: <code>not-set</code>, <code>disabled</code>, <code>enabled</code></li>
 <li><code>enterprise_setting</code>: string or null, enum: <code>not-set</code>, <code>disabled</code>, <code>enabled</code>, <code>null</code></li>
 <li><code>setting</code>: string, enum: <code>not-set</code>, <code>disabled</code>, <code>enabled</code></li>
 </ul>
@@ -79,6 +79,8 @@ The organization name. The name is not case sensitive.</li>
 <pre><code>PATCH /orgs/{org}/secret-scanning/pattern-configurations
 </code></pre>
 <p>Updates the secret scanning pattern configurations for an organization.
+At least one of provider_pattern_settings or custom_pattern_settings must be a non-empty array.
+Omit pattern_config_version when creating a configuration. When updating an existing configuration, provide its current pattern_config_version.
 Personal access tokens (classic) need the write:org scope to use this endpoint.</p>
 <h3>Parameters</h3>
 <h4>Headers</h4>
@@ -99,7 +101,7 @@ The version of the entity. This is used to confirm you're updating the current v
 </li>
 <li>
 <p><strong><code>provider_pattern_settings</code></strong> (array of objects)
-Pattern settings for provider patterns.</p>
+Settings for provider patterns. <code>token_type</code> and <code>push_protection_setting</code> are required for each pattern.</p>
 <ul>
 <li><strong><code>token_type</code></strong> (string)
 The ID of the pattern to configure.</li>
@@ -110,7 +112,7 @@ Can be one of: <code>not-set</code>, <code>disabled</code>, <code>enabled</code>
 </li>
 <li>
 <p><strong><code>custom_pattern_settings</code></strong> (array of objects)
-Pattern settings for custom patterns.</p>
+Settings for custom patterns. <code>token_type</code>, <code>push_protection_setting</code>, and a non-empty <code>custom_pattern_version</code> are required for each pattern.</p>
 <ul>
 <li><strong><code>token_type</code></strong> (string)
 The ID of the pattern to configure.</li>
