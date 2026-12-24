@@ -3,7 +3,9 @@
 <p>You can enable Code Quality for a single repository, or for every repository in an organization at once. Enabling at the organization level gives all your teams a consistent quality baseline with a single change, while enabling per repository lets you target specific projects or roll out gradually.</p>
 <h2 title="Prerequisites" data-entry-type="Section">Prerequisites</h2>
 <ul>
+<li>The repository must belong to an organization. Personal repositories (public or private) cannot enable Code Quality.</li>
 <li>An enterprise owner must have allowed Code Quality in your enterprise. See <a href="../secure-at-scale/configure-enterprise-security/configure-specific-tools/allow-github-code-quality-in-enterprise.html">Allowing use of GitHub Code Quality in your enterprise</a>.</li>
+<li>To enable Code Quality on a private or internal repository, your organization must be on GitHub Team or GitHub Enterprise Cloud with active billing set up for your organization or enterprise. Public repositories owned by organizations can enable Code Quality without a paid plan or an active billing path. See <a href="https://docs.github.com/en/billing/concepts/product-billing/github-code-quality" class="external">GitHub Code Quality billing</a>.</li>
 <li>GitHub Actions must be enabled because Code Quality uses actions to run each CodeQL analysis.</li>
 <li>To get the full benefit of the feature, your repository should include one of the languages supported for quality analysis by CodeQL. See <a href="../../concepts/code-quality/code-quality.html#supported-languages">Supported languages</a>.</li>
 </ul>
@@ -64,6 +66,22 @@
 </ol>
 <p>Your changes are saved automatically and begin to propagate immediately. In large organizations, it can take several minutes for the changes to apply across all repositories.</p>
 <p>If you're rolling out the feature across many teams, we recommend you pilot on a small group and tune your quality thresholds before you enable everywhere. See <a href="roll-out-at-scale.html">Rolling out GitHub Code Quality at scale</a>.</p>
+<h2 title="Resolving billing blocks" data-entry-type="Section">Resolving billing blocks</h2>
+<p>When you enable Code Quality on a private or internal repository, GitHub verifies that billing is set up and allows usage for your organization or enterprise. If billing blocks the request, new enablement is prevented while existing Code Quality settings on already-enabled repositories stay unchanged. When you enable Code Quality at the organization level, repositories that fail the billing check are skipped.</p>
+<p>GitHub also checks billing across all repositories, including public repositories, when you turn on <strong>AI findings</strong> scans in repository settings. If billing blocks AI usage, turning on <strong>AI findings</strong> scans is unavailable. You can still turn off <strong>AI findings</strong> scans on a repository where they are already enabled.</p>
+<p>If billing blocks Code Quality enablement on a private or internal repository:</p>
+<ol>
+<li>
+<p>If your organization is on GitHub Free, upgrade to a paid plan or make the repository public. See <a href="https://docs.github.com/en/billing/how-tos/manage-plan-and-licenses/upgrade-plan" class="external">Upgrading your account's plan</a>.</p>
+</li>
+<li>
+<p>Confirm that billing and payment information are set up and active for your organization or enterprise, or ask your billing administrator to check your billing settings. See <a href="https://docs.github.com/en/billing/how-tos/set-up-payment/manage-payment-info" class="external">Managing your payment and billing information</a>.</p>
+</li>
+<li>
+<p>Return to the repository or organization "Code quality" settings page and enable Code Quality again.</p>
+</li>
+</ol>
+<p>If billing blocks you from enabling AI scans or assigning findings to Copilot, resolve the billing issue and retry that action.</p>
 <h2 title="Scan frequency after enablement" data-entry-type="Section">Scan frequency after enablement</h2>
 <p>When you enable Code Quality, an initial CodeQL scan runs on the default branch. Weekly scheduled CodeQL scans start only after a push or pull request triggers a scan. Pushes and pull requests from before enablement do not count as activity.</p>
 <p>Weekly scheduled scans pause if no push or pull request has triggered a scan in the last 180 days. Initial scans, scans triggered by configuration or language changes, and scheduled scans do not count as activity. A new push- or pull-request-triggered scan resumes the weekly schedule.</p>

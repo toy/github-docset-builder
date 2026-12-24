@@ -188,6 +188,236 @@ The values of the custom property to match.</li>
 }'
 </code></pre>
 <p><strong>Response schema (Status: 204):</strong></p>
+<h2 title="PUT /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud (Set the Copilot in the cloud policy for an enterprise)" data-entry-type="Resource">Set the Copilot in the cloud policy for an enterprise</h2>
+<pre><code>PUT /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud
+</code></pre>
+<p>Sets the Copilot in the cloud policy for an enterprise.
+Enterprise owners and users with write_enterprise_ai_controls can set the policy.
+OAuth app tokens and personal access tokens (classic) need either the admin:enterprise or copilot
+scopes to use this endpoint.
+manage_billing:copilot alone is insufficient. Fine-grained personal access tokens are not
+supported. Policy changes propagate asynchronously.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
+<ul>
+<li><strong><code>accept</code></strong> (string)
+Setting to <code>application/vnd.github+json</code> is recommended.</li>
+</ul>
+<h4>Path and query parameters</h4>
+<ul>
+<li><strong><code>enterprise</code></strong> (string) (required)
+The slug version of the enterprise name.</li>
+</ul>
+<h4>Body parameters</h4>
+<ul>
+<li><strong><code>policy_state</code></strong> (string) (required)
+The enterprise's Copilot in the cloud policy.
+Can be one of: <code>enabled_for_all_orgs</code>, <code>disabled_for_all_orgs</code>, <code>configured_by_org_admins</code>, <code>enabled_for_selected_orgs</code></li>
+</ul>
+<h3>HTTP response status codes</h3>
+<ul>
+<li>
+<p><strong>204</strong> - A header with no content is returned.</p>
+</li>
+<li>
+<p><strong>400</strong> - Bad Request</p>
+</li>
+<li>
+<p><strong>401</strong> - Requires authentication</p>
+</li>
+<li>
+<p><strong>403</strong> - Forbidden</p>
+</li>
+<li>
+<p><strong>404</strong> - Resource not found</p>
+</li>
+<li>
+<p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
+</li>
+</ul>
+<h3>Code examples</h3>
+<h4>Example</h4>
+<p><strong>Request:</strong></p>
+<pre><code class="language-curl">curl -L \
+  -X PUT \
+  https://api.github.com/enterprises/ENTERPRISE/copilot/policies/copilot_in_the_cloud \
+  -d '{
+  "policy_state": "enabled_for_selected_orgs"
+}'
+</code></pre>
+<p><strong>Response schema (Status: 204):</strong></p>
+<h2 title="POST /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations (Add organizations to the enterprise Copilot in the cloud policy)" data-entry-type="Resource">Add organizations to the enterprise Copilot in the cloud policy</h2>
+<pre><code>POST /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations
+</code></pre>
+<p>Enables Copilot in the cloud for the specified organizations within the enterprise.
+The policy must be set to enabled_for_selected_orgs. Specify organization logins, custom-property
+filters, or both. Filters match explicitly stored values, not inherited defaults, and select
+organizations once without synchronizing future changes.
+Filters select only matching organizations that have Copilot enabled. Every listed organization
+login must belong to the enterprise and have Copilot enabled. If any listed organization is
+ineligible, the request returns 422 and changes no organizations.
+Enterprise owners and users with write_enterprise_ai_controls can use this endpoint.
+OAuth app tokens and personal access tokens (classic) need either the admin:enterprise or copilot
+scopes to use this endpoint.
+manage_billing:copilot alone is insufficient. Fine-grained personal access tokens are not
+supported. Audit log events and user settings cache updates are asynchronous.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
+<ul>
+<li><strong><code>accept</code></strong> (string)
+Setting to <code>application/vnd.github+json</code> is recommended.</li>
+</ul>
+<h4>Path and query parameters</h4>
+<ul>
+<li><strong><code>enterprise</code></strong> (string) (required)
+The slug version of the enterprise name.</li>
+</ul>
+<h4>Body parameters</h4>
+<ul>
+<li>
+<p><strong><code>organizations</code></strong> (array of strings)
+Organization logins within this enterprise that have Copilot enabled.</p>
+</li>
+<li>
+<p><strong><code>custom_properties</code></strong> (array of objects)
+One-time filters; organizations matching any filter or login are selected.</p>
+<ul>
+<li><strong><code>property_name</code></strong> (string) (required)
+The custom property name.</li>
+<li><strong><code>values</code></strong> (array of strings) (required)
+Match any of these custom property values.</li>
+</ul>
+</li>
+</ul>
+<h3>HTTP response status codes</h3>
+<ul>
+<li>
+<p><strong>204</strong> - A header with no content is returned.</p>
+</li>
+<li>
+<p><strong>400</strong> - Bad Request</p>
+</li>
+<li>
+<p><strong>401</strong> - Requires authentication</p>
+</li>
+<li>
+<p><strong>403</strong> - Forbidden</p>
+</li>
+<li>
+<p><strong>404</strong> - Resource not found</p>
+</li>
+<li>
+<p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
+</li>
+</ul>
+<h3>Code examples</h3>
+<h4>Example</h4>
+<p><strong>Request:</strong></p>
+<pre><code class="language-curl">curl -L \
+  -X POST \
+  https://api.github.com/enterprises/ENTERPRISE/copilot/policies/copilot_in_the_cloud/organizations \
+  -d '{
+  "organizations": [
+    "my-org"
+  ],
+  "custom_properties": [
+    {
+      "property_name": "department",
+      "values": [
+        "engineering",
+        "security"
+      ]
+    }
+  ]
+}'
+</code></pre>
+<p><strong>Response schema (Status: 204):</strong></p>
+<h2 title="DELETE /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations (Remove organizations from the enterprise Copilot in the cloud policy)" data-entry-type="Resource">Remove organizations from the enterprise Copilot in the cloud policy</h2>
+<pre><code>DELETE /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations
+</code></pre>
+<p>Disables Copilot in the cloud for the specified organizations within the enterprise.
+The policy must be set to enabled_for_selected_orgs. Specify organization logins, custom-property
+filters, or both. Filters match explicitly stored values, not inherited defaults, and select
+organizations once without synchronizing future changes.
+Filters select only matching organizations that have Copilot enabled. Every listed organization
+login must belong to the enterprise and have Copilot enabled. If any listed organization is
+ineligible, the request returns 422 and changes no organizations.
+Enterprise owners and users with write_enterprise_ai_controls can use this endpoint.
+OAuth app tokens and personal access tokens (classic) need either the admin:enterprise or copilot
+scopes to use this endpoint.
+manage_billing:copilot alone is insufficient. Fine-grained personal access tokens are not
+supported. Audit log events and user settings cache updates are asynchronous.</p>
+<h3>Parameters</h3>
+<h4>Headers</h4>
+<ul>
+<li><strong><code>accept</code></strong> (string)
+Setting to <code>application/vnd.github+json</code> is recommended.</li>
+</ul>
+<h4>Path and query parameters</h4>
+<ul>
+<li><strong><code>enterprise</code></strong> (string) (required)
+The slug version of the enterprise name.</li>
+</ul>
+<h4>Body parameters</h4>
+<ul>
+<li>
+<p><strong><code>organizations</code></strong> (array of strings)
+Organization logins within this enterprise that have Copilot enabled.</p>
+</li>
+<li>
+<p><strong><code>custom_properties</code></strong> (array of objects)
+One-time filters; organizations matching any filter or login are selected.</p>
+<ul>
+<li><strong><code>property_name</code></strong> (string) (required)
+The custom property name.</li>
+<li><strong><code>values</code></strong> (array of strings) (required)
+Match any of these custom property values.</li>
+</ul>
+</li>
+</ul>
+<h3>HTTP response status codes</h3>
+<ul>
+<li>
+<p><strong>204</strong> - A header with no content is returned.</p>
+</li>
+<li>
+<p><strong>400</strong> - Bad Request</p>
+</li>
+<li>
+<p><strong>401</strong> - Requires authentication</p>
+</li>
+<li>
+<p><strong>403</strong> - Forbidden</p>
+</li>
+<li>
+<p><strong>404</strong> - Resource not found</p>
+</li>
+<li>
+<p><strong>422</strong> - Validation failed, or the endpoint has been spammed.</p>
+</li>
+</ul>
+<h3>Code examples</h3>
+<h4>Example</h4>
+<p><strong>Request:</strong></p>
+<pre><code class="language-curl">curl -L \
+  -X DELETE \
+  https://api.github.com/enterprises/ENTERPRISE/copilot/policies/copilot_in_the_cloud/organizations \
+  -d '{
+  "organizations": [
+    "my-org"
+  ],
+  "custom_properties": [
+    {
+      "property_name": "department",
+      "values": [
+        "engineering",
+        "security"
+      ]
+    }
+  ]
+}'
+</code></pre>
+<p><strong>Response schema (Status: 204):</strong></p>
 <h2 title="GET /orgs/{org}/copilot/coding-agent/permissions (Get Copilot cloud agent permissions for an organization)" data-entry-type="Resource">Get Copilot cloud agent permissions for an organization</h2>
 <pre><code>GET /orgs/{org}/copilot/coding-agent/permissions
 </code></pre>

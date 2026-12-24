@@ -1,9 +1,13 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>OpenID Connect</title><link rel="stylesheet" href="../../../../assets/style.css"></head><body class="markdown-body"><nav><a href="../../index.html">GitHub Actions</a> / <a href="../index.html">Concepts</a> / <a href="index.html">Security</a> / </nav><h1>OpenID Connect</h1>
 <p>OpenID Connect allows your workflows to exchange short-lived tokens directly from your cloud provider.</p>
 <h2 title="Overview of OpenID Connect (OIDC)" data-entry-type="Section">Overview of OpenID Connect (OIDC)</h2>
-<p>GitHub Actions workflows are often designed to access a cloud provider (such as AWS, Azure, GCP, HashiCorp Vault, and others) in order to deploy software or use the cloud's services. Before the workflow can access these resources, it will supply credentials, such as a password or token, to the cloud provider. These credentials are usually stored as a secret in GitHub, and the workflow presents this secret to the cloud provider every time it runs.</p>
-<p>However, using hardcoded secrets requires you to create credentials in the cloud provider and then duplicate them in GitHub as a secret.</p>
-<p>After you have established a trust connection with a cloud provider that supports OIDC, you can configure your workflow to request a short-lived access token directly from the cloud provider.</p>
+<p>GitHub Actions workflows often need to access data outside their repository. For example, they might need to deploy software on an external cloud provider like AWS, Azure, GCP, or HashiCorp Vault, or access other resources in the organization using a GitHub App. These resources are outside the scope of the workflow's <code>GITHUB_TOKEN</code>, so the workflow needs to supply credentials, such as a password or a private key for a GitHub App.</p>
+<p>These credentials are often stored as a secret in GitHub. However, using hardcoded secrets gives you another credential to manage, can make the credential more widely accessible than you would like, and may require duplicating credentials across a cloud provider and GitHub.</p>
+<p>As a more secure approach, after you have established a trust connection with a GitHub App or a cloud provider that supports OIDC, you can configure your workflows to request a short-lived access token by using the workflow's OIDC token as a credential.</p>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title">Note</p>
+<p>Workload federation for GitHub Apps is in public preview and subject to change.</p>
+</div>
 <h2 title="Benefits of using OIDC" data-entry-type="Section">Benefits of using OIDC</h2>
 <p>By updating your workflows to use OIDC tokens, you can adopt the following good security practices:</p>
 <ul>
